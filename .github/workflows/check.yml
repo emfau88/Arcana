@@ -1,0 +1,54 @@
+# Automatic check for every pull request to main and every push to a package branch
+# (audit F-09, D-76): the same `npm run check` the agent runs by hand, plus the E2E tests
+# against the production build. Free for public repositories; no secrets, read-only.
+#
+# The pixel comparison of the share image (identity.spec.ts) keeps its Windows reference
+# images and runs locally only: fonts render differently on Linux, so E2E here runs with
+# --ignore-snapshots. Every other E2E assertion runs as usual.
+name: Check
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: ['feature/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.event_name }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test --ignore-snapshots
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-results
+          path: test-results/
+          retention-days: 7
