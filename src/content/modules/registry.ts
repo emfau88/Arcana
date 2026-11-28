@@ -61,7 +61,7 @@ export const MODULE_VERSIONS: Partial<Record<ModuleId, string>> = {
   journey: 'journey-2026-11-27.4',
   'cards-deep': 'cards-deep-2026-11-27.1',
   spreads: 'spreads-2026-11-27.1',
-  numbers: 'numbers-2026-11-28.1',
+  numbers: 'numbers-2026-11-28.2',
   angels: 'angels-2026-11-28.1',
   symbols: 'symbols-2026-11-28.1',
 };

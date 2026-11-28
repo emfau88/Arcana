@@ -2,15 +2,21 @@ import { describe, expect, it } from 'vitest';
 import { CONTENT } from '../../src/content/index.ts';
 import { texts as archetypesDe } from '../../src/content/modules/archetypes.de.ts';
 import { texts as archetypesEn } from '../../src/content/modules/archetypes.en.ts';
+import { texts as numbersDe } from '../../src/content/modules/numbers.de.ts';
+import { texts as numbersEn } from '../../src/content/modules/numbers.en.ts';
+import { LIFE_NUMBERS, type LifeNumber } from '../../src/domain/numerology.ts';
 import { ARCHETYPE_ORDER, type Profile } from '../../src/domain/types.ts';
-import { CARD_COLORS, brandingShare, fits, layoutArchetypeCard, wrap, type Measure } from '../../src/share/layout.ts';
+import { CARD_COLORS, brandingShare, fits, fitsNumber, layoutArchetypeCard, layoutLifeNumberCard, wrap, type Measure } from '../../src/share/layout.ts';
 import {
   SHARE_MODEL_IS_PRIVATE_SAFE,
   SHARE_MODEL_KEYS,
   SHARE_SIZE,
   archetypeShareModel,
   isComplete,
+  lifeNumberShareModel,
   type ArchetypeShareModel,
+  type EveryModelPrivateSafe,
+  type LifeNumberShareModel,
   type NoPrivateFields,
 } from '../../src/share/model.ts';
 
@@ -90,5 +96,44 @@ describe('archetype card layout (J2)', () => {
   it('wraps by words', () => {
     expect(wrap('eins zwei drei vier', '10px x', 45, (t) => t.length * 5)).toEqual(['eins zwei', 'drei vier']);
     expect(wrap('', '10px x', 45, () => 0)).toEqual([]);
+  });
+});
+
+const numberModel = (n: LifeNumber, locale: 'de' | 'en') =>
+  lifeNumberShareModel(n, locale, locale === 'de' ? 'Lebenszahl' : 'Life path number', (k) => (locale === 'de' ? numbersDe : numbersEn)[k] ?? '');
+
+describe('life path number card (V06.6, J4)', () => {
+  it('cannot carry the birth date: the guard covers every model of the union', () => {
+    expect(SHARE_MODEL_IS_PRIVATE_SAFE).toBe(true);
+    type WithDate = LifeNumberShareModel & { birthDate: string };
+    // @ts-expect-error a life number model with the birth date must not type-check
+    const a: NoPrivateFields<WithDate> = true;
+    // @ts-expect-error one leaky member is enough to fail the whole union
+    const b: EveryModelPrivateSafe<ArchetypeShareModel | WithDate> = true;
+    expect([a, b]).toHaveLength(2);
+  });
+
+  it('holds only the number, its keywords and essence, never a date or a calculation', () => {
+    for (const n of LIFE_NUMBERS)
+      for (const locale of ['de', 'en'] as const) {
+        const m = numberModel(n, locale);
+        expect(Object.keys(m).sort()).toEqual([...SHARE_MODEL_KEYS['life-number']].sort());
+        expect(isComplete(m)).toBe(true);
+        // No date and no reduction chain (the essence of 11 may explain "1 + 1", that is content).
+        expect(JSON.stringify(m)).not.toMatch(/\d{4}-\d{2}-\d{2}|→/);
+      }
+    expect(isComplete(lifeNumberShareModel(7, 'de', 'Lebenszahl', () => ''))).toBe(false);
+  });
+
+  it('fits all twelve numbers in both formats and languages, branding ≤ 6 %', () => {
+    for (const n of LIFE_NUMBERS)
+      for (const locale of ['de', 'en'] as const)
+        for (const format of ['story', 'feed'] as const) {
+          const l = layoutLifeNumberCard(numberModel(n, locale), format, measure);
+          expect(fitsNumber(l), `${n} ${locale} ${format} scale ${l.scale}`).toBe(true);
+          expect([l.width, l.height]).toEqual([SHARE_SIZE[format].width, SHARE_SIZE[format].height]);
+          expect(brandingShare(l)).toBeLessThanOrEqual(0.06);
+          expect(l.numeral.text).toBe(String(n));
+        }
   });
 });

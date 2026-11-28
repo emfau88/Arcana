@@ -21,6 +21,7 @@ import { fmt, formatDate, toRoman } from '../../i18n/index.ts';
 import { ConfirmDialog, useToast } from '../../ui/feedback.tsx';
 import { OracleCard } from '../../ui/OracleCard.tsx';
 import { Flank, StarGlyph } from '../../ui/Ornaments.tsx';
+import { Medallion } from '../../ui/Medallion.tsx';
 import { Prose } from '../../ui/Prose.tsx';
 import { DetailHeader } from '../grimoire/Grimoire.tsx';
 import './discover.css';
@@ -35,22 +36,6 @@ const lifeNumberOf = (n: string): LifeNumber | null => {
 };
 
 /* ------------------------------------------------------------ Shared parts */
-
-/** The large numeral in an ornament medallion, drawn in code (G5: no image, no numeral in art). */
-export function Medallion({ label, size = 'm', className = '' }: { label: string; size?: 's' | 'm' | 'l'; className?: string }) {
-  return (
-    <span className={`medallion medallion--${size} ${label.length > 2 ? 'medallion--long' : ''} ${className}`} aria-hidden="true">
-      <svg viewBox="0 0 100 100" className="medallion__ring">
-        <circle cx="50" cy="50" r="46" />
-        <circle cx="50" cy="50" r="39" strokeDasharray="1.5 3.5" />
-        {Array.from({ length: 8 }, (_, i) => (
-          <path key={i} d="m50 2.5 1.6 4.1-1.6 1.9-1.6-1.9z" transform={`rotate(${i * 45} 50 50)`} />
-        ))}
-      </svg>
-      <span className="medallion__label">{label}</span>
-    </span>
-  );
-}
 
 /** Loading or retry line while a module is on its way; the page shows its frame meanwhile. */
 function ModuleState({ status, retry }: { status: ModuleStatus; retry: () => void }) {

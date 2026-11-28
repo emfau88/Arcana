@@ -49,6 +49,8 @@ export function NotFound({ parsed }: { parsed: ParsedRoute }) {
 /* ------------------------------------------------------------- Card detail */
 
 const CardLayers = lazy(() => import('../cards/CardLayers.tsx'));
+/** G9 (V06.6): the life card mark, its own chunk, fetched only with a birth date. */
+const LifeCardMark = lazy(() => import('../pillar/Pillar.tsx').then((m) => ({ default: m.LifeCardMark })));
 
 export function CardDetail({ id, parsed }: { id: string; parsed: ParsedRoute }) {
   const { t, pack, state, actions } = useApp();
@@ -88,6 +90,11 @@ export function CardDetail({ id, parsed }: { id: string; parsed: ParsedRoute }) 
       <section>
         <h2 className="panel__label">{t.detail.appearances}</h2>
         <ul className="history">
+          {state.personal?.birthDate ? (
+            <Suspense fallback={null}>
+              <LifeCardMark id={id} />
+            </Suspense>
+          ) : null}
           {history.map((h) => {
             const isDaily = h.kind === 'daily';
             const to = isDaily ? `/grimoire/day/${h.record.dateKey}?from=/grimoire` : `/grimoire/reading/${h.reading.id}?from=/grimoire`;

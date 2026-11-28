@@ -175,8 +175,9 @@ await shot('orakel-gespeichert');
 await page.getByRole('link', { name: 'Grimoire' }).click();
 await settle(700);
 await shot('grimoire-buch');
-// V05.3: the Grimoire is a book; the saved reading lives in chapter III, the journal (with three mini cards).
-await page.getByRole('button', { name: new RegExp(`^III ${L ? 'Tagebuch' : 'Journal'}`) }).click();
+// V05.3: the Grimoire is a book; the saved reading lives in the journal (with three mini cards). Chapters are found
+// by name: since V06.6 the journal is chapter IV.
+await page.locator('.book__chapter').filter({ hasText: L ? 'Tagebuch' : 'Journal' }).click();
 await settle(500);
 await shot('grimoire-tagebuch');
 await page.locator('.journal__item').filter({ has: page.locator('.ocard--mini').nth(2) }).locator('.history__row').click();
@@ -224,12 +225,39 @@ await hash('#/discover/symbols/owl?from=/discover/symbols');
 await shot('symbol-eule');
 if (only === 'all') await shot('symbol-eule-lang', { long: true });
 
+// V06.6: the second pillar with the synthetic birth date: the day energy on "Heute", the Ex Libris,
+// the chapters symbols and numbers (found by their titles), the life path number to share.
+const chapter = (title) => page.locator('.book__chapter').filter({ has: page.locator('.book__chapter-title', { hasText: new RegExp(`^${title}$`) }) });
+await hash('#/today', 900);
+await page.waitForSelector('.day-energy', { timeout: 8000 });
+await page.locator('.day-energy').scrollIntoViewIfNeeded();
+await page.locator('.day-energy summary').click();
+await settle(400);
+await shot('heute-tagesenergie');
+await hash('#/grimoire', 900);
+await shot('grimoire-exlibris');
+await chapter(L ? 'Symbole' : 'Symbols').click();
+await settle(700);
+await shot('grimoire-symbole');
+await hash('#/grimoire', 600);
+await chapter(L ? 'Zahlen' : 'Numbers').click();
+await settle(800);
+await shot('grimoire-zahlen');
+if (only === 'all') await shot('grimoire-zahlen-lang', { long: true });
+await hash('#/share/number?from=/me', 600);
+await page.waitForSelector('.share-page__preview img', { timeout: 8000 });
+await settle(300);
+await shot('teilen-lebenszahl');
+
 // V04: "Profil" became "Ich" / "Me" (#/me); language, motion and privacy moved to #/me/settings.
 await page.getByRole('link', { name: L ? 'Ich' : 'Me' }).click();
 await page.waitForSelector('.me__pillar, .profile__archetype');
 await settle(900);
 await shot('profil');
 if (only === 'all') await shot('profil-lang', { long: true });
+await page.locator('.pillar').scrollIntoViewIfNeeded();
+await settle(400);
+await shot('profil-zahlen');
 await page.getByRole('button', { name: L ? 'Einstellungen' : 'Settings' }).click();
 await page.waitForSelector('h1');
 await settle(600);

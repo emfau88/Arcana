@@ -1,0 +1,57 @@
+/* Medallion: the large numeral in an ornament ring, drawn in code (G5). Shared by the Discover
+   pages, the numbers pillar on "Ich", the day energy on "Heute" and the grimoire (V06.6). */
+.medallion {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 64px;
+  height: 64px;
+  color: var(--brass-400);
+}
+.medallion--s {
+  width: 48px;
+  height: 48px;
+}
+.medallion--l {
+  width: 112px;
+  height: 112px;
+}
+.medallion__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+.medallion__ring path {
+  fill: currentColor;
+  stroke: none;
+}
+.medallion__label {
+  position: relative;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.7rem;
+  line-height: 1;
+  color: var(--gold-200);
+  font-variant-numeric: lining-nums;
+}
+.medallion--s .medallion__label {
+  font-size: 1.25rem;
+}
+.medallion--l .medallion__label {
+  font-size: 3rem;
+}
+.medallion--long .medallion__label {
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+}
+.medallion--s.medallion--long .medallion__label {
+  font-size: 0.78rem;
+}
+.medallion--l.medallion--long .medallion__label {
+  font-size: 1.7rem;
+}

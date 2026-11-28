@@ -1,5 +1,7 @@
 // Android emulator check for V06 step 4 (Discover): five labelled tabs at system font 1.0, 1.3 and
-// 2.0, the hardware back gesture through every Discover level, and screenshots.
+// 2.0, the hardware back gesture through every Discover level, and screenshots. Step 5 (V06.6): a
+// synthetic birth date, the numbers pillar on "Ich", the day energy on "Heute", seven chapters in
+// the book, and both at system font 2.0 without sideways scrolling.
 // Usage: node --experimental-strip-types scripts/android-v06.mjs <outDir> [--serial emulator-5554]
 // Install the debug APK first (adb -s emulator-5554 install -r android/app/build/outputs/apk/debug/app-debug.apk).
 //
@@ -195,13 +197,47 @@ try {
   const symbolTrail = [await hashOf(wv), await back(wv), await back(wv)];
   const symbolOk = /^#\/discover\/symbols\/owl/.test(symbolTrail[0]) && /^#\/discover\/symbols(\?|$)/.test(symbolTrail[1]) && symbolTrail[2] === '#/discover';
   note('back: symbol → symbols → hub', symbolOk ? 'PASS' : 'FAIL', symbolTrail.join(' | '));
+
+  // V06.6: synthetic birth date (only this test app's data), then the second pillar.
+  await wv.evaluate(`(location.hash = '#/me/birthdate?from=/me', true)`);
+  await wv.evaluate(`(async () => {
+    const i = await window.__po.wait('input[type=date]');
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(i, '1990-07-14');
+    i.dispatchEvent(new Event('input', { bubbles: true }));
+    return true;
+  })()`);
+  await wv.evaluate(`window.__po.click('button', ${JSON.stringify(d.birthdate.save)})`);
+  await sleep(600);
+  await wv.evaluate(`(location.hash = '#/me', true)`);
+  await wv.evaluate(`window.__po.wait('.pillar').then((p) => (p.scrollIntoView({ block: 'start' }), true))`);
+  await sleep(800);
+  shot(`ich-zahlen-${L}`);
+  const pillar = await wv.evaluate(`document.querySelector('.pillar .display')?.textContent ?? ''`);
+  note('numbers pillar on "Ich" (14.07.1990 → 4)', pillar.trim().endsWith('4') ? 'PASS' : 'FAIL', pillar);
+
+  await wv.evaluate(`window.__po.click('.tabbar__item', ${JSON.stringify(t.nav.today)})`);
+  await wv.evaluate(`window.__po.click('button', ${JSON.stringify(t.today.draw)})`);
+  await wv.evaluate(`window.__po.wait('.day-energy', undefined, 20000).then((e) => (e.scrollIntoView({ block: 'center' }), true))`);
+  await sleep(800);
+  shot(`heute-tagesenergie-${L}`);
+  note('day energy line on "Heute"', 'PASS');
+
+  await wv.evaluate(`window.__po.click('.tabbar__item', 'Grimoire')`);
+  const chapters = await wv.evaluate(`window.__po.wait('.book__chapter').then(() => document.querySelectorAll('.book__chapter').length)`);
+  note('seven chapters in the book', chapters === 7 ? 'PASS' : 'FAIL', String(chapters));
+  await wv.evaluate(`window.__po.click('.book__chapter-title', ${JSON.stringify(L === 'de' ? 'Zahlen' : 'Numbers')})`);
+  await wv.evaluate(`window.__po.wait('.book-number').then(() => true)`);
+  await sleep(700);
+  shot(`grimoire-zahlen-${L}`);
+  const numbersTrail = [await hashOf(wv), await back(wv)];
+  note('back: numbers chapter → book', numbersTrail[0] === '#/grimoire/numbers' && numbersTrail[1] === '#/grimoire' ? 'PASS' : 'FAIL', numbersTrail.join(' | '));
   wv.close();
 
   // Large system text: the labels stay apart (S-68), the hub still reads.
   for (const scale of ['1.3', '2.0']) {
     sh(`settings put system font_scale ${scale}`);
     wv = await coldStart();
-    await wv.evaluate(`window.__po.wait('.today__cta').then(() => true)`);
+    await wv.evaluate(`window.__po.wait('.tabbar__item').then(() => true)`);
     await wv.evaluate(`window.__po.click('.tabbar__item', ${JSON.stringify(t.nav.discover)})`);
     await wv.evaluate(`window.__po.wait('.discover-world').then(() => true)`);
     // A cold start paints in stages for 1–2 s on the emulator (B-11): wait before the screenshot.
@@ -212,6 +248,20 @@ try {
     note(`five tabs with labels, font ${scale}`, g.labels === 5 && g.gap > 2 ? 'PASS' : 'FAIL', `${JSON.stringify(g)} text-zoom ${zoom}`);
     const overflow = await wv.evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth');
     note(`no sideways scroll, font ${scale}`, overflow <= 0 ? 'PASS' : 'FAIL', `${overflow}px`);
+    if (scale === '2.0') {
+      // V06.6 at the largest system text: the numbers pillar and the day energy line.
+      await wv.evaluate(`(location.hash = '#/me', true)`);
+      await wv.evaluate(`window.__po.wait('.pillar').then((p) => (p.scrollIntoView({ block: 'start' }), true))`);
+      await sleep(1500);
+      shot(`ich-zahlen-schrift-2_0-${L}`);
+      const o1 = await wv.evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth');
+      await wv.evaluate(`window.__po.click('.tabbar__item', ${JSON.stringify(t.nav.today)})`);
+      await wv.evaluate(`window.__po.wait('.day-energy', undefined, 20000).then((e) => (e.scrollIntoView({ block: 'center' }), true))`);
+      await sleep(1500);
+      shot(`heute-tagesenergie-schrift-2_0-${L}`);
+      const o2 = await wv.evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth');
+      note('pillar and day energy without sideways scroll, font 2.0', o1 <= 0 && o2 <= 0 ? 'PASS' : 'FAIL', `${o1}px, ${o2}px`);
+    }
     wv.close();
   }
   wv = null;

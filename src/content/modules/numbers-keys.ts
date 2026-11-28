@@ -4,13 +4,19 @@
  * Structure only; the numbers themselves come from `src/domain/numerology.ts`.
  *
  * Keys: `number.<n>.keywords|essence|life|birthday|strength.<1-3>|challenge.<1-3>|reflection.<1-2>`,
- * `year.<1-9>`, `month.<1-9>`, `day.<1-9>.<1-3>`, `path.<life|birthday|year|month|day|method>`.
+ * `year.<1-9>`, `month.<1-9>`, `day.<1-9>.<1-3>`, `path.<life|birthday|year|month|day|method>`,
+ * and for the second pillar (V06.6) `bond.<archetype>.<amplifying|complementary>` (G10) and
+ * `frame.<lifeCard|yearCard|invite|dayNumber|resonance|exLibris>` (G9, G11–G13, E4).
  * The birthday text exists for 1–9, 11 and 22 (no month has a 33rd day). The challenges are the
  * edition part (PRODUCT_SYSTEMS G5): written and checked, shown only with `edition.numbers`.
  */
 import { CYCLE_NUMBERS, LIFE_NUMBERS, type CycleNumber } from '../../domain/numerology.ts';
+import { ARCHETYPE_ORDER } from '../../domain/types.ts';
 
 export const PATH_KEYS = ['life', 'birthday', 'year', 'month', 'day', 'method'] as const;
+/** Frame sentences of the second pillar. */
+export const FRAME_KEYS = ['lifeCard', 'yearCard', 'invite', 'dayNumber', 'resonance', 'exLibris'] as const;
+export const BOND_KINDS = ['amplifying', 'complementary'] as const;
 /** Day texts per personal day number. */
 export const DAY_VARIANTS = 3;
 
@@ -35,5 +41,7 @@ export function numbersKeys(): string[] {
     for (let v = 1; v <= DAY_VARIANTS; v++) keys.push(`day.${n}.${v}`);
   }
   for (const p of PATH_KEYS) keys.push(`path.${p}`);
+  for (const a of ARCHETYPE_ORDER) for (const b of BOND_KINDS) keys.push(`bond.${a}.${b}`);
+  for (const f of FRAME_KEYS) keys.push(`frame.${f}`);
   return keys;
 }

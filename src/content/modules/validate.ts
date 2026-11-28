@@ -274,6 +274,9 @@ export const MODULE_RULES: Partial<Record<ModuleId, ModuleRules>> = {
       { pattern: /^month\.[1-9]$/, maxLen: 300, words: [25, 55], sentences: [2, 4] },
       { pattern: /^day\.[1-9]\.[1-3]$/, maxLen: 110, sentences: [1, 1], group: 'day' },
       { pattern: /^path\.(?:life|birthday|year|month|day|method)$/, maxLen: 320, sentences: [1, 3] },
+      // V06.6 second pillar: one or two sentences each (CONTENT_MASTERPLAN §3).
+      { pattern: /^bond\.[a-z]+\.(?:amplifying|complementary)$/, maxLen: 240, sentences: [2, 2], group: 'bond' },
+      { pattern: /^frame\.(?:lifeCard|yearCard|invite|dayNumber|resonance|exLibris)$/, maxLen: 220, sentences: [2, 2] },
     ],
     forbidden: [...FORBIDDEN_RITUAL, ...FORBIDDEN_ADDRESS, ...FORBIDDEN_SEMICOLON, ...FORBIDDEN_FUTURE],
   },

@@ -254,4 +254,28 @@ export const texts: TextTable = {
   'path.day': 'Your personal day is your personal month plus today’s calendar day, reduced to 1 to 9. It follows your local calendar day, just like the daily card.',
   'path.method':
     'Reducing means adding the digits of a number until a single digit remains (1990 → 19 → 10 → 1). ARCANA uses one of several traditional methods and shows every step so that you can check it yourself. Numbers here are a symbolic interpretation, not a prediction.',
+
+  // ---- Second pillar (V06.6): archetype and number (G10), frame sentences (G9, G11–G13, E4)
+  'bond.seeker.amplifying': 'Your life path number is one of your archetype\'s resonance numbers and strengthens what already drives you. Curiosity and setting out carry double weight in you, so pausing along the way is worth it too.',
+  'bond.seeker.complementary': 'Number and archetype complement each other in you: your life path number gives your archetype\'s curiosity a second direction. Some answers show up exactly where you are not looking.',
+  'bond.guardian.amplifying': 'Steadiness sounds a second time in your life path number, one of your archetype\'s resonance numbers. What you hold for others may hold you as well.',
+  'bond.guardian.complementary': 'Your life path number brings a colour your guardian archetype would not choose on its own. It invites you to let in what is new alongside what you keep safe.',
+  'bond.visionary.amplifying': 'Hunches and images are strengthened by your life path number, one of your archetype\'s resonance numbers. Test what you sense against what you see, and both can carry you.',
+  'bond.visionary.complementary': 'Beside your archetype\'s images, your life path number places something tangible. This complement often brings clarity: a hunch gets a first concrete step.',
+  'bond.alchemist.amplifying': 'Transformation runs through your profile twice, because your life path number is one of your archetype\'s resonance numbers. Your strength lies in changing what is heavy, and sometimes in letting it rest.',
+  'bond.alchemist.complementary': 'Your life path number adds a calmer side to the alchemist in you. Not everything has to change to be of value, and some things ripen by staying.',
+  'bond.wanderer.amplifying': 'Movement and open horizons echo in your life path number, a resonance number of your archetype. You learn most on the way, and a fixed place to come back to makes the road lighter.',
+  'bond.wanderer.complementary': 'Where your archetype wants to set off, your life path number strikes a different note. This complement shows you that a place where you stay can also be part of your road.',
+  'bond.creator.amplifying': 'Creative power resounds in your life path number, one of your archetype\'s resonance numbers. Ideas take shape easily in your hands, and it helps to carry some of them all the way through.',
+  'bond.creator.complementary': 'Your life path number gives the creator in you a complementary direction. Beside making new things, there is room for tending, ordering or sharing what already exists.',
+  'bond.sage.amplifying': 'The understanding behind things is mirrored in your life path number, a resonance number of your archetype. Your knowledge grows in calm and unfolds most when you share it.',
+  'bond.sage.complementary': 'With your life path number, the sage in you gains a lively complement. Not every experience has to be fully understood before you let yourself into it.',
+  'bond.renewer.amplifying': 'Letting go and beginning anew sound a second time in your life path number, one of your archetype\'s resonance numbers. You know the space that opens after an ending, and you may give it time.',
+  'bond.renewer.complementary': 'Your life path number adds steadiness to the renewer in you. Between an ending and a beginning, something that carries you may also stay.',
+  'frame.lifeCard': 'Your life card is the Major Arcana card that belongs to your life path number. Traditionally it stands for a theme that accompanies you for a long time.',
+  'frame.yearCard': 'The card of your year belongs to your personal year and changes on the first of January. It gives the year an image to orient yourself by.',
+  'frame.invite': 'With your date of birth, your identity gains a second pillar: your numbers. The date is voluntary, stays on this device and can be deleted on its own at any time.',
+  'frame.dayNumber': 'Your day number comes from your personal month and today\'s calendar day. It is a symbolic reading, not a prediction.',
+  'frame.resonance': 'Your day number and the number of your daily card match today. Traditionally, such a chord is an invitation to give the card\'s theme a little more room.',
+  'frame.exLibris': 'This first page belongs to you. It gathers what your journey has shown about you so far, and it grows along with it.',
 };

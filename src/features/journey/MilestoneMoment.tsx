@@ -15,7 +15,25 @@ function rewardLabel(t: Messages, r: Reward): string | null {
   if (kind === 'review') return sub === 'week' ? t.milestone.reviewWeek : t.milestone.reviewMonth;
   if (kind === 'constellation') return t.milestone.constellation;
   if (kind === 'cardback' && isCardBackId(sub)) return fmt(t.milestone.cardBack, { name: t.profile.backs[sub] });
+  if (kind === 'world-intro') return sub === 'numerology' ? t.milestone.worldNumbers : sub === 'angel-numbers' ? t.milestone.worldAngels : t.milestone.worldSymbols;
+  if (kind === 'personal-symbol') return t.milestone.personalSymbol;
   return null;
+}
+
+/** World introductions lead to their world in Discover (A9), the personal symbol to the Ex Libris. */
+const WORLD_PATH: Readonly<Record<string, string>> = {
+  'world-intro:numerology': '/discover/numbers?from=/today',
+  'world-intro:angel-numbers': '/discover/angel?from=/today',
+  'world-intro:symbols': '/discover/symbols?from=/today',
+};
+
+function targetOf(rewards: readonly Reward[]): string {
+  const world = rewards.find((r) => WORLD_PATH[r.id]);
+  if (world) return WORLD_PATH[world.id]!;
+  if (rewards.some((r) => r.id === 'personal-symbol')) return '/grimoire';
+  // A card back lives in the settings, not in the grimoire (V05.5).
+  if (rewards.every((r) => r.id.startsWith('cardback:'))) return '/me/settings?from=/today';
+  return '/grimoire/journey?from=/today';
 }
 
 /** Shown once on "Today" after the card, on a journey day that opened something (A6). */
@@ -28,9 +46,10 @@ export function MilestoneMoment({ milestone, rewards }: { milestone: { day: numb
   const key = complete ? milestoneTextKey(milestone.day) : null;
   const text = key ? tx('journey', key) : '';
   const labels = [...new Set(rewards.map((r) => rewardLabel(t, r)).filter((l): l is string => l !== null))];
-  // A card back lives in the settings, not in the grimoire (V05.5).
   const onlyBacks = rewards.length > 0 && rewards.every((r) => r.id.startsWith('cardback:'));
-  const target = onlyBacks ? '/me/settings?from=/today' : '/grimoire/journey?from=/today';
+  // A world (Discover) or a card back (settings) next to something else is not "in the grimoire".
+  const mixed = !onlyBacks && rewards.some((r) => r.id.startsWith('cardback:') || r.id.startsWith('world-intro:'));
+  const target = targetOf(rewards);
   const close = (then?: () => void) => {
     actions.markSeen(milestone.key).catch(() => undefined);
     then?.();
@@ -44,7 +63,7 @@ export function MilestoneMoment({ milestone, rewards }: { milestone: { day: numb
       {text ? <p className="italic-serif milestone-moment__text">{text}</p> : null}
       {labels.length ? (
         <>
-          <p className="panel__label milestone-moment__label">{onlyBacks ? t.milestone.openedBacks : t.milestone.opened}</p>
+          <p className="panel__label milestone-moment__label">{onlyBacks ? t.milestone.openedBacks : mixed ? t.milestone.openedMixed : t.milestone.opened}</p>
           <ul className="star-list">
             {labels.map((l) => (
               <li key={l}>

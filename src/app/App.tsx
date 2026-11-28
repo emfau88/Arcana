@@ -27,6 +27,7 @@ const loadProfile = () => import('../features/profile/Profile.tsx');
 const loadShare = () => import('../features/share/SharePreview.tsx');
 const loadBook = () => import('../features/grimoire/Book.tsx');
 const loadDiscover = () => import('../features/discover/Discover.tsx');
+const loadPillar = () => import('../features/pillar/Pillar.tsx');
 const WhyScreen = lazy(() => loadIdentity().then((m) => ({ default: m.WhyScreen })));
 const ArchetypeLibrary = lazy(() => loadIdentity().then((m) => ({ default: m.ArchetypeLibrary })));
 const ArchetypeDetail = lazy(() => loadIdentity().then((m) => ({ default: m.ArchetypeDetail })));
@@ -49,7 +50,7 @@ const BirthdatePage = lazy(() => loadDiscover().then((m) => ({ default: m.Birthd
 
 /** `texts` loads content modules the first path needs later (the reveal after the questions). */
 function prefetchScreens(texts: () => Promise<unknown>): () => void {
-  const go = () => void Promise.all([loadIdentity(), loadJourney(), loadProfile(), loadShare(), loadBook(), loadDiscover(), texts()]).catch(() => undefined);
+  const go = () => void Promise.all([loadIdentity(), loadJourney(), loadProfile(), loadShare(), loadBook(), loadDiscover(), loadPillar(), texts()]).catch(() => undefined);
   if (typeof window.requestIdleCallback === 'function') {
     const id = window.requestIdleCallback(go, { timeout: 4000 });
     return () => window.cancelIdleCallback(id);
@@ -291,7 +292,7 @@ export function App() {
       screen = <ChapterDetail key={route.id} id={route.id} parsed={parsed} />;
       break;
     case 'share':
-      screen = <SharePreview key={route.id} id={route.id} parsed={parsed} />;
+      screen = <SharePreview key={`${route.template}:${route.id}`} template={route.template} id={route.id} parsed={parsed} />;
       break;
     case 'birthdate':
       screen = <BirthdatePage parsed={parsed} />;

@@ -14,7 +14,7 @@ export type Route =
   /** The book (V05.3): cover and contents. */
   | { name: 'grimoire' }
   /** Chapters of the book with their own page here; archetypes and journey have theirs since V04. */
-  | { name: 'bookChapter'; chapter: 'cards' | 'journal' | 'rituals' }
+  | { name: 'bookChapter'; chapter: BookPage }
   | { name: 'card'; id: string }
   | { name: 'day'; dateKey: string }
   | { name: 'reading'; id: string }
@@ -36,9 +36,13 @@ export type Route =
   | { name: 'journey' }
   | { name: 'review'; kind: 'week' | 'month'; index: number }
   | { name: 'chapter'; id: string }
-  /** Archetype card; id '' = the person's own main archetype. */
-  | { name: 'share'; template: 'archetype'; id: string }
+  /** Archetype card (id '' = the person's own main archetype) or the life path number (J4, id ''). */
+  | { name: 'share'; template: ShareTemplate; id: string }
   | { name: 'notfound'; path: string };
+
+/** Chapters with their own page in the book; archetypes and journey have theirs since V04. */
+export type BookPage = 'cards' | 'symbols' | 'journal' | 'rituals' | 'numbers';
+export type ShareTemplate = 'archetype' | 'number';
 
 export interface ParsedRoute {
   route: Route;
@@ -75,7 +79,7 @@ export function parsePath(rawPath: string): ParsedRoute {
         if (seg[1] === 'reading' && seg[2]) return { name: 'reading', id: seg[2] };
         // V04 links to the history land in the journal, which now holds it (V05.3).
         if ((seg[1] === 'history' || seg[1] === 'journal') && seg[2] === undefined) return { name: 'bookChapter', chapter: 'journal' };
-        if ((seg[1] === 'cards' || seg[1] === 'rituals') && seg[2] === undefined) return { name: 'bookChapter', chapter: seg[1] };
+        if ((seg[1] === 'cards' || seg[1] === 'rituals' || seg[1] === 'symbols' || seg[1] === 'numbers') && seg[2] === undefined) return { name: 'bookChapter', chapter: seg[1] };
         if (seg[1] === 'archetypes') return seg[2] ? { name: 'archetypeDetail', id: seg[2] } : { name: 'archetypes' };
         if (seg[1] === 'journey' && seg[2] === undefined) return { name: 'journey' };
         if (seg[1] === 'chapter' && seg[2]) return { name: 'chapter', id: seg[2] };
@@ -106,6 +110,7 @@ export function parsePath(rawPath: string): ParsedRoute {
         }
       case 'share':
         if (seg[1] === 'archetype' && seg.length <= 3) return { name: 'share', template: 'archetype', id: seg[2] ?? '' };
+        if (seg[1] === 'number' && seg.length === 2) return { name: 'share', template: 'number', id: '' };
         return { name: 'notfound', path };
       default:
         return { name: 'notfound', path };
@@ -122,6 +127,8 @@ const ALLOWED_FROM = new Set([
   '/grimoire/cards',
   '/grimoire/journal',
   '/grimoire/rituals',
+  '/grimoire/symbols',
+  '/grimoire/numbers',
   '/me',
   '/profile',
   '/archetype',

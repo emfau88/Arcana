@@ -21,7 +21,8 @@ describe('numbers module: interpretation is marked (CONTENT_MASTERPLAN §2 "Deut
 
   it('has no birthday text for 33 (no month has a 33rd day)', () => {
     expect(numbersKeys()).not.toContain('number.33.birthday');
-    expect(numbersKeys()).toHaveLength(194);
+    // 194 numerology texts and, since V06.6, 16 archetype bonds (G10) and 6 frame sentences.
+    expect(numbersKeys()).toHaveLength(216);
   });
 });
 

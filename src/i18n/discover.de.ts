@@ -146,6 +146,28 @@ export const discoverDe = {
     deleted: 'Geburtsdatum gelöscht.',
     toNumbers: 'Zu deinen Zahlen',
   },
+  /** Second pillar (V06.6): numbers on "Ich", the day number on "Heute", the life card mark. */
+  pillar: {
+    label: 'Deine Zahlen',
+    lifePath: 'Lebenszahl',
+    lifeCard: 'Deine Lebenskarte',
+    yearCard: 'Karte deines Jahres',
+    year: 'Persönliches Jahr {year}',
+    bond: 'Archetyp und Zahl',
+    amplifying: 'verstärkend',
+    complementary: 'ergänzend',
+    toNumbers: 'Alle deine Zahlen',
+    share: 'Lebenszahl teilen',
+    inviteAction: 'Geburtsdatum eintragen',
+    edit: 'Geburtsdatum ändern',
+  },
+  energy: {
+    label: 'Tagesenergie',
+    dayNumber: 'Deine Tageszahl',
+    how: 'So entsteht sie',
+    personalMonth: 'Persönlicher Monat',
+    resonance: 'Gleichklang',
+  },
 } as const;
 
 export type DiscoverMessages = Widen<typeof discoverDe>;

@@ -10,18 +10,20 @@ import type { ActivityEvent, CardId, DailyRecord, Locale, SeenFlag } from './typ
 /* ---------------------------------------------------------------- Chapters */
 
 /**
- * Chapters in book order. Symbols and numbers join with their worlds in V06, between archetypes
- * and journal and between rituals and journey (PRODUCT_SYSTEMS E). Until then they are not shown
- * at all: nothing is announced before it is built (D-54).
+ * Chapters in book order (PRODUCT_SYSTEMS E). Symbols and numbers joined with their worlds in V06.6,
+ * between archetypes and journal and between rituals and journey. The roman numerals follow the
+ * order, so tests find chapters by name, never by numeral.
  */
-export type BookChapterId = 'cards' | 'archetypes' | 'journal' | 'rituals' | 'journey';
-export const BOOK_CHAPTERS: readonly BookChapterId[] = ['cards', 'archetypes', 'journal', 'rituals', 'journey'];
+export type BookChapterId = 'cards' | 'archetypes' | 'symbols' | 'journal' | 'rituals' | 'numbers' | 'journey';
+export const BOOK_CHAPTERS: readonly BookChapterId[] = ['cards', 'archetypes', 'symbols', 'journal', 'rituals', 'numbers', 'journey'];
 
 export const CHAPTER_PATH: Readonly<Record<BookChapterId, string>> = {
   cards: '/grimoire/cards',
   archetypes: '/grimoire/archetypes',
+  symbols: '/grimoire/symbols',
   journal: '/grimoire/journal',
   rituals: '/grimoire/rituals',
+  numbers: '/grimoire/numbers',
   journey: '/grimoire/journey',
 };
 

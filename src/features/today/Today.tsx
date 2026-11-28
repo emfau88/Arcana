@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { navigate } from '../../app/router.ts';
 import { factsOf, useApp } from '../../app/store.tsx';
@@ -7,6 +7,7 @@ import { cardKeywords } from '../../content/keywords.ts';
 import { dateFromKey } from '../../domain/clock.ts';
 import { deriveCollection, journeyPosition } from '../../domain/oracle.ts';
 import { lensArchetypeOf } from '../../domain/lens.ts';
+import { BUILD_FEATURES, hintForToday, levelUpsToday } from '../../domain/hints.ts';
 import { journeyDayToday } from '../../domain/progress.ts';
 import { milestoneMoment } from '../../domain/unlocks.ts';
 import { MilestoneMoment } from '../journey/MilestoneMoment.tsx';
@@ -19,6 +20,9 @@ import { CardStage } from '../../ui/CardStage.tsx';
 import { Brand, CrescentDivider, Flank, OrnatePanel, StarGlyph } from '../../ui/Ornaments.tsx';
 import { Journey } from '../../ui/Journey.tsx';
 import { useReducedMotion } from '../../app/motion.ts';
+
+/** The day energy line (V06.6, A5): its own chunk, fetched only with a birth date. */
+const DayEnergy = lazy(() => import('../pillar/Pillar.tsx').then((m) => ({ default: m.DayEnergy })));
 
 type Phase = 'hidden' | 'drawing' | 'flipping' | 'shown';
 
@@ -265,6 +269,20 @@ export function Today() {
                       <p>{today.content.lens}</p>
                     </div>
                   </section>
+                ) : null}
+                {state.personal?.birthDate ? (
+                  <Suspense fallback={null}>
+                    <DayEnergy
+                      cardOrder={today.content.cardOrder}
+                      otherHint={
+                        hintForToday({
+                          journeyDay: journeyDayToday(factsOf(state), state.todayKey),
+                          features: BUILD_FEATURES,
+                          levelUps: levelUpsToday(factsOf(state), state.todayKey),
+                        }) !== null
+                      }
+                    />
+                  </Suspense>
                 ) : null}
                 <div className="today__pair">
                   <section className="panel">

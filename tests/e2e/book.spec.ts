@@ -26,7 +26,7 @@ test('V05.3: every saved entry is reachable in at most three taps', async ({ pag
 
   // A daily card with its note: Grimoire → journal → the day.
   await page.getByRole('link', { name: t.nav.grimoire }).click();
-  await page.getByRole('button', { name: new RegExp(`^III ${s.chapters.journal}`) }).click();
+  await page.getByRole('button', { name: new RegExp(`^[IVX]+ ${s.chapters.journal}`) }).click();
   await expect(page.getByText(note)).toBeVisible();
   await page.locator('.journal__item', { hasText: note }).locator('.history__row').click();
   await expect(page.locator('#note-field')).toHaveValue(note);
@@ -34,7 +34,7 @@ test('V05.3: every saved entry is reachable in at most three taps', async ({ pag
   // A card: Grimoire → cards → the card page.
   await page.getByRole('link', { name: t.nav.today }).click();
   await page.getByRole('link', { name: t.nav.grimoire }).click();
-  await page.getByRole('button', { name: new RegExp(`^I ${s.chapters.cards}`) }).click();
+  await page.getByRole('button', { name: new RegExp(`^[IVX]+ ${s.chapters.cards}`) }).click();
   await expect(page.getByText(fmt(s.cardsCount, { n: 3, total: CONTENT.cards.length }), { exact: true })).toBeVisible();
   // Design plan point 7: only what is discovered is shown, the rest is one quiet line.
   await expect(page.locator('.collection__item')).toHaveCount(3);
@@ -47,7 +47,7 @@ test('V05.3: every saved entry is reachable in at most three taps', async ({ pag
   // A ritual met on a daily card: Grimoire → rituals.
   await page.getByRole('link', { name: t.nav.today }).click();
   await page.getByRole('link', { name: t.nav.grimoire }).click();
-  await page.getByRole('button', { name: new RegExp(`^IV ${s.chapters.rituals}`) }).click();
+  await page.getByRole('button', { name: new RegExp(`^[IVX]+ ${s.chapters.rituals}`) }).click();
   await expect(page.locator('.ritual')).toHaveCount(3);
   await expect(page.getByText(days[2]!.content.ritual!, { exact: true })).toBeVisible();
   expect(problems).toEqual([]);
@@ -134,7 +134,7 @@ test('V05.3: a new card level glows in the book until its page is opened', async
   await completeOnboarding(page, t);
   // The first opening marks the start: nothing glows from before.
   await page.getByRole('link', { name: t.nav.grimoire }).click();
-  const cards = page.getByRole('button', { name: new RegExp(`^I ${s.chapters.cards}`) });
+  const cards = page.getByRole('button', { name: new RegExp(`^[IVX]+ ${s.chapters.cards}`) });
   await expect(cards).not.toContainText(t.common.new);
 
   await page.getByRole('link', { name: t.nav.today }).click();

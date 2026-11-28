@@ -21,6 +21,8 @@ describe('router', () => {
     expect(parsePath('#/grimoire/journal').route).toEqual({ name: 'bookChapter', chapter: 'journal' });
     expect(parsePath('#/grimoire/history').route).toEqual({ name: 'bookChapter', chapter: 'journal' });
     expect(parsePath('#/grimoire/rituals').route).toEqual({ name: 'bookChapter', chapter: 'rituals' });
+    expect(parsePath('#/grimoire/symbols').route).toEqual({ name: 'bookChapter', chapter: 'symbols' });
+    expect(parsePath('#/grimoire/numbers').route).toEqual({ name: 'bookChapter', chapter: 'numbers' });
     expect(parsePath('#/grimoire/cards/x').route.name).toBe('notfound');
     expect(parsePath('#/grimoire/card/major-19-sun').route).toEqual({ name: 'card', id: 'major-19-sun' });
     expect(parsePath('#/grimoire/day/2026-11-26?from=/today').route).toEqual({ name: 'day', dateKey: '2026-11-26' });
@@ -47,6 +49,9 @@ describe('router', () => {
     expect(parsePath('#/share/archetype').route).toEqual({ name: 'share', template: 'archetype', id: '' });
     expect(parsePath('#/share/archetype/seeker').route).toEqual({ name: 'share', template: 'archetype', id: 'seeker' });
     expect(parsePath('#/share/day').route.name).toBe('notfound');
+    // J4 (V06.6): always the person's own life path number, never one taken from the address.
+    expect(parsePath('#/share/number').route).toEqual({ name: 'share', template: 'number', id: '' });
+    expect(parsePath('#/share/number/7').route.name).toBe('notfound');
   });
 
   it('leads back from the V04 screens to where they were opened', () => {
@@ -66,6 +71,10 @@ describe('router', () => {
     expect(back('#/grimoire/review/week/1?from=/grimoire/journey')).toBe('/grimoire/journey');
     expect(back('#/grimoire/chapter/1')).toBe('/grimoire/journey');
     expect(back('#/share/archetype?from=/me')).toBe('/me');
+    expect(back('#/share/number?from=/me')).toBe('/me');
+    expect(back('#/discover/symbols/key?from=/grimoire/symbols')).toBe('/grimoire/symbols');
+    expect(back('#/discover/numbers/7?from=/grimoire/numbers')).toBe('/grimoire/numbers');
+    expect(back('#/me/birthdate?from=/grimoire')).toBe('/grimoire');
     expect(back('#/share/archetype/sage?from=/grimoire/archetypes/sage')).toBe('/grimoire/archetypes/sage');
     expect(back('#/grimoire/card/x?from=/grimoire/archetypes/sage')).toBe('/grimoire/archetypes/sage');
     // Only archetype ids, no other paths smuggled in through the pattern.

@@ -255,4 +255,28 @@ export const texts: TextTable = {
   'path.day': 'Der persönliche Tag ist dein persönlicher Monat plus der heutige Kalendertag, reduziert auf 1 bis 9. Er folgt deinem lokalen Kalendertag, wie die Tageskarte.',
   'path.method':
     'Reduzieren heißt: Die Ziffern einer Zahl werden addiert, bis eine einzelne Ziffer übrig bleibt (1990 → 19 → 10 → 1). ARCANA nutzt eine von mehreren traditionellen Rechenweisen und zeigt jeden Schritt, damit du ihn nachrechnen kannst. Zahlen sind hier eine symbolische Deutung, keine Vorhersage.',
+
+  // ---- Zweite Säule (V06.6): Archetyp und Zahl (G10), Rahmensätze (G9, G11–G13, E4)
+  'bond.seeker.amplifying': 'Deine Lebenszahl gehört zu den Resonanzzahlen deines Archetyps und verstärkt, was dich ohnehin antreibt. Neugier und Aufbruch haben in dir doppeltes Gewicht, darum lohnt es sich, unterwegs auch innezuhalten.',
+  'bond.seeker.complementary': 'Zahl und Archetyp ergänzen sich bei dir: Die Neugier deines Archetyps bekommt durch deine Lebenszahl eine zweite Richtung. Manche Antwort zeigt sich gerade dort, wo du nicht suchst.',
+  'bond.guardian.amplifying': 'Verlässlichkeit klingt in deiner Lebenszahl ein zweites Mal an, denn sie gehört zu den Resonanzzahlen deines Archetyps. Was du für andere hältst, darf auch dich selbst tragen.',
+  'bond.guardian.complementary': 'Deine Lebenszahl bringt eine Farbe mit, die dein hütender Archetyp nicht von selbst wählt. Sie lädt dich ein, neben dem Bewahren auch das Neue zuzulassen.',
+  'bond.visionary.amplifying': 'Ahnungen und Bilder werden durch deine Lebenszahl verstärkt, eine der Resonanzzahlen deines Archetyps. Prüfe, was du spürst, an dem, was du siehst, dann trägt dich beides.',
+  'bond.visionary.complementary': 'Neben die Bilder deines Archetyps stellt deine Lebenszahl etwas Greifbares. Aus dieser Ergänzung entsteht oft Klarheit: Eine Ahnung bekommt einen ersten konkreten Schritt.',
+  'bond.alchemist.amplifying': 'Wandlung zieht sich doppelt durch dein Profil, denn deine Lebenszahl gehört zu den Resonanzzahlen deines Archetyps. Deine Kraft liegt darin, Schweres zu verwandeln, und manchmal auch darin, es ruhen zu lassen.',
+  'bond.alchemist.complementary': 'Deine Lebenszahl ergänzt den verwandelnden Archetyp um eine ruhigere Seite. Nicht alles muss sich ändern, um wertvoll zu sein, und manches reift gerade im Bleiben.',
+  'bond.wanderer.amplifying': 'Bewegung und Weite finden in deiner Lebenszahl ein Echo, sie ist eine Resonanzzahl deines Archetyps. Unterwegs lernst du am meisten, und ein fester Ort zum Zurückkehren macht den Weg leichter.',
+  'bond.wanderer.complementary': 'Wo dein Archetyp losgehen will, setzt deine Lebenszahl einen anderen Ton. Diese Ergänzung zeigt dir, dass auch ein Ort, an dem du bleibst, zu deinem Weg gehören kann.',
+  'bond.creator.amplifying': 'Schöpferkraft hallt in deiner Lebenszahl wider, denn sie zählt zu den Resonanzzahlen deines Archetyps. Ideen nehmen bei dir leicht Gestalt an, und es hilft, einige davon ganz zu Ende zu bringen.',
+  'bond.creator.complementary': 'Deinem schaffenden Archetyp gibt die Lebenszahl eine ergänzende Richtung. Neben dem Erschaffen hat bei dir auch das Pflegen, Ordnen oder Teilen dessen, was schon entstanden ist, seinen Platz.',
+  'bond.sage.amplifying': 'Das Verstehen hinter den Dingen spiegelt sich in deiner Lebenszahl, einer Resonanzzahl deines Archetyps. Dein Wissen wächst in Ruhe und entfaltet sich besonders, wenn du es teilst.',
+  'bond.sage.complementary': 'Mit deiner Lebenszahl bekommt dein weiser Archetyp eine lebendige Ergänzung. Nicht jede Erfahrung muss erst ganz verstanden sein, bevor du dich auf sie einlässt.',
+  'bond.renewer.amplifying': 'Loslassen und Neubeginn klingen in deiner Lebenszahl ein zweites Mal an, sie gehört zu den Resonanzzahlen deines Archetyps. Du kennst den Raum, der nach einem Ende entsteht, und darfst ihm Zeit geben.',
+  'bond.renewer.complementary': 'Deine Lebenszahl ergänzt den erneuernden Archetyp um Beständigkeit. Zwischen Ende und Anfang darf bei dir auch etwas bleiben, das trägt.',
+  'frame.lifeCard': 'Deine Lebenskarte ist die Karte der Großen Arkana, die zu deiner Lebenszahl gehört. Traditionell steht sie für ein Thema, das dich lange begleitet.',
+  'frame.yearCard': 'Die Karte deines Jahres gehört zu deinem persönlichen Jahr und wechselt am ersten Januar. Sie gibt dem Jahr ein Bild, an dem du dich orientieren kannst.',
+  'frame.invite': 'Mit deinem Geburtsdatum bekommt deine Identität eine zweite Säule: deine Zahlen. Das Datum ist freiwillig, bleibt auf diesem Gerät und lässt sich jederzeit einzeln löschen.',
+  'frame.dayNumber': 'Deine Tageszahl entsteht aus deinem persönlichen Monat und dem heutigen Kalendertag. Sie ist eine symbolische Deutung, keine Vorhersage.',
+  'frame.resonance': 'Deine Tageszahl und die Zahl deiner Tageskarte stimmen heute überein. Traditionell gilt so ein Gleichklang als Einladung, dem Thema der Karte etwas mehr Raum zu geben.',
+  'frame.exLibris': 'Diese erste Seite gehört dir. Sie sammelt, was deine Reise bisher über dich zeigt, und wächst mit ihr.',
 };
