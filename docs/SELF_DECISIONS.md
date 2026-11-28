@@ -79,6 +79,8 @@ Nicht hier, sondern weiter beim Eigentümer: Veröffentlichung, Kosten, Billing,
 | S-67 | 28.11.2026 | Symbol-Lexikon: Logik und Texte | Entdeckung abgeleitet aus Kartenstufe 3 der Quellkarten oder ab Reisetag 10 als Leitsymbol jedes Hauptarchetyps, unter dem eine Tageskarte gezogen wurde; Bildbezug nur für die 17 Symbole im Bild; Referenzprüfung im Inhalts-Gate; eigene Verbotsliste gegen Schutz- und Glücksversprechen | V06 Schritt 3 |
 | S-68 | 28.11.2026 | Entdecken-Tab: Aufbau, Wege und schmale Geräte | eigener Bildschirm-Chunk mit eigenen Oberflächentexten; Suche für alle drei Welten; Medaillons im Code; Rücksprung über `from`; Tab-Beschriftung schrumpft nur, wo sie sonst überläuft | V06 Schritt 4 |
 | S-69 | 28.11.2026 | Zweite Säule: Zahlen auf „Ich“, „Heute“ und im Buch | Tagesenergie als Zeile nach der Linse, Gleichklang nur ohne anderen Hinweis; Einladung statt leerer Rahmen, keine Frage im Onboarding; Lebenskarte als Markierung ohne Stufe; Ex Libris nur mit vorhandenen Fakten; Lebenszahl teilbar ohne Datum; eigener Chunk ohne Router-Import | V06 Schritt 5 |
+| S-70 | 28.11.2026 | Textdurchsicht V06 in DE und EN | alle 496 Modultexte und die neuen Oberflächentexte gelesen, alle Bildaussagen gegen Deck v2 geprüft; rund 35 bis 40 Stellen je Sprache geglättet (Aussagen über andere, Feststellungen über die Lage, Wiederholungen, „diese App“, Wirkung eines Symbols, ein Sachfehler, Löschdialog); Lernaufgabe und Schlussfrage der Lebenszahlen bleiben als Form | V06 Schritt 6, D-62, S-34, S-37 |
+| S-71 | 28.11.2026 | B-16 und B-18 aus QG-V06 | B-16 ist älter als V06 (dieselben 8 Stellen in v0.5.0) und bleibt bis V07.5 offen, 320 px bei 130 % wird dort Prüfgröße; B-18 (Platzhalter bei 200 % Systemschrift) ebenfalls V07.5; sichtbare Änderungen nur mit Rückfrage | QG-V06, D-70 |
 
 ## Nachprüfen (Prüfliste für den Eigentümer)
 
@@ -1026,3 +1028,38 @@ Sieben Symbole stehen in keinem Bild: Lotus, Schmetterling, Phönix, Schlange, E
 **Alternativen:** Geburtsdatum als freiwillige Frage im Onboarding (verlängert den Einstieg, G13 sieht eine Einladung vor); Tagesenergie als eigenes Panel direkt unter der Karte (verdrängt Botschaft und Linse); Gleichklang immer zeigen (zwei Hinweise an einem Tag); Lebenskarte als Begegnung zählen (Stufe stiege ohne Begegnung); Ex Libris mit leeren Zeilen „noch offen“ (wirkt wie eine Lücke); Kapitel Symbole erst ab dem ersten Fund (das Inhaltsverzeichnis spränge); Säule im Startcode (+3 bis 4 kB); Router doch importieren und die Teilung hinnehmen (+2,9 kB); Teilen-Bild mit Geburtstagszahl oder Jahr (mehr Inhalt, aber näher am Datum).
 
 **Wechsel kostet:** je Punkt eine Stelle in `src/features/pillar/`, `src/features/grimoire/Book.tsx`, `src/domain/hints.ts` oder `src/share/`.
+
+## S-70 · Textdurchsicht V06 in Deutsch und Englisch (Schritt 6)
+
+**Entschieden:** Gelesen sind alle Texte der Module `numbers` (216), `angels` (160) und `symbols` (120), jeweils in DE und EN, dazu die neuen Oberflächentexte in `src/i18n/discover.*.ts`, `screens.*.ts` und `de.ts`/`en.ts`. Jede Aussage über ein Kartenbild ist gegen Deck v2 geprüft (elf in den Lebenszahlen, 17 im Lexikon); alle stimmen, etwa der Wagen ohne Zugtiere, der Stern in der Laterne des Eremiten, die Lilie aus dem gesprungenen Stein, die Sonne zwischen zwei Türmen beim Tod und die Krone auf dem Turm. Die Verbotslisten aus `CONTENT_MASTERPLAN.md` §7 treffen nichts, jede Bedeutungsseite ist als Überlieferung oder symbolische Deutung markiert. Korrigiert wurde (je Sprache, Commit `501bf76`):
+
+| # | Befund | Korrektur |
+|---|---|---|
+| T-15 | Aussagen über das Denken anderer: „Menschen erinnern sich oft an dein Lachen“ (Drei), „viele schätzen deinen Rat, oft früher, als dir lieb ist“ (Neun) | ohne Aussage über andere: „oft schon mit deinem Lachen“, „dein Rat ist oft gefragt“ |
+| T-16 | Feststellungen über die Lage der Person: persönliches Jahr 1 und 2 („macht jetzt Platz“, „Vieles wächst in diesem Jahr“), Tagestexte 1 und 8 („Heute ist ein guter Moment …“), Engelszahlen 000 („Was jetzt zählt …“) und 555 („weist darauf hin, dass etwas im Umbruch ist“) | als Möglichkeit oder Einladung wie S-37 („darf“, „vielleicht“, „Der Tag lädt ein“, „steht für Umbruch und Aufbruch“) |
+| T-17 | Wiederholungen: „Ihre Lernaufgabe liegt in …“ in elf von zwölf Lebenszahlen (Drei und Fünf beide „in der Tiefe“), „Diese Zahl erzählt von …“ achtmal, „Ermutigung“ in zehn von 22 Engelszahlen, „Kraft einsetzen“ fünfmal über Zahlen und Symbole, „Wartest du … ersten Schritt“ doppelt | abgewechselt; „Ermutigung“ steht noch in vier Engelszahlen, die Lebenszahlen tragen fünf verschiedene Formen der Lernaufgabe |
+| T-18 | Dreiunddreißig: „Im Tarot verbindet diese App …“ | „dieses Grimoire“ (S-34) |
+| T-19 | Stab: „Der Stab gibt dir Schwung“ schreibt dem Symbol eine Wirkung zu | „erinnert dich an den Schwung, mit dem aus einer Idee eine Tat wird“ |
+| T-20 | Stern: „Seefahrer und Reisende lasen ihren Weg an den Sternen ab, lange bevor es Landkarten gab“ (generisches Maskulinum, Landkarten gab es früh); Eule wechselte zu „um uns“ | „Schon in alten Zeiten fand man auf See den Weg an den Sternen“; „ringsum“ |
+| T-21 | Oberfläche: „Hier steht, wofür … steht“ dreimal; der Löschdialog des Geburtsdatums sagte nur „Deine Zahlen verschwinden“, obwohl festgehaltene Engelszahlen bleiben | „Hier liest du …“; der Dialog nennt Lebenszahl, persönliches Jahr und Tageszahl und sagt, dass Engelszahlen bleiben |
+| T-22 | EN: Komma-Spleiß (Sieben), „gives a gift for“, „the feel between two poles“, „symbolic reading“ neben „symbolic interpretation“, „chord“ neben dem Etikett „In tune“ | idiomatisch, ein Begriff je Sache |
+
+Inhaltsversionen: `numbers-2026-11-28.3`, `angels-2026-11-28.2`, `symbols-2026-11-28.2`. Inhalts-Gate 0 Fehler, 0 Warnungen (der Sternentext lag nach der ersten Korrektur bei 84 Wörtern und ist gekürzt).
+
+**Bewusst geblieben:** Jede Lebenszahl endet mit „Die … fragt dich“ und nennt im vorletzten Satz ihre Karte; das ist eine feste Form, die beim Nachschlagen Orientierung gibt. Die Rahmung „traditionell“, „gilt als“, „viele lesen sie als“ wiederholt sich, weil jede Bedeutung als Überlieferung markiert sein muss. Ob die Form trägt, gehört ins menschliche Lektorat (E18).
+
+**Warum:** Die Leitplanken verbieten Vorhersagen und Aussagen über andere, Symbole wirken nicht, und wer mehrere Zahlen nachschlägt, liest dieselben Bausteine sonst immer wieder.
+
+**Alternativen:** alle Lernaufgaben und Schlussfragen frei formulieren (mehr Abwechslung, aber weniger Orientierung und mehr Aufwand ohne Lektorat); nur Fehler korrigieren und Wiederholungen dem Lektorat lassen (schneller, aber der Eindruck „Baukasten“ bliebe bis E18); Tagestexte ganz ohne Wertung („guter Tag“) schreiben (noch vorsichtiger, aber farblos).
+
+**Wechsel kostet:** je Text eine Zeile in `src/content/modules/<modul>.<sprache>.ts` und die Inhaltsversion in `registry.ts`.
+
+## S-71 · B-16 und B-18 aus QG-V06
+
+**Entschieden:** B-16 (Kontrast bei 320 px und 130 % Schrift, DE) wurde in QG-V06 mit demselben Verfahren auf V06 und auf v0.5.0 gemessen. Beide zeigen dieselben 8 Stellen: Hinweis auf „Willkommen“ 4,46, Archetyp-Essenz 3,11 (zweimal), Untertitel im Orakel 4,38 bzw. 4,35 und Überschrift im Orakel 2,58 (viermal, Grenze 3:1). Der Fehler ist also älter als V06 und kein Grund, V06 aufzuhalten. Er bleibt offen und wird in der Härtung V07.5 behoben; ab dann gehört 320 px bei 130 % zu den Prüfgrößen. B-18 (der Platzhalter im Suchfeld von „Entdecken“ wird bei 200 % Systemschrift abgeschnitten, Beschriftung und Beispielzeile bleiben lesbar) geht ebenfalls an V07.5. Beide Behebungen sind sichtbar und kommen nur mit Rückfrage.
+
+**Warum:** Die Gate-Größen sind 360, 390 und 412 px (Roadmap §6), dort hat V06 keinen einzigen Verstoß. 320 px bei 130 % trifft nur sehr kleine Telefone mit großer Schrift, ist aber für Barrierefreiheit wichtig genug, um es vor 1.0 zu prüfen. Die Überschrift im Orakel (2,58) lässt sich nicht unsichtbar beheben; sie braucht eine dunklere Fläche oder eine andere Lage, also eine Gestaltungsfrage.
+
+**Alternativen:** sofort beheben und erst dann mergen (sauberer, aber sichtbare Änderungen an Orakel, Willkommen und Archetyp ohne Rückfrage, und V06 wartet auf etwas, das es nicht verursacht hat); 320 px nie prüfen (spart Arbeit, lässt aber Menschen mit kleinen Geräten und großer Schrift außen vor); den Platzhalter jetzt kürzen (einfach, aber sichtbar, und die Beispielzeile sagt dasselbe schon vollständig).
+
+**Wechsel kostet:** B-16 je Stelle eine CSS-Regel und ein Kontrastlauf in fünf Größen; B-18 ein Text je Sprache in `src/i18n/discover.*.ts` oder eine CSS-Regel.

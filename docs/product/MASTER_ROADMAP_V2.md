@@ -169,7 +169,7 @@ Beim **laufenden Paket** sind die Unterpunkte jedes Bulks ausgeklappt (aus „Fe
 
 ### V06 · Zahlen und Symbole (0.6)
 
-Umsetzungsplan: `docs/V06_PLAN.md` (S-62, 28.11.2026), Branch `feature/v06-zahlen`. **Läuft seit 28.11.2026** (Zuruf des Eigentümers, D-69; E8 fünf Tabs und Ex Libris in V06.6 entschieden). Schritt 0 erledigt: Symbolliste gegen die Kartenbilder (S-64), B4 exportiert (S-63). Schritt 1 erledigt: Numerologie als Logik (30 Rechenfälle) und Modul `numbers` mit 194 Texten je Sprache (S-65); die Screens folgen mit Schritt 4 und 5. Schritt 2 erledigt: Engelszahlen als Logik (Eigenschaftstest über jede Eingabe) und Modul `angels` mit 160 Texten je Sprache (S-66). Schritt 3 erledigt: Symbol-Lexikon mit abgeleiteter Entdeckung und Modul `symbols` mit 120 Texten je Sprache, Verweise im Inhalts-Gate geprüft (S-67). Schritt 4 erledigt: Entdecken-Tab mit Suche, Zahlen mit Rechenweg und Geburtsdatum unter „Ich“, Engelszahlen mit Begegnungen, Symbol-Lexikon mit den Bildern aus B4; Kontrast in vier Größen ohne Verstoß, Android 8/8 (S-68). Nebenbei B-15 im Orakel behoben. Schritt 5 erledigt: zweite Säule auf „Ich“, Tagesenergie mit Tageszahl auf „Heute“, Lebenskarte auf ihrer Kartenseite, Ex Libris und die Kapitel Symbole und Zahlen im Grimoire, Lebenszahl zum Teilen; Welt-Einführungen und „Dein Symbol“ als Meilensteine sichtbar; Kontrast in vier Größen ohne Verstoß aus V06, dabei B-17 gefunden (älterer Kontrastfehler auf „Heute“, kaum sichtbar behoben, D-70); Android 13/13; Start-JS 147,6 kB, V06-Ziel um 0,8 kB verfehlt, Budget hält (S-69).
+Umsetzungsplan: `docs/V06_PLAN.md` (S-62, 28.11.2026), Branch `feature/v06-zahlen`. **Läuft seit 28.11.2026** (Zuruf des Eigentümers, D-69; E8 fünf Tabs und Ex Libris in V06.6 entschieden). Schritt 0 erledigt: Symbolliste gegen die Kartenbilder (S-64), B4 exportiert (S-63). Schritt 1 erledigt: Numerologie als Logik (30 Rechenfälle) und Modul `numbers` mit 194 Texten je Sprache (S-65); die Screens folgen mit Schritt 4 und 5. Schritt 2 erledigt: Engelszahlen als Logik (Eigenschaftstest über jede Eingabe) und Modul `angels` mit 160 Texten je Sprache (S-66). Schritt 3 erledigt: Symbol-Lexikon mit abgeleiteter Entdeckung und Modul `symbols` mit 120 Texten je Sprache, Verweise im Inhalts-Gate geprüft (S-67). Schritt 4 erledigt: Entdecken-Tab mit Suche, Zahlen mit Rechenweg und Geburtsdatum unter „Ich“, Engelszahlen mit Begegnungen, Symbol-Lexikon mit den Bildern aus B4; Kontrast in vier Größen ohne Verstoß, Android 8/8 (S-68). Nebenbei B-15 im Orakel behoben. Schritt 5 erledigt: zweite Säule auf „Ich“, Tagesenergie mit Tageszahl auf „Heute“, Lebenskarte auf ihrer Kartenseite, Ex Libris und die Kapitel Symbole und Zahlen im Grimoire, Lebenszahl zum Teilen; Welt-Einführungen und „Dein Symbol“ als Meilensteine sichtbar; Kontrast in vier Größen ohne Verstoß aus V06, dabei B-17 gefunden (älterer Kontrastfehler auf „Heute“, kaum sichtbar behoben, D-70); Android 13/13; Start-JS 147,6 kB, V06-Ziel um 0,8 kB verfehlt, Budget hält (S-69). Schritt 6 erledigt: Textdurchsicht in DE und EN (S-70), das V06-Ziel für das Start-JS entfällt als Prüfgröße (D-71), Version 0.6.0, **QG-V06 PASS mit Ausnahme D-67** (`docs/GATE_REPORTS.md`), Pull Request [#10](https://github.com/emfau88/Arcana/pull/10) zur Freigabe; B-16 ist älter als V06 und geht mit B-18 an V07.5 (S-71).
 
 - [x] V06.1 Entdecken-Tab (E8): fünf Tabs mit Label auch bei 320 px und 130 % Schrift, Hub mit Suche, Routen mit Herkunft; Android-Zurück im Emulator geprüft (S-68)
 - [x] V06.2 Numerologie: Rechnen, Texte, Geburtsdatum, Rechenweg und Zahlseiten (S-65, S-68), Tageszahl in „Heute“ als Tagesenergie (S-69)
@@ -177,7 +177,7 @@ Umsetzungsplan: `docs/V06_PLAN.md` (S-62, 28.11.2026), Branch `feature/v06-zahle
 - [x] V06.4 Symbol-Lexikon: 24 Symbole mit Bild und Kartenverweisen, Nachschlagen nie gesperrt (E2E, S-67, S-68)
 - [x] V06.5 Gestaltung: A32 als Welt, A33 als Symbolbilder, Medaillons im Code; Kontrast 0 Verstöße in vier Größen (S-68)
 - [x] V06.6 Zweite Säule verbinden: Zahlen-Säule auf „Ich“ mit Lebenskarte, Archetyp und Zahl, Jahreskarte; Gleichklang in „Heute“ nur ohne anderen Hinweis; Kapitel Zahlen und Symbole; Einladung statt Lücke (E2E); Lebenszahl teilen ohne Geburtsdatum (Typ-Test); Ex Libris (S-69)
-- [ ] QG-V06, Test-Update, Tag `v0.6.0`
+- [ ] QG-V06, Test-Update, Tag `v0.6.0`: QG-V06 geprüft (28.11.2026, PASS mit Ausnahme D-67, Pull Request [#10](https://github.com/emfau88/Arcana/pull/10)); Merge und Tag warten auf den Zuruf des Eigentümers, das Test-Update auf E11, E15 und E17
 
 ### V07 · Release 1.0
 
@@ -187,6 +187,7 @@ Umsetzungsplan: `docs/V06_PLAN.md` (S-62, 28.11.2026), Branch `feature/v06-zahle
 - [ ] V07.4 Edition (nur mit Freigabe E14/E15)
 - [ ] V07.5 Härtung (G3)
   - [ ] B-08 beheben (D-67): „Heute“ sichtbar ≤ 1.250 ms und Erststart ≤ 1.600 ms gegen `03abb3c`, zuerst unsichtbar später laden (Option 1), bei Bedarf nur die aktive Sprache (Option 2); früher möglich, wenn der Eigentümer es einplant
+  - [ ] B-16 und B-18 beheben (S-71): Kontrast bei 320 px und 130 % (älter als V06, 8 Stellen auf Willkommen, Archetyp und Orakel) und der Platzhalter der Suche bei 200 % Systemschrift; 320 px bei 130 % wird Prüfgröße; sichtbare Änderungen nur mit Rückfrage
 - [ ] V07.6 Store (G4, E18)
 - [ ] Öffentlicher Release, Tag `v1.0.0`
 
@@ -200,7 +201,7 @@ Umsetzungsplan: `docs/V06_PLAN.md` (S-62, 28.11.2026), Branch `feature/v06-zahle
 
 - [x] B1 · A01 Nachtwelt, A02 Pflanzenecken (V02)
 - [x] B2 · A05 + A07 Stilprobe → A08–A14 → A06 → A19: geliefert (11/11), als WebP im Budget, eingebaut in `public/` und im Layout geprüft (Beschnitt, Kontrast, D-58)
-- [ ] B3 · Orakel, Grimoire, Buch, Kartenrücken, Vignetten, Pergament (nach QG-V04): geprüft und als WebP exportiert (`art/b3/`, S-50); eingebaut: Kartenrücken (V05.5), Grimoire-Welt, Buch, Vignetten und Pergament (V05.3), A03 Orakel (V05.6, S-58); offen: Vignetten Symbole und Zahlen mit V06
+- [x] B3 · Orakel, Grimoire, Buch, Kartenrücken, Vignetten, Pergament (nach QG-V04): geprüft und als WebP exportiert (`art/b3/`, S-50); ganz eingebaut: Kartenrücken (V05.5), Grimoire-Welt, Buch, Vignetten und Pergament (V05.3), A03 Orakel (V05.6, S-58), zuletzt die Vignetten Symbole und Zahlen mit den Kapiteln im Grimoire (V06.6, S-69)
 - [x] B4 · Entdecken-Welt, Symbol-Sheets (nach QG-V05): geprüft und exportiert (S-63), eingebaut mit dem Entdecken-Tab (V06.5, S-68)
 - [ ] B5 · Store-Grafik, Kartenrücken (nach QG-V06)
 - [ ] B6 · Mondwelt (nach 1.0)
@@ -352,7 +353,7 @@ Angefordert wird **immer nur der nächste Bulk**; eingebaut, geprüft und ins Re
 |---|---|---|---|---|
 | B1 | V02 | A01 Nachtwelt, A02 Pflanzenecken | 2 | geliefert |
 | B2 | V04 | A05 Ich/Enthüllung, A06 Willkommen, A07–A14 Archetyp-Porträts, A19 Sternkarte | 11 | geliefert, eingebaut (D-58) |
-| B3 | V05 | A03 Orakel, A04 Grimoire, A15 Buch, A20/A21 Kartenrücken, A23–A29 Kapitel-Vignetten (ein Sheet), A30 Pergament | 13 (7 Dateien) | exportiert (S-50), eingebaut bis auf die Vignetten Symbole und Zahlen (mit V06) |
+| B3 | V05 | A03 Orakel, A04 Grimoire, A15 Buch, A20/A21 Kartenrücken, A23–A29 Kapitel-Vignetten (ein Sheet), A30 Pergament | 13 (7 Dateien) | exportiert (S-50), ganz eingebaut (zuletzt die Vignetten Symbole und Zahlen in V06.6, S-69) |
 | B4 | V06 | A32 Entdecken-Welt, A33 Symbole (2 Sheets à 12) | 3 Dateien | geprüft und exportiert (S-63), eingebaut (V06.5, S-68) |
 | B5 | V07 | A18 Store-Grafik, A22 Kartenrücken „Goldenes Rad“ (für Tag 10 nach V05 vorgezogen und exportiert, D-66, S-51), A31 Edition-Rücken (nur mit Billing) | 2–3 | im Lieferordner (3 Dateien), Einbau in V07 |
 | B6 | 1.1 | A34 Mondwelt | 1 | im Lieferordner, Einbau in 1.1 |
@@ -466,7 +467,7 @@ Regeln:
 
 ## 10 · Nächste Schritte
 
-Stand 28.11.2026. V02 bis V05 sind abgeschlossen und gemergt (0.5.0 auf `main`, Tag `v0.5.0`, D-68; Doku-Pull-Request #9 ebenfalls gemergt). Der Umsetzungsplan für V06 steht in `docs/V06_PLAN.md` (S-62); **V06 läuft seit 28.11.2026** auf `feature/v06-zahlen` (Zuruf des Eigentümers, D-69). Schritt 0 bis 5 von 6 sind fertig (Entdecken-Tab S-68, zweite Säule mit Ex Libris S-69); als Nächstes die Textdurchsicht in DE und EN, QG-V06 und der Pull Request (Schritt 6, Merge nur auf Zuruf).
+Stand 28.11.2026. V02 bis V05 sind abgeschlossen und gemergt (0.5.0 auf `main`, Tag `v0.5.0`, D-68; Doku-Pull-Request #9 ebenfalls gemergt). Der Umsetzungsplan für V06 steht in `docs/V06_PLAN.md` (S-62); **V06 läuft seit 28.11.2026** auf `feature/v06-zahlen` (Zuruf des Eigentümers, D-69). Alle sechs Schritte sind fertig (Entdecken-Tab S-68, zweite Säule mit Ex Libris S-69, Textdurchsicht S-70); **QG-V06 ist geprüft** (PASS mit Ausnahme D-67) und Pull Request [#10](https://github.com/emfau88/Arcana/pull/10) liegt zur Freigabe. Merge nur auf Zuruf, danach Tag `v0.6.0` und der Branch für V07; vor V07 empfohlen: ein lesendes Audit.
 
 1. **V05 fertig bauen:** Sternkarte als drei Ringe (Punkt 6 A, S-56), Korrektur der Enthüllung (Punkt 5 B, S-57) und Orakel als Bühne mit der Auswahl der Legungen und B-12 (Punkt 2 A, S-58) sind gebaut (28.11.2026), ebenso das Testpaket (Release-Build 0.5.0 mit Testsignatur und Testanleitung, S-59, `docs/TESTPAKET.md`); E11 (App-Name und App-ID) liegt beim Eigentümer, bis dahin bleibt der geschlossene Test BLOCKED. Der Branch `muster/design-plan` (S-42) wird nicht gemergt und kann nach QG-V05 gelöscht werden.
 2. **QG-V05 geprüft** (28.11.2026, PASS mit Ausnahme D-67, `docs/GATE_REPORTS.md`). Die Leistungsmessung gegen die Referenz ist gelaufen: „Heute“ sichtbar und Erststart liegen knapp über den Grenzen, alles andere hält (`docs/visual/PERFORMANCE.md` „V05“). **Eigentümer 28.11.2026 (D-67):** Ausnahme wie D-52, Behebung spätestens in V07.5 (Option 1, bei Bedarf Option 2), V05 nach den übrigen Prüfungen mergen. Es folgen Android-Kaltstart, TalkBack-Grundcheck, alle Prüfungen auf dem Endstand, Gate-Bericht und Pull Request nach `main`.
