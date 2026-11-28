@@ -27,9 +27,9 @@ export const texts: TextTable = symbolsTable({
   star: {
     name: 'Star',
     meaning:
-      'The star is traditionally a sign of hope, orientation and trust. Sailors and travellers read their way by the stars long before there were maps. A star is far away and still gives direction without prescribing a goal. In this deck it glows in the glass of the Hermit’s lantern, forms a wreath of twelve stars above the Empress and shines large with eight rays on the Star. It stands for a light that only becomes visible at night.',
+      'The star is traditionally a sign of hope, orientation and trust. Long ago, sailors already found their way by the stars. A star is far away and still gives direction without prescribing a goal. In this deck it glows in the glass of the Hermit’s lantern, forms a wreath of twelve stars above the Empress and shines large with eight rays on the Star. It stands for a light that only becomes visible at night.',
     light: 'The star reminds you that a distant light is enough to keep your direction.',
-    shadow: 'Are you waiting for a sign from above instead of taking your own next step?',
+    shadow: 'Are you hoping for a sign from above instead of following the light you can already see?',
     reflection: 'What gives you orientation right now, even if the goal is still far away?',
   },
   lotus: {
@@ -83,7 +83,7 @@ export const texts: TextTable = symbolsTable({
   owl: {
     name: 'Owl',
     meaning:
-      'The owl is traditionally a sign of wisdom, wakefulness and the gaze into what is hidden. In Greek tradition it accompanied Athena, the goddess of wisdom. It sees and hears at night, when other animals rest, and flies almost silently. That is why it stands for a knowledge that grows in stillness and looks closely. Its calm gaze is a reminder that clarity often comes when things around us have grown quiet.',
+      'The owl is traditionally a sign of wisdom, wakefulness and the gaze into what is hidden. In Greek tradition it accompanied Athena, the goddess of wisdom. It sees and hears at night, when other animals rest, and flies almost silently. That is why it stands for a knowledge that grows in stillness and looks closely. Its calm gaze is a reminder that clarity often comes when everything around has grown quiet.',
     light: 'The owl encourages you to grow still and look closely before you judge.',
     shadow: 'When do you withdraw so far into watching that you hardly take part any more?',
     reflection: 'What do you see more clearly when you grow still?',
@@ -116,9 +116,9 @@ export const texts: TextTable = symbolsTable({
     name: 'Staff',
     meaning:
       'The staff is traditionally a sign of willpower, drive and growth. In tarot it belongs to the element of fire and to everything that gets moving. A walking staff gives hold when the ground is uneven. In this deck it leans against a rock on the Fool, carries the Hermit’s lantern and stands as a golden staff with three rings in the hall of the Hierophant. It stands for the strength to set out and keep going.',
-    light: 'The staff gives you momentum to turn an idea into action.',
+    light: 'The staff reminds you of the momentum that turns an idea into action.',
     shadow: 'Does your fire sometimes consume you more than it warms you?',
-    reflection: 'What would you like to put your strength into right now?',
+    reflection: 'Where would you like to set out for right now?',
   },
   rose: {
     name: 'Rose',

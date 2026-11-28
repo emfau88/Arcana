@@ -10,7 +10,7 @@ export const texts: TextTable = {
   // ---- 000
   'seq.000.title': 'Der leere Kreis',
   'seq.000.meaning':
-    'Traditionell steht die 000 für den Kreis ohne Anfang und Ende: einen Moment der Leere, aus dem alles entstehen kann. Wer diese Folge bemerkt, kann sie als Einladung lesen, kurz innezuhalten und den Kopf frei zu machen. Die Null gilt als Zahl der Möglichkeit, noch bevor etwas Gestalt annimmt. Sie erinnert daran, dass ein Neuanfang manchmal mit dem Loslassen von Erwartungen beginnt. Was jetzt zählt, ist weniger das Tun als das Lauschen.',
+    'Traditionell steht die 000 für den Kreis ohne Anfang und Ende: einen Moment der Leere, aus dem alles entstehen kann. Wer diese Folge bemerkt, kann sie als Einladung lesen, kurz innezuhalten und den Kopf frei zu machen. Die Null gilt als Zahl der Möglichkeit, noch bevor etwas Gestalt annimmt. Sie erinnert daran, dass ein Neuanfang manchmal mit dem Loslassen von Erwartungen beginnt. In dieser Deutung zählt weniger das Tun als das Lauschen.',
   'seq.000.light': 'Leere ist hier kein Mangel, sondern Raum: Du darfst neu wählen, ohne alte Pläne mitzuschleppen.',
   'seq.000.shadow': 'Füllst du jede Stille sofort mit Beschäftigung, damit keine Leere entsteht?',
   'seq.000.reflection': 'Was würde sich zeigen, wenn du einen Moment lang nichts erwartest?',
@@ -46,7 +46,7 @@ export const texts: TextTable = {
   // ---- 444
   'seq.444.title': 'Fester Grund',
   'seq.444.meaning':
-    'Die 444 gilt traditionell als Zahl von Stabilität, Schutz und festem Fundament. Die Vier steht für die vier Himmelsrichtungen und die vier Ecken eines Hauses, dreifach betont sie Halt und Beständigkeit. Viele lesen sie als Ermutigung, an der eigenen Arbeit festzuhalten, auch wenn sie mühsam ist. Sie lädt dazu ein, Ordnung zu schaffen und auf das zu bauen, was sich bewährt hat.',
+    'Die 444 gilt traditionell als Zahl von Stabilität, Schutz und festem Fundament. Die Vier steht für die vier Himmelsrichtungen und die vier Ecken eines Hauses, dreifach betont sie Halt und Beständigkeit. Sie kann dich darin bestärken, bei der eigenen Arbeit zu bleiben, auch wenn sie mühsam ist. Sie lädt dazu ein, Ordnung zu schaffen und auf das zu bauen, was sich bewährt hat.',
   'seq.444.light': 'Was du Schritt für Schritt aufbaust, gibt dir Halt.',
   'seq.444.shadow': 'Hältst du an Sicherheit fest, wo eigentlich Bewegung nötig wäre?',
   'seq.444.reflection': 'Worauf kannst du dich gerade wirklich verlassen?',
@@ -55,7 +55,7 @@ export const texts: TextTable = {
   // ---- 555
   'seq.555.title': 'Wind der Veränderung',
   'seq.555.meaning':
-    'Die 555 gilt traditionell als Zahl des Wandels. Die Fünf steht für Freiheit, Bewegung und Neugier, und dreifach weist sie darauf hin, dass etwas im Umbruch ist oder sein möchte. Viele lesen sie als Einladung, Veränderung nicht nur auszuhalten, sondern mitzugestalten. Sie erinnert daran, dass Altes gehen darf, damit Neues Platz findet, und dass du dabei die Richtung mitbestimmst.',
+    'Die 555 gilt traditionell als Zahl des Wandels. Die Fünf steht für Freiheit, Bewegung und Neugier, und dreifach steht sie für Umbruch und Aufbruch. Viele lesen sie als Einladung, Veränderung nicht nur auszuhalten, sondern mitzugestalten. Sie erinnert daran, dass Altes gehen darf, damit Neues Platz findet, und dass du dabei die Richtung mitbestimmst.',
   'seq.555.light': 'Veränderung kann Luft zum Atmen bringen, wo es eng geworden ist.',
   'seq.555.shadow': 'Wehrst du dich gegen eine Veränderung, die du dir eigentlich längst wünschst?',
   'seq.555.reflection': 'Welche Veränderung möchtest du selbst in die Hand nehmen?',
@@ -82,7 +82,7 @@ export const texts: TextTable = {
   // ---- 888
   'seq.888.title': 'Fluss und Fülle',
   'seq.888.meaning':
-    'Die 888 gilt traditionell als Zahl von Kraft, Fülle und Ausgleich. Die Acht, auf die Seite gelegt, ist das Zeichen der Unendlichkeit, und dreifach betont sie den Fluss zwischen Geben und Nehmen. Viele verbinden mit ihr die Ermutigung, die eigenen Fähigkeiten wertzuschätzen und sichtbar einzusetzen. Fülle meint dabei nicht nur Besitz, sondern alles, was dein Leben reich macht.',
+    'Die 888 gilt traditionell als Zahl von Kraft, Fülle und Ausgleich. Die Acht, auf die Seite gelegt, ist das Zeichen der Unendlichkeit, und dreifach betont sie den Fluss zwischen Geben und Nehmen. Viele verbinden mit ihr den Gedanken, die eigenen Fähigkeiten wertzuschätzen und sichtbar einzusetzen. Fülle meint dabei nicht nur Besitz, sondern alles, was dein Leben reich macht.',
   'seq.888.light': 'Was du mit Sorgfalt und Herz gibst, hält die Dinge in Bewegung.',
   'seq.888.shadow': 'Misst du Fülle gerade nur an dem, was sich zählen lässt?',
   'seq.888.reflection': 'Wofür bist du dankbar, das du sonst leicht übersiehst?',
@@ -109,7 +109,7 @@ export const texts: TextTable = {
   // ---- 1001
   'seq.1001.title': 'Zwischen zwei Anfängen',
   'seq.1001.meaning':
-    'Die 1001 ist eine Spiegelzahl: Zwei Einsen rahmen eine doppelte Null. Traditionell steht sie für einen Neubeginn, der aus einer Phase der Stille erwächst. Was zwischen zwei Anfängen liegt, ist hier kein leerer Raum, sondern Vorbereitung. Viele lesen sie als Ermutigung, einer Ruhephase zu vertrauen und dem eigenen Weg treu zu bleiben, auch wenn gerade wenig geschieht.',
+    'Die 1001 ist eine Spiegelzahl: Zwei Einsen rahmen eine doppelte Null. Traditionell steht sie für einen Neubeginn, der aus einer Phase der Stille erwächst. Was zwischen zwei Anfängen liegt, ist hier kein leerer Raum, sondern Vorbereitung. Viele lesen sie als Erlaubnis, einer Ruhephase zu vertrauen und dem eigenen Weg treu zu bleiben, auch wenn gerade wenig geschieht.',
   'seq.1001.light': 'Eine stille Zeit kann der Boden sein, auf dem ein Anfang wächst.',
   'seq.1001.shadow': 'Hältst du eine ruhige Phase für Stillstand, obwohl in ihr etwas reift?',
   'seq.1001.reflection': 'Was bereitet sich in dir gerade leise vor?',
@@ -136,7 +136,7 @@ export const texts: TextTable = {
   // ---- 1122
   'seq.1122.title': 'Vom Ich zum Wir',
   'seq.1122.meaning':
-    'Die 1122 verbindet traditionell zwei Meisterzahlen: die 11 der Eingebung und die 22 des Aufbauens. Sie wird als Brücke gelesen, über die eine Idee den Weg in die Wirklichkeit findet. Die doppelten Ziffern betonen den Schritt vom Ich zum Wir: Was du allein beginnst, wächst oft in Gemeinschaft weiter. Viele verbinden mit ihr die Ermutigung, Partnerschaften und Zusammenarbeit zu suchen.',
+    'Die 1122 verbindet traditionell zwei Meisterzahlen: die 11 der Eingebung und die 22 des Aufbauens. Sie wird als Brücke gelesen, über die eine Idee den Weg in die Wirklichkeit findet. Die doppelten Ziffern betonen den Schritt vom Ich zum Wir: Was du allein beginnst, wächst oft in Gemeinschaft weiter. Viele verbinden mit ihr den Wunsch nach Partnerschaft und Zusammenarbeit.',
   'seq.1122.light': 'Eine gute Idee wird stärker, wenn du sie mit anderen teilst.',
   'seq.1122.shadow': 'Behältst du eine Idee für dich, weil du fürchtest, sie aus der Hand zu geben?',
   'seq.1122.reflection': 'Mit wem möchtest du gemeinsam etwas aufbauen?',
@@ -145,7 +145,7 @@ export const texts: TextTable = {
   // ---- 1212
   'seq.1212.title': 'Im Takt bleiben',
   'seq.1212.meaning':
-    'Die 1212 wechselt traditionell zwischen Eins und Zwei, zwischen eigenem Schritt und Verbindung. Sie wird oft als Ermutigung gelesen, aus dem Gewohnten herauszutreten und dabei die Menschen nicht aus dem Blick zu verlieren, die dich begleiten. Ihr Rhythmus erinnert daran, dass Wachstum Bewegung und Halt zugleich braucht. Viele verbinden mit ihr auch die Einladung, zuversichtlich auf den nächsten Abschnitt zu schauen.',
+    'Die 1212 wechselt traditionell zwischen Eins und Zwei, zwischen eigenem Schritt und Verbindung. Oft wird sie als Anstoß gelesen, aus dem Gewohnten herauszutreten und dabei die Menschen nicht aus dem Blick zu verlieren, die dich begleiten. Ihr Rhythmus erinnert daran, dass Wachstum Bewegung und Halt zugleich braucht. Viele verbinden mit ihr auch die Einladung, zuversichtlich auf den nächsten Abschnitt zu schauen.',
   'seq.1212.light': 'Mut und Verbundenheit schließen einander nicht aus.',
   'seq.1212.shadow': 'Bleibst du lieber im Vertrauten, weil sich ein Schritt hinaus unsicher anfühlt?',
   'seq.1212.reflection': 'Welcher Schritt aus dem Gewohnten reizt dich gerade?',
@@ -172,7 +172,7 @@ export const texts: TextTable = {
   // ---- 1313
   'seq.1313.title': 'Wandel mit Ausdruck',
   'seq.1313.meaning':
-    'Die 1313 wechselt traditionell zwischen der Eins des Anfangs und der Drei des Ausdrucks. Die Dreizehn, die in ihr steckt, galt lange als Unglückszahl, in der Deutung der Engelszahlen aber steht sie für Wandel und Erneuerung. Die Folge wird als Ermutigung gelesen, kreativ mit Veränderungen umzugehen und dich dabei zu zeigen. Sie erinnert daran, dass aus Umbrüchen Neues entstehen kann.',
+    'Die 1313 wechselt traditionell zwischen der Eins des Anfangs und der Drei des Ausdrucks. Die Dreizehn, die in ihr steckt, galt lange als Unglückszahl, in der Deutung der Engelszahlen aber steht sie für Wandel und Erneuerung. Die Folge steht für einen kreativen Umgang mit Veränderungen, bei dem du dich auch zeigen darfst. Sie erinnert daran, dass aus Umbrüchen Neues entstehen kann.',
   'seq.1313.light': 'Wer Wandel kreativ gestaltet, findet darin auch eigene Ausdrucksformen.',
   'seq.1313.shadow': 'Lässt du dich von alten Ängsten leiten, wo eigentlich Neugier gefragt wäre?',
   'seq.1313.reflection': 'Was möchtest du aus einer Veränderung machen, die gerade geschieht?',
@@ -192,7 +192,7 @@ export const texts: TextTable = {
   'seq.2121.meaning':
     'Die 2121 wechselt traditionell zwischen der Zwei der Verbindung und der Eins des Antriebs. Sie wird oft als Erinnerung gelesen, dass Vertrauen und eigene Initiative zusammengehören: Du darfst dich auf andere stützen und trotzdem selbst handeln. Die Folge lädt dazu ein, gegenseitige Unterstützung bewusst zu pflegen und den eigenen Beitrag ernst zu nehmen.',
   'seq.2121.light': 'Wer sich auf andere stützen kann, geht mutiger voran.',
-  'seq.2121.shadow': 'Wartest du darauf, dass andere den ersten Schritt machen?',
+  'seq.2121.shadow': 'Hältst du dich zurück, bis jemand anderes anfängt?',
   'seq.2121.reflection': 'Wen möchtest du unterstützen, und wer unterstützt dich?',
   'seq.2121.ritual': 'Schreib einem Menschen, auf den du dich verlassen kannst, ein paar Zeilen der Wertschätzung, auch wenn du sie nicht abschickst.',
 

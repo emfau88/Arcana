@@ -10,7 +10,7 @@ export const texts: TextTable = {
   // ---- 000
   'seq.000.title': 'The empty circle',
   'seq.000.meaning':
-    'Traditionally, 000 stands for the circle without beginning or end: a moment of emptiness from which anything can arise. If you notice this sequence, you can read it as an invitation to pause briefly and clear your mind. Zero is seen as the number of possibility, before anything takes shape. It is a reminder that a new beginning sometimes starts with letting go of expectations. What counts now is less doing than listening.',
+    'Traditionally, 000 stands for the circle without beginning or end: a moment of emptiness from which anything can arise. If you notice this sequence, you can read it as an invitation to pause briefly and clear your mind. Zero is seen as the number of possibility, before anything takes shape. It is a reminder that a new beginning sometimes starts with letting go of expectations. In this reading, listening counts for more than doing.',
   'seq.000.light': 'Emptiness is not a lack here but space: you may choose anew without dragging old plans along.',
   'seq.000.shadow': 'Do you fill every silence with activity at once so that no emptiness can appear?',
   'seq.000.reflection': 'What would show itself if you expected nothing for a moment?',
@@ -46,7 +46,7 @@ export const texts: TextTable = {
   // ---- 444
   'seq.444.title': 'Solid ground',
   'seq.444.meaning':
-    '444 is traditionally seen as the number of stability, protection and a firm foundation. Four stands for the four directions and the four corners of a house, and threefold it emphasises support and steadiness. Many read it as encouragement to keep going with your own work, even when it is hard. It invites you to create order and to build on what has proven itself.',
+    '444 is traditionally seen as the number of stability, protection and a firm foundation. Four stands for the four directions and the four corners of a house, and threefold it emphasises support and steadiness. It can give you heart to stay with your own work, even when it is hard. It invites you to create order and to build on what has proven itself.',
   'seq.444.light': 'What you build step by step gives you something to stand on.',
   'seq.444.shadow': 'Are you clinging to security where movement is actually needed?',
   'seq.444.reflection': 'What can you truly rely on right now?',
@@ -55,7 +55,7 @@ export const texts: TextTable = {
   // ---- 555
   'seq.555.title': 'Wind of change',
   'seq.555.meaning':
-    '555 is traditionally seen as the number of change. Five stands for freedom, movement and curiosity, and threefold it points to something that is shifting or wants to. Many read it as an invitation not only to endure change but to help shape it. It is a reminder that the old may go so that the new can find its place, and that you have a say in the direction.',
+    '555 is traditionally seen as the number of change. Five stands for freedom, movement and curiosity, and threefold it stands for upheaval and new departures. Many read it as an invitation not only to endure change but to help shape it. It is a reminder that the old may go so that the new can find its place, and that you have a say in the direction.',
   'seq.555.light': 'Change can bring room to breathe where things have become tight.',
   'seq.555.shadow': 'Are you resisting a change you have actually wished for a long time?',
   'seq.555.reflection': 'Which change would you like to take into your own hands?',
@@ -82,7 +82,7 @@ export const texts: TextTable = {
   // ---- 888
   'seq.888.title': 'Flow and abundance',
   'seq.888.meaning':
-    '888 is traditionally seen as the number of strength, abundance and balance. Eight laid on its side is the sign of infinity, and threefold it emphasises the flow between giving and taking. Many link it with encouragement to value your own abilities and to use them visibly. Abundance here means not only possessions but everything that makes your life rich.',
+    '888 is traditionally seen as the number of strength, abundance and balance. Eight laid on its side is the sign of infinity, and threefold it emphasises the flow between giving and taking. Many link it with the thought of valuing your own abilities and using them visibly. Abundance here means not only possessions but everything that makes your life rich.',
   'seq.888.light': 'What you give with care and heart keeps things moving.',
   'seq.888.shadow': 'Are you measuring abundance only by what can be counted?',
   'seq.888.reflection': 'What are you grateful for that you easily overlook?',
@@ -109,7 +109,7 @@ export const texts: TextTable = {
   // ---- 1001
   'seq.1001.title': 'Between two beginnings',
   'seq.1001.meaning':
-    '1001 is a mirror number: two ones frame a double zero. Traditionally it stands for a new beginning that grows out of a phase of stillness. What lies between two beginnings is not empty space here but preparation. Many read it as encouragement to trust a quiet phase and to stay true to your own path, even when little seems to be happening.',
+    '1001 is a mirror number: two ones frame a double zero. Traditionally it stands for a new beginning that grows out of a phase of stillness. What lies between two beginnings is not empty space here but preparation. Many read it as permission to trust a quiet phase and to stay true to your own path, even when little seems to be happening.',
   'seq.1001.light': 'A quiet time can be the ground in which a beginning grows.',
   'seq.1001.shadow': 'Do you take a quiet phase for standstill, even though something is ripening in it?',
   'seq.1001.reflection': 'What is quietly preparing itself in you right now?',
@@ -136,7 +136,7 @@ export const texts: TextTable = {
   // ---- 1122
   'seq.1122.title': 'From me to us',
   'seq.1122.meaning':
-    '1122 traditionally joins two master numbers: the 11 of insight and the 22 of building. It is read as a bridge across which an idea finds its way into reality. The doubled digits emphasise the step from me to us: what you begin alone often keeps growing in community. Many link it with encouragement to look for partnership and cooperation.',
+    '1122 traditionally joins two master numbers: the 11 of insight and the 22 of building. It is read as a bridge across which an idea finds its way into reality. The doubled digits emphasise the step from me to us: what you begin alone often keeps growing in community. Many link it with the wish for partnership and cooperation.',
   'seq.1122.light': 'A good idea grows stronger when you share it with others.',
   'seq.1122.shadow': 'Are you keeping an idea to yourself because you fear letting it out of your hands?',
   'seq.1122.reflection': 'Who would you like to build something with?',
@@ -145,7 +145,7 @@ export const texts: TextTable = {
   // ---- 1212
   'seq.1212.title': 'Keeping the beat',
   'seq.1212.meaning':
-    '1212 traditionally alternates between one and two, between your own step and connection. It is often read as encouragement to step out of the familiar without losing sight of the people who walk with you. Its rhythm is a reminder that growth needs movement and support at the same time. Many also link it with an invitation to look at the next chapter with confidence.',
+    '1212 traditionally alternates between one and two, between your own step and connection. It is often read as a nudge to step out of the familiar without losing sight of the people who walk with you. Its rhythm is a reminder that growth needs movement and support at the same time. Many also link it with an invitation to look at the next chapter with confidence.',
   'seq.1212.light': 'Courage and closeness do not rule each other out.',
   'seq.1212.shadow': 'Do you prefer to stay with the familiar because a step outside feels uncertain?',
   'seq.1212.reflection': 'Which step out of the familiar tempts you right now?',
@@ -172,7 +172,7 @@ export const texts: TextTable = {
   // ---- 1313
   'seq.1313.title': 'Change with expression',
   'seq.1313.meaning':
-    '1313 traditionally alternates between the one of beginning and the three of expression. The thirteen inside it was long seen as an unlucky number, but in the reading of angel numbers it stands for change and renewal. The sequence is read as encouragement to deal creatively with change and to show yourself in it. It is a reminder that something new can arise from upheaval.',
+    '1313 traditionally alternates between the one of beginning and the three of expression. The thirteen inside it was long seen as an unlucky number, but in the reading of angel numbers it stands for change and renewal. The sequence stands for a creative way of meeting change, one in which you may show yourself too. It is a reminder that something new can arise from upheaval.',
   'seq.1313.light': 'Whoever shapes change creatively also finds new ways to express themselves in it.',
   'seq.1313.shadow': 'Are old fears guiding you where curiosity is actually called for?',
   'seq.1313.reflection': 'What would you like to make of a change that is happening right now?',
@@ -192,7 +192,7 @@ export const texts: TextTable = {
   'seq.2121.meaning':
     '2121 traditionally alternates between the two of connection and the one of drive. It is often read as a reminder that trust and your own initiative belong together: you may lean on others and still act yourself. The sequence invites you to tend mutual support consciously and to take your own contribution seriously.',
   'seq.2121.light': 'Whoever can lean on others walks ahead with more courage.',
-  'seq.2121.shadow': 'Are you waiting for others to take the first step?',
+  'seq.2121.shadow': 'Are you holding back until someone else starts?',
   'seq.2121.reflection': 'Whom would you like to support, and who supports you?',
   'seq.2121.ritual': 'Write a few lines of appreciation to someone you can rely on, even if you never send them.',
 

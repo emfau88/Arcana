@@ -27,9 +27,9 @@ export const texts: TextTable = symbolsTable({
   star: {
     name: 'Stern',
     meaning:
-      'Der Stern gilt traditionell als Zeichen für Hoffnung, Orientierung und Vertrauen. Seefahrer und Reisende lasen ihren Weg an den Sternen ab, lange bevor es Landkarten gab. Ein Stern ist weit entfernt und gibt doch Richtung, ohne ein Ziel vorzuschreiben. In diesem Deck leuchtet er im Glas der Laterne des Eremiten, schwebt als Kranz aus zwölf Sternen über der Herrscherin und steht groß mit acht Strahlen über der Sternkarte. Er steht für ein Licht, das erst in der Nacht sichtbar wird.',
+      'Der Stern gilt traditionell als Zeichen für Hoffnung, Orientierung und Vertrauen. Schon in alten Zeiten fand man auf See den Weg an den Sternen. Ein Stern ist weit entfernt und gibt doch Richtung, ohne ein Ziel vorzuschreiben. In diesem Deck leuchtet er im Glas der Laterne des Eremiten, schwebt als Kranz aus zwölf Sternen über der Herrscherin und steht groß mit acht Strahlen über der Sternkarte. Er steht für ein Licht, das erst in der Nacht sichtbar wird.',
     light: 'Der Stern erinnert dich daran, dass ein fernes Licht genügt, um die Richtung zu halten.',
-    shadow: 'Wo wartest du auf ein Zeichen von oben, statt den nächsten eigenen Schritt zu gehen?',
+    shadow: 'Wo hoffst du auf ein Zeichen von oben, statt dem Licht zu folgen, das du schon siehst?',
     reflection: 'Was gibt dir gerade Orientierung, auch wenn das Ziel noch fern ist?',
   },
   lotus: {
@@ -83,7 +83,7 @@ export const texts: TextTable = symbolsTable({
   owl: {
     name: 'Eule',
     meaning:
-      'Die Eule gilt traditionell als Zeichen für Weisheit, Wachheit und den Blick ins Verborgene. In der griechischen Überlieferung begleitete sie Athene, die Göttin der Weisheit. Sie sieht und hört in der Nacht, wenn andere Tiere ruhen, und fliegt fast lautlos. Darum steht sie für ein Wissen, das in der Stille wächst und genau hinschaut. Ihr ruhiger Blick erinnert daran, dass Klarheit oft dann kommt, wenn es um uns leise geworden ist.',
+      'Die Eule gilt traditionell als Zeichen für Weisheit, Wachheit und den Blick ins Verborgene. In der griechischen Überlieferung begleitete sie Athene, die Göttin der Weisheit. Sie sieht und hört in der Nacht, wenn andere Tiere ruhen, und fliegt fast lautlos. Darum steht sie für ein Wissen, das in der Stille wächst und genau hinschaut. Ihr ruhiger Blick erinnert daran, dass Klarheit oft dann kommt, wenn es ringsum leise geworden ist.',
     light: 'Die Eule ermutigt dich, still zu werden und genau hinzusehen, bevor du urteilst.',
     shadow: 'Wann ziehst du dich so sehr ins Beobachten zurück, dass du kaum noch teilnimmst?',
     reflection: 'Was siehst du klarer, sobald es still um dich ist?',
@@ -116,9 +116,9 @@ export const texts: TextTable = symbolsTable({
     name: 'Stab',
     meaning:
       'Der Stab gilt traditionell als Zeichen für Willenskraft, Tatendrang und Wachstum. Im Tarot gehört er zum Element Feuer und zu allem, was in Bewegung kommt. Ein Wanderstab stützt auf dem Weg und gibt Halt, wenn der Boden uneben wird. In diesem Deck lehnt er beim Narren am Felsen, trägt beim Eremiten die Laterne und steht als goldener Stab mit drei Ringen in der Halle des Hierophanten. Er steht für die Kraft, aufzubrechen und weiterzugehen.',
-    light: 'Der Stab gibt dir Schwung, eine Idee in die Tat umzusetzen.',
+    light: 'Der Stab erinnert dich an den Schwung, mit dem aus einer Idee eine Tat wird.',
     shadow: 'Wann treibst du dich so an, dass dein Feuer dich mehr verbraucht als wärmt?',
-    reflection: 'Wofür möchtest du gerade deine Kraft einsetzen?',
+    reflection: 'Wohin möchtest du gerade aufbrechen?',
   },
   rose: {
     name: 'Rose',

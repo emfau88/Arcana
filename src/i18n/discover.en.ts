@@ -108,7 +108,7 @@ export const discoverEn: DiscoverMessages = {
   symbols: {
     eyebrow: 'Discover',
     title: 'Symbols',
-    intro: 'The pictures of the cards are full of signs. Here you find what 24 of them traditionally stand for and where to find them.',
+    intro: 'The pictures of the cards are full of signs. Here you can read what 24 of them traditionally stand for and where you meet them.',
     favorites: 'Saved',
   },
   symbol: {
@@ -137,7 +137,7 @@ export const discoverEn: DiscoverMessages = {
     current: 'Saved: {date}',
     delete: 'Delete date of birth',
     deleteTitle: 'Delete date of birth?',
-    deleteBody: 'Your numbers will then disappear from the app. Everything else stays.',
+    deleteBody: 'Your life path number, personal year and day number will then disappear from the app. Noted angel numbers and everything else stay.',
     deleteConfirm: 'Delete',
     deleted: 'Date of birth deleted.',
     toNumbers: 'To your numbers',
