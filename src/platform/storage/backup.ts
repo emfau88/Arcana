@@ -1,4 +1,5 @@
 import type { ActivityEvent, DailyRecord, Favorite, JournalEntry, PersonalData, Profile, Reading, SeenFlag, Settings } from '../../domain/types.ts';
+import { scrubErased } from '../../domain/journal.ts';
 import { SCHEMA_VERSION, type Snapshot, type StoreData } from './repository.ts';
 import {
   isDailyRecord,
@@ -56,7 +57,8 @@ export function createBackup(
       kv,
       daily: snapshot.dailies,
       readings: snapshot.readings,
-      journal: snapshot.journal,
+      // Audit F-05: deleted entries leave no own words in the file, also ones deleted before 0.7.
+      journal: snapshot.journal.map(scrubErased),
       events: snapshot.events,
       favorites: snapshot.favorites,
       seen: snapshot.seen,

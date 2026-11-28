@@ -15,13 +15,14 @@ import { journeyStation, milestoneTextKey } from '../../domain/journey.ts';
 import { journeyDayToday, milestonesReached, journeyDays, type Facts } from '../../domain/progress.ts';
 import { buildReview, reviewSentences, type ReviewKind } from '../../domain/review.ts';
 import { RING_RADII, STARMAP_VIEW, starMapModel, starPosition, wayPath, type StarMap } from '../../domain/starmap.ts';
-import { availableChapters, availableReviews, unseenKeys, type ChapterEntry } from '../../domain/unlocks.ts';
+import { availableChapters, availableReviews, milestoneListEntry, unseenKeys, type ChapterEntry } from '../../domain/unlocks.ts';
 import type { Locale } from '../../domain/types.ts';
 import { useScreenText, type ScreenMessages } from '../../i18n/screens.ts';
 import { fmt, formatDate, toRoman } from '../../i18n/index.ts';
 import { OracleCard } from '../../ui/OracleCard.tsx';
 import { Flank, StarGlyph } from '../../ui/Ornaments.tsx';
 import { DetailHeader, NotFound } from '../grimoire/Grimoire.tsx';
+import { rewardLabel } from './MilestoneMoment.tsx';
 import './journey-screens.css';
 
 const REVIEWS_SHOWN = 6;
@@ -164,7 +165,11 @@ export function JourneyPage({ parsed }: { parsed: ParsedRoute }) {
   const reviews = availableReviews(facts);
   const chapters = availableChapters(facts, state.profile, pack.questions);
   const unseen = unseenKeys([...reviews, ...chapters], state.seen);
-  const milestones = milestonesReached(journeyDays(facts)).reverse().slice(0, 5);
+  const milestones = milestonesReached(journeyDays(facts))
+    .reverse()
+    .map(milestoneListEntry)
+    .filter((e): e is NonNullable<typeof e> => e !== null)
+    .slice(0, 5);
   const [allReviews, setAllReviews] = useState(false);
   const cardOf = (n: number) => pack.cards.find((c) => c.order === n);
   const stationText = tx('journey', station.textKey);
@@ -305,12 +310,14 @@ export function JourneyPage({ parsed }: { parsed: ParsedRoute }) {
             {s.journeyMap.milestones}
           </h2>
           <ol className="milestone-list">
-            {milestones.map((m) => {
-              const key = milestoneTextKey(m.day);
+            {milestones.map(({ milestone: m, showText, rewards }) => {
+              const key = showText ? milestoneTextKey(m.day) : null;
+              // Audit F-02: a day whose text speaks of something not built names only what exists.
+              const labels = key ? [] : [...new Set(rewards.map((r) => rewardLabel(t, r)).filter((l): l is string => l !== null))];
               return (
                 <li key={m.key} className="panel milestone-list__item">
                   <p className="eyebrow">{fmt(s.journeyMap.milestoneDay, { n: m.day })}</p>
-                  {key ? <p className="italic-serif">{tx('journey', key)}</p> : null}
+                  {key ? <p className="italic-serif">{tx('journey', key)}</p> : labels.length ? <p className="italic-serif">{labels.join(' · ')}</p> : null}
                 </li>
               );
             })}

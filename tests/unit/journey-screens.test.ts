@@ -5,7 +5,7 @@ import { createDailyRecord } from '../../src/domain/oracle.ts';
 import { seededRng } from '../../src/domain/random.ts';
 import { RING_RADII, STARMAP_VIEW, starMapModel, starPosition, wayPath } from '../../src/domain/starmap.ts';
 import type { DailyRecord, Profile } from '../../src/domain/types.ts';
-import { availableChapters, availableReviews, builtRewards, milestoneMoment, unseenKeys } from '../../src/domain/unlocks.ts';
+import { availableChapters, availableReviews, builtRewards, milestoneListEntry, milestoneMoment, unseenKeys } from '../../src/domain/unlocks.ts';
 import { milestoneAt } from '../../src/domain/progress.ts';
 
 const clock: Clock = { now: () => new Date(2026, 10, 1, 9) };
@@ -114,6 +114,25 @@ describe('what the journey has opened (V04.4/V04.5)', () => {
     const reviews = availableReviews(days(14));
     expect([...unseenKeys(reviews, [])].sort()).toEqual(['review:week:1', 'review:week:2']);
     expect([...unseenKeys(reviews, [{ key: 'review:week:1' }])]).toEqual(['review:week:2']);
+  });
+
+  it('milestone list: a day text only when all its rewards exist, otherwise only what is built (audit F-02, D-76)', () => {
+    const entry = (d: number) => milestoneListEntry(milestoneAt(d)!);
+    // Day 1: the book exists since V05.3, so its text stays although day 1 has no moment (S-55).
+    expect(entry(1)).toMatchObject({ showText: true, rewards: [] });
+    // Day 7: the weekly review and the review spread (V05.6) both exist.
+    expect(entry(7)).toMatchObject({ showText: true });
+    expect(entry(21)?.showText).toBe(true);
+    // Day 50: gilding and dedication page are not built, the day is left out.
+    expect(entry(50)).toBeNull();
+    // Day 100: only the new chapter exists; the hundred-day review and its constellation are not named.
+    expect(entry(100)).toMatchObject({ showText: false });
+    expect(entry(100)?.rewards.map((r) => r.id)).toEqual(['archetype-chapter:second-voice']);
+    // Day 150: the jubilee is not built, the monthly review is.
+    expect(entry(150)).toMatchObject({ showText: false });
+    expect(entry(150)?.rewards.map((r) => r.id)).toEqual(['review:month:5']);
+    // Day 365: the yearbook alone, not built.
+    expect(entry(365)).toBeNull();
   });
 
   it('shows the milestone moment once, only when today is recorded and it opens something built', () => {

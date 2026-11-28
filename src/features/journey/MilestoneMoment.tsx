@@ -9,7 +9,8 @@ import { StarGlyph } from '../../ui/Ornaments.tsx';
 
 /* ----------------------------------------------------- Milestone moment */
 
-function rewardLabel(t: Messages, r: Reward): string | null {
+/** Short name of a built reward, also used by the milestone list on the journey page. */
+export function rewardLabel(t: Messages, r: Reward): string | null {
   const [kind, sub] = r.id.split(':');
   if (kind === 'archetype-chapter') return t.milestone.chapter;
   if (kind === 'review') return sub === 'week' ? t.milestone.reviewWeek : t.milestone.reviewMonth;

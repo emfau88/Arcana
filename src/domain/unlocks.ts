@@ -85,6 +85,26 @@ export function builtRewards(m: Milestone): Reward[] {
 }
 
 /**
+ * Rewards that exist in this build but are not in BUILD_FEATURES, so they get no moment or hint
+ * of their own: the grimoire book (V05.3; whether day 1 gets a moment is still open, S-55) and the
+ * review spread (V05.6, offered in the oracle from day 7).
+ */
+const PRESENT_WITHOUT_MOMENT: ReadonlySet<string> = new Set(['grimoire-cover', 'review-spread']);
+
+/**
+ * One entry of the milestone list on the journey page (audit F-02, D-76). The day's own text may
+ * speak of every reward of that day, so it is shown only when all of them exist; otherwise only
+ * the built rewards are named, and a day with nothing built is left out (D-54: nothing announced early).
+ */
+export function milestoneListEntry(m: Milestone): { milestone: Milestone; showText: boolean; rewards: Reward[] } | null {
+  const rewards = builtRewards(m);
+  const present = m.rewards.filter((r) => PRESENT_WITHOUT_MOMENT.has(r.id)).length;
+  const showText = rewards.length + present === m.rewards.length;
+  if (!showText && rewards.length === 0) return null;
+  return { milestone: m, showText, rewards };
+}
+
+/**
  * The milestone moment of today (A6): the milestone of the journey day reached today, once
  * (seen flag), and only when it opens something this build contains.
  */

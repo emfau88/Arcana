@@ -133,6 +133,17 @@ describe('backup format', () => {
     expect(parsed.meta.schemaVersion).toBe(1);
   });
 
+  it('leaves no own words of deleted entries in the file (audit F-05)', () => {
+    const empty: Snapshot = { settings: null, profile: null, dailies: [], readings: [], draft: null, personal: null, entitlements: null, journal: [], events: [], favorites: [], seen: [], skippedCorrupt: 0 };
+    const base = { kind: 'number-encounter' as const, dateKey: '2026-11-20', text: 'alt', refs: { sequence: '111', place: 'Bahnhof' }, createdAt: '2026-11-20T08:00:00.000Z', updatedAt: '2026-11-21T08:00:00.000Z' };
+    const deleted = { ...base, id: 'e1', deletedAt: '2026-11-21T08:00:00.000Z' };
+    const living = { ...base, id: 'e2' };
+    const file = createBackup({ ...empty, journal: [deleted, living] }, opts);
+    expect(file.stores.journal[0]).toMatchObject({ id: 'e1', text: '', refs: { sequence: '111' } });
+    expect(file.stores.journal[0]?.refs.place).toBeUndefined();
+    expect(file.stores.journal[1]).toEqual(living);
+  });
+
   it('names the file after the local day', () => {
     expect(backupFileName('2026-11-26')).toBe('arcana-sicherung-2026-11-26.json');
   });
