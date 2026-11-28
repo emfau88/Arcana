@@ -19,7 +19,7 @@ import { ArchetypePortrait } from '../../ui/Portrait.tsx';
 import { ArchetypeProfile } from '../identity/Identity.tsx';
 import { NumbersPillar } from '../pillar/Pillar.tsx';
 
-export const APP_VERSION = '0.5.0';
+export const APP_VERSION = '0.6.0';
 /** Gesehen-Markierung: the offer of questionnaire v2 was dismissed (E9, D-47). */
 export const OFFER_V2_KEY = 'offer:questionnaire-v2';
 
