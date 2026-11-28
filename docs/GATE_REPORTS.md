@@ -225,4 +225,4 @@ Nachweise: `docs/visual/evidence/v06-qg-android.webp` (Systemschrift, Flugmodus,
 
 ## Nächstes Gate
 
-QG-V07 (Release 1.0), Branch `feature/v07-release` (vom Tag `v0.6.0`). V07 beginnt erst auf Zuruf des Eigentümers und braucht laut Roadmap Rückmeldungen aus dem geschlossenen Test, der auf E11, E15 und E17 wartet. Vorher empfohlen: ein lesendes Audit von Code, Doku und Leistung.
+QG-V07 (Release 1.0), Branch `feature/v07-release` (vom Tag `v0.6.0`). V07 beginnt erst auf Zuruf des Eigentümers. Name, App-ID und alles zu Google Play (E11, E15, E17, geschlossener Test, Store-Eintrag) kommen ganz am Ende als eigener Schritt (V07.6, D-73); V07 wartet also nicht auf Rückmeldungen aus einem geschlossenen Test. Vorher empfohlen: ein lesendes Audit von Code, Doku und Leistung.

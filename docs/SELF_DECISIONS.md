@@ -81,6 +81,7 @@ Nicht hier, sondern weiter beim Eigentümer: Veröffentlichung, Kosten, Billing,
 | S-69 | 28.11.2026 | Zweite Säule: Zahlen auf „Ich“, „Heute“ und im Buch | Tagesenergie als Zeile nach der Linse, Gleichklang nur ohne anderen Hinweis; Einladung statt leerer Rahmen, keine Frage im Onboarding; Lebenskarte als Markierung ohne Stufe; Ex Libris nur mit vorhandenen Fakten; Lebenszahl teilbar ohne Datum; eigener Chunk ohne Router-Import | V06 Schritt 5 |
 | S-70 | 28.11.2026 | Textdurchsicht V06 in DE und EN | alle 496 Modultexte und die neuen Oberflächentexte gelesen, alle Bildaussagen gegen Deck v2 geprüft; rund 35 bis 40 Stellen je Sprache geglättet (Aussagen über andere, Feststellungen über die Lage, Wiederholungen, „diese App“, Wirkung eines Symbols, ein Sachfehler, Löschdialog); Lernaufgabe und Schlussfrage der Lebenszahlen bleiben als Form | V06 Schritt 6, D-62, S-34, S-37 |
 | S-71 | 28.11.2026 | B-16 und B-18 aus QG-V06 | B-16 ist älter als V06 (dieselben 8 Stellen in v0.5.0) und bleibt bis V07.5 offen, 320 px bei 130 % wird dort Prüfgröße; B-18 (Platzhalter bei 200 % Systemschrift) ebenfalls V07.5; sichtbare Änderungen nur mit Rückfrage | QG-V06, D-70 |
+| S-72 | 28.11.2026 | Zuschnitt des Schluss-Schritts zu Name, App-ID und Google Play | V07.6 umfasst E11, E15, E17, den geschlossenen Test (nur falls nötig), Upload-Schlüssel, App-Bundle, Store-Eintrag mit A18 und Play Billing für V07.4; V07.1 bis V07.3 und V07.5 kommen vorher; bis dahin Arbeitsname „Arcana“ und Entwicklungs-ID | D-73 |
 
 ## Nachprüfen (Prüfliste für den Eigentümer)
 
@@ -1063,3 +1064,15 @@ Inhaltsversionen: `numbers-2026-11-28.3`, `angels-2026-11-28.2`, `symbols-2026-1
 **Alternativen:** sofort beheben und erst dann mergen (sauberer, aber sichtbare Änderungen an Orakel, Willkommen und Archetyp ohne Rückfrage, und V06 wartet auf etwas, das es nicht verursacht hat); 320 px nie prüfen (spart Arbeit, lässt aber Menschen mit kleinen Geräten und großer Schrift außen vor); den Platzhalter jetzt kürzen (einfach, aber sichtbar, und die Beispielzeile sagt dasselbe schon vollständig).
 
 **Wechsel kostet:** B-16 je Stelle eine CSS-Regel und ein Kontrastlauf in fünf Größen; B-18 ein Text je Sprache in `src/i18n/discover.*.ts` oder eine CSS-Regel.
+
+## S-72 · Zuschnitt des Schluss-Schritts zu Name, App-ID und Google Play (D-73)
+
+**Entschieden:** Der Schluss-Schritt ist V07.6. Er umfasst alles, was den finalen Namen, die App-ID oder Google Play braucht: E11 (Name und App-ID), E15 (Play-Konto, Händlerprofil, Adresse, Steuer), E17 (geschlossener Test, nur falls das Konto ihn verlangt oder der Eigentümer ihn will), Upload-Schlüssel und App-Bundle, den Store-Eintrag mit Store-Texten, Screenshots, Store-Grafik A18, Datenschutzerklärung, Inhaltsbewertung und Data-Safety-Angaben sowie Play Billing für die Edition (V07.4, nur mit E14). Vorher kommen in V07: Teilen (V07.1), Erinnerung (V07.2), Sicherung und Wiederherstellung (V07.3) und die Härtung (V07.5). Bis zum Schluss-Schritt tragen App und Doku den Arbeitsnamen „Arcana“ und die Entwicklungs-ID `com.energycrafted.personaloracle.dev`. Ein anderer Name wäre dann ein kleiner Umbenennungs-Durchgang (rund 20 Stellen im Code, dazu Icon, Teilen-Bilder und Doku). Ohne Billing bleibt die Edition unsichtbar und 1.0 erscheint kostenlos, wie die Roadmap es schon vorsieht.
+
+**Warum:** Store-Texte, Screenshots und Store-Grafik zeigen den Namen; sie vor E11 zu machen hieße, sie womöglich doppelt zu machen. Billing braucht das Händlerprofil aus E15. Die übrigen vier Bulks hängen weder am Namen noch an Google.
+
+**Folge, die man kennen sollte:** Bei privaten Play-Konten, die nach November 2023 angelegt wurden, verlangt Google vor dem Produktionszugang einen geschlossenen Test (nach meinem Stand mindestens 12 Tester über 14 Tage; bei E17 prüfen). Trifft das zu, kommt diese Wartezeit am Ende obendrauf; bei einem älteren Konto entfällt sie womöglich. Das Testpaket (`docs/TESTPAKET.md`) steht und wird dann mit der finalen ID neu gebaut.
+
+**Alternativen:** Store-Texte und Screenshots schon in V07 vorbereiten (spart am Ende Zeit, ist aber doppelte Arbeit, falls sich der Name ändert); den geschlossenen Test ganz streichen (geht nur, wenn das Konto ihn nicht verlangt); Billing ohne Play-Konto vorbauen (nicht testbar, und Edition-Attrappen sind ausgeschlossen).
+
+**Wechsel kostet:** Store-Texte vorziehen etwa eine halbe Sitzung, danach ein Abgleich mit dem finalen Namen.

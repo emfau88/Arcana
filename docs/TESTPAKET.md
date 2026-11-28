@@ -4,11 +4,13 @@ Stand 28.11.2026 · Version **0.5.0** (versionCode 6) · Branch `feature/v05-kar
 
 Das Testpaket ist ein Android-Build im Release-Modus, mit einer eigenen **Testsignatur** und der Entwicklungs-App-ID `com.energycrafted.personaloracle.dev` (Name „Arcana“). Es dient zum Ausprobieren auf dem Emulator und, wenn der Eigentümer es weitergibt, auf Testgeräten. Für Google Play ist es **nicht** gedacht.
 
+**Seit D-73 (28.11.2026):** Name, App-ID und alles zu Google Play kommen ganz am Ende als eigener Schritt (V07.6). Die Punkte unten sind deshalb nicht blockiert, sondern bewusst ans Ende gelegt.
+
 | Für den geschlossenen Test fehlt noch | Wer | Status |
 |---|---|---|
-| Finaler App-Name und App-ID (E11, nach dem ersten Upload nicht mehr änderbar) | Eigentümer | **BLOCKED** |
-| Play-Konto: Kontotyp, Erstellungsdatum, alte App überschreiben oder neuer Eintrag (E15, E17) | Eigentümer | **BLOCKED** |
-| Kanal und Testergruppe des geschlossenen Tests (E17) | Eigentümer | **BLOCKED** |
+| Finaler App-Name und App-ID (E11, nach dem ersten Upload nicht mehr änderbar) | Eigentümer | am Ende (D-73) |
+| Play-Konto: Kontotyp, Erstellungsdatum, alte App überschreiben oder neuer Eintrag (E15, E17) | Eigentümer | am Ende (D-73) |
+| Kanal und Testergruppe des geschlossenen Tests (E17) | Eigentümer | am Ende (D-73) |
 | Upload-Schlüssel für Play (eigener Schlüssel außerhalb des Repos, nicht der Testschlüssel) | nach E11 und E15 | offen |
 | App-Bundle (AAB) mit der finalen ID | nach E11 | offen |
 
