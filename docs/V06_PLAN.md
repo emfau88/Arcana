@@ -1,6 +1,6 @@
 # V06-Plan · Zahlen und Symbole (0.6)
 
-**Stand:** 28.11.2026 · Plan des Agenten, **vom Eigentümer am 28.11.2026 freigegeben** (D-69): E8 und Ex Libris wie empfohlen. **Alle Schritte erledigt** (Schritt 6 mit S-70, D-71); QG-V06 PASS mit Ausnahme D-67, Pull Request [#10](https://github.com/emfau88/Arcana/pull/10) zur Freigabe, Merge nur auf Zuruf. Reihenfolge und Alternativen: `docs/SELF_DECISIONS.md` S-62.
+**Stand:** 28.11.2026 · Plan des Agenten, **vom Eigentümer am 28.11.2026 freigegeben** (D-69): E8 und Ex Libris wie empfohlen. **Alle Schritte erledigt** (Schritt 6 mit S-70, D-71); QG-V06 PASS mit Ausnahme D-67, gemergt 28.11.2026 (Pull Request [#10](https://github.com/emfau88/Arcana/pull/10), `2c36982`, Tag `v0.6.0`, D-72). Reihenfolge und Alternativen: `docs/SELF_DECISIONS.md` S-62.
 **Grundlage:** `docs/product/MASTER_ROADMAP_V2.md` §5 „V06“ und §6, `PRODUCT_SYSTEMS.md` C10, E (Kapitel III und VI, E4), G, H und J4, `CONTENT_MASTERPLAN.md` §1–9, `INFORMATION_ARCHITECTURE.md` §2 und §5, `PROGRESSION_DESIGN.md` §5–6, `docs/visual/ASSET_REQUESTS.md` A25, A28, A32 und A33.
 
 **Ziel:** Ein neuer Tab „Entdecken“ bündelt zwei Wissenswelten: Zahlen mit Engelszahlen, und Symbole. Die Numerologie wird die zweite Säule der Identität und ist mit „Heute“, „Ich“ und dem Grimoire verbunden. Am Ende steht Version 0.6.0.

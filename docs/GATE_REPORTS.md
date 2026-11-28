@@ -202,9 +202,9 @@ Version 0.5.0 · Pull Request [#8](https://github.com/emfau88/Arcana/pull/8) · 
 
 Nachweise: `docs/visual/evidence/v05-qg-android.webp` (TalkBack, Systemschrift, Flugmodus), `docs/visual/PERFORMANCE.md` „V05“, `docs/visual/perf/v05-qg-ab.json`.
 
-## QG-V06 · Zahlen und Symbole — PASS mit Ausnahme (D-67), zur Freigabe (28.11.2026)
+## QG-V06 · Zahlen und Symbole — PASS mit Ausnahme (D-67), gemergt 28.11.2026 (D-72)
 
-Version 0.6.0 (versionCode 7) · Branch `feature/v06-zahlen` · Pull Request [#10](https://github.com/emfau88/Arcana/pull/10) · Merge nur auf Zuruf des Eigentümers, danach Tag `v0.6.0`
+Version 0.6.0 (versionCode 7) · Pull Request [#10](https://github.com/emfau88/Arcana/pull/10) · Merge `2c36982` · Tag `v0.6.0`
 
 | Prüfung | Ergebnis |
 |---|---|
@@ -225,4 +225,4 @@ Nachweise: `docs/visual/evidence/v06-qg-android.webp` (Systemschrift, Flugmodus,
 
 ## Nächstes Gate
 
-QG-V07 (Release 1.0). V07 beginnt erst auf Zuruf des Eigentümers und braucht laut Roadmap Rückmeldungen aus dem geschlossenen Test, der auf E11, E15 und E17 wartet. Vorher empfohlen: ein lesendes Audit von Code, Doku und Leistung.
+QG-V07 (Release 1.0), Branch `feature/v07-release` (vom Tag `v0.6.0`). V07 beginnt erst auf Zuruf des Eigentümers und braucht laut Roadmap Rückmeldungen aus dem geschlossenen Test, der auf E11, E15 und E17 wartet. Vorher empfohlen: ein lesendes Audit von Code, Doku und Leistung.
