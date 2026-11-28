@@ -30,7 +30,7 @@ Priorität: P0 = Produktkern (G2/G3), später = nach Eigentümerfreigabe. Keine 
 - [ ] V07.1 Teilen: F-06 Vorlagen als Tabelle, Whitelist und Test je Vorlage, Ex-Libris-Bild nach Entscheidung.
 - [ ] Vor V07.2: F-08 Zeitzonen-Tests (drei Zonen, Zeitumstellung, alte Legungen ohne `dateKey`); V07.2 nach F-04.
 - [ ] V07.5 Härtung: F-13, F-15, F-16, F-18, F-19, F-22, F-23; F-10 echtes Gerät nach Entscheidung; F-20 und F-21 bei Gelegenheit.
-- [ ] Eigentümer: F-11 Auslegung „Vertiefung ist keine Sperre“; Jubiläen und Tag 50 (Abschnitt 4 des Berichts).
+- [x] Eigentümer (D-76): F-11 Auslegung bestätigt; Jubiläen und Tag 50 nach dem Release; E13 ja; Ex-Libris-Bild nur mit Lebenszahl; Prüfung je Pull Request ja; echtes Gerät prüft der Eigentümer ein anderes Mal.
 
 ## Später (Produktvision V2, nach Marktdaten)
 
@@ -51,7 +51,7 @@ Priorität: P0 = Produktkern (G2/G3), später = nach Eigentümerfreigabe. Keine 
 
 ## Reise und Identität (nach V04)
 
-- [ ] Hundert-Tage- und Jubiläums-Rückblicke, Jahrbuch, Sternbild „Hundert“: eigener Bereich `jubilees`, noch nicht gebaut; danach in `BUILD_FEATURES` eintragen (S-22).
+- [ ] Nach dem Release als Update (D-76), dazu Goldschnitt und Widmung an Reisetag 50: Hundert-Tage- und Jubiläums-Rückblicke, Jahrbuch, Sternbild „Hundert“: eigener Bereich `jubilees`, noch nicht gebaut; danach in `BUILD_FEATURES` eintragen (S-22).
 - [x] B-07: die vom Eigentümer gewählte Variante B eingebaut (Panel unter der Fußzeile, D-59).
 - [ ] Optional: Willkommen als „Buch als Bühne“ neu anordnen, damit A06 unabgedunkelt wirkt (S-27).
 - [ ] V07.5, echtes Gerät: Bildschirmwechsel auf bildreiche Screens (Enthüllung, „Heute“, Grimoire) mit `scripts/android-trace.mjs` messen; auf dem Emulator bleibt ein langer Frame von 100–230 ms (B-13, S-31).
@@ -73,4 +73,4 @@ Priorität: P0 = Produktkern (G2/G3), später = nach Eigentümerfreigabe. Keine 
 
 - Finaler Name, App-ID, Store-Entwürfe (G4)
 - Premium/Billing (G5, siehe Billing-Notiz in `DECISIONS.md`)
-- Weitere Decks, umgekehrte Karten, Benachrichtigungen
+- Weitere Decks, umgekehrte Karten (Benachrichtigungen seit D-76 in V07.2, E13)

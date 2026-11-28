@@ -182,7 +182,7 @@ Umsetzungsplan: `docs/V06_PLAN.md` (S-62, 28.11.2026), Branch `feature/v06-zahle
 
 ### V07 · Fertigstellung 1.0
 
-- [ ] V07.0 Vorlauf aus dem Audit (D-75, S-73, Vorschlag): Meilenstein-Liste nennt nur Gebautes (F-02), Ort-Stichwort beim Löschen entfernen (F-05), B-08 zuerst und auf ruhigem Rechner messen (F-03), Doku aufräumen (F-12), Inhalts-Gate für Oberflächentexte (F-14)
+- [ ] V07.0 Vorlauf aus dem Audit (D-75, S-73, beauftragt D-76): Meilenstein-Liste nennt nur Gebautes (F-02), Ort-Stichwort beim Löschen entfernen (F-05), B-08 zuerst und auf ruhigem Rechner messen (F-03), Doku aufräumen (F-12), Inhalts-Gate für Oberflächentexte (F-14)
 - [ ] V07.1 Teilen (weitere Vorlagen)
 - [ ] V07.2 Erinnerung (E13)
 - [ ] V07.3 Sicherung und Wiederherstellung
@@ -464,7 +464,7 @@ Regeln:
 | E10 | Kartenrücken als Meilenstein-Belohnung (A20–A22) | **entschieden 27.11.2026 (D-66):** ja, früh an den Reisetagen 2, 5 und 10 (Mondsichel, Sternenkompass, Goldenes Rad; S-51) | V05 |
 | E11 | Finaler App-Name und App-ID (lässt sich nach dem ersten Play-Upload nicht mehr ändern). Eigentümer 27.11.2026: Es gibt eine alte Live-App ohne Nutzer, die ARCANA ersetzen soll; ob ihr Eintrag überschrieben wird oder ein neuer entsteht, hängt am Kontotyp und am Erstellungsdatum des Play-Kontos (noch offen) | vor dem ersten Upload festlegen | Schritt „Veröffentlichung“ (D-74) |
 | E12 | Namenszahlen erst ab 1.3 | ja | – |
-| E13 | Lokale Benachrichtigungen über das offizielle Capacitor-Plugin (Projektabhängigkeit, kostenlos, ohne Dienst) | ja | V07 |
+| E13 | Lokale Benachrichtigungen über das offizielle Capacitor-Plugin (Projektabhängigkeit, kostenlos, ohne Dienst) | **entschieden 28.11.2026 (D-76):** ja, nur in der Android-App, im Web ausgeblendet | V07.2 |
 | E14 | Billing für 1.0 und Technik Option A (eigenes Plugin mit Play Billing) | Entscheidung bis V06 | V07 |
 | E15 | Play-Konto, Händlerprofil, öffentliche Adresse, Datenschutzerklärung, steuerliche Klärung | im Schluss-Schritt klären | Schritt „Veröffentlichung“ (D-74) |
 | E16 | Abo erst nach 1.1, nur mit Inhaltsstrom | ja | nach 1.1 |
