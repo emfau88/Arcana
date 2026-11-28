@@ -202,6 +202,27 @@ Version 0.5.0 · Pull Request [#8](https://github.com/emfau88/Arcana/pull/8) · 
 
 Nachweise: `docs/visual/evidence/v05-qg-android.webp` (TalkBack, Systemschrift, Flugmodus), `docs/visual/PERFORMANCE.md` „V05“, `docs/visual/perf/v05-qg-ab.json`.
 
+## QG-V06 · Zahlen und Symbole — PASS mit Ausnahme (D-67), zur Freigabe (28.11.2026)
+
+Version 0.6.0 (versionCode 7) · Branch `feature/v06-zahlen` · Pull Request [#10](https://github.com/emfau88/Arcana/pull/10) · Merge nur auf Zuruf des Eigentümers, danach Tag `v0.6.0`
+
+| Prüfung | Ergebnis |
+|---|---|
+| Textdurchsicht | PASS: alle 496 Modultexte (`numbers` 216, `angels` 160, `symbols` 120) und die neuen Oberflächentexte in DE und EN gelesen, Bildaussagen gegen Deck v2 geprüft, Verbotslisten ohne Treffer; rund 35 bis 40 Stellen je Sprache geglättet (S-70, `501bf76`) |
+| Check | PASS, 330 Unit-Tests, Inhalts-Gate 0 Fehler und 0 Warnungen, Start-JS 147,6 kB (Grenze 160 kB, Stufe +2,9 kB von höchstens +8 kB; das V06-Ziel 146,8 kB entfällt als Prüfgröße, D-71) |
+| E2E | PASS, 59 bestanden, 69 bewusst übersprungen, 0 fehlgeschlagen (alle Specs, Produktions-Build, nach der Textdurchsicht) |
+| Kontrast | PASS, jeder Lesetext jedes Screens ≥ Mindestwert: DE 412 (1.101 Texte), EN 360 (1.074), DE 390 (1.068), DE 360 bei 130 % (1.074), EN 412 bei 130 % (1.084); je 0 darunter. Zusätzlich „Heute“ mit allen 22 Karten (`scripts/today-showcase.mjs`): DE 412 (629 Texte), DE 360 bei 130 % (628), EN 360 (632), je 0 darunter, knappster Abstand 7,6 % über dem Mindestwert |
+| Layout | PASS, in denselben fünf Läufen kein seitliches Scrollen, kein Text außerhalb des Bildschirms, 0 externe Anfragen, Tageskarte nach Neuladen gleich |
+| B-16 (DE 320 px bei 130 %, keine Gate-Größe) | 8 Lesetexte unter dem Mindestwert, **dieselben 8 in v0.5.0** im selben Verfahren (Willkommen 4,46, Archetyp-Essenz 3,11 zweimal, Untertitel im Orakel 4,38 statt 4,35, Überschrift im Orakel 2,58 viermal): Der Fehler ist älter als V06. Bleibt offen, Behebung in V07.5 (S-71) |
+| Android-Emulator | PASS: `scripts/android-evidence.mjs` 13/13 (Systemschrift 130 % und 200 % ohne Abschneiden, Sichtprüfung), `scripts/android-v06.mjs` 13/13 (fünf Tabs mit Label bei 100, 130 und 200 %, Zurück durch alle Ebenen, Säule und Tagesenergie bei 200 % ohne seitliches Scrollen); Kaltstart Median 1,72 s (1,81 / 1,69 / 1,72 / 1,76 / 1,68 s, Grenze 3,0 s, Debug-Build, kalt gestartet, Rechner nebenher belastet); APK Debug 15,0 MB, Release 13,8 MB unsigniert (Grenze 25 MB). Neue Beobachtung B-18: Bei 200 % Systemschrift wird der Platzhalter im Suchfeld von „Entdecken“ abgeschnitten (S-71) |
+| Leistung gegen die Referenz | FAIL mit Ausnahme des Eigentümers (D-67), wie v0.5.0 im selben Lauf: „Heute“ sichtbar 1.238–1.273 ms (≤ 1.250, Runde 1 darüber), Erststart 1.884–1.947 ms (≤ 1.600); FCP, LCP, Übertragung, Bilder, Enthüllung, Leerlauf und Start-JS PASS |
+| Schrittgrenze gegen v0.5.0 (+10 %) | PASS: im selben Lauf „Heute“ sichtbar +5,8 / −1,8 / +1,7 %, Erststart +1,4 / −1,3 / +2,2 %, FCP höchstens +3,1 %, LCP +13,5 / −0,8 / +3,2 % (Runde 1 zog V06 ein schwereres Kartenbild, 451 statt 397 KB) |
+| TalkBack | NOT RUN in QG-V06 (Grundcheck lief in QG-V05; der Durchgang mit Gesten folgt auf einem echten Gerät in V07.5) |
+| Geschlossener Test, Test-Update | BLOCKED: E11 (App-Name und App-ID), E15 und E17 (Play-Konto, Testgruppe) beim Eigentümer |
+| Prüfliste „Nachprüfen“ | die neuen Screens aus V06 stehen als Vorschlag zur gesammelten Durchsicht (S-68, S-69) |
+
+Nachweise: `docs/visual/evidence/v06-qg-android.webp` (Systemschrift, Flugmodus, Entdecken, Säule und Tagesenergie bei 200 %), `docs/visual/PERFORMANCE.md` „QG-V06“, `docs/visual/perf/v06-qg-ab.json`.
+
 ## Nächstes Gate
 
-QG-V06 (Zahlen und Symbole). V06 beginnt erst auf Zuruf des Eigentümers. Vorher offen: E8 (fünf Tabs), für den geschlossenen Test E11, E15 und E17.
+QG-V07 (Release 1.0). V07 beginnt erst auf Zuruf des Eigentümers und braucht laut Roadmap Rückmeldungen aus dem geschlossenen Test, der auf E11, E15 und E17 wartet. Vorher empfohlen: ein lesendes Audit von Code, Doku und Leistung.

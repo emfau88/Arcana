@@ -79,10 +79,10 @@ test('complete flow: onboarding → daily card → reading → grimoire → prof
   // Grimoire as a book (V05.3): the cards chapter and the journal reflect both.
   const book = (t === de ? screensDe : screensEn).book;
   await page.getByRole('link', { name: t.nav.grimoire }).click();
-  await page.getByRole('button', { name: new RegExp(`^I ${book.chapters.cards}`) }).click();
+  await page.getByRole('button', { name: new RegExp(`^[IVX]+ ${book.chapters.cards}`) }).click();
   await expect(page.locator('.collection .ocard').first()).toBeVisible();
   await page.getByRole('button', { name: t.common.back }).click();
-  await page.getByRole('button', { name: new RegExp(`^III ${book.chapters.journal}`) }).click();
+  await page.getByRole('button', { name: new RegExp(`^[IVX]+ ${book.chapters.journal}`) }).click();
   await expect(page.locator('.history__row')).toHaveCount(2);
 
   // Persistence across a full reload.

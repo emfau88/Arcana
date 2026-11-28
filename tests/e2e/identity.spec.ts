@@ -87,7 +87,7 @@ test('V04: the star map grows with recorded days and the first weekly review quo
   await page.reload();
 
   await page.getByRole('link', { name: de.nav.grimoire }).click();
-  const entry = page.getByRole('button', { name: new RegExp(`^V ${screensDe.book.chapters.journey}`) });
+  const entry = page.getByRole('button', { name: new RegExp(`^[IVX]+ ${screensDe.book.chapters.journey}`) });
   await expect(entry).toContainText(de.common.new);
   await entry.click();
   await expect(page.getByRole('heading', { level: 1, name: screensDe.journeyMap.title })).toBeVisible();
@@ -154,13 +154,16 @@ test('V05.5: card backs open on journey days 2, 5 and 10 and change every face-d
   await page.getByRole('link', { name: de.nav.today }).click();
   await expect(page.locator('.ocard__back img').first()).toHaveAttribute('src', /cards\/backs\/cardback-compass\.webp$/);
 
-  // Revealing today makes journey day 10: the moment names the new back and leads to the settings.
+  // Revealing today makes journey day 10: the moment names the new back and the personal symbol
+  // (V06.6), shows the day text now that both are built (D-54) and leads to the Ex Libris.
   await page.getByRole('button', { name: de.today.draw }).click();
-  await expect(page.getByText(de.milestone.openedBacks, { exact: true })).toBeVisible();
+  await expect(page.getByText(de.milestone.openedMixed, { exact: true })).toBeVisible();
   await expect(page.getByText(fmt(de.milestone.cardBack, { name: de.profile.backs['golden-wheel'] }), { exact: true })).toBeVisible();
-  // The day text also names the personal symbol (V06), so it waits until that is built (D-54).
-  await expect(page.locator('.milestone-moment__text')).toHaveCount(0);
+  await expect(page.getByText(de.milestone.personalSymbol, { exact: true })).toBeVisible();
+  await expect(page.locator('.milestone-moment__text')).toHaveCount(1);
   await page.getByRole('button', { name: de.milestone.view }).click();
+  await expect(page.locator('.book__exlibris-row', { hasText: screensDe.book.exSymbol })).toBeVisible();
+  await page.goto('./#/me/settings');
   await expect(backs).toHaveCount(4);
   await expect(page.getByText(de.profile.cardBackMore)).toHaveCount(0);
   await page.getByRole('radio', { name: de.profile.backs['golden-wheel'] }).click();

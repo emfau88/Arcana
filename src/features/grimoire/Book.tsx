@@ -1,31 +1,39 @@
 /**
  * The Grimoire as a book (V05.3, PRODUCT_SYSTEMS E, S-55): the cover with the names of one's
- * archetypes and the contents, then a page per chapter. Cards, journal and rituals live here;
- * archetypes and journey keep their pages from V04. Everything shown is derived from stored facts.
- * Loaded as its own chunk.
+ * archetypes, the Ex Libris (E4, V06.6) and the contents, then a page per chapter. Cards, symbols,
+ * journal, rituals and numbers live here; archetypes and journey keep their pages from V04.
+ * Everything shown is derived from stored facts. Loaded as its own chunk.
  */
-import { useEffect, useMemo, useState } from 'react';
-import { navigate, type ParsedRoute } from '../../app/router.ts';
+import { useEffect, useMemo, useState, type JSX } from 'react';
+import { navigate, type BookPage, type ParsedRoute } from '../../app/router.ts';
 import { factsOf, useApp } from '../../app/store.tsx';
+import { useModules } from '../../app/useModules.ts';
 import { findCard, getArchetype } from '../../content/index.ts';
+import { LEXICON_SYMBOL_IDS, type LexiconSymbolId } from '../../content/symbols.ts';
+import { encounterCounts, lookupAngel } from '../../domain/angel.ts';
 import { BOOK_CHAPTERS, BOOK_OPENED, CHAPTER_PATH, metRituals, newCardLevels, type BookChapterId } from '../../domain/book.ts';
 import { dateFromKey } from '../../domain/clock.ts';
 import { availableFilters, indexJournal, journalItems, queryJournal, type JournalFilter, type JournalItem } from '../../domain/journal.ts';
-import { cardEncounters, cardLevel, journeyDayToday, levelCounts } from '../../domain/progress.ts';
+import { numerology } from '../../domain/numerology.ts';
+import { cardEncounters, cardLevel, journeyDays, journeyDayToday, levelCounts } from '../../domain/progress.ts';
+import { discoveredSymbols, PERSONAL_SYMBOL_DAY, personalSymbol } from '../../domain/symbol-discovery.ts';
 import { LEVEL_PHASE } from '../../domain/study.ts';
 import { availableChapters, availableReviews, unseenKeys } from '../../domain/unlocks.ts';
 import { fmt, formatDate, toRoman } from '../../i18n/index.ts';
 import { useScreenText } from '../../i18n/screens.ts';
 import { ConfirmDialog, useToast } from '../../ui/feedback.tsx';
+import { Medallion } from '../../ui/Medallion.tsx';
 import { MoonPhase } from '../../ui/MoonPhase.tsx';
 import { Flank } from '../../ui/Ornaments.tsx';
 import { OracleCard } from '../../ui/OracleCard.tsx';
+import { PillarCard } from '../pillar/Pillar.tsx';
 import { DetailHeader } from './Grimoire.tsx';
 import './book.css';
 
 const base = import.meta.env.BASE_URL;
 const vignette = (name: BookChapterId | 'tailpiece') => `${base}world/vignettes/${name}.webp`;
 const numberOf = (id: BookChapterId) => toRoman(BOOK_CHAPTERS.indexOf(id) + 1);
+const symbolThumb = (id: LexiconSymbolId) => `${base}symbols/thumbs/${id}.webp`;
 
 /* ------------------------------------------------------------------ Cover */
 
@@ -39,6 +47,8 @@ export function Book() {
   const rituals = metRituals(state.dailies, state.events).length;
   const day = journeyDayToday(facts, state.todayKey);
   const journeyNew = unseenKeys([...availableReviews(facts), ...availableChapters(facts, state.profile, pack.questions)], state.seen).size > 0;
+  const symbols = discoveredSymbols(facts, state.profile?.archetypeId ?? null).size;
+  const year = state.personal?.birthDate ? numerology(state.personal.birthDate, state.todayKey).personalYear.value : null;
   const cardsNew = newCardLevels(facts, state.seen).size > 0;
   const opened = state.seen.some((f) => f.key === BOOK_OPENED);
 
@@ -64,6 +74,10 @@ export function Book() {
         return rituals === 0 ? s.ritualsCountNone : rituals === 1 ? s.ritualsCountOne : fmt(s.ritualsCount, { n: rituals });
       case 'journey':
         return day === 0 ? s.journeyCountNone : fmt(s.journeyCount, { n: day });
+      case 'symbols':
+        return symbols === 0 ? s.symbolsCountNone : fmt(s.symbolsCount, { n: symbols, total: LEXICON_SYMBOL_IDS.length });
+      case 'numbers':
+        return year === null ? s.numbersCountNone : fmt(s.numbersCount, { n: year });
     }
   };
   const isNew = (id: BookChapterId) => (id === 'cards' && cardsNew) || (id === 'journey' && journeyNew);
@@ -81,6 +95,8 @@ export function Book() {
         <img src={`${base}world/grimoire-book.webp`} width={900} height={600} alt="" decoding="async" />
         {names.length ? <figcaption className="book__owner">{names.join(' · ')}</figcaption> : null}
       </figure>
+
+      <ExLibris />
 
       <section className="book-page book__contents" aria-labelledby="book-contents">
         <h2 id="book-contents" className="book-page__title">
@@ -112,6 +128,58 @@ export function Book() {
   );
 }
 
+/* -------------------------------------------------------------- Ex Libris */
+
+/**
+ * The personal first page (E4, D-69): archetype, core numbers, the personal symbol from journey day
+ * 10, the journey day and the most noted angel number. Rows appear only with their facts; without
+ * a birth date the numbers are an invitation, never an empty row (G13).
+ */
+function ExLibris() {
+  const { pack, state, tx } = useApp();
+  const s = useScreenText().book;
+  const locale = state.settings.locale;
+  const facts = factsOf(state);
+  const archetypeId = state.profile?.archetypeId ?? null;
+  const archetype = archetypeId ? getArchetype(pack, archetypeId) : null;
+  const core = state.personal?.birthDate ? numerology(state.personal.birthDate, state.todayKey) : null;
+  const symbol = journeyDays(facts) >= PERSONAL_SYMBOL_DAY ? personalSymbol(archetypeId) : null;
+  const { status } = useModules(symbol ? ['numbers', 'symbols'] : ['numbers']);
+  const ready = status === 'ready';
+  const angel = encounterCounts(state.journal)[0];
+  const rows: Array<{ label: string; value: string; img?: string }> = [];
+  if (archetype) rows.push({ label: s.exArchetype, value: archetype.name[locale] });
+  if (core) rows.push({ label: s.exLifePath, value: String(core.lifePath.value) }, { label: s.exYear, value: String(core.personalYear.value) });
+  if (symbol) rows.push({ label: s.exSymbol, value: ready ? tx('symbols', `symbol.${symbol}.name`) : '\u00a0', img: symbolThumb(symbol) });
+  rows.push({ label: s.exDay, value: String(journeyDayToday(facts, state.todayKey)) });
+  if (angel) rows.push({ label: s.exAngel, value: lookupAngel(angel.sequence)?.display ?? angel.sequence });
+
+  return (
+    <section className="book-page book__exlibris" aria-labelledby="book-exlibris">
+      <h2 id="book-exlibris" className="book-page__title">
+        {s.exLibris}
+      </h2>
+      <p className="book__exlibris-intro">{ready ? tx('numbers', 'frame.exLibris') : '\u00a0'}</p>
+      <dl className="book__exlibris-list">
+        {rows.map((r) => (
+          <div key={r.label} className="book__exlibris-row">
+            <dt>{r.label}</dt>
+            <dd>
+              {r.img ? <img src={r.img} alt="" width={28} height={28} decoding="async" /> : null}
+              {r.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      {core ? null : (
+        <button type="button" className="text-link book__exlibris-invite" onClick={() => navigate('/me/birthdate?from=/grimoire')}>
+          {s.exBirthdate}
+        </button>
+      )}
+    </section>
+  );
+}
+
 /* --------------------------------------------------------------- Chapters */
 
 function ChapterHead({ id, count, intro }: { id: BookChapterId; count: string; intro: string }) {
@@ -129,11 +197,12 @@ function ChapterHead({ id, count, intro }: { id: BookChapterId; count: string; i
   );
 }
 
-export function BookChapter({ chapter, parsed }: { chapter: 'cards' | 'journal' | 'rituals'; parsed: ParsedRoute }) {
+export function BookChapter({ chapter, parsed }: { chapter: BookPage; parsed: ParsedRoute }) {
+  const Page = CHAPTER_PAGES[chapter];
   return (
     <div className="screen book-chapter">
       <DetailHeader parsed={parsed} />
-      {chapter === 'cards' ? <CardsChapter /> : chapter === 'journal' ? <JournalChapter /> : <RitualsChapter />}
+      <Page />
     </div>
   );
 }
@@ -446,6 +515,190 @@ function RitualsChapter() {
           })}
         </ul>
       )}
+    </>
+  );
+}
+
+const CHAPTER_PAGES: Readonly<Record<BookPage, () => JSX.Element>> = {
+  cards: CardsChapter,
+  symbols: SymbolsChapter,
+  journal: JournalChapter,
+  rituals: RitualsChapter,
+  numbers: NumbersChapter,
+};
+
+/* ------------------------------------------------------------ III · Symbols */
+
+/**
+ * The symbols a person has found (V06.6, PRODUCT_SYSTEMS E chapter III): through a deepened card or
+ * as the personal symbol. The rest stay readable in the lexicon at any time, never locked (L4).
+ */
+function SymbolsChapter() {
+  const { t, pack, state, tx } = useApp();
+  const s = useScreenText().book;
+  const { status } = useModules(['symbols']);
+  const ready = status === 'ready';
+  const locale = state.settings.locale;
+  const found = discoveredSymbols(factsOf(state), state.profile?.archetypeId ?? null);
+  const open = LEXICON_SYMBOL_IDS.filter((id) => !found.has(id));
+  const from = '/grimoire/symbols';
+  const name = (id: LexiconSymbolId) => (ready ? tx('symbols', `symbol.${id}.name`) : '\u00a0');
+  const count = found.size === 0 ? s.symbolsCountNone : fmt(s.symbolsCount, { n: found.size, total: LEXICON_SYMBOL_IDS.length });
+
+  return (
+    <>
+      <ChapterHead id="symbols" count={count} intro={s.symbolsIntro} />
+      {found.size === 0 ? (
+        <div className="book-page book-empty">
+          <p className="book-empty__text">{s.symbolsEmpty}</p>
+          <button type="button" className="btn btn--ghost" onClick={() => navigate(`/discover/symbols?from=${from}`)}>
+            {s.toLexicon}
+          </button>
+        </div>
+      ) : (
+        <section className="panel" aria-labelledby="sym-found">
+          <h2 id="sym-found" className="panel__label">
+            {s.symbolsFound}
+          </h2>
+          <ul className="book-symbols">
+            {[...found].map(([id, via]) => (
+              <li key={id}>
+                <button type="button" className="book-symbols__item" onClick={() => navigate(`/discover/symbols/${id}?from=${from}`)}>
+                  <img src={symbolThumb(id)} alt="" width={48} height={48} loading="lazy" decoding="async" />
+                  <span className="book-symbols__text">
+                    <span className="book-symbols__name">{name(id)}</span>
+                    <span className="small">{via.via === 'personal' ? s.viaPersonal : fmt(s.viaCard, { card: findCard(pack, via.cardId)?.title[locale] ?? '' })}</span>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {found.size > 0 && open.length > 0 ? (
+        <section className="panel" aria-labelledby="sym-open">
+          <h2 id="sym-open" className="panel__label">
+            {s.symbolsOpen}
+          </h2>
+          <p className="small">{s.symbolsOpenNote}</p>
+          <ul className="book-symbols book-symbols--open">
+            {open.map((id) => (
+              <li key={id}>
+                <button type="button" className="book-symbols__item" onClick={() => navigate(`/discover/symbols/${id}?from=${from}`)}>
+                  <img src={symbolThumb(id)} alt="" width={32} height={32} loading="lazy" decoding="async" />
+                  <span className="book-symbols__name">{name(id)}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+      <p className="small book-chapter__symbolic">{t.common.symbolic}</p>
+    </>
+  );
+}
+
+/* ------------------------------------------------------------- VI · Numbers */
+
+/**
+ * The numbers over time (V06.6, G6, G12, H): the running personal year with its card and text, the
+ * current month, the life path number, then the angel numbers one has noted or saved. Without a
+ * birth date the year is an invitation; the angel numbers stand on their own.
+ */
+function NumbersChapter() {
+  const { t, state, tx } = useApp();
+  const s = useScreenText().book;
+  const { status } = useModules(['numbers']);
+  const ready = status === 'ready';
+  const core = state.personal?.birthDate ? numerology(state.personal.birthDate, state.todayKey) : null;
+  const year = Number(state.todayKey.slice(0, 4));
+  const from = '/grimoire/numbers';
+  const counts = encounterCounts(state.journal);
+  const noted = new Set(counts.map((c) => c.sequence));
+  const saved = state.favorites.filter((f) => f.kind === 'angel' && !noted.has(f.id));
+  const text = (key: string) => (ready ? tx('numbers', key) : '\u00a0');
+
+  return (
+    <>
+      <ChapterHead id="numbers" count={core ? fmt(s.numbersCount, { n: core.personalYear.value }) : s.numbersCountNone} intro={s.numbersIntro} />
+      {core ? (
+        <div className="panel-stack">
+          <section className="panel panel--brass book-number" aria-labelledby="num-year">
+            <div className="book-number__head">
+              <Medallion label={String(core.personalYear.value)} />
+              <h2 id="num-year" className="panel__label">
+                {fmt(s.yearTitle, { year })}
+              </h2>
+            </div>
+            <p>{text(`year.${core.personalYear.value}`)}</p>
+            <div className="book-number__card">
+              <PillarCard id={core.yearCard} label={s.yearCard} from={from} />
+              <p className="small">{text('frame.yearCard')}</p>
+            </div>
+          </section>
+          <section className="panel book-number" aria-labelledby="num-month">
+            <div className="book-number__head">
+              <Medallion label={String(core.personalMonth.value)} size="s" />
+              <h2 id="num-month" className="panel__label">
+                {s.monthTitle}
+              </h2>
+            </div>
+            <p>{text(`month.${core.personalMonth.value}`)}</p>
+          </section>
+          <section className="panel book-number" aria-labelledby="num-life">
+            <div className="book-number__head">
+              <Medallion label={String(core.lifePath.value)} size="s" />
+              <h2 id="num-life" className="panel__label">
+                {s.lifeTitle}
+              </h2>
+            </div>
+            <p className="small book-number__keywords">{text(`number.${core.lifePath.value}.keywords`)}</p>
+            <p>{text(`number.${core.lifePath.value}.essence`)}</p>
+            <button type="button" className="text-link" onClick={() => navigate(`/discover/numbers/${core.lifePath.value}?from=${from}`)}>
+              {s.toNumbers} <span aria-hidden="true">›</span>
+            </button>
+          </section>
+        </div>
+      ) : (
+        <div className="book-page book-empty">
+          <p className="book-empty__text">{text('frame.invite')}</p>
+          <button type="button" className="btn btn--ghost" onClick={() => navigate(`/me/birthdate?from=${from}`)}>
+            {s.inviteAction}
+          </button>
+        </div>
+      )}
+
+      <section className="panel book-angels" aria-labelledby="num-angels">
+        <h2 id="num-angels" className="panel__label">
+          {s.angelsTitle}
+        </h2>
+        {counts.length + saved.length === 0 ? (
+          <p className="small">{s.angelsEmpty}</p>
+        ) : (
+          <ul className="book-angels__list">
+            {counts.map((c) => (
+              <li key={c.sequence}>
+                <button type="button" className="book-angels__item" onClick={() => navigate(`/discover/angel/${encodeURIComponent(c.sequence)}?from=${from}`)}>
+                  <span className="book-angels__seq">{lookupAngel(c.sequence)?.display ?? c.sequence}</span>
+                  <span className="small">{c.count === 1 ? s.angelNotedOne : fmt(s.angelNoted, { n: c.count })}</span>
+                </button>
+              </li>
+            ))}
+            {saved.map((f) => (
+              <li key={f.key}>
+                <button type="button" className="book-angels__item" onClick={() => navigate(`/discover/angel/${encodeURIComponent(f.id)}?from=${from}`)}>
+                  <span className="book-angels__seq">{lookupAngel(f.id)?.display ?? f.id}</span>
+                  <span className="small">{s.favorite}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+        <button type="button" className="btn btn--ghost btn--block" onClick={() => navigate(`/discover/angel?from=${from}`)}>
+          {s.toAngels}
+        </button>
+      </section>
+      <p className="small book-chapter__symbolic">{t.common.symbolic}</p>
     </>
   );
 }

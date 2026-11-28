@@ -17,8 +17,9 @@ import { Sigil } from '../../ui/Sigil.tsx';
 import { DetailHeader } from '../grimoire/Grimoire.tsx';
 import { ArchetypePortrait } from '../../ui/Portrait.tsx';
 import { ArchetypeProfile } from '../identity/Identity.tsx';
+import { NumbersPillar } from '../pillar/Pillar.tsx';
 
-export const APP_VERSION = '0.5.0';
+export const APP_VERSION = '0.6.0';
 /** Gesehen-Markierung: the offer of questionnaire v2 was dismissed (E9, D-47). */
 export const OFFER_V2_KEY = 'offer:questionnaire-v2';
 
@@ -35,8 +36,8 @@ function useGuard() {
 }
 
 /**
- * "Ich" (V04.6, IA §3): the archetype pillar with portrait, second voice and the full profile.
- * The numbers pillar joins in V06; until then nothing stands in for it (no dummies).
+ * "Ich" (V04.6, IA §3): the archetype pillar with portrait, second voice and the full profile, and
+ * since V06.6 the numbers pillar beside it (C10), an invitation while no birth date is saved.
  * Settings, privacy and version moved to their own page (#/me/settings).
  */
 export function Profile() {
@@ -146,6 +147,8 @@ export function Profile() {
           </button>
         </div>
       </section>
+
+      <NumbersPillar />
 
       {offerV2 ? (
         <section className="panel profile__offer" aria-labelledby="prof-offer">

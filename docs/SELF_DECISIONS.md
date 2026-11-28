@@ -71,6 +71,16 @@ Nicht hier, sondern weiter beim Eigentümer: Veröffentlichung, Kosten, Billing,
 | S-59 | 28.11.2026 | Testsignatur des Testpakets | eigener Testschlüssel, nur lokal (`android/keystore.properties`, per `.gitignore` ausgeschlossen), Entwicklungs-App-ID, Version 0.5.0; nicht der spätere Play-Upload-Schlüssel | V05.6, E11, RELEASE_CHECKLIST |
 | S-60 | 28.11.2026 | Kartenbilder in 560 px (Reserve aus D-52) | versucht und zurückgenommen: Bilder auf „Heute“ ≈ 130 KB kleiner, aber „Heute sichtbar“ ohne messbaren Gewinn und die Enthüllung mit mehr Rucklern; die Karten bleiben bei 720 px, die Entscheidung über die Leistung liegt beim Eigentümer | QG-V05, D-52, B-08, PERFORMANCE.md „V05“ |
 | S-61 | 28.11.2026 | Vorlesefehler aus dem TalkBack-Grundcheck | unsichtbare Pausen nur für Screenreader: Komma zwischen den Schlagworten auf „Heute“ und nach der Kartennummer in der Legung; Bild pixelgleich | QG-V05, TalkBack |
+| S-62 | 28.11.2026 | Reihenfolge in V06 | Symbol-Abgleich mit den Kartenbildern zuerst, dann Logik und Texte (Numerologie, Engelszahlen, Symbole), danach B4 und die Screens mit dem Entdecken-Tab (nach E8), zuletzt die zweite Säule; Plan in `docs/V06_PLAN.md` | V06 |
+| S-63 | 28.11.2026 | Export von B4 | wie B2 und B3 nach `art/b4/`; A32 in 1024 und 720 px; 24 Symbole aus beiden Sheets in einem gemeinsamen Maßstab, 256 px (≤ 20 KB) und zusätzlich 96 px für Listen (≤ 6 KB); Alpha in 32 Stufen, sieben Generator-Pünktchen beim Export weggelassen | V06 Schritt 0 |
+| S-64 | 28.11.2026 | Symbolliste gegen die Kartenbilder | alle 24 bleiben; 17 stehen in Bildern und nennen diese Karten, sieben (Lotus, Schmetterling, Phönix, Schlange, Eule, Auge, Feder) stehen in keinem Bild und werden über die Karten ihrer Archetypen entdeckt | V06 Schritt 0 |
+| S-65 | 28.11.2026 | Numerologie: Logik und Texte | Rechenweg als Daten aus der Funktion; Zyklen auf dem lokalen Datumsschlüssel; Tagestext wechselt im Neun-Tage-Block; Herausforderungen geschrieben, aber nur mit Edition; Geburtsjahr ab 1900; Karten-Sätze beschreiben die Bilder von Deck v2 | V06 Schritt 1 |
+| S-66 | 28.11.2026 | Engelszahlen: Logik und Texte | eigenes Modul `angels`; Liste der 22 aus dem Masterplan (mit 1221 und 1001); acht Muster; Uhrzeit ohne führende Null so, wie sie dasteht; Begegnung als Tagebucheintrag mit optionalem Ort-Wort; Häufigkeit ohne gelöschte Einträge | V06 Schritt 2 |
+| S-67 | 28.11.2026 | Symbol-Lexikon: Logik und Texte | Entdeckung abgeleitet aus Kartenstufe 3 der Quellkarten oder ab Reisetag 10 als Leitsymbol jedes Hauptarchetyps, unter dem eine Tageskarte gezogen wurde; Bildbezug nur für die 17 Symbole im Bild; Referenzprüfung im Inhalts-Gate; eigene Verbotsliste gegen Schutz- und Glücksversprechen | V06 Schritt 3 |
+| S-68 | 28.11.2026 | Entdecken-Tab: Aufbau, Wege und schmale Geräte | eigener Bildschirm-Chunk mit eigenen Oberflächentexten; Suche für alle drei Welten; Medaillons im Code; Rücksprung über `from`; Tab-Beschriftung schrumpft nur, wo sie sonst überläuft | V06 Schritt 4 |
+| S-69 | 28.11.2026 | Zweite Säule: Zahlen auf „Ich“, „Heute“ und im Buch | Tagesenergie als Zeile nach der Linse, Gleichklang nur ohne anderen Hinweis; Einladung statt leerer Rahmen, keine Frage im Onboarding; Lebenskarte als Markierung ohne Stufe; Ex Libris nur mit vorhandenen Fakten; Lebenszahl teilbar ohne Datum; eigener Chunk ohne Router-Import | V06 Schritt 5 |
+| S-70 | 28.11.2026 | Textdurchsicht V06 in DE und EN | alle 496 Modultexte und die neuen Oberflächentexte gelesen, alle Bildaussagen gegen Deck v2 geprüft; rund 35 bis 40 Stellen je Sprache geglättet (Aussagen über andere, Feststellungen über die Lage, Wiederholungen, „diese App“, Wirkung eines Symbols, ein Sachfehler, Löschdialog); Lernaufgabe und Schlussfrage der Lebenszahlen bleiben als Form | V06 Schritt 6, D-62, S-34, S-37 |
+| S-71 | 28.11.2026 | B-16 und B-18 aus QG-V06 | B-16 ist älter als V06 (dieselben 8 Stellen in v0.5.0) und bleibt bis V07.5 offen, 320 px bei 130 % wird dort Prüfgröße; B-18 (Platzhalter bei 200 % Systemschrift) ebenfalls V07.5; sichtbare Änderungen nur mit Rückfrage | QG-V06, D-70 |
 
 ## Nachprüfen (Prüfliste für den Eigentümer)
 
@@ -103,6 +113,8 @@ Was nach dem Alleingang auf jeden Fall angesehen werden sollte. Abgehakt wird er
 - [ ] **Sternkarte als drei Ringe** (V05.3, S-56, Nachweis `docs/visual/evidence/v05-sternkarte.webp` und `v05-sternkarte-android.webp`): gebaut wie das gewählte Muster A. Neu gegenüber dem Muster: Die Zeile unter der Karte nennt den Weg mit den Namen von „Heute“ („Der innere Weg · heute“), und die vollendeten Runden erscheinen klein als dieselbe Spirale. Passt das, oder soll beim Antippen zusätzlich der Stationstext erscheinen?
 - [ ] **Orakel als Bühne mit den Legungen** (V05.6, S-58, Nachweis `docs/visual/evidence/v05-orakel.webp`, `v05-orakel-klein.webp` und `v05-orakel-android.webp`): gebaut wie Muster A, dazu die Legungen als eigene Knopfzeile über den Themen mit Kurzbeschreibung. Neu gegenüber dem Muster: vier Karten werden schmaler, der Rückblick zeigt die Fadenkarte offen, die Deutung nennt die Frage jeder Position und beim Rückblick alle eigenen Karten der Woche. Für den Kontrast liegen unter den Positionsnamen weiche dunkle Höfe, graue Texte sind auf dieser Bühne hell. Passt das, oder soll die Auswahl der Legung ein eigener Schritt sein oder die letzte Legung gemerkt werden?
 - [ ] **Testanleitung** (V05.6, S-59, `docs/TESTPAKET.md`): vor dem Weitergeben an Testerinnen und Tester lesen. Passen Ton, Umfang des Testauftrags und der Hinweis, dass Deinstallieren alle Einträge löscht? Den Weg für Rückmeldungen nennst du selbst.
+- [ ] **Entdecken-Tab** (V06.1, V06.3 bis V06.5, S-68, Nachweis `docs/visual/evidence/v06-entdecken.webp`, `v06-entdecken-en-360.webp` und `v06-entdecken-android.webp`): fünfter Tab in der Mitte, oben eine Suche, darunter drei Welten (Zahlen, Engelszahlen, Symbole) auf dem neuen Bild A32. Zahlen als Medaillons im Code, die eigene Zahl mit „So wird gerechnet“ zum Aufklappen, das Geburtsdatum auf einer eigenen Seite unter „Ich“. Bei 320 px und großer Schrift werden die Tab-Namen kleiner statt abgeschnitten. Passen die Reihenfolge der Tabs und die Seite einer Engelszahl mit dem Feld „Ort“, oder soll die Suche erst nach Antippen erscheinen?
+- [ ] **Zweite Säule** (V06.2, V06.6, S-69, Nachweis `docs/visual/evidence/v06-zweite-saeule.webp`, `v06-zweite-saeule-en-360.webp` und `v06-zweite-saeule-android.webp`): auf „Ich“ unter dem Archetyp das Panel „Deine Zahlen“ mit Lebenszahl, „Archetyp und Zahl“, Lebenskarte und Karte des Jahres; auf „Heute“ nach der Linse die Zeile „Tagesenergie“ mit „So entsteht sie“ zum Aufklappen; im Buch das Ex Libris als erste Seite und die Kapitel Symbole und Zahlen; die Lebenszahl als Bild zum Teilen. Passt die Stelle der Tagesenergie (nach der Linse statt direkt unter der Karte), und soll das Ex Libris vor dem Inhalt stehen bleiben?
 
 ## S-01 · Ergänzungs-Archetyp
 
@@ -884,3 +896,170 @@ Gespeichert wird wie bisher der fertige Text. Die klassische Legung behält Entw
 - Nummer und Titel als getrennte Zeilen im Baum: ändert das Markup der Kopfzeilen, an denen B-12 (Subgrid) hängt.
 
 **Wechsel kostet:** je eine Zeile in `src/features/today/Today.tsx` und `src/features/oracle/Oracle.tsx`.
+
+## S-62 · Reihenfolge in V06
+
+**Entschieden:** V06 läuft auf `feature/v06-zahlen`, abgezweigt von `main` (0.5.0 plus Doku-Pull-Request #9). Zuerst werden die 24 Symbole mit den 22 Kartenbildern abgeglichen, weil Texte, Verweise und die Symbolbilder an dieser Liste hängen. Danach entstehen, ohne Oberfläche prüfbar, die Numerologie (V06.2), die Engelszahlen (V06.3) und das Symbol-Lexikon (V06.4) als Logik und Texte. Dann folgen B4 und die Screens mit dem Entdecken-Tab (V06.1 und V06.5, nach E8) und zuletzt die Verbindungen der zweiten Säule (V06.6). Der Plan mit „Fertig, wenn“, Belegen, Regeln und Risiken steht in `docs/V06_PLAN.md`.
+
+**Warum:** wie S-29: Die Textmenge (≈ 500 je Sprache) ist der Engpass, und Logik und Texte sind ohne Oberfläche vollständig testbar. E8 ist noch offen, also kann der Tab warten, ohne dass die Arbeit steht. Weltvorstellungen und „Dein Symbol“ dürfen erst erscheinen, wenn ihre Seiten existieren (D-54), darum kommt die Verbindung zuletzt.
+
+**Alternativen:** mit dem Entdecken-Tab beginnen (früh sichtbar, braucht aber E8 vorher und hätte Screens ohne Inhalte); jede Welt senkrecht durchbauen, also Numerologie ganz mit Screens, dann Engelszahlen, dann Symbole (früher auf dem Handy prüfbar, aber Tab, Hub und Grimoire würden dreimal angefasst); B-08 Option 1 vorziehen (der Start wäre vorher leichter, aber der Eigentümer hat die Behebung auf später gelegt, D-67).
+
+**Wechsel kostet:** nichts; die Schritte 1–3 sind voneinander unabhängig.
+
+## S-63 · Export von B4
+
+**Entschieden:** Die drei B4-Master sind geprüft und mit `scripts/export-art.mjs b4` in 50 WebP-Dateien exportiert, alle im Budget (`art/b4/export-report.json`, Kontaktbogen `docs/visual/evidence/v06-b4-export.webp`). Wie bei B2 und B3 liegen sie unter `art/b4/` und kommen erst mit dem Screen, der sie zeigt, nach `public/`.
+
+- **A32 Entdecken-Welt:** 1024 × 1536 (151 KB) und 720 × 1080 (78 KB), Qualität 0,92. Die Armillarsphäre sitzt oben in der Mitte, ab etwa 30 % Höhe ist die Mitte ruhig und dunkel, keine Ziffern oder Zeichen.
+- **A33 Symbole:** Beide Sheets werden im Raster 4 × 3 geschnitten, alle 24 im selben Maßstab (Quadrat = größtes Motiv plus 6 % Luft, 279 px im Master → 256 px), damit die Goldlinien überall gleich stark wirken. Kein Motiv berührt den Rand seiner Zelle.
+- **Budget:** WebP speichert den Alphakanal verlustfrei; Phönix und Baum lagen deshalb auch bei Qualität 0,48 noch über 20 KB. Mit dem Alphakanal in 32 statt 256 Stufen (weich sind nur die Kanten, der Schein ist Farbe) passen alle: höchstens 19,9 KB. Bei 160 px ist kein Unterschied zu sehen.
+- **Pünktchen:** Unter Schlüssel, Schmetterling und Säulen lagen winzige Flecken aus dem Generator. Freistehende Flecken unter 30 Pixeln werden beim Export weggelassen (3 und 4 je Sheet); Strahlen, Funken und Ketten sind viel größer und bleiben. Die Master bleiben unverändert.
+- **Zusätzlich 96 px:** Listen zeigen Symbole mit 48 px. Eine Liste mit 24 Bildern zu je 256 px wären ≈ 390 KB, mit 96 px ≈ 112 KB (höchstens 5,8 KB je Datei). Das ist eine unsichtbare Optimierung; die Detailseite nutzt 256 px.
+
+**Warum:** gleiches Vorgehen wie B2 und B3, damit Web-Build und APK erst wachsen, wenn ein Screen die Bilder zeigt; der gemeinsame Maßstab hält die 24 als eine Serie zusammen.
+
+**Alternativen:** Qualität weiter senken (hilft kaum, weil der Alphakanal die Größe bestimmt); die zwei schweren Symbole über dem Budget lassen (21 und 24 KB, nur auf ihrer Detailseite geladen); ein anderer Kodierer mit verlustbehaftetem Alpha (neues Werkzeug, Export nicht mehr über das Playwright-Chromium des Projekts); nur 256 px auch in Listen (einfacher, aber gut 280 KB mehr je Listenaufruf).
+
+**Wechsel kostet:** ein erneuter Lauf von `scripts/export-art.mjs b4`.
+
+## S-64 · Symbolliste gegen die Kartenbilder
+
+**Entschieden:** Alle 22 Kartenbilder von Deck v2 sind einzeln angesehen (dazu die in V05 gegen die Bilder geprüften Texte „Symbolik des Bildes“). 17 der 24 Symbole stehen sichtbar in mindestens einem Bild; die Zuordnung steht in `src/content/symbols.ts` (`SYMBOL_CARDS`, Test `tests/unit/symbols.test.ts`). Beispiele: Mond in acht Bildern (Hohepriesterin, Hierophant, Wagen, Eremit, Rad, Teufel, Turm, Mond), Säulen bei Hohepriesterin, Hierophant und Gerechtigkeit, Lilie bei Magier, Herrscherin (eingraviert auf dem Herzschild) und Kraft (wächst aus dem Stein), Krone nur am Turm.
+
+Sieben Symbole stehen in keinem Bild: Lotus, Schmetterling, Phönix, Schlange, Eule, Auge und Feder. Sie **bleiben**, weil sie seit V04 Resonanzsymbole der Archetypen sind (Auge, Phönix, Feder, Eule und Lotus sogar Leitsymbole, also das persönliche Symbol an Reisetag 10) und ihre Bilder geliefert sind. Sie nennen keine Karte als Bildort, sondern ihre Archetypen („Leitsymbol der Weisen“), und werden über deren drei Resonanzkarten entdeckt: Erreicht eine dieser Karten Stufe 3, ist das Symbol entdeckt. So ist jedes der 24 Symbole ohne Zufall erreichbar, und das Grimoire kann ehrlich „x von 24“ zeigen.
+
+**Warum:** Der Masterplan verlangt Verweise nur auf Bilder, in denen ein Symbol wirklich vorkommt. Die sieben zu streichen hieße, die Resonanz und die Leitsymbole aus V04 zu ändern, die im Profil schon sichtbar sind, und sieben gelieferte Bilder zu verwerfen.
+
+**Alternativen:** die sieben durch Motive ersetzen, die in den Bildern stehen (etwa Löwe, Kette, Krug, Granatapfel, Herz, Lorbeer, Posaune; braucht neue Bilder oder SVG-Ersatz und ändert die Resonanz aus V04); die sieben behalten, aber nur über den Meilenstein an Tag 10 entdecken (dann blieben die meisten für immer Silhouetten, das Kapitel wäre nie vollständig); die Tradition als Bildort zählen (widerspricht §6).
+
+**Wechsel kostet:** eine Tabelle in `src/content/symbols.ts` und die Texte der betroffenen Symbole.
+
+## S-65 · Numerologie: Logik und Texte
+
+**Entschieden:** Die Numerologie steht als reine Logik in `src/domain/numerology.ts` und als Inhaltsmodul `numbers` (194 Texte je Sprache, `src/content/modules/numbers.*.ts`), beide mit Tests (30 Rechenfälle, Inhalts-Gate, Markierungstest). Noch nicht sichtbar: Die Screens kommen mit dem Entdecken-Tab (Schritt 4), Heute, Ich und Grimoire mit der zweiten Säule (Schritt 5).
+
+- **Rechenweg als Daten:** Jede Zahl kommt mit ihrem Weg (Teile, Summe, Reduktionskette). Die Oberfläche zeigt diesen Weg und rechnet nie selbst; so ist der angezeigte Rechenweg immer die Funktion (Abnahme G2).
+- **Zeit:** Persönliches Jahr, Monat und Tag rechnen auf dem lokalen Datumsschlüssel wie die Tageskarte. Der Test prüft den Jahreswechsel in drei Zeitzonen (UTC−10, UTC, UTC+14).
+- **Tagestext:** Drei Fassungen je Tageszahl. Weil dieselbe Tageszahl alle neun Kalendertage wiederkehrt (am 1., 10. und 19.), richtet sich die Fassung nach dem Neun-Tage-Block des Monats. Mit „Kalendertag modulo 3“ käme in einem Monat immer dieselbe Fassung.
+- **Herausforderungen:** Sie sind geschrieben und geprüft (als Fragen, §2), erscheinen aber nur mit dem Recht `edition.numbers`. Ohne Billing sieht niemand sie und es gibt keinen Hinweis darauf (keine Attrappe).
+- **Geburtsdatum:** Angenommen werden echte Kalendertage von 1900 bis heute, nichts in der Zukunft.
+- **Deutung markiert:** Jede Essenz beginnt mit „Traditionell steht die … für“, Jahres- und Monatstexte nennen die Tradition, die Erklärung des Rechenwegs sagt „symbolische Deutung, keine Vorhersage“. Ein Test prüft das für beide Sprachen.
+- **Karten-Sätze:** Die Lebenszahl-Texte nennen ihre Karte und beschreiben deren Bild in Deck v2, in dem keine Figuren vorkommen (leerer Thron, Wagen ohne Zugtiere, Löwe neben der Blume). Die 33 gehört in der App zur Herrscherin, der Text sagt das offen („verbindet diese App“).
+
+**Warum:** Die Logik zuerst und ohne Oberfläche zu bauen hält die Abnahme prüfbar (Testvektoren, Rechenweg = Funktion), und die Texte stehen fertig, wenn die Screens kommen. Das Modul wird nur bei Bedarf geladen, das Start-JS bleibt bei 144,7 kB.
+
+**Alternativen:** den Rechenweg in der Oberfläche aus dem Datum neu aufbauen (zwei Rechenwege, die auseinanderlaufen können); den Tagestext zufällig wählen (gleiches Datum, anderer Text, widerspricht der Unveränderlichkeit); die Herausforderungen erst mit Billing schreiben (dann fehlen sie beim Inhalts-Gate und in der Durchsicht); die Karten-Sätze nach der Tradition statt nach dem Bild (Magier mit erhobenem Arm, den es in diesem Deck nicht gibt).
+
+**Wechsel kostet:** eine Funktion in `numbers-keys.ts` (Tagestext) oder einzelne Texte; die Rechenlogik ist durch die Testvektoren festgelegt.
+
+## S-66 · Engelszahlen: Logik und Texte
+
+**Entschieden:** Die Engelszahlen stehen als reine Logik in `src/domain/angel.ts` und als eigenes Inhaltsmodul `angels` (160 Texte je Sprache), beide mit Tests (Eigenschaftstest über alle Eingaben aus 1–4 Ziffern, jede Uhrzeit und 5.000 Stichproben aus 5–6 Ziffern; Inhalts-Gate; Markierungstest). Die Screens kommen mit dem Entdecken-Tab (Schritt 4).
+
+- **Eigenes Modul:** `angels` statt eines größeren `numbers`. „Heute“ braucht nur die Texte der Tageszahl; die Engelszahlen lädt allein die Seite, die sie zeigt (7 KB gzip je Sprache).
+- **Die 22:** Es gilt die Liste aus `CONTENT_MASTERPLAN.md` §6 (mit 1221 und 1001). `PRODUCT_SYSTEMS.md` H1 nannte nur 21 Folgen und ist angeglichen.
+- **Eingabe:** 1–6 Ziffern oder eine Uhrzeit `h:mm` bzw. `hh:mm` (0:00 bis 23:59). Die Uhrzeit zählt mit ihren Ziffern so, wie sie dasteht: `9:15` ist 915, `09:15` ist 0915. Einziger Sonderfall ist `0000` → 000 (Masterplan). Ungültiges ergibt keine Seite, nie eine geratene.
+- **Muster:** acht, in fester Reihenfolge geprüft: einzeln, Wiederholung, Treppe, Spiegel, Wechsel (1212, 123123), Doppel (1122), Rahmen (1231), gemischt. Jede andere Folge bekommt eine zusammengesetzte Deutung aus dem Mustertext und den Grundbedeutungen ihrer Ziffern, die häufigste zuerst; sie ist sichtbar als „aus den Ziffern zusammengesetzt“ gekennzeichnet (H2, mit den Screens).
+- **Begegnung festhalten (H3):** ein Tagebucheintrag der Art `number-encounter` mit der Folge, optional einem kurzen Ort-Wort (höchstens 40 Zeichen, neues optionales Feld `refs.place`, rein additiv) und optional einer Notiz. Wie jeder Tagebucheintrag zählt sie als Reisetag.
+- **Häufigkeit (H4):** zählt die eigenen Folgen, die häufigste zuerst. Gelöschte Einträge zählen nicht mit, so wie sie auch im Tagebuch fehlen; der Reisetag bleibt trotzdem (S-49).
+- **Texte:** Jede Bedeutung nennt die Tradition („gilt traditionell als“, „in der Deutung der Engelszahlen“), die 666 wird ruhig und ohne Angstbild gedeutet, die Mini-Rituale brauchen nur Papier, Stift, Fenster, Atem oder die eigenen Hände. Eine eigene Verbotsliste hält Botschaften von Engeln, Aussagen über andere Menschen („Zeichen, dass er …“), Gewissheit und „Zwillingsflamme“ fern.
+
+**Warum:** Nachschlagen muss für jede Zahl funktionieren, die jemand sieht; der Eigenschaftstest belegt das. Die Begegnung als Tagebucheintrag braucht keinen neuen Speicher und fügt sich in Reise, Tagebuch und Sicherung ein, die es schon gibt.
+
+**Alternativen:** Engelszahlen im Modul `numbers` (ein Modul weniger, aber „Heute“ lädt dann 7 KB mehr); Uhrzeiten auf vier Ziffern auffüllen (9:15 → 0915, entspricht nicht dem, was auf vielen Uhren steht); nur die 22 kuratierten Folgen (jede andere Zahl ohne Antwort, widerspricht H1); die Häufigkeit mit gelöschten Einträgen (dann bliebe eine gelöschte Begegnung in der Liste sichtbar); ein eigener Speicher für Begegnungen (neues Schema, mehr Migration).
+
+**Wechsel kostet:** einzelne Funktionen in `src/domain/angel.ts` oder einzelne Texte; das Ort-Wort ist ein optionales Feld und kann ungenutzt bleiben.
+
+## S-67 · Symbol-Lexikon: Logik und Texte
+
+**Entschieden:** Das Symbol-Lexikon steht als Ableitung in `src/domain/symbol-discovery.ts` und als eigenes Inhaltsmodul `symbols` (120 Texte je Sprache: Name, Bedeutung, Licht, Schatten, Reflexion), beide mit Tests. Die Screens kommen mit dem Entdecken-Tab (Schritt 4), die Hervorhebung im Grimoire und „Dein Symbol“ mit Schritt 5.
+
+- **Entdeckt** ist ein Symbol, sobald eine seiner Quellkarten (`symbolSources`, S-64) Kartenstufe 3 erreicht, oder ab Reisetag 10, wenn es das persönliche Symbol ist (Leitsymbol des Hauptarchetyps, PROGRESSION_DESIGN Tag 10). Gespeichert wird nichts.
+- **Archetyp gewechselt:** Es zählt das Leitsymbol jedes Hauptarchetyps, unter dem eine Tageskarte gezogen wurde, und das des aktuellen. So kommt bei einem Wechsel ein Symbol dazu, keins geht verloren (wie bei den Kartenstufen). Ein neutrales Profil hat kein persönliches Symbol, die Karten-Entdeckung gilt trotzdem.
+- **Bildbezug:** Nur die 17 Symbole, die in einem Kartenbild stehen, sprechen von „diesem Deck“ und nennen nur Karten aus ihrer Liste (Test für Englisch, Durchsicht für Deutsch). Die sieben ohne Bild erzählen nur die Überlieferung.
+- **Texte:** Jede Bedeutung nennt die Überlieferung („gilt traditionell als“), nie eine Wirkung. Eine eigene Verbotsliste hält Schutz- und Glücksversprechen, Talismane und Amulette fern. Die Ritual-Liste gilt hier nicht, weil Symbole keine Rituale tragen und der Stab im Tarot zum Element Feuer gehört. Namen gleich wie im Modul `archetypes` (Test).
+- **Referenzen:** Das Inhalts-Gate prüft jetzt je Modul auch Verweise (`refs`): Jede Karte eines Symbols existiert, und jedes Symbol ist über mindestens eine Karte entdeckbar.
+
+**Warum:** Abgeleitete Entdeckung kann nicht auseinanderlaufen und wirkt rückwirkend, so wie die übrigen Fortschritte (D-09). Wer den Archetyp ändert, soll nichts verlieren, was schon sichtbar war.
+
+**Alternativen:** nur der aktuelle Hauptarchetyp (einfacher, aber ein Wechsel nähme ein entdecktes Symbol wieder weg); das persönliche Symbol als gespeichertes Ereignis an Tag 10 (neues Feld, Migration, widerspricht „ableiten statt zählen“); Symbole ohne Bild über eine eigene Stufe statt über die Karten ihrer Archetypen (mehr Regeln, kein Mehrwert); die Ritual-Verbotsliste auch hier (dann dürfte der Stab nicht beim Element Feuer stehen).
+
+**Wechsel kostet:** eine Funktion in `src/domain/symbol-discovery.ts` oder einzelne Texte.
+
+## S-68 · Entdecken-Tab: Aufbau, Wege und schmale Geräte
+
+**Entschieden:** Der fünfte Tab (E8) ist gebaut: Hub mit einer Suche und drei Welten, Zahlen mit freiwilligem Geburtsdatum unter „Ich“, Engelszahlen mit Begegnungen und Merken, das Symbol-Lexikon. Alles ist offen, nichts gesperrt.
+
+- **Laden:** Alle Entdecken-Seiten und das Geburtsdatum liegen in einem eigenen Chunk (`features/discover/Discover.tsx`, 9,6 kB), ihre Oberflächentexte in eigenen Dateien (`i18n/discover.*.ts`). Das Nachschlagen der Engelszahl lädt der Speicher erst beim Festhalten nach. Start-JS: +1,7 kB (146,5 kB, Ziel ≤ +2 kB).
+- **Suche:** ein Feld für alles. Ziffern ergeben die Zahl (nur 1–9, 11, 22, 33) und die Engelszahl, eine Uhrzeit die Engelszahl, ab zwei Buchstaben Symbole nach Namen ohne Akzente („ahre“ findet „Ähre“).
+- **Bilder:** Hintergrund A32 (Halle mit Armillarsphäre); der Hub zeigt ihn offen, die Unterseiten abgedunkelt wie das Grimoire, das Geburtsdatum steht im Raum von „Ich“. Zahlen und Engelszahlen stehen in Medaillons, die der Code zeichnet (G5: keine Ziffern im Bild); die Welt „Symbole“ zeigt den Stern aus A33. Die B3-Vignetten für Zahlen und Symbole bleiben für die Grimoire-Kapitel (Schritt 5).
+- **Zahlseite und Engelszahl:** Das große Medaillon trägt die Zahl; die Überschrift ist dort nur für Screenreader da, sonst stünde die Zahl doppelt. Herausforderungen erscheinen erst mit dem Recht `edition.numbers`, ohne Billing also gar nicht (keine Attrappe). Eine zusammengesetzte Engelszahl sagt das einmal im Kastentitel.
+- **Wege:** Jede Seite gibt ihre Herkunft als `from` weiter (wie bei den Archetypen), so führt „Zurück“ und die Android-Geste dorthin zurück, wo man herkam. Die Engelszahl steht in der Adresse so, wie sie gelesen wird (`#/discover/angel/11:11`); gemerkt wird die Ziffernfolge.
+- **Symbol ohne Bild:** nennt den Archetyp in Anführungszeichen, in Ein- oder Mehrzahl („gehört zum Archetyp „Weise““), statt „zur Resonanz von Weise“.
+- **Raster:** Die zwölf Zahlen stehen auf Handys in zwei Spalten, ab etwa 412 px in drei, damit lange Stichwörter („Verantwortung“) ganz bleiben; Silbentrennung als Rückfall.
+- **Tab-Beschriftung:** Mit fünf Tabs ist eine Spalte auf 320 px etwa 61 px breit, „Entdecken“ in Fett braucht dort schon bei normaler Schrift etwas mehr, bei 130 % Systemschrift 84 px. Die Beschriftungen schrumpfen deshalb gemeinsam, aber nur so weit, dass das längste Wort in seine Spalte passt (Container-Einheiten, Deutsch 17 %, Englisch 19 % der Spaltenbreite). Auf 360 px und breiter bei normaler Schrift ändert sich nichts. Android vergrößert Schrift erst nach dem CSS (Textzoom der WebView); die Obergrenze wird darum durch den gemessenen Zoom geteilt, wie schon bei den Inschriften der Karten. Gemessen: Abstand zwischen zwei Beschriftungen mindestens 5 px (Browser, 320 px, 130 %, Deutsch); im Emulator überlappten sie bei 200 % Systemschrift ohne diese Teilung um 23 px.
+- **Geburtsdatum:** Datumsfeld des Systems, 1900 bis heute, speichern nur bei Änderung, einzeln löschbar mit Rückfrage. Der Datenschutzsatz nennt die Sicherung noch nicht, weil es sie in der App noch nicht gibt.
+- **Noch nicht hier:** Hervorhebung entdeckter Symbole und „Dein Symbol“ (Schritt 5, Grimoire).
+- **Nebenbei B-15 (Orakel):** Die Kontrastrunde bei 360 px und 130 % Schrift fand einen Fehler aus V05: Ein langer Kartenname („Die Hohepriesterin“) unter der gezogenen Legung lief über den Bildschirmrand, je nach gezogener Karte. Er bricht jetzt in seiner Spalte mit Trennstrich um („Hohepries-terin“), wie die Positionsnamen bei B-10; bei normaler Schrift passt jeder Name, dort ändert sich nichts. Behoben in diesem Schritt, weil dieselbe Größe im Gate QG-V06 geprüft wird. Alternativen: kleinere Schrift für alle Namen bei großer Systemschrift (sichtbare Änderung) oder bis V07.5 offen lassen.
+
+**Warum:** Start-JS und Lesbarkeit sind feste Grenzen (§6), und auf kleinen Geräten darf keine Beschriftung in die nächste laufen. Die Herkunft im Link hält Zurück verlässlich, auch nach einem Sprung aus der Suche.
+
+**Alternativen:** Texte im gemeinsamen Bildschirm-Textpaket (einfacher, aber jede andere Seite lädt sie mit); Vignetten statt Medaillons auf den Kacheln (Bild ohne Zahl, schwächer zu lesen); kürzere Tab-Namen („Wissen“, Namensentscheidung beim Eigentümer); nur Symbole ohne Beschriftung auf schmalen Geräten (sichtbarer Abstrich); engere Buchstabenabstände allein (reicht bei 130 % nicht); drei Spalten mit Trennung mitten im Wort (gesehen, schlecht lesbar).
+
+**Wechsel kostet:** je Punkt eine Stelle in `src/features/discover/` oder `src/ui/tabbar.css`.
+
+## S-69 · Zweite Säule verbinden (V06.6) und Tageszahl (V06.2)
+
+**Entschieden:** Die Zahlen stehen jetzt neben dem Archetyp: auf „Ich“, auf „Heute“, im Buch und als Bild zum Teilen. Alles wird aus dem Geburtsdatum und dem heutigen Tag abgeleitet (D-09), gespeichert wird nichts Neues.
+
+- **„Ich“ (C10, G9, G10, G12):** Panel „Deine Zahlen“ unter dem Archetyp: Lebenszahl im Medaillon mit ihren Stichworten, darunter ein Kasten „Archetyp und Zahl“ (verstärkend oder ergänzend, 16 Texte), dann Lebenskarte und Karte des Jahres. Eine Karte öffnet ihre Seite erst nach der Begegnung, wie überall in der App. Ohne Geburtsdatum steht dort eine Einladung mit einem Knopf, nie ein leerer Rahmen (G13). Die Lebenszahl steht mit geraden Ziffern wie im Buch (Cormorant setzt sonst Mediävalziffern). Bei 360 px und 130 % Schrift lief „Persönliches Jahr“ bis an den Panelrand; die Beschriftungen unter den Karten brechen dort jetzt mit Trennstrich in ihrer Spalte um, wie die Kartennamen bei B-15. Bei normaler Schrift ändert sich nichts.
+- **„Heute“ (A5, V06.2):** Nach der Linse eine Zeile „Tagesenergie · Deine Tageszahl N“ mit dem Tagestext; „So entsteht sie“ klappt die Rechnung auf. Nur mit Geburtsdatum, sonst bleibt „Heute“ wie bisher. Passt die Tageszahl zur Karte des Tages, kommt eine Zeile „Gleichklang“ dazu, aber nur, wenn kein anderer Hinweis den Tag hat (A6: höchstens ein Hinweis am Tag, Gleichklang ist der leiseste). Dafür erkennt `levelUpsToday` neue Kartenstufen aus den Fakten von heute gegen die der Vortage.
+- **Onboarding (G13):** keine Frage nach dem Geburtsdatum. Die Einladung steht auf „Ich“, im Buch und in der Welt-Einführung an Reisetag 2.
+- **Meilensteine:** Die Welt-Einführungen (Tag 2 Zahlen, Tag 4 Engelszahlen, Tag 6 Symbole) und „Dein Symbol“ (Tag 10) sind jetzt gebaut und zeigen darum ihren Moment (`BUILD_FEATURES` um „worlds“ und „symbols“ erweitert). Der Moment führt in die jeweilige Welt, an Tag 10 ins Ex Libris zu „Dein Symbol“; der neue Kartenrücken bleibt in den Einstellungen wählbar, die Überschrift heißt dann „Neu für dich“. Weil beides jetzt gebaut ist, steht an Tag 10 auch der Tagestext der Reise (D-54).
+- **Lebenskarte (G9):** Auf ihrer Kartenseite steht über den Begegnungen ein eigener Eintrag „Deine Lebenskarte“. Sie zählt nicht als Begegnung; die Stufe kommt weiter nur aus echten Begegnungen und dem Studium.
+- **Buch:** zwei neue Kapitel, Symbole (III) und Zahlen (VI), mit den B3-Vignetten; jetzt sind es sieben. Symbole zeigt die gefundenen mit ihrer Herkunft („Aus „Der Mond““ oder „Dein Symbol“) und die übrigen als offene Liste mit Weg ins Lexikon, nichts ist gesperrt. Zahlen zeigt das persönliche Jahr mit seiner Karte, den laufenden Monat, die Lebenszahl und die festgehaltenen Engelszahlen. Der Verlauf über zwölf Monate bleibt Edition und erscheint ohne Billing nicht.
+- **Ex Libris (E4):** erste Seite nach dem Buchbild, nur mit Zeilen, für die es Fakten gibt (Archetyp, Lebenszahl, persönliches Jahr, „Dein Symbol“ ab Tag 10, Reisetag, häufigste Engelszahl). Ohne Geburtsdatum lädt ein Textlink ein. Das vergoldete Ex Libris an Tag 50 bleibt draußen.
+- **Teilen (J4):** die Lebenszahl als Bild in Story und Beitrag: Medaillon, „Lebenszahl“, die Stichworte und die Essenz. Kein Datum, kein Rechenweg; der Typschutz prüft jetzt jedes Modell der Vereinigung. Medaillon und Text stehen als eine Gruppe mittig zwischen dem oberen Rand und dem Schriftzug, das Textfeld ist so hoch wie sein Text (die erste Fassung hatte darunter eine große leere Fläche).
+- **Laden:** Säule, Tagesenergie und Lebenskarte liegen in einem eigenen Chunk (`features/pillar/Pillar.tsx`), den „Heute“ nur mit Geburtsdatum lädt; das Medaillon liegt jetzt in `ui/`. Der Chunk importiert Router und Hinweise nicht: Mit diesem Import teilte Rolldown den Startcode in acht Teile (+2,9 kB gzip). Darum hat die Säule ihre eigenen drei Zeilen für `navigate`, und „Heute“ entscheidet, ob ein anderer Hinweis den Tag hat. Start-JS 147,6 kB: Das V06-Ziel (≤ 146,8 kB, also +2 kB gegen QG-V05) ist um 0,8 kB verfehlt, die Stufe (+8 kB) und die harte Grenze (160 kB) halten. Nachmessung mit B-08 in QG-V06.
+
+**Warum:** Die Leitplanken verlangen Fortschritt aus Fakten, keine leeren Rahmen und höchstens einen Hinweis am Tag. Die Zahlen sollen „Heute“ ergänzen, nicht die Karte verdrängen. Das Geburtsdatum bleibt freiwillig und erscheint in keinem Bild.
+
+**Alternativen:** Geburtsdatum als freiwillige Frage im Onboarding (verlängert den Einstieg, G13 sieht eine Einladung vor); Tagesenergie als eigenes Panel direkt unter der Karte (verdrängt Botschaft und Linse); Gleichklang immer zeigen (zwei Hinweise an einem Tag); Lebenskarte als Begegnung zählen (Stufe stiege ohne Begegnung); Ex Libris mit leeren Zeilen „noch offen“ (wirkt wie eine Lücke); Kapitel Symbole erst ab dem ersten Fund (das Inhaltsverzeichnis spränge); Säule im Startcode (+3 bis 4 kB); Router doch importieren und die Teilung hinnehmen (+2,9 kB); Teilen-Bild mit Geburtstagszahl oder Jahr (mehr Inhalt, aber näher am Datum).
+
+**Wechsel kostet:** je Punkt eine Stelle in `src/features/pillar/`, `src/features/grimoire/Book.tsx`, `src/domain/hints.ts` oder `src/share/`.
+
+## S-70 · Textdurchsicht V06 in Deutsch und Englisch (Schritt 6)
+
+**Entschieden:** Gelesen sind alle Texte der Module `numbers` (216), `angels` (160) und `symbols` (120), jeweils in DE und EN, dazu die neuen Oberflächentexte in `src/i18n/discover.*.ts`, `screens.*.ts` und `de.ts`/`en.ts`. Jede Aussage über ein Kartenbild ist gegen Deck v2 geprüft (elf in den Lebenszahlen, 17 im Lexikon); alle stimmen, etwa der Wagen ohne Zugtiere, der Stern in der Laterne des Eremiten, die Lilie aus dem gesprungenen Stein, die Sonne zwischen zwei Türmen beim Tod und die Krone auf dem Turm. Die Verbotslisten aus `CONTENT_MASTERPLAN.md` §7 treffen nichts, jede Bedeutungsseite ist als Überlieferung oder symbolische Deutung markiert. Korrigiert wurde (je Sprache, Commit `501bf76`):
+
+| # | Befund | Korrektur |
+|---|---|---|
+| T-15 | Aussagen über das Denken anderer: „Menschen erinnern sich oft an dein Lachen“ (Drei), „viele schätzen deinen Rat, oft früher, als dir lieb ist“ (Neun) | ohne Aussage über andere: „oft schon mit deinem Lachen“, „dein Rat ist oft gefragt“ |
+| T-16 | Feststellungen über die Lage der Person: persönliches Jahr 1 und 2 („macht jetzt Platz“, „Vieles wächst in diesem Jahr“), Tagestexte 1 und 8 („Heute ist ein guter Moment …“), Engelszahlen 000 („Was jetzt zählt …“) und 555 („weist darauf hin, dass etwas im Umbruch ist“) | als Möglichkeit oder Einladung wie S-37 („darf“, „vielleicht“, „Der Tag lädt ein“, „steht für Umbruch und Aufbruch“) |
+| T-17 | Wiederholungen: „Ihre Lernaufgabe liegt in …“ in elf von zwölf Lebenszahlen (Drei und Fünf beide „in der Tiefe“), „Diese Zahl erzählt von …“ achtmal, „Ermutigung“ in zehn von 22 Engelszahlen, „Kraft einsetzen“ fünfmal über Zahlen und Symbole, „Wartest du … ersten Schritt“ doppelt | abgewechselt; „Ermutigung“ steht noch in vier Engelszahlen, die Lebenszahlen tragen fünf verschiedene Formen der Lernaufgabe |
+| T-18 | Dreiunddreißig: „Im Tarot verbindet diese App …“ | „dieses Grimoire“ (S-34) |
+| T-19 | Stab: „Der Stab gibt dir Schwung“ schreibt dem Symbol eine Wirkung zu | „erinnert dich an den Schwung, mit dem aus einer Idee eine Tat wird“ |
+| T-20 | Stern: „Seefahrer und Reisende lasen ihren Weg an den Sternen ab, lange bevor es Landkarten gab“ (generisches Maskulinum, Landkarten gab es früh); Eule wechselte zu „um uns“ | „Schon in alten Zeiten fand man auf See den Weg an den Sternen“; „ringsum“ |
+| T-21 | Oberfläche: „Hier steht, wofür … steht“ dreimal; der Löschdialog des Geburtsdatums sagte nur „Deine Zahlen verschwinden“, obwohl festgehaltene Engelszahlen bleiben | „Hier liest du …“; der Dialog nennt Lebenszahl, persönliches Jahr und Tageszahl und sagt, dass Engelszahlen bleiben |
+| T-22 | EN: Komma-Spleiß (Sieben), „gives a gift for“, „the feel between two poles“, „symbolic reading“ neben „symbolic interpretation“, „chord“ neben dem Etikett „In tune“ | idiomatisch, ein Begriff je Sache |
+
+Inhaltsversionen: `numbers-2026-11-28.3`, `angels-2026-11-28.2`, `symbols-2026-11-28.2`. Inhalts-Gate 0 Fehler, 0 Warnungen (der Sternentext lag nach der ersten Korrektur bei 84 Wörtern und ist gekürzt).
+
+**Bewusst geblieben:** Jede Lebenszahl endet mit „Die … fragt dich“ und nennt im vorletzten Satz ihre Karte; das ist eine feste Form, die beim Nachschlagen Orientierung gibt. Die Rahmung „traditionell“, „gilt als“, „viele lesen sie als“ wiederholt sich, weil jede Bedeutung als Überlieferung markiert sein muss. Ob die Form trägt, gehört ins menschliche Lektorat (E18).
+
+**Warum:** Die Leitplanken verbieten Vorhersagen und Aussagen über andere, Symbole wirken nicht, und wer mehrere Zahlen nachschlägt, liest dieselben Bausteine sonst immer wieder.
+
+**Alternativen:** alle Lernaufgaben und Schlussfragen frei formulieren (mehr Abwechslung, aber weniger Orientierung und mehr Aufwand ohne Lektorat); nur Fehler korrigieren und Wiederholungen dem Lektorat lassen (schneller, aber der Eindruck „Baukasten“ bliebe bis E18); Tagestexte ganz ohne Wertung („guter Tag“) schreiben (noch vorsichtiger, aber farblos).
+
+**Wechsel kostet:** je Text eine Zeile in `src/content/modules/<modul>.<sprache>.ts` und die Inhaltsversion in `registry.ts`.
+
+## S-71 · B-16 und B-18 aus QG-V06
+
+**Entschieden:** B-16 (Kontrast bei 320 px und 130 % Schrift, DE) wurde in QG-V06 mit demselben Verfahren auf V06 und auf v0.5.0 gemessen. Beide zeigen dieselben 8 Stellen: Hinweis auf „Willkommen“ 4,46, Archetyp-Essenz 3,11 (zweimal), Untertitel im Orakel 4,38 bzw. 4,35 und Überschrift im Orakel 2,58 (viermal, Grenze 3:1). Der Fehler ist also älter als V06 und kein Grund, V06 aufzuhalten. Er bleibt offen und wird in der Härtung V07.5 behoben; ab dann gehört 320 px bei 130 % zu den Prüfgrößen. B-18 (der Platzhalter im Suchfeld von „Entdecken“ wird bei 200 % Systemschrift abgeschnitten, Beschriftung und Beispielzeile bleiben lesbar) geht ebenfalls an V07.5. Beide Behebungen sind sichtbar und kommen nur mit Rückfrage.
+
+**Warum:** Die Gate-Größen sind 360, 390 und 412 px (Roadmap §6), dort hat V06 keinen einzigen Verstoß. 320 px bei 130 % trifft nur sehr kleine Telefone mit großer Schrift, ist aber für Barrierefreiheit wichtig genug, um es vor 1.0 zu prüfen. Die Überschrift im Orakel (2,58) lässt sich nicht unsichtbar beheben; sie braucht eine dunklere Fläche oder eine andere Lage, also eine Gestaltungsfrage.
+
+**Alternativen:** sofort beheben und erst dann mergen (sauberer, aber sichtbare Änderungen an Orakel, Willkommen und Archetyp ohne Rückfrage, und V06 wartet auf etwas, das es nicht verursacht hat); 320 px nie prüfen (spart Arbeit, lässt aber Menschen mit kleinen Geräten und großer Schrift außen vor); den Platzhalter jetzt kürzen (einfach, aber sichtbar, und die Beispielzeile sagt dasselbe schon vollständig).
+
+**Wechsel kostet:** B-16 je Stelle eine CSS-Regel und ein Kontrastlauf in fünf Größen; B-18 ein Text je Sprache in `src/i18n/discover.*.ts` oder eine CSS-Regel.

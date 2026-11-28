@@ -20,6 +20,8 @@ Priorität: P0 = Produktkern (G2/G3), später = nach Eigentümerfreigabe. Keine 
 - [ ] Zeitzonenwechsel bei laufender App und Tageswechsel im Hintergrund (Android) gezielt testen.
 - [ ] Optionaler PWA-Cache (Service Worker) prüfen: Offline auch im Browser.
 - [ ] Vollständige Q01–Q16-Matrix, Lizenzliste der Abhängigkeiten.
+- [ ] B-16 (S-71): bei 320 px und 130 % Schrift (DE) liegen 8 Lesetexte unter dem Mindestkontrast, älter als V06 (Willkommen 4,46, Archetyp-Essenz 3,11, Untertitel im Orakel 4,38, Überschrift im Orakel 2,58); kaum sichtbar beheben wie B-17 (D-70), danach 320 px bei 130 % als Prüfgröße in `scripts/evidence.mjs`.
+- [ ] B-18 (S-71): Platzhalter im Suchfeld von „Entdecken“ bei 200 % Systemschrift abgeschnitten; kürzerer Platzhalter oder Umbruch, sichtbar, nur mit Rückfrage.
 
 ## Später (Produktvision V2, nach Marktdaten)
 

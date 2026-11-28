@@ -1,10 +1,10 @@
 /**
- * Canvas renderer for share cards (V04.7). Local only: the fonts are the app's own bundled files
- * (loaded through document.fonts before drawing), the portrait is a local asset. No network.
+ * Canvas renderer for share cards (V04.7, J4 since V06.6). Local only: the fonts are the app's own
+ * bundled files (loaded through document.fonts before drawing), the portrait is a local asset. No network.
  */
 import { portraitSrc } from '../content/assets.ts';
-import { CARD_COLORS, layoutArchetypeCard, type Box, type CardLayout, type TextBlock } from './layout.ts';
-import { SHARE_SIZE, type ArchetypeShareModel, type ShareFormat } from './model.ts';
+import { CARD_COLORS, layoutArchetypeCard, layoutLifeNumberCard, type Box, type CardLayout, type NumberCardLayout, type TextBlock } from './layout.ts';
+import { SHARE_SIZE, type ArchetypeShareModel, type LifeNumberShareModel, type ShareFormat } from './model.ts';
 
 /** Waits for the card fonts; on failure the system fallback is used rather than blocking. */
 export async function loadCardFonts(): Promise<void> {
@@ -51,18 +51,33 @@ function emblem(ctx: CanvasRenderingContext2D, cx: number, cy: number, r: number
   ctx.fill();
 }
 
-export function drawArchetypeCard(ctx: CanvasRenderingContext2D, l: CardLayout, portrait: CanvasImageSource | null): void {
-  const bg = ctx.createLinearGradient(0, 0, 0, l.height);
+/** Night gradient and the thin brass frame, the same on every card. */
+function drawGround(ctx: CanvasRenderingContext2D, width: number, height: number): void {
+  const bg = ctx.createLinearGradient(0, 0, 0, height);
   bg.addColorStop(0, CARD_COLORS.backgroundTop);
   bg.addColorStop(1, CARD_COLORS.backgroundBottom);
   ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, l.width, l.height);
-
-  // Thin brass frame.
+  ctx.fillRect(0, 0, width, height);
   ctx.strokeStyle = CARD_COLORS.frame;
   ctx.lineWidth = 3;
-  roundRect(ctx, { x: 28, y: 28, width: l.width - 56, height: l.height - 56 }, 26);
+  roundRect(ctx, { x: 28, y: 28, width: width - 56, height: height - 56 }, 26);
   ctx.stroke();
+}
+
+function drawBrand(ctx: CanvasRenderingContext2D, brand: CardLayout['brand']): void {
+  ctx.fillStyle = CARD_COLORS.accent;
+  emblem(ctx, brand.emblem.cx, brand.emblem.cy, brand.emblem.r);
+  ctx.font = brand.font;
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  const letterSpacing = 'letterSpacing' in ctx ? '0.25em' : null;
+  if (letterSpacing) (ctx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = letterSpacing;
+  ctx.fillText(brand.text, brand.emblem.cx + brand.emblem.r * 2, brand.emblem.cy + 1);
+  if (letterSpacing) (ctx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = '0px';
+}
+
+export function drawArchetypeCard(ctx: CanvasRenderingContext2D, l: CardLayout, portrait: CanvasImageSource | null): void {
+  drawGround(ctx, l.width, l.height);
 
   if (portrait) {
     ctx.save();
@@ -85,21 +100,72 @@ export function drawArchetypeCard(ctx: CanvasRenderingContext2D, l: CardLayout, 
   ctx.fillStyle = CARD_COLORS.accent;
   for (const b of l.bullets) emblem(ctx, b.x, b.y, b.r * 1.6);
   for (const s of l.strengths) drawText(ctx, s);
-
-  ctx.fillStyle = CARD_COLORS.accent;
-  emblem(ctx, l.brand.emblem.cx, l.brand.emblem.cy, l.brand.emblem.r);
-  ctx.font = l.brand.font;
-  ctx.textAlign = 'left';
-  ctx.textBaseline = 'middle';
-  const letterSpacing = 'letterSpacing' in ctx ? '0.25em' : null;
-  if (letterSpacing) (ctx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = letterSpacing;
-  ctx.fillText(l.brand.text, l.brand.emblem.cx + l.brand.emblem.r * 2, l.brand.emblem.cy + 1);
-  if (letterSpacing) (ctx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = '0px';
+  drawBrand(ctx, l.brand);
 }
 
-export interface RenderResult {
+/**
+ * The medallion of the app (ui/Medallion.tsx) drawn on canvas: outer ring, dotted inner ring and
+ * eight small diamonds, on a dark disc so the numeral never depends on the gradient.
+ */
+function drawMedallion(ctx: CanvasRenderingContext2D, m: NumberCardLayout['medallion']): void {
+  const k = m.r / 50;
+  const at = (x: number, y: number, deg: number): [number, number] => {
+    const a = (deg * Math.PI) / 180;
+    const dx = (x - 50) * k;
+    const dy = (y - 50) * k;
+    return [m.cx + dx * Math.cos(a) - dy * Math.sin(a), m.cy + dx * Math.sin(a) + dy * Math.cos(a)];
+  };
+  ctx.fillStyle = CARD_COLORS.panel;
+  ctx.beginPath();
+  ctx.arc(m.cx, m.cy, 46 * k, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = CARD_COLORS.accent;
+  ctx.lineWidth = 1.4 * k;
+  ctx.beginPath();
+  ctx.arc(m.cx, m.cy, 46 * k, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.setLineDash([1.5 * k, 3.5 * k]);
+  ctx.beginPath();
+  ctx.arc(m.cx, m.cy, 39 * k, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = CARD_COLORS.accent;
+  for (let i = 0; i < 8; i++) {
+    ctx.beginPath();
+    for (const [x, y] of [
+      [50, 2.5],
+      [51.6, 6.6],
+      [50, 8.5],
+      [48.4, 6.6],
+    ] as const)
+      ctx.lineTo(...at(x, y, i * 45));
+    ctx.closePath();
+    ctx.fill();
+  }
+}
+
+export function drawLifeNumberCard(ctx: CanvasRenderingContext2D, l: NumberCardLayout): void {
+  drawGround(ctx, l.width, l.height);
+  drawMedallion(ctx, l.medallion);
+  ctx.font = l.numeral.font;
+  ctx.fillStyle = CARD_COLORS.name;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  // Lining figures where the canvas supports them (the display face has old-style figures by default).
+  if ('fontVariantNumeric' in ctx) (ctx as CanvasRenderingContext2D & { fontVariantNumeric: string }).fontVariantNumeric = 'lining-nums';
+  ctx.fillText(l.numeral.text, l.numeral.x, l.numeral.y);
+  ctx.fillStyle = CARD_COLORS.panel;
+  roundRect(ctx, l.panel, 20);
+  ctx.fill();
+  drawText(ctx, l.label);
+  drawText(ctx, l.name);
+  drawText(ctx, l.essence);
+  drawBrand(ctx, l.brand);
+}
+
+export interface RenderResult<L = CardLayout> {
   blob: Blob;
-  layout: CardLayout;
+  layout: L;
   /** Milliseconds from start to the finished PNG (budget 1500 ms on the reference emulator). */
   ms: number;
 }
@@ -119,6 +185,24 @@ export async function renderArchetypeCard(model: ArchetypeShareModel, format: Sh
     return ctx.measureText(text).width;
   });
   drawArchetypeCard(ctx, layout, img);
+  const blob = await encodePng(canvas);
+  return { blob, layout, ms: Math.round(performance.now() - t0) };
+}
+
+/** Renders the life path number card (J4) to a PNG blob. No image: medallion and texts only. */
+export async function renderLifeNumberCard(model: LifeNumberShareModel, format: ShareFormat, canvas: HTMLCanvasElement = document.createElement('canvas')): Promise<RenderResult<NumberCardLayout>> {
+  const t0 = performance.now();
+  await loadCardFonts();
+  const { width, height } = SHARE_SIZE[format];
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('Canvas 2D is not available');
+  const layout = layoutLifeNumberCard(model, format, (text, font) => {
+    ctx.font = font;
+    return ctx.measureText(text).width;
+  });
+  drawLifeNumberCard(ctx, layout);
   const blob = await encodePng(canvas);
   return { blob, layout, ms: Math.round(performance.now() - t0) };
 }

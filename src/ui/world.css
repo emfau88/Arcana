@@ -189,7 +189,8 @@
 .world-scene--calm .world-scene__dim,
 .world-scene--profile-calm .world-scene__dim,
 .world-scene--welcome .world-scene__dim,
-.world-scene--grimoire .world-scene__dim {
+.world-scene--grimoire .world-scene__dim,
+.world-scene--discover-calm .world-scene__dim {
   opacity: 1;
 }
 
@@ -225,4 +226,11 @@
   background:
     radial-gradient(130% 70% at 50% 42%, transparent 55%, rgba(6, 8, 18, 0.35) 100%),
     linear-gradient(180deg, rgba(6, 8, 18, 0.3) 0%, transparent 16%, transparent 38%, rgba(6, 8, 18, 0.5) 50%, rgba(6, 8, 18, 0.72) 68%, rgba(6, 8, 18, 0.9) 100%);
+}
+/* B-17 ("Heute"): the lower veil starts a little earlier, so the end of a long keyword line ("Der
+   Wagen" on 412 px) keeps 4.5:1 over the bright mist at the right of A01; barely visible. */
+.world-scene--today.is-painted .world-scene__veil {
+  background:
+    radial-gradient(130% 70% at 50% 42%, transparent 55%, rgba(6, 8, 18, 0.35) 100%),
+    linear-gradient(180deg, rgba(6, 8, 18, 0.3) 0%, transparent 16%, transparent 50%, rgba(6, 8, 18, 0.12) 60%, rgba(6, 8, 18, 0.6) 84%, rgba(6, 8, 18, 0.9) 100%);
 }

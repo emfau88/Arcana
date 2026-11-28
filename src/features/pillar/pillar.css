@@ -1,0 +1,146 @@
+/* Second pillar (V06.6): numbers on "Ich", day energy on "Heute", life card mark. Text sits on
+   panels, as everywhere (ART_DIRECTION §2). */
+
+/* ------------------------------------------------------- "Ich": numbers */
+.pillar {
+  display: grid;
+  justify-items: center;
+  gap: var(--s-2);
+  text-align: center;
+  padding-top: var(--s-5);
+}
+.pillar .panel__label {
+  justify-content: center;
+  margin: 0;
+}
+.pillar .display {
+  margin: 0;
+  /* Cormorant sets old-style figures; the life path number stands upright like in the book. */
+  font-variant-numeric: lining-nums;
+}
+.pillar__medallion {
+  margin-bottom: var(--s-2);
+}
+.pillar__keywords,
+.pillar__frame {
+  margin: 0;
+  max-width: 34ch;
+  color: var(--text-2);
+}
+.pillar__bond {
+  width: 100%;
+  margin-top: var(--s-2);
+  padding: var(--s-3);
+  border-radius: var(--r-m);
+  border: 1px solid var(--surface-line);
+  background: rgba(10, 12, 30, 0.55);
+  text-align: left;
+}
+.pillar__bond p {
+  margin: 0;
+}
+.pillar__bond .eyebrow {
+  margin-bottom: 4px;
+}
+.pillar__cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-3);
+  width: 100%;
+  margin-top: var(--s-2);
+}
+.pillar-card {
+  display: grid;
+  justify-items: center;
+  min-width: 0;
+  gap: var(--s-2);
+  padding: var(--s-2);
+  border: 0;
+  border-radius: var(--r-m);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+}
+button.pillar-card {
+  cursor: pointer;
+}
+.pillar-card .ocard {
+  width: min(100%, 104px);
+}
+.pillar-card__text {
+  display: grid;
+  gap: 2px;
+  /* A long label ("Persönliches Jahr") breaks inside its column at large system text (S-69). */
+  max-width: 100%;
+}
+.pillar-card .eyebrow {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.pillar-card__name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.pillar-card__num {
+  color: var(--brass-300);
+  font-family: var(--font-display);
+}
+.pillar__invite {
+  margin: 0 0 var(--s-2);
+  max-width: 36ch;
+}
+.pillar .me__links {
+  margin-top: var(--s-2);
+}
+
+/* ------------------------------------------------- "Heute": day energy */
+.day-energy {
+  display: flex;
+  gap: var(--s-3);
+  align-items: flex-start;
+}
+.day-energy__text {
+  min-width: 0;
+  flex: 1;
+}
+.day-energy__day {
+  margin: 0;
+}
+.day-energy__resonance {
+  margin: var(--s-2) 0 0;
+  color: var(--text-1);
+}
+.day-energy__chip {
+  margin-right: 4px;
+}
+.pillar-details {
+  margin-top: var(--s-1);
+}
+.pillar-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--brass-300);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.pillar-details p {
+  margin: 0 0 var(--s-2);
+}
+.pillar-path {
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------- Card page: life card */
+.life-mark {
+  display: flex;
+  gap: var(--s-3);
+  align-items: center;
+  padding: var(--s-3);
+  margin-bottom: var(--s-2);
+  border-radius: var(--r-m);
+  border: 1px solid rgba(194, 159, 94, 0.45);
+  background: rgba(10, 12, 30, 0.55);
+}

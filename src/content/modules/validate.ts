@@ -9,6 +9,10 @@ import { spreadTextKeys } from '../../domain/spreads.ts';
 import { archetypeKeys } from './archetype-keys.ts';
 import { cardsDeepKeys } from './cards-deep-keys.ts';
 import { chapterKeys } from './chapter-keys.ts';
+import { numbersKeys } from './numbers-keys.ts';
+import { angelsKeys } from './angels-keys.ts';
+import { symbolsKeys } from './symbols-keys.ts';
+import { LEXICON_SYMBOL_IDS, SYMBOL_CARDS, symbolSources } from '../symbols.ts';
 import { ARCHETYPE_ORDER, LOCALES, type Locale } from '../../domain/types.ts';
 import { FORBIDDEN, PLACEHOLDER, sentences } from '../validate.ts';
 import type { ContentPack } from '../schema.ts';
@@ -36,6 +40,8 @@ export interface ModuleRules {
   rules: readonly KeyRule[];
   /** Forbidden phrasing in this module, in addition to the global list. */
   forbidden?: readonly RegExp[];
+  /** References from the module's structure to core (card ids, symbol ids); each message is an error. */
+  refs?(pack: ContentPack): string[];
 }
 
 /** Phrases forbidden in every module (CONTENT_MASTERPLAN §7 "alle"), on top of the core list. */
@@ -126,8 +132,50 @@ export const FORBIDDEN_SPREAD: readonly RegExp[] = [
   /\bwhat (?:he|she|they) (?:thinks?|feels?|wants?)\b/i,
 ];
 
+/**
+ * Angel numbers (CONTENT_MASTERPLAN §7, PRODUCT_SYSTEMS H): a traditional meaning, never a message
+ * from someone, never a statement about another person, never a promise.
+ */
+export const FORBIDDEN_ANGEL: readonly RegExp[] = [
+  /Engel (?:sagen|sagt|wollen|möchten|schicken)/i,
+  /Zeichen, dass (?:er|sie)\b/i,
+  /bedeutet (?:sicher|bestimmt|garantiert)/i,
+  /Zwillingsflamme/i,
+  /angels? (?:tells?|says?|wants?|sends?)\b/i,
+  /sign that (?:he|she|they)\b/i,
+  /(?:certainly|surely|definitely) means/i,
+  /twin flame/i,
+];
+
+/**
+ * Symbols (CONTENT_MASTERPLAN §7, PRODUCT_SYSTEMS H): a symbol has a traditional meaning, never a
+ * power of its own. No promise of protection or luck, no talisman to own.
+ */
+export const FORBIDDEN_SYMBOL: readonly RegExp[] = [
+  /schützt (?:dich|vor)\b/i,
+  /bringt (?:dir )?Glück/i,
+  /Glücksbringer/i,
+  /\b(?:Talisman|Amulett)/i,
+  /\bprotects? (?:you|against|from)\b/i,
+  /\bbrings? (?:you )?(?:good )?luck\b/i,
+  /\blucky charm/i,
+  /\b(?:talisman|amulet)/i,
+];
+
+/** Every card a symbol points to exists, and every symbol can be found through at least one card (H6). */
+export function symbolRefs(pack: ContentPack): string[] {
+  const cards = new Set(pack.cards.map((c) => c.id));
+  const errors: string[] = [];
+  for (const id of LEXICON_SYMBOL_IDS) {
+    for (const c of SYMBOL_CARDS[id]) if (!cards.has(c)) errors.push(`symbol ${id}: unknown card ${c}`);
+    if (!symbolSources(id).cards.some((c) => cards.has(c))) errors.push(`symbol ${id}: no card to discover it through`);
+  }
+  return errors;
+}
+
 const CARD = 'major-\\d{2}-[a-z-]+';
 const deep = (prefix: string) => new RegExp(`^${prefix}\\.${CARD}$`);
+const num = (part: string) => new RegExp(`^number\\.(?:[1-9]|11|22|33)\\.${part}$`);
 
 export const MODULE_RULES: Partial<Record<ModuleId, ModuleRules>> = {
   identity: {
@@ -210,6 +258,58 @@ export const MODULE_RULES: Partial<Record<ModuleId, ModuleRules>> = {
     ],
     forbidden: [...FORBIDDEN_ADDRESS, ...FORBIDDEN_SEMICOLON, ...FORBIDDEN_FUTURE, ...FORBIDDEN_SPREAD],
   },
+  // V06.2 numerology (CONTENT_MASTERPLAN §3, §5): life path 100–150 words, year about 80, month about 40, day one sentence.
+  numbers: {
+    required: () => numbersKeys(),
+    rules: [
+      { pattern: num('keywords'), maxLen: 60 },
+      { pattern: num('essence'), maxLen: 220, sentences: [1, 2] },
+      { pattern: num('life'), maxLen: 1100, words: [100, 150], sentences: [6, 10] },
+      { pattern: /^number\.(?:[1-9]|11|22)\.birthday$/, maxLen: 200, sentences: [1, 2] },
+      { pattern: num('strength\\.[1-3]'), maxLen: 140, sentences: [1, 1], group: 'strength' },
+      // Challenges as a question (§2 "Schatten als Frage"), never a verdict.
+      { pattern: num('challenge\\.[1-3]'), maxLen: 140, sentences: [1, 1], question: true, group: 'challenge' },
+      { pattern: num('reflection\\.[12]'), maxLen: 120, sentences: [1, 1], question: true, group: 'reflection' },
+      { pattern: /^year\.[1-9]$/, maxLen: 650, words: [60, 100], sentences: [5, 8] },
+      { pattern: /^month\.[1-9]$/, maxLen: 300, words: [25, 55], sentences: [2, 4] },
+      { pattern: /^day\.[1-9]\.[1-3]$/, maxLen: 110, sentences: [1, 1], group: 'day' },
+      { pattern: /^path\.(?:life|birthday|year|month|day|method)$/, maxLen: 320, sentences: [1, 3] },
+      // V06.6 second pillar: one or two sentences each (CONTENT_MASTERPLAN §3).
+      { pattern: /^bond\.[a-z]+\.(?:amplifying|complementary)$/, maxLen: 240, sentences: [2, 2], group: 'bond' },
+      { pattern: /^frame\.(?:lifeCard|yearCard|invite|dayNumber|resonance|exLibris)$/, maxLen: 220, sentences: [2, 2] },
+    ],
+    forbidden: [...FORBIDDEN_RITUAL, ...FORBIDDEN_ADDRESS, ...FORBIDDEN_SEMICOLON, ...FORBIDDEN_FUTURE],
+  },
+  // V06.3 angel numbers (CONTENT_MASTERPLAN §3, §6): meaning 50–80 words, the rest short.
+  angels: {
+    required: () => angelsKeys(),
+    rules: [
+      { pattern: /^seq\.\d{3,4}\.title$/, maxLen: 40 },
+      { pattern: /^seq\.\d{3,4}\.meaning$/, maxLen: 600, words: [50, 80], sentences: [3, 6], group: 'meaning' },
+      { pattern: /^seq\.\d{3,4}\.light$/, maxLen: 140, sentences: [1, 1], group: 'light' },
+      { pattern: /^seq\.\d{3,4}\.shadow$/, maxLen: 140, sentences: [1, 1], question: true, group: 'shadow' },
+      { pattern: /^seq\.\d{3,4}\.reflection$/, maxLen: 120, sentences: [1, 1], question: true, group: 'reflection' },
+      { pattern: /^seq\.\d{3,4}\.ritual$/, maxLen: 200, sentences: [1, 2], group: 'ritual' },
+      { pattern: /^digit\.\d\.keyword$/, maxLen: 24 },
+      { pattern: /^digit\.\d\.meaning$/, maxLen: 120, sentences: [1, 1] },
+      { pattern: /^pattern\.(?:single|repeat|stair|mirror|alternating|doubles|frame|mixed)$/, maxLen: 200, sentences: [1, 2] },
+    ],
+    forbidden: [...FORBIDDEN_ANGEL, ...FORBIDDEN_RITUAL, ...FORBIDDEN_ADDRESS, ...FORBIDDEN_SEMICOLON, ...FORBIDDEN_FUTURE],
+  },
+  // V06.4 symbol lexicon (CONTENT_MASTERPLAN §3, §6): meaning 50–80 words, light, shadow and reflection one sentence.
+  // No ritual list: in tarot the staff belongs to the element of fire, and symbols carry no rituals.
+  symbols: {
+    required: () => symbolsKeys(),
+    refs: symbolRefs,
+    rules: [
+      { pattern: /^symbol\.[a-z]+\.name$/, maxLen: 24 },
+      { pattern: /^symbol\.[a-z]+\.meaning$/, maxLen: 600, words: [50, 80], sentences: [3, 6], group: 'meaning' },
+      { pattern: /^symbol\.[a-z]+\.light$/, maxLen: 140, sentences: [1, 1], group: 'light' },
+      { pattern: /^symbol\.[a-z]+\.shadow$/, maxLen: 140, sentences: [1, 1], question: true, group: 'shadow' },
+      { pattern: /^symbol\.[a-z]+\.reflection$/, maxLen: 120, sentences: [1, 1], question: true, group: 'reflection' },
+    ],
+    forbidden: [...FORBIDDEN_SYMBOL, ...FORBIDDEN_ADDRESS, ...FORBIDDEN_SEMICOLON, ...FORBIDDEN_FUTURE],
+  },
 };
 
 export interface ModuleReport {
@@ -235,6 +335,7 @@ export function validateModule(id: ModuleId, rules: ModuleRules | undefined, pac
   if (!rules) return { id, keys: 0, errors: [`${id}: no validation rules`], warnings };
   const required = new Set(rules.required(pack));
   if (required.size === 0) errors.push(`${id}: the structure requires no keys (empty module)`);
+  for (const e of rules.refs?.(pack) ?? []) errors.push(`${id}: ${e}`);
   const forbidden = [...FORBIDDEN_ALL, ...(rules.forbidden ?? [])];
   const allKeys = new Set<string>();
   for (const l of LOCALES) for (const k of Object.keys(tables[l] ?? {})) allKeys.add(k);

@@ -179,3 +179,23 @@ Gemessen mit `scripts/perf.mjs` unter den festen Bedingungen, abwechselnd gegen 
 | 4 · Raumbild nach der Karte laden | Das Gemälde erscheint einen Augenblick nach der Karte | **ja** (nur nach Rückfrage) | ≈ 1 h | „Heute“ sichtbar dürfte deutlich sinken, das Bild blendet aber sichtbar später ein |
 
 **Entscheidung des Eigentümers (D-67, 28.11.2026):** Ausnahme wie D-52. Das Ergebnis wird hingenommen und vermerkt, V05 wird nach den übrigen QG-V05-Prüfungen gemergt. B-08 wird spätestens in der Härtung V07.5 behoben, zuerst mit Option 1, bei Bedarf mit Option 2; Option 4 nur nach Rückfrage. Bis dahin prüft jedes Gate das Start-JS-Budget (≤ 160 kB, Stand 144,6 kB), damit der Abstand nicht unbemerkt wächst.
+
+## QG-V06 · Zahlen und Symbole gegen die Referenz und gegen v0.5.0, 28.11.2026
+
+Gemessen mit `scripts/perf.mjs` unter den festen Bedingungen, 3 Runden. In jeder Runde liefen nacheinander drei Builds zu je 5 Läufen: die Referenz `main` @ `03abb3c`, v0.5.0 (`50601a8`, letzte freigegebene Version, für die Schrittgrenze +10 %) und V06 (`feature/v06-zahlen` @ `501bf76`). Der Rechner war nebenher belastet (CPU-Last ≈ 50 % zu Beginn), deshalb ist jeder Wert auf die Referenz derselben Runde normiert: Wert × Basiswert ÷ Referenz. Die Tageskarte wird je frischer Installation gezogen, darum zeigt jede Serie eine andere Karte; LCP und Bildgewicht hängen davon ab. Rohdaten: `docs/visual/perf/v06-qg-ab.json`.
+
+| Kennzahl | V06, Runde 1 / 2 / 3 | v0.5.0 im selben Lauf | Grenze (§6) | absolut | Schritt V06 zu v0.5.0 (≤ +10 %) |
+|---|---|---|---|---|---|
+| „Heute“ sichtbar, normiert | 1.273 / 1.240 / 1.238 ms (roh 1.232 / 1.164 / 1.199 ms, Referenz roh 964 / 935 / 965 ms) | 1.204 / 1.262 / 1.217 ms | ≤ 1.250 ms | **FAIL** in Runde 1, PASS in Runde 2 und 3 | +5,8 / −1,8 / +1,7 %: PASS |
+| Erststart, normiert | 1.884 / 1.907 / 1.947 ms (roh 1.207 / 1.193 / 1.247 ms, Referenz roh 850 / 830 / 850 ms) | 1.858 / 1.933 / 1.905 ms | ≤ 1.600 ms | **FAIL** (alle Runden, ebenso v0.5.0) | +1,4 / −1,3 / +2,2 %: PASS |
+| FCP „Heute“, normiert | 545 / 559 / 538 ms | 529 / 550 / 542 ms | ≤ 900 ms | PASS | +3,1 / +1,5 / −0,8 %: PASS |
+| LCP „Heute“, normiert | 1.209 / 1.140 / 1.176 ms | 1.065 / 1.148 / 1.139 ms | ≤ 1.400 ms | PASS | +13,5 / −0,8 / +3,2 %: PASS mit Hinweis (Runde 1 mit schwererem Kartenbild, 451 statt 397 KB) |
+| Übertragung „Heute“ / davon Bilder | 728–785 KB / 394–451 KB | 704–787 KB / 397–480 KB | ≤ 900 KB / ≤ 600 KB | PASS | je nach Karte gleich |
+| Übertragung Erststart | 656 KB | 630 KB | – | – | +26 KB |
+| Enthüllung | 58 / 56 / 58 fps, 0 Ruckler, schlechtester Frame 33–50 ms | 55–58 fps, 0–1 Ruckler, 50–83 ms | ≥ 50 fps, ≤ 2 Ruckler, ≤ 120 ms | PASS | – |
+| Leerlauf | 0 laufende Animationen | 0 | 0 | PASS | – |
+| Start-JS | 147,6 kB gzip | 144,7 kB | ≤ 160 kB, Stufe ≤ +8 kB | PASS (+2,9 kB) | – |
+| Android-Kaltstart (Emulator, Debug-Build) | Median 1,72 s (1,81 / 1,69 / 1,72 / 1,76 / 1,68 s), Rechner nebenher belastet | QG-V05: 1,87 s | ≤ 3,0 s | PASS | – |
+| APK | Debug 15,0 MB, Release 13,8 MB (unsigniert) | Debug 14,2 MB, Release 12,9 MB | ≤ 25 MB | PASS | – |
+
+**Ergebnis:** V06 ist nicht messbar langsamer als v0.5.0: Im selben Lauf liegen die Kennzahlen innerhalb weniger Prozent, nur LCP in Runde 1 nicht, wo V06 ein schwereres Kartenbild zog; die Schrittgrenze hält. Die beiden absoluten Grenzen aus B-08 reißen weiter, wie bei v0.5.0 im selben Lauf; das deckt die Ausnahme des Eigentümers (D-67), behoben wird B-08 spätestens in V07.5. Der Erststart liegt normiert für beide Builds höher als in QG-V05 (1.500–1.704 ms), weil die Referenz diesmal beim Erststart schneller lief (roh 830–850 statt 918–929 ms); der Erststart schwankt zwischen Läufen stärker als „Heute“, und die Normierung überträgt das. Das V06-Ziel für das Start-JS (≤ 146,8 kB) ist als Prüfgröße entfallen (D-71); Grenze 160 kB und Stufe +8 kB halten.

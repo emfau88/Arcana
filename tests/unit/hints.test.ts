@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { BUILD_FEATURES, hintForToday, rewardFeature, type Feature } from '../../src/domain/hints.ts';
+import { BUILD_FEATURES, hintForToday, levelUpsToday, rewardFeature, type Feature } from '../../src/domain/hints.ts';
+import type { DailyRecord } from '../../src/domain/types.ts';
 import { milestonesReached } from '../../src/domain/progress.ts';
 
 const ALL: ReadonlySet<Feature> = new Set<Feature>([
@@ -49,9 +50,27 @@ describe('discovery hint of the day (A6)', () => {
     expect(hintForToday({ journeyDay: 100, features: ALL })).toEqual({ kind: 'milestone', id: 'review:hundred' });
   });
 
-  it('ships chapters, weekly/monthly reviews and the star map with V04 and the card backs with V05.5, nothing else', () => {
+  it('ships chapters, reviews and the star map (V04), card backs (V05.5), worlds and the personal symbol (V06.6), nothing else', () => {
     for (const f of BUILD_FEATURES) expect(ALL.has(f)).toBe(true);
-    expect([...BUILD_FEATURES].sort()).toEqual(['archetype-chapters', 'cardbacks', 'reviews', 'starmap']);
+    expect([...BUILD_FEATURES].sort()).toEqual(['archetype-chapters', 'cardbacks', 'reviews', 'starmap', 'symbols', 'worlds']);
+  });
+
+  it('keeps at most one hint per day: the daily resonance (G11) only on a day without anything else', () => {
+    // Two years of days: whatever else a day holds, the resonance never comes as a second hint.
+    for (let day = 1; day <= 730; day++) {
+      const plain = hintForToday({ journeyDay: day, features: BUILD_FEATURES });
+      const withResonance = hintForToday({ journeyDay: day, features: BUILD_FEATURES, resonance: true });
+      if (plain) expect(withResonance, `day ${day}`).toEqual(plain);
+      else expect(withResonance, `day ${day}`).toEqual({ kind: 'resonance', id: 'resonance' });
+    }
+    // The world introductions of days 2, 4 and 6 and the personal symbol of day 10 now count.
+    expect(hintForToday({ journeyDay: 4, features: BUILD_FEATURES, resonance: true })).toEqual({ kind: 'world', id: 'world-intro:angel-numbers' });
+    expect(hintForToday({ journeyDay: 6, features: BUILD_FEATURES, resonance: true })).toEqual({ kind: 'world', id: 'world-intro:symbols' });
+    expect(hintForToday({ journeyDay: 10, features: BUILD_FEATURES, resonance: true })).toEqual({ kind: 'milestone', id: 'personal-symbol' });
+    // A card level still comes before the resonance.
+    const levelUps = [{ cardId: 'major-01-magician' as const, level: 2 }];
+    expect(hintForToday({ journeyDay: 8, features: BUILD_FEATURES, levelUps, resonance: true })?.kind).toBe('card-level');
+    expect(hintForToday({ journeyDay: 8, features: BUILD_FEATURES, resonance: false })).toBeNull();
   });
 
   it('keeps the hundred-day and jubilee rewards apart until they are built', () => {
@@ -64,5 +83,20 @@ describe('discovery hint of the day (A6)', () => {
     expect(rewardFeature('constellation:2')).toBe('starmap');
     // With the V04 build, day 100 points to the chapter, not to the hundred-day review.
     expect(hintForToday({ journeyDay: 100, features: BUILD_FEATURES })).toEqual({ kind: 'milestone', id: 'archetype-chapter:second-voice' });
+  });
+});
+
+describe('card levels reached today (V06.6, for the one hint per day)', () => {
+  const day = (dateKey: string, cardId = 'major-01-magician') => ({ dateKey, cardId, themeId: 'clarity' }) as unknown as DailyRecord;
+
+  it('names a card whose level rose with today and nothing else', () => {
+    const facts = { dailies: [day('2026-11-20'), day('2026-11-28'), day('2026-11-27', 'major-17-star')], readings: [] };
+    // The magician: met on the 20th (level 1), met again today (level 2). The star was met yesterday only.
+    expect(levelUpsToday(facts, '2026-11-28')).toEqual([{ cardId: 'major-01-magician', level: 2 }]);
+    expect(levelUpsToday(facts, '2026-11-29')).toEqual([]);
+  });
+
+  it('counts a first encounter today as level 1', () => {
+    expect(levelUpsToday({ dailies: [day('2026-11-28', 'major-17-star')], readings: [] }, '2026-11-28')).toEqual([{ cardId: 'major-17-star', level: 1 }]);
   });
 });

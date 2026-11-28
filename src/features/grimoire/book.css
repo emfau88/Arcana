@@ -388,3 +388,180 @@
   text-transform: uppercase;
   color: var(--book-gold);
 }
+
+/* ------------------------------------------------------- Ex Libris (E4) */
+/* The personal first page between cover and contents (V06.6, D-69): parchment like the contents. */
+.book__exlibris {
+  margin-bottom: var(--s-5);
+  text-align: center;
+}
+.book__exlibris-intro {
+  max-width: 34ch;
+  margin: 0 auto var(--s-4);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.1rem;
+  line-height: 1.45;
+}
+.book__exlibris-list {
+  display: grid;
+  margin: 0;
+}
+.book__exlibris-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s-1) var(--s-3);
+  padding: var(--s-2) var(--s-1);
+  text-align: left;
+}
+.book__exlibris-row + .book__exlibris-row {
+  border-top: 1px solid var(--book-line);
+}
+.book__exlibris-row dt {
+  font-size: var(--fs-small);
+  color: var(--book-ink-2);
+}
+.book__exlibris-row dd {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-variant-numeric: lining-nums;
+  color: var(--book-ink);
+}
+.book__exlibris-row img {
+  width: 28px;
+  height: 28px;
+}
+.book-page .book__exlibris-invite {
+  margin-top: var(--s-3);
+  color: var(--book-ink);
+  text-align: center;
+}
+
+/* --------------------------------------------------------------- Symbols */
+.book-symbols {
+  display: grid;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.book-symbols--open {
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  margin-top: var(--s-3);
+}
+.book-symbols__item {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  width: 100%;
+  min-height: 48px;
+  padding: var(--s-2);
+  border: 1px solid var(--surface-line);
+  border-radius: var(--r-s);
+  background: rgba(10, 12, 30, 0.55);
+  color: var(--text-1);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.book-symbols__item img {
+  flex: none;
+}
+.book-symbols__text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.book-symbols__name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.book-symbols__text .small {
+  color: var(--text-2);
+}
+
+/* --------------------------------------------------------------- Numbers */
+.book-number p {
+  margin: 0 0 var(--s-3);
+}
+.book-number__head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  margin-bottom: var(--s-3);
+}
+.book-number__head .panel__label {
+  margin: 0;
+}
+.book-number__keywords {
+  color: var(--text-2);
+}
+.book-number__card {
+  display: grid;
+  grid-template-columns: minmax(0, 8rem) minmax(0, 1fr);
+  gap: var(--s-3);
+  align-items: center;
+}
+.book-number__card p {
+  margin: 0;
+}
+.book-angels {
+  display: grid;
+  gap: var(--s-3);
+  margin-top: var(--s-4);
+}
+.book-angels .panel__label {
+  margin: 0;
+}
+.book-angels p {
+  margin: 0;
+}
+.book-angels__list {
+  display: grid;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.book-angels__item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s-1) var(--s-3);
+  width: 100%;
+  min-height: 48px;
+  padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--surface-line);
+  border-radius: var(--r-s);
+  background: rgba(10, 12, 30, 0.55);
+  color: var(--text-1);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.book-angels__seq {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  font-variant-numeric: lining-nums;
+  color: var(--gold-200);
+}
+.book-angels__item .small {
+  color: var(--text-2);
+}
+.book-chapter__symbolic {
+  margin: var(--s-5) auto 0;
+  max-width: 34ch;
+  text-align: center;
+  color: var(--text-2);
+  text-shadow: 0 0 4px rgba(6, 8, 18, 0.9), 0 1px 10px rgba(6, 8, 18, 0.95);
+}
