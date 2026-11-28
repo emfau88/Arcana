@@ -182,6 +182,7 @@ Umsetzungsplan: `docs/V06_PLAN.md` (S-62, 28.11.2026), Branch `feature/v06-zahle
 
 ### V07 · Fertigstellung 1.0
 
+- [ ] V07.0 Vorlauf aus dem Audit (D-75, S-73, Vorschlag): Meilenstein-Liste nennt nur Gebautes (F-02), Ort-Stichwort beim Löschen entfernen (F-05), B-08 zuerst und auf ruhigem Rechner messen (F-03), Doku aufräumen (F-12), Inhalts-Gate für Oberflächentexte (F-14)
 - [ ] V07.1 Teilen (weitere Vorlagen)
 - [ ] V07.2 Erinnerung (E13)
 - [ ] V07.3 Sicherung und Wiederherstellung
