@@ -1,6 +1,6 @@
 # GATE_REPORTS
 
-G0 bis G2 sind die Gates des ersten Plans (26.11.2026). Seit der Produktvision V2 (D-38) endet jedes Paket mit einem Paket-Gate **QG-Vxx**; die frühere Härtung G3 ist Bulk V07.5, G4 (Store) ist V07.6. Die Paket-Gates stehen am Ende dieser Datei als Kurzbericht, die vollständigen Nachweise in `PROJECT_STATUS.md`.
+G0 bis G2 sind die Gates des ersten Plans (26.11.2026). Seit der Produktvision V2 (D-38) endet jedes Paket mit einem Paket-Gate **QG-Vxx**; die frühere Härtung G3 ist Bulk V07.5, G4 (Store) gehört seit D-74 zum Schritt „Veröffentlichung“ außerhalb der Pakete. Die Paket-Gates stehen am Ende dieser Datei als Kurzbericht, die vollständigen Nachweise in `PROJECT_STATUS.md`.
 
 ---
 
@@ -225,4 +225,4 @@ Nachweise: `docs/visual/evidence/v06-qg-android.webp` (Systemschrift, Flugmodus,
 
 ## Nächstes Gate
 
-QG-V07 (Release 1.0), Branch `feature/v07-release` (vom Tag `v0.6.0`). V07 beginnt erst auf Zuruf des Eigentümers. Name, App-ID und alles zu Google Play (E11, E15, E17, geschlossener Test, Store-Eintrag) kommen ganz am Ende als eigener Schritt (V07.6, D-73); V07 wartet also nicht auf Rückmeldungen aus einem geschlossenen Test. Vorher empfohlen: ein lesendes Audit von Code, Doku und Leistung.
+QG-V07 (Release 1.0), Branch `feature/v07-release` (vom Tag `v0.6.0`). V07 beginnt erst auf Zuruf des Eigentümers. Name, App-ID und alles zu Google Play (E11, E15, E17, geschlossener Test, Store-Eintrag) kommen ganz am Ende als eigener Schritt („Veröffentlichung“, D-74); V07 wartet also nicht auf Rückmeldungen aus einem geschlossenen Test. Vorher empfohlen: ein lesendes Audit von Code, Doku und Leistung.

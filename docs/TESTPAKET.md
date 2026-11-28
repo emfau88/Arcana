@@ -4,7 +4,7 @@ Stand 28.11.2026 · Version **0.5.0** (versionCode 6) · Branch `feature/v05-kar
 
 Das Testpaket ist ein Android-Build im Release-Modus, mit einer eigenen **Testsignatur** und der Entwicklungs-App-ID `com.energycrafted.personaloracle.dev` (Name „Arcana“). Es dient zum Ausprobieren auf dem Emulator und, wenn der Eigentümer es weitergibt, auf Testgeräten. Für Google Play ist es **nicht** gedacht.
 
-**Seit D-73 (28.11.2026):** Name, App-ID und alles zu Google Play kommen ganz am Ende als eigener Schritt (V07.6). Die Punkte unten sind deshalb nicht blockiert, sondern bewusst ans Ende gelegt.
+**Seit D-73 (28.11.2026):** Name, App-ID und alles zu Google Play kommen ganz am Ende als eigener Schritt („Veröffentlichung“, D-74). Die Punkte unten sind deshalb nicht blockiert, sondern bewusst ans Ende gelegt.
 
 | Für den geschlossenen Test fehlt noch | Wer | Status |
 |---|---|---|
