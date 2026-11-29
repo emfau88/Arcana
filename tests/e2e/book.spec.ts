@@ -102,6 +102,52 @@ test('V05.4: the journal writes, finds, filters and deletes single entries', asy
   expect(problems).toEqual([]);
 });
 
+test('F-17: a long journal draws 50 rows first, the rest while scrolling, and search finds every entry', async ({ page }, info) => {
+  test.skip(info.project.name !== 'mobile-de-412', 'covered once');
+  const t = ui(info);
+  const s = screens(info).book;
+  const problems = guard(page);
+  await completeOnboarding(page, t);
+  await page.evaluate(async () => {
+    const db = await new Promise<IDBDatabase>((res, rej) => {
+      const r = indexedDB.open('personal-oracle');
+      r.onsuccess = () => res(r.result);
+      r.onerror = () => rej(r.error);
+    });
+    const tx = db.transaction('journal', 'readwrite');
+    for (let i = 0; i < 120; i++) {
+      const d = new Date(2026, 0, 1 + i, 12);
+      const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      tx.objectStore('journal').put({ id: `seed-${i}`, kind: 'free', dateKey: key, text: `Synthetischer Eintrag Nummer ${i}`, refs: {}, createdAt: d.toISOString(), updatedAt: d.toISOString() });
+    }
+    await new Promise<void>((res) => (tx.oncomplete = () => res()));
+    db.close();
+  });
+  await page.goto('./#/grimoire/journal');
+  await page.reload();
+  await expect(page.getByText(fmt(s.journalCount, { n: 120 }))).toBeVisible();
+  await expect(page.locator('.journal__item')).toHaveCount(50);
+  // Newest first: the oldest entry is row 120 and only drawn once the end of the list comes near.
+  await expect(page.getByText('Synthetischer Eintrag Nummer 0', { exact: true })).toHaveCount(0);
+  await expect
+    .poll(async () => {
+      await page.locator('main').evaluate((m) => m.scrollTo({ top: m.scrollHeight, behavior: 'instant' }));
+      return page.locator('.journal__item').count();
+    })
+    .toBe(120);
+  await expect(page.getByText('Synthetischer Eintrag Nummer 0', { exact: true })).toBeVisible();
+
+  // A new search starts again from the top and still finds an entry far down the list.
+  // Every word must occur: "3" is in 3, 13, 23, 30–39, 43 … 113, so 21 entries.
+  await page.getByRole('searchbox', { name: s.search }).fill('Nummer 3');
+  await expect(page.getByText(fmt(s.results, { n: 21 }), { exact: true })).toBeVisible();
+  await expect(page.locator('.journal__item')).toHaveCount(21);
+  await expect(page.getByText('Synthetischer Eintrag Nummer 3', { exact: true })).toBeVisible();
+  await page.getByRole('searchbox', { name: s.search }).fill('');
+  await expect(page.locator('.journal__item')).toHaveCount(50);
+  expect(problems).toEqual([]);
+});
+
 test('V05.3: rituals start with three simple ones and are marked once per day', async ({ page }, info) => {
   test.skip(!ONE_VIEWPORT_PER_LANGUAGE.includes(info.project.name), 'one viewport per language');
   const t = ui(info);
