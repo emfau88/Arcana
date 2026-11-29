@@ -259,7 +259,7 @@ Seit D-83 (Eigentümer, 29.11.2026) schlank: nur das Wichtige, minimale Tests. B
   - [x] Bildanfrage A35 App-Icon und A36 Sigillen in `docs/visual/ASSET_REQUESTS.md`
   - [ ] Bilder A35/A36 erzeugen (Eigentümer)
   - [ ] D-08 Archetyp-Namen (Eigentümer)
-  - [x] Lektorat E18: Eigentümer hat es Claude übertragen (D-85); alle Texte DE und EN gelesen und korrigiert, 204 Textzeilen, als 0.7.2 auf `feature/v072-lektorat` (S-83, QG-0.7.2)
+  - [x] Lektorat E18: Eigentümer hat es Claude übertragen (D-85); alle Texte DE und EN gelesen und korrigiert, 204 Textzeilen, als 0.7.2 auf `feature/v072-lektorat` (S-83, QG-0.7.2, Pull Request [#16](https://github.com/emfau88/Arcana/pull/16))
 - [ ] Bulk 9 · Echtes Gerät (Eigentümer): TalkBack mit Gesten, Kaltstart, B-11, B-13, Favicon
 - [x] Bulk 10 · Abschluss QG-0.7.1, schlank nach D-83 (3/3), erledigt 29.11.2026
   - [x] `npm run check` grün (402 Unit-Tests), E2E 73/0, Kontrast DE 360 × 800 und EN 412 × 915 je 0 Texte unter dem Mindestwert

@@ -299,7 +299,7 @@ Umfang: Bulk 1 (S-81) sowie Bulk 3, 4 und 6 in der schlanken Form (S-82), Bildan
 | Android-Emulator | NOT RUN (D-83): keine Änderung an der nativen Schicht; `storage.persist()` läuft nur im Web |
 | Echtes Gerät | NOT RUN (Eigentümer, Bulk 9) |
 
-## QG-0.7.2 · Lektorat (kein Paket-Gate, schlank nach D-83) — PASS, wartet auf Freigabe
+## QG-0.7.2 · Lektorat (kein Paket-Gate, schlank nach D-83) — PASS, wartet auf Freigabe (Pull Request [#16](https://github.com/emfau88/Arcana/pull/16))
 
 Umfang: Lektorat aller Texte in DE und EN durch Claude (E18, D-85, S-83), 204 Textzeilen (DE 54, EN 150), Version 0.7.2 (versionCode 10). Keine Änderung an Logik, Gestaltung, IDs oder Bildern.
 
@@ -316,4 +316,4 @@ Bekannte offene Fehler: B-11, B-19, B-20 (Beobachtungen, unverändert). Geschmac
 
 ## Nächstes Gate
 
-Kein weiteres Paket-Gate vor 1.0. QG-V07 ist freigegeben und gemergt (D-81, `cd12379`, Tag `v0.7.0`). Der Feinschliff 0.7.1 ist ebenfalls gemergt (D-84, `baf51fd`, Tag `v0.7.1`). Das Lektorat 0.7.2 (D-85) ist geprüft und wartet als Pull Request auf die Freigabe. Danach kommt nur auf Zuruf des Eigentümers der Schritt „Veröffentlichung“ (Name, App-ID, Google-Play-Konto, Store-Eintrag, Edition mit Play Billing; D-73, D-74). Dort wird die Version 1.0.0, mit eigener Prüfung des AAB mit endgültiger ID und Signatur. Jubiläen und der Meilenstein an Tag 50 kommen nach dem Release (D-76), danach 1.1 Mondphasen.
+Kein weiteres Paket-Gate vor 1.0. QG-V07 ist freigegeben und gemergt (D-81, `cd12379`, Tag `v0.7.0`). Der Feinschliff 0.7.1 ist ebenfalls gemergt (D-84, `baf51fd`, Tag `v0.7.1`). Das Lektorat 0.7.2 (D-85) ist geprüft und wartet als Pull Request [#16](https://github.com/emfau88/Arcana/pull/16) auf die Freigabe. Danach kommt nur auf Zuruf des Eigentümers der Schritt „Veröffentlichung“ (Name, App-ID, Google-Play-Konto, Store-Eintrag, Edition mit Play Billing; D-73, D-74). Dort wird die Version 1.0.0, mit eigener Prüfung des AAB mit endgültiger ID und Signatur. Jubiläen und der Meilenstein an Tag 50 kommen nach dem Release (D-76), danach 1.1 Mondphasen.

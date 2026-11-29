@@ -3,7 +3,7 @@
 **Stand:** 29.11.2026 · **Version:** 0.7.1 auf `main` (Tag `v0.7.1`, Merge `baf51fd`) · **0.7.2 Lektorat** auf `feature/v072-lektorat`, wartet auf Freigabe (D-85) · Feinschliff 0.7.1 gemergt (D-82, D-83, D-84); V07 „Fertigstellung 1.0“ fertig und gemergt, **QG-V07 PASS** (D-80, D-81)
 
 - **Fertig und gemergt:** 0.7.1 Feinschliff aus der unabhängigen Prüfung vom 29.11.2026 (Bulks in `docs/product/MASTER_ROADMAP_V2.md` §0.1). Ohne 200 % Schrift und ohne Google Play (D-82); seit D-83 schlank mit minimalen Tests, Bulk 2, 5 und 7 zurückgestellt. Pull Request [#14](https://github.com/emfau88/Arcana/pull/14), Merge `baf51fd`, Tag `v0.7.1` (D-84).
-- **Wartet auf Freigabe:** 0.7.2 Lektorat. E18 ist entschieden: Claude liest und korrigiert alle Texte in DE und EN (D-85). 204 Textzeilen geändert, keine neuen Inhalte (S-83); QG-0.7.2 PASS, schlank nach D-83.
+- **Wartet auf Freigabe:** 0.7.2 Lektorat. E18 ist entschieden: Claude liest und korrigiert alle Texte in DE und EN (D-85). 204 Textzeilen geändert, keine neuen Inhalte (S-83); QG-0.7.2 PASS, schlank nach D-83; Pull Request [#16](https://github.com/emfau88/Arcana/pull/16).
 - **Davor gemergt:** V02 Tagesorakel bis V07 Fertigstellung 1.0 (Tags `v0.2.1` bis `v0.7.0`); G0 bis G2 PASS; QG-V05 und QG-V06 PASS mit der Leistungsausnahme D-67, QG-V07 PASS ohne Ausnahme (Pull Request [#12](https://github.com/emfau88/Arcana/pull/12)).
 - **V07 im Einzelnen:** V07.0 Vorlauf aus dem Audit (S-74), V07.1 Teilen J1, J3, J5 (S-77), V07.2 Erinnerung nur in der Android-App (S-78), V07.3 Sicherung und Wiederherstellung (S-75), V07.5 Härtung mit allen Punkten (S-76, S-79, S-80). Die Leistungsgrenzen halten wieder alle, ohne Ausnahme; B-08, B-16 und B-18 sind behoben. Bericht: `docs/GATE_REPORTS.md` „QG-V07“.
 - **Ganz am Ende, ohne V-Nummer, nur auf Zuruf des Eigentümers:** Schritt „Veröffentlichung“ mit Name, App-ID, Google-Play-Konto, Store-Eintrag und Edition mit Play Billing; erst dort wird es 1.0.0 (D-73, D-74).
@@ -92,7 +92,7 @@ Fortschritt je Paket und Bulk als Checkliste: `docs/product/MASTER_ROADMAP_V2.md
 - [ ] **Eigentümer, bei Gelegenheit:** die neuen Screens aus V07 gesammelt durchsehen (Prüfliste „Nachprüfen“ in `docs/SELF_DECISIONS.md`, D-57): Sicherung, Fehler-Screen, Teilen-Bilder, Erinnerung, Datenschutz und Lizenzen, Kontrast auf kleinen Bildschirmen.
 - [ ] **Eigentümer, ein anderes Mal:** Prüfungen auf einem echten Gerät (TalkBack mit Wischgesten, Kaltstart, B-11, B-13, Favicon); bis dahin NOT RUN (D-76). Der TalkBack-Grundcheck auf dem Emulator lief in QG-V05 (S-61).
 - [ ] Schritt „Veröffentlichung“ (nur auf Zuruf, D-74): Name „ARCANA“ und App-ID (E11), Kontotyp und Erstellungsdatum des Play-Kontos (E15, E17; die alte App hat laut Eigentümer keine Nutzer), geschlossener Test nur falls nötig, Store-Eintrag, Edition mit Play Billing (E14).
-- [x] **Lektorat (E18)** durch Claude als 0.7.2 (D-85, S-83, QG-0.7.2 PASS), Branch `feature/v072-lektorat`. Der Pull Request wartet auf die Freigabe; die Geschmacksfragen stehen in der Prüfliste „Nachprüfen“ in `docs/SELF_DECISIONS.md`.
+- [x] **Lektorat (E18)** durch Claude als 0.7.2 (D-85, S-83, QG-0.7.2 PASS), Branch `feature/v072-lektorat`. Pull Request [#16](https://github.com/emfau88/Arcana/pull/16) wartet auf die Freigabe; die Geschmacksfragen stehen in der Prüfliste „Nachprüfen“ in `docs/SELF_DECISIONS.md`.
 - [ ] Design-Plan Punkt 8 (Mindestschrift 12 px) und die Prüfbreite 375 px aus Punkt 9: noch nicht beauftragt.
 - [ ] Archetyp-Sigillen und App-Icon an Deck v2 angleichen (noch Vektorstil, `BACKLOG.md`); die Bildanfrage steht seit 0.7.1 als A35 und A36 in `docs/visual/ASSET_REQUESTS.md`.
 - [ ] D-08 (geschlechtsinklusive DE-Archetypnamen) wartet noch auf ein Eigentümerurteil.
@@ -127,7 +127,7 @@ Behobene Fehler bis 0.7.0 (B-01 bis B-10, B-12 bis B-18) stehen im Archiv.
 
 **0.7.2 Lektorat** ist fertig und geprüft (schlank nach D-83, Bericht „QG-0.7.2“): `npm run check` PASS mit 402 Unit-Tests, Inhalts-Gate 0 Fehler und 0 Warnungen; E2E, Kontrast, Leistung und Android NOT RUN mit Begründung im Bericht (nur Texte, kein Test prüft einen geänderten Text).
 
-**Als Nächstes:** Freigabe des Pull Requests für 0.7.2 (Lektorat, D-85); die Punkte des Eigentümers (D-08, Bilder A35/A36, echtes Gerät); danach nur auf Zuruf der Schritt „Veröffentlichung“ (D-74). Die Pages-Vorschau zeigt 0.7.1 (D-84). Jubiläen und der Meilenstein an Tag 50 kommen nach dem Release (D-76).
+**Als Nächstes:** Freigabe von Pull Request [#16](https://github.com/emfau88/Arcana/pull/16) für 0.7.2 (Lektorat, D-85); die Punkte des Eigentümers (D-08, Bilder A35/A36, echtes Gerät); danach nur auf Zuruf der Schritt „Veröffentlichung“ (D-74). Die Pages-Vorschau zeigt 0.7.1 (D-84). Jubiläen und der Meilenstein an Tag 50 kommen nach dem Release (D-76).
 
 ## Schnellprüfung
 
