@@ -115,6 +115,14 @@ export const IconCheck = (p: IconProps) => (
   </Svg>
 );
 
+/** Settings: a plain gear with eight teeth (own drawing, 0.7.1). */
+export const IconSettings = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M10.2 5.1 10.7 2.8h2.6l.5 2.3 1.7.8 2.1-1.3 1.8 1.8-1.3 2 .8 1.8 2.3.5v2.6l-2.3.5-.8 1.7 1.3 2.1-1.8 1.8-2.1-1.3-1.7.8-.5 2.3h-2.6l-.5-2.3-1.8-.8-2 1.3-1.8-1.8 1.3-2-.8-1.8-2.3-.5v-2.6l2.3-.5.8-1.8-1.3-2 1.8-1.8 2 1.3z" />
+    <circle cx="12" cy="12" r="3" />
+  </Svg>
+);
+
 export const IconInfo = (p: IconProps) => (
   <Svg {...p}>
     <circle cx="12" cy="12" r="8.5" />

@@ -157,7 +157,7 @@ test('language switch and deleting all local data from every store', async ({ pa
   await completeOnboarding(page, de);
   await page.getByRole('link', { name: de.nav.profile }).click();
   // Language, motion, privacy and deletion live on their own page since V04 (#/me/settings).
-  await page.getByRole('button', { name: de.profile.settings }).click();
+  await page.getByRole('button', { name: de.profile.settings, exact: true }).click();
   await expect(page).toHaveURL(/#\/me\/settings$/);
   await page.getByRole('radio', { name: 'English' }).click();
   await expect(page.getByRole('heading', { level: 1, name: en.profile.settings })).toBeVisible();
@@ -174,6 +174,36 @@ test('language switch and deleting all local data from every store', async ({ pa
   expect(Object.values(after).every((n) => n === 0)).toBe(true);
   await page.reload();
   await expect(page.getByRole('button', { name: de.welcome.start })).toBeVisible();
+});
+
+test('the delete dialog names the date of birth and offers a backup first; nothing is deleted on that way (0.7.1)', async ({ page }, info) => {
+  test.skip(info.project.name !== 'mobile-de-412', 'covered once');
+  await completeOnboarding(page, de);
+  await page.goto('./#/me/settings');
+  await page.getByRole('button', { name: de.profile.delete }).click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toContainText('Geburtsdatum');
+  await dialog.getByRole('button', { name: de.profile.deleteBackupFirst }).click();
+  await expect(page).toHaveURL(/#\/me\/backup/);
+  await expect(page.locator('.backup__panel').first()).toBeVisible();
+  // The profile is still there: back on the settings page and on to "Today", not to the welcome screen.
+  await page.getByRole('button', { name: de.common.back, exact: true }).click();
+  await expect(page).toHaveURL(/#\/me\/settings$/);
+  await page.goto('./#/today');
+  await expect(page.locator('.today__cta, #today-card-title').first()).toBeVisible();
+});
+
+test('a daily card saved in German says so in English words after a language switch (0.7.1)', async ({ page }, info) => {
+  test.skip(info.project.name !== 'mobile-de-412', 'covered once');
+  await completeOnboarding(page, de);
+  await page.getByRole('button', { name: de.today.draw }).click();
+  await expect(page.locator('#today-card-title')).toBeVisible();
+  await page.goto('./#/me/settings');
+  await page.getByRole('radio', { name: 'English' }).click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await page.goto('./#/today');
+  await expect(page.getByText(/^Saved in German\./)).toBeVisible();
+  await expect(page.getByText(/Saved in Deutsch/)).toHaveCount(0);
 });
 
 test('reduced motion reveals instantly and the app is keyboard operable', async ({ page }, info) => {

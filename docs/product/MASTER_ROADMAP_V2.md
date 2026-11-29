@@ -1,6 +1,6 @@
 # MASTER_ROADMAP_V2 · Pakete, Bulks, Aufwand, Release-Umfang
 
-**Stand:** 28.11.2026 (Plan vom 26.11.2026; Fortschritt bis in V05 in §0.1) · **Status:** verbindliche Planungsgrundlage. Umgesetzt wird **nur ein vom Eigentümer freigegebenes Paket**. Jedes Paket endet mit einem Bericht und wartet auf Freigabe. Grundlage: `PRODUCT_VISION_V2.md`, `PRODUCT_SYSTEMS.md`, `PROGRESSION_DESIGN.md`, `CONTENT_MASTERPLAN.md`, `INFORMATION_ARCHITECTURE.md`, `MONETIZATION_CONCEPT.md`. Bilder: `docs/visual/ASSET_REQUESTS.md`.
+**Stand:** 29.11.2026 (Plan vom 26.11.2026; Fortschritt bis 0.7.0 und das laufende 0.7.1 in §0.1) · **Status:** verbindliche Planungsgrundlage. Umgesetzt wird **nur ein vom Eigentümer freigegebenes Paket**. Jedes Paket endet mit einem Bericht und wartet auf Freigabe. Grundlage: `PRODUCT_VISION_V2.md`, `PRODUCT_SYSTEMS.md`, `PROGRESSION_DESIGN.md`, `CONTENT_MASTERPLAN.md`, `INFORMATION_ARCHITECTURE.md`, `MONETIZATION_CONCEPT.md`. Bilder: `docs/visual/ASSET_REQUESTS.md`.
 
 **Aufwand** in Agenten-Sitzungen (eine Sitzung ≈ ein zusammenhängender Arbeitslauf mit Tests und Bericht). Kalenderzeit hängt zusätzlich an Freigaben, Bildproduktion und Textprüfung durch den Eigentümer.
 
@@ -14,6 +14,7 @@
 | **V05** Karten, Legungen, Grimoire | 0.5 | Kartenvertiefung, Rollen-Legungen, Grimoire als Buch, Tagebuch | 7–8 | B3 | QG-V05 (geschlossener Test seit D-73 am Ende) |
 | **V06** Zahlen und Symbole | 0.6 | Entdecken-Tab, Numerologie als **zweite Säule der Identität**, Engelszahlen, Symbol-Lexikon | 6–7 | B4 | QG-V06 |
 | **V07** Fertigstellung 1.0 | 0.7 | weitere Teilen-Vorlagen, Erinnerung, **Sicherung und Wiederherstellung**, Härtung (G3) | 4–5 | – | QG-V07 mit G3 |
+| **0.7.1** Feinschliff (kein V-Paket, D-82) | 0.7.1 | Befunde der unabhängigen Prüfung vom 29.11.2026: Kontrast, Sprachwechsel, erste Woche, „Ich“, Orakel schmal, Technik, Legungstexte, Lektorat, Icon | 8–11 | neuer Bulk für Icon und Sigillen | QG-0.7.1 |
 | **Veröffentlichung** (ohne V-Nummer, nur auf Zuruf, D-74) | 1.0 | Name und App-ID, Play-Konto, geschlossener Test falls nötig, Store-Eintrag (G4), Edition mit Play Billing (falls freigegeben) | 1–2, mit Edition ≈ 2 mehr | B5 (A18, A31) | G4 → **öffentlicher Release** |
 | 1.1 | 1.1 | Mondphasen und Rituale | 3–4 | B6 | Update |
 | 1.2 | 1.2 | erstes Premium-Deck, visueller PDF-Export, zwei Edition-Legungen, Mondreise, Sanfter Spiegel | 5–7 | B7 | Update |
@@ -25,7 +26,7 @@
 
 Wird nach **jedem Bulk** abgehakt (AGENTS.md). `[x]` = erledigt und auf dem Arbeitsbranch gepusht, `[ ]` = offen. Details zu jedem Bulk in §3, Belege in `docs/PROJECT_STATUS.md`.
 
-**Aktuell (29.11.2026):** V02 bis V06 sind abgeschlossen und gemergt (0.6.0 auf `main`, Tag `v0.6.0`); QG-V05 und QG-V06 PASS mit der Leistungsausnahme D-67. **V07 ist fertig** auf `feature/v07-release` (Version 0.7.0, QG-V07 PASS, D-80); Pull Request [#12](https://github.com/emfau88/Arcana/pull/12) wartet auf die Freigabe des Eigentümers, danach Tag `v0.7.0`. Name, App-ID und alles zu Google Play kommen ganz am Ende als eigener Schritt „Veröffentlichung“ (D-74). Der Verlauf bis 0.6.0 steht in den Abschnitten der Pakete unten und in `docs/archive/PROJECT_STATUS_HISTORY.md`.
+**Aktuell (29.11.2026):** V02 bis V07 sind abgeschlossen und gemergt (0.7.0 auf `main`, Tag `v0.7.0`, D-81); QG-V05 und QG-V06 PASS mit der Leistungsausnahme D-67, QG-V07 PASS ohne Ausnahme (Pull Request [#12](https://github.com/emfau88/Arcana/pull/12), Merge `cd12379`). Seit dem 29.11.2026 läuft der Feinschliff 0.7.1 aus der unabhängigen Prüfung (D-82). Name, App-ID und alles zu Google Play kommen ganz am Ende als eigener Schritt „Veröffentlichung“ (D-74). Der Verlauf bis 0.7.0 steht in den Abschnitten der Pakete unten und in `docs/archive/PROJECT_STATUS_HISTORY.md`.
 
 Beim **laufenden Paket** sind die Unterpunkte jedes Bulks ausgeklappt (aus „Fertig, wenn“ in §3), in Klammern erledigt/gesamt. Spätere Pakete zeigen nur ihre Bulks; ihre Unterpunkte werden beim Start ausgeklappt.
 
@@ -222,8 +223,47 @@ Umsetzungsplan: `docs/V06_PLAN.md` (S-62, 28.11.2026), Branch `feature/v06-zahle
   - [x] Upgrade 0.2 → 0.7 auf dem Emulator mit dem Endstand: 9/9 PASS im zweiten Anlauf (der erste brach direkt nach dem Booten des Emulators ab, weil der erste Start der alten App 5,2 s brauchte); Enthüllung 58,8 fps, Teilen 506–601 ms und Scrollen 59,7–60 fps im Release-Build des Endstands (S-80)
   - [x] Leistungsmessung auf dem Endstand gegen `03abb3c` mit allen Grenzen aus §6: Erststart 1.505–1.518 ms, „Heute“ 1.115–1.208 ms, LCP 987–1.122 ms, alle unter der Grenze; statt Option 2 ein Vorlauf für die Bilder des ersten Screens, dazu die Ursache eines LCP-Rückschritts aus V07.1 behoben (S-80)
   - [x] B-16 und B-18 behoben (S-79): Kontrast bei 320 × 640 px und 130 % in DE und EN 0 Verstöße, jetzt Prüfgröße; Platzhalter der Suche wird ausgeblendet, wenn er nicht passt
-- [x] QG-V07 mit G3: PASS (`docs/GATE_REPORTS.md`), Version 0.7.0, Pull Request [#12](https://github.com/emfau88/Arcana/pull/12); Merge und Tag `v0.7.0` nach Freigabe
+- [x] QG-V07 mit G3: PASS (`docs/GATE_REPORTS.md`), Version 0.7.0, Pull Request [#12](https://github.com/emfau88/Arcana/pull/12); gemergt als `cd12379`, Tag `v0.7.0` (D-81)
 V07.4 Edition und V07.6 Store gehören seit D-74 zum Schritt „Veröffentlichung“; die übrigen Nummern bleiben, damit Verweise stimmen. „Fertigstellung 1.0“ meint den Funktionsumfang von 1.0: V07 endet als Version 0.7.0 (S-72), die Nummer 1.0.0 trägt erst der öffentliche Release im Schritt „Veröffentlichung“.
+
+### 0.7.1 · Feinschliff (kein V-Paket, wie 0.4.1) · Branch `feature/v071-feinschliff` · läuft
+
+Grundlage: unabhängige Prüfung von 0.7.0 am 29.11.2026 (Bericht lokal, nicht im Repo), freigegeben mit D-82. Bewusst nicht enthalten: 200 % Schriftgröße, alles zu Google Play und Upload, Mindestschrift 12 px. Entscheidungen des Eigentümers: E-A Name für „Reise fortsetzen“ (Bulk 3), E-B Aufbau von „Ich“ (Bulk 4), E-C = D-08 Archetyp-Namen, E-D Lektorat, E-E Bilder für Icon und Sigillen (Bulk 8).
+
+- [x] Bulk 0 · Start (4/4), erledigt 29.11.2026
+  - [x] Branch und Worktree von `71c4785`, Paket hier eingetragen, D-82, Status
+  - [x] Ausgangslage: `npm run check` grün auf `71c4785` (399 Unit-Tests in 47 Dateien, Budgets PASS)
+  - [x] Kopf dieser Datei aktualisiert (war Doku-Fehler aus der Prüfung)
+  - [x] gepusht
+- [x] Bulk 1 · Schnelle Fehler (6/6), erledigt 29.11.2026 (S-81)
+  - [x] Hinweis „Legung wiederhergestellt“ mit dunkler Fläche wie „Gespeichert“: 1,35 → 8,38 : 1 (DE 360), 8,16 : 1 (EN 360); alle vier Läufe 360/412 DE/EN 0 Texte unter dem Mindestwert
+  - [x] Kontrastlauf um den Zustand „Legung wiederhergestellt“ erweitert (`scripts/evidence.mjs`)
+  - [x] Text des Meilensteins an Reisetag 7 auf „Heute“ (gemeinsame Regel `milestoneTextShown`), Unit-Test Tage 1–400, im Browser geprüft
+  - [x] Sprachnamen im Satz übersetzt („Saved in German“, „Gespeichert auf Englisch“), E2E
+  - [x] Löschdialog nennt Geburtsdatum und Begegnungen und bietet „Vorher sichern“ an, E2E (nichts wird gelöscht)
+  - [x] Doku-Fehler: `QA_MATRIX.md` Q03, `PROJECT_STATUS.md` Einstellungen und 200 %, `GATE_REPORTS.md` Q11 (Nachtrag: 200 % nur für „Heute“ belegt)
+Seit D-83 (Eigentümer, 29.11.2026) schlank: nur das Wichtige, minimale Tests. Bulk 2, 5 und 7 sowie Teile von 4 und 6 sind zurückgestellt (`docs/BACKLOG.md`).
+
+- [ ] Bulk 2 · Sprachwechsel auf „Heute“: zurückgestellt (D-83; die App startet in der Gerätesprache, ein Wechsel ist selten)
+- [x] Bulk 3 · Einstieg und erste Woche (4/4), erledigt 29.11.2026 (S-82)
+  - [x] Willkommen nennt Archetyp, Lebenszahl und Grimoire
+  - [x] Einladung zum Geburtsdatum unter der Enthüllung (G13), nur beim ersten Durchgang und ohne gespeichertes Datum
+  - [x] „Neu auf deiner Reise“ statt „Meilenstein“ an Tag 2, 4, 5, 6 (`onlyNewThings`)
+  - [x] Knopf „Reise fortsetzen“ heißt „Botschaft lesen“ / „Read your message“ (E-A)
+- [x] Bulk 4 · „Ich“, schlank (1/1), erledigt 29.11.2026 (S-82): Zahnrad für die Einstellungen oben rechts; Profil einklappen zurückgestellt (D-83)
+- [ ] Bulk 5 · Orakel auf schmalem Bildschirm: zurückgestellt (D-83)
+- [x] Bulk 6 · Technik, schlank (2/2), erledigt 29.11.2026 (S-82): F-20 `storage.persist()` nur im Web, F-21 Actions auf feste Hashes; B-19 und das Aufteilen großer Dateien zurückgestellt (D-83)
+- [ ] Bulk 7 · Legungstexte: zurückgestellt (D-83)
+- [ ] Bulk 8 · Texte und Bilder für 1.0 (1/4)
+  - [x] Bildanfrage A35 App-Icon und A36 Sigillen in `docs/visual/ASSET_REQUESTS.md`
+  - [ ] Bilder A35/A36 erzeugen (Eigentümer)
+  - [ ] D-08 Archetyp-Namen (Eigentümer)
+  - [ ] Lektorat E18 (Eigentümer: selbst oder extern)
+- [ ] Bulk 9 · Echtes Gerät (Eigentümer): TalkBack mit Gesten, Kaltstart, B-11, B-13, Favicon
+- [ ] Bulk 10 · Abschluss QG-0.7.1, schlank nach D-83
+  - [x] `npm run check` grün (402 Unit-Tests), E2E 73/0, Kontrast DE 360 × 800 und EN 412 × 915 je 0 Texte unter dem Mindestwert
+  - [x] Leistung gegen §6 und Android: NOT RUN nach D-83 (keine Änderung an Bildern, Laden oder nativer Schicht)
+  - [ ] Pull Request [#14](https://github.com/emfau88/Arcana/pull/14), Freigabe, Merge, Tag `v0.7.1`
 
 ### Veröffentlichung (Google Play, ohne V-Nummer, nur auf Zuruf des Eigentümers, D-74)
 
@@ -510,10 +550,10 @@ Regeln:
 
 ## 10 · Nächste Schritte
 
-Stand 29.11.2026. V02 bis V06 sind abgeschlossen und gemergt (0.6.0 auf `main`, Tag `v0.6.0`). V07 ist fertig auf `feature/v07-release` (0.7.0, QG-V07 PASS).
+Stand 29.11.2026. V02 bis V07 sind abgeschlossen und gemergt (0.7.0 auf `main`, Tag `v0.7.0`, D-81).
 
 1. **V07.0 Vorlauf** aus dem Audit (D-75, D-76): erledigt 29.11.2026 (S-74), siehe §0.1; B-08 ist damit behoben.
-2. **V07.3 Sicherung und Wiederherstellung** (mit F-01, F-07, F-17): erledigt 29.11.2026 (D-77, S-75). Danach die Punkte aus V07.5, die nicht von V07.1 und V07.2 abhängen (Release-Build und Kaltstart, F-08, F-23, Lizenzliste, F-13, F-15, F-16, F-18, F-19, B-04): erledigt 29.11.2026 (D-77, S-76). Danach auf Zuruf (D-80): V07.1 Teilen J1, J3, J5 (S-77), V07.2 Erinnerung (S-78), der Rest von V07.5 mit Datenschutz und Lizenzen, B-16, B-18, Upgrade 0.2 → 0.7 und der Leistung auf dem Endstand (S-79, S-80): erledigt 29.11.2026. QG-V07 PASS, Pull Request [#12](https://github.com/emfau88/Arcana/pull/12); **als Nächstes** die Freigabe des Eigentümers, dann Merge-Commit und Tag `v0.7.0`.
+2. **V07.3 Sicherung und Wiederherstellung** (mit F-01, F-07, F-17): erledigt 29.11.2026 (D-77, S-75). Danach die Punkte aus V07.5, die nicht von V07.1 und V07.2 abhängen (Release-Build und Kaltstart, F-08, F-23, Lizenzliste, F-13, F-15, F-16, F-18, F-19, B-04): erledigt 29.11.2026 (D-77, S-76). Danach auf Zuruf (D-80): V07.1 Teilen J1, J3, J5 (S-77), V07.2 Erinnerung (S-78), der Rest von V07.5 mit Datenschutz und Lizenzen, B-16, B-18, Upgrade 0.2 → 0.7 und der Leistung auf dem Endstand (S-79, S-80): erledigt 29.11.2026. QG-V07 PASS, Pull Request [#12](https://github.com/emfau88/Arcana/pull/12); gemergt als `cd12379`, Tag `v0.7.0` (D-81).
 3. **Ganz am Ende, nur auf Zuruf:** Schritt „Veröffentlichung“ (D-74): Name und App-ID (E11), Play-Konto (E15), geschlossener Test falls nötig (E17), Store-Eintrag (G4), Edition mit Play Billing (E14), Release 1.0.0.
 4. **Eigentümer, ein anderes Mal:** Prüfungen auf einem echten Gerät (TalkBack mit Gesten, Kaltstart, B-11, B-13); der Agent nutzt nur den Emulator (D-76).
 5. **Nach dem Release:** Jubiläen und der Meilenstein an Tag 50 (D-76), dann 1.1 Mondphasen.

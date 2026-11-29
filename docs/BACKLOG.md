@@ -19,6 +19,8 @@ Offene Einzelpunkte. Umfang und Reihenfolge kommen seit 26.11.2026 aus der Produ
 - [x] Upgrade-Pfad der IndexedDB (Schema-Version 2) testen: Unit-Tests mit drei Fixtures (V03.1) und Android 0.2.0 → 0.3.0 mit echtem Datenbestand, 9/9 PASS (QG-V03, `scripts/android-migration.mjs`).
 - [ ] Zeitzonenwechsel bei laufender App und Tageswechsel im Hintergrund (Android) gezielt testen. Zonenwechsel und Tageswechsel beim Zurückkehren sind als Unit-Test abgedeckt (F-08, `tests/unit/timezones.test.tsx`); offen ist der Tageswechsel im Hintergrund auf Android, zusammen mit der Erinnerung (V07.2).
 - [ ] Optionaler PWA-Cache (Service Worker) prüfen: Offline auch im Browser.
+- [x] Dauerhafter Speicher im Browser (Audit F-20): Ab der ersten gespeicherten Tageskarte bittet die Web-Version einmal um `navigator.storage.persist()`, die Android-App nicht (0.7.1, S-82).
+- [x] GitHub Actions auf feste Commit-Hashes der bisherigen Versionen (Audit F-21, 0.7.1, S-82).
 - [x] Lizenzliste der Abhängigkeiten: `docs/THIRD_PARTY_LICENSES.md`, erzeugt mit `scripts/licenses.mjs` (V07.5, S-76).
 - [x] Q01–Q16-Matrix als versionierte Datei mit Zuordnung zu Tests und Skripten: `docs/QA_MATRIX.md` (F-23, S-76).
 - [x] Q01–Q16-Matrix vollständig PASS oder begründet NOT RUN: Bericht zu QG-V07 in `docs/GATE_REPORTS.md` (Q11 TalkBack mit Gesten NOT RUN, echtes Gerät; Q14 Billing N/A).
@@ -46,7 +48,8 @@ Offene Einzelpunkte. Umfang und Reihenfolge kommen seit 26.11.2026 aus der Produ
 ## Design-Feinschliff (später, Eigentümer entscheidet den Zeitpunkt)
 
 - [x] Kartenkunst ersetzt durch Deck v2 (D-26, D-27).
-- [ ] Archetyp-Sigillen und App-Icon an das gemalte Deck angleichen (eigener kleiner Auftrag).
+- [ ] Archetyp-Sigillen und App-Icon an das gemalte Deck angleichen (eigener kleiner Auftrag). Bildanfrage A35 App-Icon und A36 Sigillen (optional) steht seit 0.7.1 in `docs/visual/ASSET_REQUESTS.md`, Bulk B8; Einbau nach Lieferung.
+- [ ] Zurückgestellt aus 0.7.1 (D-83): gespeicherte Tageskarte nach einem Sprachwechsel ganz in ihrer Sprache (Bulk 2); Hinweis aufs Weiterwischen der Reihen im Orakel und Themenbeschreibung hinter dem festen Knopf bei 360 px (Bulk 5); Positionstexte der klassischen Legung auf zwei Sätze (Bulk 7); langes Profil auf „Ich“ einklappen; B-19 und das Aufteilen von `Discover.tsx` und `Book.tsx`.
 - [ ] Optional nachbessern: XII (Baum kein klares T, Lichtkranz schwach), XVII (sieben kleine Sterne fehlen), Rückseite wirkt flacher als die Vorderseiten.
 - [x] Grimoire-Sammlung: Am Anfang sind fast alle Karten verdeckt. Entdeckte Karten hervorheben oder filtern. Erledigt mit V05.3: Im Kapitel Karten stehen nur die entdeckten, der Rest ist eine Zeile (Design-Plan Punkt 7, S-55).
 - [ ] Lange Kartentitel (Längenklasse `l`, z. B. „Die Hohepriesterin“) sind in der kleinen Rasteransicht klein.

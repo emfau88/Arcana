@@ -164,6 +164,13 @@ await shot('orakel-verdeckt');
 await page.locator('.spread .ocard').first().click();
 await settle(1000);
 await shot('orakel-eine-karte');
+// 0.7.1 Bulk 1: after a reload the half revealed reading comes back with its notice, which can sit
+// on the painted moon (independent review 29.11.2026: 1.35:1 before the fix).
+await page.reload();
+await applyFont();
+await page.waitForSelector('.oracle__resumed');
+await settle(1000);
+await shot('orakel-wiederhergestellt');
 await page.getByRole('button', { name: L ? 'Alle aufdecken' : 'Reveal all' }).click();
 await settle(1400);
 await shot('orakel-aufgedeckt');
@@ -258,7 +265,7 @@ if (only === 'all') await shot('profil-lang', { long: true });
 await page.locator('.pillar').scrollIntoViewIfNeeded();
 await settle(400);
 await shot('profil-zahlen');
-await page.getByRole('button', { name: L ? 'Einstellungen' : 'Settings' }).click();
+await page.getByRole('button', { name: L ? 'Einstellungen' : 'Settings', exact: true }).click();
 await page.waitForSelector('h1');
 await settle(600);
 await shot('einstellungen', { long: only === 'all' });

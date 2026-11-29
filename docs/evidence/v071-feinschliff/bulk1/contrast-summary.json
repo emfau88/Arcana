@@ -1,0 +1,122 @@
+{
+  "what": "0.7.1 Bulk 1: contrast as a minimum per reading text (p95 of the background, MASTER_ROADMAP_V2 §6 R2), evidence run with the new state \"orakel-wiederhergestellt\"",
+  "build": "feature/v071-feinschliff, vite preview of the 0.7.1 build",
+  "before": {
+    "source": "independent review 29.11.2026, live 0.7.0 at 360 x 800",
+    "restoredNoticeP95": 1.35
+  },
+  "runs": [
+    {
+      "run": "de-360",
+      "screens": 41,
+      "texts": 1151,
+      "belowMinimum": 0,
+      "restoredNotice": [
+        {
+          "screen": "orakel-wiederhergestellt",
+          "p95": 8.38,
+          "median": 10.01,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "screen": "orakel-aufgedeckt",
+          "p95": 8.38,
+          "median": 10.01,
+          "min": 4.5,
+          "pass": true
+        }
+      ],
+      "tightest": {
+        "screen": "geburtsdatum",
+        "key": "span.tabbar__label",
+        "p95": 4.64,
+        "min": 4.5
+      }
+    },
+    {
+      "run": "en-360",
+      "screens": 41,
+      "texts": 1160,
+      "belowMinimum": 0,
+      "restoredNotice": [
+        {
+          "screen": "orakel-wiederhergestellt",
+          "p95": 8.16,
+          "median": 9.95,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "screen": "orakel-aufgedeckt",
+          "p95": 8.16,
+          "median": 9.95,
+          "min": 4.5,
+          "pass": true
+        }
+      ],
+      "tightest": {
+        "screen": "geburtsdatum",
+        "key": "span.tabbar__label",
+        "p95": 4.58,
+        "min": 4.5
+      }
+    },
+    {
+      "run": "de-412",
+      "screens": 41,
+      "texts": 1170,
+      "belowMinimum": 0,
+      "restoredNotice": [
+        {
+          "screen": "orakel-wiederhergestellt",
+          "p95": 9.57,
+          "median": 10.03,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "screen": "orakel-aufgedeckt",
+          "p95": 9.57,
+          "median": 10.03,
+          "min": 4.5,
+          "pass": true
+        }
+      ],
+      "tightest": {
+        "screen": "geburtsdatum",
+        "key": "span.tabbar__label",
+        "p95": 4.64,
+        "min": 4.5
+      }
+    },
+    {
+      "run": "en-412",
+      "screens": 41,
+      "texts": 1166,
+      "belowMinimum": 0,
+      "restoredNotice": [
+        {
+          "screen": "orakel-wiederhergestellt",
+          "p95": 9.49,
+          "median": 9.95,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "screen": "orakel-aufgedeckt",
+          "p95": 9.49,
+          "median": 9.95,
+          "min": 4.5,
+          "pass": true
+        }
+      ],
+      "tightest": {
+        "screen": "geburtsdatum",
+        "key": "span.tabbar__label",
+        "p95": 4.55,
+        "min": 4.5
+      }
+    }
+  ]
+}

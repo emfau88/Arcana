@@ -223,9 +223,9 @@ Version 0.6.0 (versionCode 7) · Pull Request [#10](https://github.com/emfau88/A
 
 Nachweise: `docs/visual/evidence/v06-qg-android.webp` (Systemschrift, Flugmodus, Entdecken, Säule und Tagesenergie bei 200 %), `docs/visual/PERFORMANCE.md` „QG-V06“, `docs/visual/perf/v06-qg-ab.json`.
 
-## QG-V07 · Fertigstellung 1.0 (mit G3) — PASS, 29.11.2026
+## QG-V07 · Fertigstellung 1.0 (mit G3) — PASS, gemergt 29.11.2026 (D-81)
 
-Version 0.7.0 (versionCode 8) · Branch `feature/v07-release` · Pull Request [#12](https://github.com/emfau88/Arcana/pull/12) · Merge und Tag `v0.7.0` erst nach Freigabe des Eigentümers (D-80)
+Version 0.7.0 (versionCode 8) · Pull Request [#12](https://github.com/emfau88/Arcana/pull/12) · Merge `cd12379` · Tag `v0.7.0`
 
 Umfang: V07.0 Vorlauf aus dem Audit (S-74), V07.1 Teilen J1, J3, J5 (S-77), V07.2 Erinnerung nur Android (S-78), V07.3 Sicherung und Wiederherstellung (S-75), V07.5 Härtung mit den unabhängigen Punkten (S-76), den sichtbaren Punkten Datenschutz, Lizenzen, B-16, B-18 (S-79) und der Leistung auf dem Endstand (S-80). V07.4 Edition und alles zu Google Play gehören zum Schritt „Veröffentlichung“ (D-74).
 
@@ -243,7 +243,7 @@ Umfang: V07.0 Vorlauf aus dem Audit (S-74), V07.1 Teilen J1, J3, J5 (S-77), V07.
 | Q08 Inhalt | PASS | Inhalts-Gate mit allen Modul- und Oberflächentexten gegen die Verbotslisten; neue Texte aus V07 (Teilen, Erinnerung, Sicherung, Datenschutz, Lizenzen, Fehler-Screen) in DE und EN ganz gelesen und geglättet |
 | Q09 Sprache | PASS | Unit-Tests Router und Texte; E2E Sprachwechsel, Wiederherstellen über Sprachen, Teilen-Bilder in DE und EN (Bildvergleich), Datenschutz und Lizenzen in beiden Sprachen; Mitteilung der Erinnerung in der Sprache der App |
 | Q10 Navigation | PASS | E2E fünf Tabs und neue Seiten mit Rückweg zu den Einstellungen (`tests/e2e/about.spec.ts`); Emulator Zurück-Regeln durch alle Ebenen |
-| Q11 Barrierefreiheit | PASS mit NOT RUN | Kontrast als Mindestwert je Lesetext: vier Läufe über 38 Screens, DE 412 × 915 (1.096 Texte), EN 360 × 800 (1.083), DE 320 × 640 bei 130 % (1.085), EN 320 × 640 bei 130 % (1.103), jeweils 0 unter dem Mindestwert (`docs/evidence/v07-abschluss/contrast-summary.json`); Tippziele ≥ 48 dp, Namen und Labels auf dem Emulator; Systemschrift 130 % und 200 % ohne Abschneiden (B-18 behoben); Pfeiltasten und `alert` (F-15); reduzierte Bewegung. **NOT RUN:** TalkBack mit echten Wischgesten auf einem echten Gerät (prüft der Eigentümer ein anderes Mal, D-76; der Grundcheck lief in QG-V05) |
+| Q11 Barrierefreiheit | PASS mit NOT RUN | Kontrast als Mindestwert je Lesetext: vier Läufe über 38 Screens, DE 412 × 915 (1.096 Texte), EN 360 × 800 (1.083), DE 320 × 640 bei 130 % (1.085), EN 320 × 640 bei 130 % (1.103), jeweils 0 unter dem Mindestwert (`docs/evidence/v07-abschluss/contrast-summary.json`); Tippziele ≥ 48 dp, Namen und Labels auf dem Emulator; Systemschrift 130 % und 200 % ohne Abschneiden (B-18 behoben; *Nachtrag 29.11.2026, D-82: Für 200 % gibt es nur Bilder von „Heute“, `docs/evidence/v07-abschluss/android-release/19-schrift-2_0.webp` und `20-schrift-2_0-gescrollt.webp`; im Browser schneidet die Seite Einstellungen bei 200 % Titel und Umschalter ab. 200 % ist laut Eigentümer kein Ziel*); Pfeiltasten und `alert` (F-15); reduzierte Bewegung. **NOT RUN:** TalkBack mit echten Wischgesten auf einem echten Gerät (prüft der Eigentümer ein anderes Mal, D-76; der Grundcheck lief in QG-V05) |
 | Q12 Offline und Datenschutz | PASS | E2E strenge CSP, keine externe Anfrage; Emulator Flugmodus vom Erststart bis zur gespeicherten Legung. Release-APK: keine Internet-Berechtigung, nur `RECEIVE_BOOT_COMPLETED`, `WAKE_LOCK`, `POST_NOTIFICATIONS` (D-79, S-78), `allowBackup=false`, nicht debuggbar. Keine Geheimnisse im Diff (vor dem Push geprüft) |
 | Q13 Update | PASS | Emulator: 0.2.0 (Schema 1) mit Daten, darüber der Debug-Build 0.7.0 vom Endstand installiert: Schema 2, jeder alte Datensatz unverändert, neue Speicher leer, dieselbe Tageskarte, Kaltstart ohne zweite Migration, alte Einträge im Tagebuch (`docs/evidence/v07-abschluss/upgrade-0.2-0.7`); Unit-Tests der Migration |
 | Q14 Bezahlgrenze | PASS (Billing N/A) | Kostenloser Kern vollständig, keine Shop-Attrappen, keine bezahlten SDKs; Rechte-Adapter getestet. Billing gehört zum Schritt „Veröffentlichung“ (D-74) |
@@ -285,6 +285,20 @@ Die Bilder der Nachweise liegen als Auswahl in WebP im Repo, die Ergebnisdateien
 
 Bekannte offene Punkte: siehe `docs/PROJECT_STATUS.md` „Offene Punkte“ und „Bekannte offene Fehler“.
 
+## QG-0.7.1 · Feinschliff (kein Paket-Gate, schlank nach D-83) — PASS, Pull Request [#14](https://github.com/emfau88/Arcana/pull/14) wartet auf Freigabe
+
+Umfang: Bulk 1 (S-81) sowie Bulk 3, 4 und 6 in der schlanken Form (S-82), Bildanfrage A35/A36 aus Bulk 8, Version 0.7.1 (versionCode 9). Der Eigentümer hat mit D-83 nur minimale Tests verlangt; Bulk 2, 5 und 7 sind zurückgestellt.
+
+| Prüfung | Ergebnis |
+|---|---|
+| `npm run check` | PASS: 402 Unit-Tests in 48 Dateien, Inhalts-Gate 0 Fehler und 0 Warnungen, Start-JS 147,5 kB (≤ 160) |
+| E2E | PASS im zweiten vollen Lauf: 73 bestanden, 0 fehlgeschlagen. Im ersten vollen Lauf zwei Zeitfehler auf `desktop-de` (B-20), beide einzeln dreimal bestanden |
+| Kontrast (Mindestwert je Lesetext) | PASS: DE 360 × 800 und EN 412 × 915, je 0 Texte unter 4,5 : 1 (`docs/evidence/v071-feinschliff/bulk3-6/contrast-summary.json`); Bulk 1 zusätzlich 360/412 DE/EN |
+| Browser, Bulk 3/4/6 | PASS: Willkommen, Einladung zum Geburtsdatum, „Botschaft lesen“, Zahnrad führt zu `#/me/settings`, „Neu auf deiner Reise“ an Tag 2, keine Konsolenfehler (`docs/evidence/v071-feinschliff/bulk3-6/`) |
+| Leistung gegen §6 | NOT RUN (D-83): keine Änderung an Bildern, Ladeweg oder Start-Bundle-Aufbau; die Start-JS-Grenze prüft `npm run check` |
+| Android-Emulator | NOT RUN (D-83): keine Änderung an der nativen Schicht; `storage.persist()` läuft nur im Web |
+| Echtes Gerät | NOT RUN (Eigentümer, Bulk 9) |
+
 ## Nächstes Gate
 
-Kein weiteres Paket-Gate vor 1.0. Nach der Freigabe von QG-V07 folgen Merge-Commit und Tag `v0.7.0`. Danach kommt nur auf Zuruf des Eigentümers der Schritt „Veröffentlichung“ (Name, App-ID, Google-Play-Konto, Store-Eintrag, Edition mit Play Billing; D-73, D-74). Dort wird die Version 1.0.0, mit eigener Prüfung des AAB mit endgültiger ID und Signatur. Jubiläen und der Meilenstein an Tag 50 kommen nach dem Release (D-76), danach 1.1 Mondphasen.
+Kein weiteres Paket-Gate vor 1.0. QG-V07 ist freigegeben und gemergt (D-81, `cd12379`, Tag `v0.7.0`). Danach kommt nur auf Zuruf des Eigentümers der Schritt „Veröffentlichung“ (Name, App-ID, Google-Play-Konto, Store-Eintrag, Edition mit Play Billing; D-73, D-74). Dort wird die Version 1.0.0, mit eigener Prüfung des AAB mit endgültiger ID und Signatur. Jubiläen und der Meilenstein an Tag 50 kommen nach dem Release (D-76), danach 1.1 Mondphasen.

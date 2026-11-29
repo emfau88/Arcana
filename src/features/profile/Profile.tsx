@@ -14,6 +14,7 @@ import { useScreenText } from '../../i18n/screens.ts';
 import { fmt, formatDate } from '../../i18n/index.ts';
 import { ConfirmDialog, useToast } from '../../ui/feedback.tsx';
 import { Flank } from '../../ui/Ornaments.tsx';
+import { IconSettings } from '../../ui/Icons.tsx';
 import { backSrc, CardBackContext } from '../../ui/OracleCard.tsx';
 import { Sigil } from '../../ui/Sigil.tsx';
 import { DetailHeader } from '../grimoire/DetailShell.tsx';
@@ -89,7 +90,11 @@ export function Profile() {
 
   return (
     <div className="screen profile me">
-      <header className="screen-head">
+      <header className="screen-head me__head">
+        {/* 0.7.1: the settings were only at the very end of a long page (about 6½ screens at 360 px). */}
+        <button type="button" className="me__settings" aria-label={t.profile.settings} title={t.profile.settings} onClick={() => navigate('/me/settings')}>
+          <IconSettings size={24} />
+        </button>
         <Flank className="screen-head__flank">{t.profile.eyebrow}</Flank>
         <h1 className="display h1" tabIndex={-1}>
           {t.profile.title}
@@ -400,6 +405,13 @@ export function Settings({ parsed }: { parsed: ParsedRoute }) {
         confirmLabel={t.profile.deleteConfirm}
         cancelLabel={t.common.cancel}
         danger
+        secondary={{
+          label: t.profile.deleteBackupFirst,
+          onClick: () => {
+            setConfirm(false);
+            navigate('/me/backup?from=/me/settings');
+          },
+        }}
         onConfirm={() => void wipe()}
         onCancel={() => setConfirm(false)}
       />

@@ -33,6 +33,8 @@ Dieses Manifest legt fest, welche Bilder extern (z. B. mit ChatGPT) erzeugt werd
 | A22 | `cardback-golden-wheel.png` | B5 / V05 | Kartenrücken „Goldenes Rad“ (Reisetag 10, D-66) | einzeln | eingebaut (`public/cards/backs/`, V05.5, S-52) |
 | A31 | `cardback-edition.png` | B5 / V07 | Kartenrücken der Edition | einzeln | geliefert (Lieferordner), Einbau nur mit Billing-Freigabe (E14) |
 | A34 | `bg-moon.png` | B6 / 1.1 | Mondwelt | einzeln | geliefert (Lieferordner), Einbau in 1.1 |
+| A35 | `app-icon.png` | B8 / 0.7.1 | App-Icon (Android, Favicon, Store-Icon) im Stil von Deck v2 | einzeln | **angefragt** 29.11.2026 (D-82) |
+| A36 | `sigils-sheet.png` | B8 / 0.7.1, optional | acht Archetyp-Sigillen im Stil von Deck v2 | ein Sheet, transparent | angefragt, optional; ohne Lieferung bleiben die Vektor-Sigillen |
 | – | Zusatzdeck (23 Bilder) | B7 / 1.2 | erstes Kartendeck als Einzelkauf | Serie | geliefert (Lieferordner, 23 Dateien „Sternenwerkstatt“), Einbau erst nach Entscheidung |
 | A16 | `props-sheet.png` | zurückgestellt | Dekor-Objekte | Sheet | nur falls ein Screen es braucht |
 | A17 | `card-<id>.png` | zurückgestellt | figurative Ersatzkarten | einzeln | Entscheidung E3 |
@@ -46,6 +48,7 @@ Dieses Manifest legt fest, welche Bilder extern (z. B. mit ChatGPT) erzeugt werd
 - [ ] B5 · für V07 · im Lieferordner vollständig (3 Dateien: A18, A22, A31; Stand 27.11.2026); A22 für V05 vorgezogen und exportiert (27.11.2026, `art/b5/`, S-51); A18 Einbau im Schritt „Veröffentlichung“ (D-74), A31 nur mit Billing
 - [ ] B6 · für 1.1 · im Lieferordner vollständig (A34); Einbau in 1.1
 - [ ] B7 · für 1.2 · im Lieferordner vollständig (Rücken und 22 Karten, Stand 27.11.2026); Prüfung und Einbau erst nach der Entscheidung für das Zusatzdeck
+- [ ] B8 · für 0.7.1 (D-82) · A35 App-Icon angefragt 29.11.2026, A36 Sigillen optional; Lieferordner `%USERPROFILE%\Pictures\Arcana\B8\`
 
 **Lieferweg:** Ein Bild-Agent legt die Masters nach und nach in `%USERPROFILE%\Pictures\Arcana\<Bulk>\` ab (nicht im Repo). Eingebaut wird **erst im Paket, das sie braucht** (B2 in V04, B3 in V05 usw.): dort geprüft, als WebP exportiert und ins Repo übernommen. Bis dahin bleiben sie im Lieferordner.
 
@@ -451,6 +454,40 @@ Sheet 2, Zeilen: `Row 1: an upright sword, a wooden staff with a few leaves, a r
 Luxurious mystical high-fantasy illustration for a premium spiritual oracle app. Painterly digital artwork with the depth of a matte painting: layered atmospheric perspective, soft volumetric light, fine film grain, delicate antique-gold highlights. Palette: deep petrol teal and midnight blue, dark violet, subtle magenta accents, warm antique-gold light sources. Elegant, adult, calm and enchanting, not cartoonish, not neon, no mobile-game look. Absolutely no text, letters, numbers, logos, watermarks or signatures.
 
 Wide horizontal panorama, about 2:1. The same enchanted night landscape as the attached reference, seen from a high terrace: on the right a slender fairy-tale castle with a few warmly glowing windows on a cliff and a thin silver waterfall falling into mist, rolling violet hills and a calm valley with soft fog, a deep starry sky with a faint teal-violet milky way and a thin crescent moon. Dark silhouettes of lavender and white lilies along the lower edge. The left half of the image is calm, darker open sky and soft hills without important objects, because a logo will be placed there. Keep all important details at least 8% away from every edge.
+```
+
+---
+
+## A35 · App-Icon (Bulk B8, 0.7.1)
+
+| Feld | Wert |
+|---|---|
+| Datei / Ziel | `app-icon.png` → Android-Launcher (adaptiv: Vordergrund und Hintergrund getrennt in allen Dichten), `public/favicon`, `public/icons/icon-192.png`, später das Store-Icon 512 × 512 |
+| Master | 1024 × 1024, ohne Transparenz; dazu möglichst eine zweite Fassung nur mit dem Emblem auf transparentem Grund (für den adaptiven Vordergrund) |
+| Motiv | das Emblem der Kartenrückseite v2: ein achtstrahliger goldener Kompass-Stern in einem feinen Ring aus Mondphasen, auf tiefem Nachtblau-Violett mit leichtem Schimmer. Ein Motiv, das an die Karten erinnert, ohne eine einzelne Karte zu zeigen |
+| Schutzzone | alles Wichtige im inneren Kreis von 66 % (Android schneidet adaptive Icons rund, eckig oder als Tropfen zu) |
+| Abnahme | bei 48 px auf hellem und dunklem Startbildschirm klar erkennbar, nicht zu fein; kein Text, kein Name (der finale Name kommt erst mit E11) |
+
+```text
+Luxurious mystical app icon for a premium spiritual oracle app, painted in the same style as the attached card back: a single eight-pointed golden compass star with soft antique-gold highlights, set inside a thin ring of small moon phases, centred on a deep midnight-blue to dark-violet background with a subtle petrol-teal glow and fine film grain. Bold, simple silhouette that stays clear at very small sizes, generous empty margin around the emblem, everything important inside the central two thirds. Square 1:1, no text, letters, numbers, logos or watermarks, no frame or rounded corners.
+```
+
+Zweite Fassung für den Vordergrund: derselbe Prompt mit `on a fully transparent background, no background colour` statt des Hintergrunds.
+
+## A36 · Archetyp-Sigillen (Bulk B8, 0.7.1, optional)
+
+| Feld | Wert |
+|---|---|
+| Datei / Ziel | `sigils-sheet.png` → einzeln ausgeschnitten nach `public/archetypes/sigils/<id>.webp` (256 × 256, Alpha) |
+| Verwendung | Linse auf „Heute“ (44 px), „Ich“, Grimoire, Bibliothek der Archetypen; heute als Vektor (`src/ui/Sigil.tsx`) |
+| Master | 1536 × 1024, transparent, Raster 4 × 2 in der Reihenfolge Suchende, Hütende, Sehende, Verwandelnde, Wandernde, Schaffende, Weise, Erneuernde |
+| Abnahme | bei 44 px unterscheidbar, gleiche Linienstärke wie die Symbole A33. **Ersatz:** gelingt die Serie nicht, bleiben die Vektor-Sigillen |
+
+```text
+Luxurious mystical asset sheet for a premium spiritual oracle app: eight round archetype seals in the style of gilded engravings from an antique grimoire, fine antique-gold line work with a soft petrol-teal and violet inner glow, the same size, line weight and lighting for all, each a simple, clearly different emblem inside a thin ring, arranged in a 4 x 2 grid with generous spacing.
+Row 1: a lantern with a small star (the Seeker), a sheltering hand around a flame (the Guardian), an open eye with rays (the Visionary), a phoenix feather rising from a flame (the Alchemist).
+Row 2: a winding path towards a star (the Wanderer), a hand with a small sprouting seed (the Creator), an open book with a crescent moon (the Sage), a new shoot from a cut branch (the Renewer).
+No text, letters, numbers, logos or watermarks, no background.
 ```
 
 ---

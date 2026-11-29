@@ -1256,3 +1256,29 @@ h1[tabindex='-1']:focus {
 .stage.stage--scene-profile p.small.profile__hint {
   color: var(--text-1);
 }
+/* G13 invitation under the reveal (0.7.1): a line of its own, a little apart from the basis note. */
+.archetype__invite {
+  margin-top: var(--s-3);
+}
+/* Settings at the top of "Ich" (0.7.1): a round gear in the corner of the header, 48 px to tap,
+   in the colours of the ghost buttons; the row at the end of the page stays. */
+.me__head {
+  position: relative;
+}
+.me__settings {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  color: var(--brass-300);
+  background: rgba(10, 12, 26, 0.55);
+  border: 1px solid var(--brass-line);
+  cursor: pointer;
+}
+.me__settings:hover {
+  border-color: var(--brass-line-strong);
+}

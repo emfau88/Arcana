@@ -24,7 +24,7 @@ export const de = {
   welcome: {
     eyebrow: 'Dein persönliches Orakel',
     title: 'Ein Orakelbuch, das mit dir wächst.',
-    body: 'Ziehe jeden Tag eine Karte, lerne deinen Archetyp kennen und sammle deine Botschaften in deinem Grimoire.',
+    body: 'Ziehe jeden Tag eine Karte, entdecke deinen Archetyp und deine Lebenszahl und sammle deine Reise in deinem eigenen Grimoire.',
     symbolic: 'Die Deutungen sind symbolische Impulse zur Selbstreflexion – sie sagen keine Zukunft voraus.',
     start: 'Beginnen',
     skipAll: 'Fragen überspringen',
@@ -48,6 +48,8 @@ export const de = {
     reflection: 'Frage an dich',
     toToday: 'Zur Tageskarte',
     toProfile: 'Zurück zu „Ich“',
+    birthInvite: 'Zu deinem Archetyp gehören auch deine Zahlen. Wenn du magst, trag dein Geburtsdatum ein: freiwillig und nur auf diesem Gerät.',
+    birthInviteAction: 'Geburtsdatum eintragen',
     secondVoice: 'Und eine zweite Stimme',
     why: 'Warum dieser Archetyp?',
     share: 'Als Bild teilen',
@@ -73,7 +75,7 @@ export const de = {
     journeyRound: 'Runde {n}',
     journeyStation: 'Station {k} von {total}',
     journeyNote: 'Jeder Tag, an dem du dein Orakel öffnest, führt eine Station weiter. Pausen nehmen dir nichts.',
-    continueJourney: 'Reise fortsetzen',
+    continueJourney: 'Botschaft lesen',
     draw: 'Karte enthüllen',
     drawHint: 'Nimm dir einen Atemzug Zeit. Tippe auf die Karte, wenn du bereit bist.',
     cardBackLabel: 'Verdeckte Tageskarte. Zum Enthüllen tippen.',
@@ -166,8 +168,9 @@ export const de = {
     privacyBody: 'Kein Konto, kein Tracking, keine Werbung. Profil, Karten, Notizen und dein freiwilliges Geburtsdatum liegen nur auf diesem Gerät. Browser und Android-App speichern getrennt. Das Löschen von Website-Daten oder eine Deinstallation entfernt sie. Eine Kopie gibt es nur in einer Sicherungsdatei, die du selbst erstellst.',
     delete: 'Alle lokalen Daten löschen',
     deleteTitle: 'Wirklich alles löschen?',
-    deleteBody: 'Profil, Tageskarten, Legungen und Notizen dieser App werden auf diesem Gerät entfernt. Das lässt sich nicht rückgängig machen. Andere Apps sind nicht betroffen.',
+    deleteBody: 'Profil, Geburtsdatum, Tageskarten, Legungen, Notizen und Begegnungen mit Engelszahlen: Alles, was diese App auf diesem Gerät gespeichert hat, wird entfernt. Das lässt sich nicht rückgängig machen. Wenn du etwas behalten möchtest, erstelle vorher eine Sicherung. Andere Apps sind nicht betroffen.',
     deleteConfirm: 'Endgültig löschen',
+    deleteBackupFirst: 'Vorher sichern',
     deleted: 'Alle lokalen Daten wurden gelöscht.',
     about: 'Über diese Version',
     version: 'Version {v} · Inhalte {c}',
@@ -179,6 +182,8 @@ export const de = {
   },
   milestone: {
     eyebrow: 'Meilenstein',
+    /** Days that only bring a new world or card back (2, 4, 5, 6): quieter than "milestone" (0.7.1). */
+    eyebrowNew: 'Neu auf deiner Reise',
     opened: 'Neu in deinem Grimoire',
     chapter: 'Ein Kapitel über deinen Archetyp',
     reviewWeek: 'Dein Wochenrückblick',
@@ -208,7 +213,10 @@ export const de = {
     screenAction: 'Zu „Heute“',
     staleBody: 'In einem anderen Fenster läuft eine aktualisierte Version der App. Lade neu, um weiterzumachen. Es wurde nichts gelöscht.',
   },
+  /** Each language in its own name, for the language switch. */
   languages: { de: 'Deutsch', en: 'English' },
+  /** Language names inside a sentence of this language (“Gespeichert auf Englisch”, 0.7.1). */
+  languageNames: { de: 'Deutsch', en: 'Englisch' },
 } as const;
 
 export type Widen<T> = T extends string ? string : { [K in keyof T]: Widen<T[K]> };

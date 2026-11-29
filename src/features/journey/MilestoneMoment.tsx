@@ -4,6 +4,7 @@ import { useModules } from '../../app/useModules.ts';
 import { milestoneTextKey } from '../../domain/journey.ts';
 import { isCardBackId } from '../../domain/cardbacks.ts';
 import { milestoneAt, type Reward } from '../../domain/progress.ts';
+import { milestoneTextShown } from '../../domain/unlocks.ts';
 import { fmt, type Messages } from '../../i18n/index.ts';
 import { StarGlyph } from '../../ui/Ornaments.tsx';
 
@@ -37,13 +38,22 @@ function targetOf(rewards: readonly Reward[]): string {
   return '/grimoire/journey?from=/today';
 }
 
+/**
+ * A day that only brings a new world or card back (days 2, 4, 5, 6) is "new on your journey", not a
+ * milestone: six milestones in a row took the weight out of the word (review 29.11.2026, 0.7.1).
+ */
+export function onlyNewThings(rewards: ReadonlyArray<Reward>): boolean {
+  return rewards.length > 0 && rewards.every((r) => r.id.startsWith('cardback:') || r.id.startsWith('world-intro:'));
+}
+
 /** Shown once on "Today" after the card, on a journey day that opened something (A6). */
 export function MilestoneMoment({ milestone, rewards }: { milestone: { day: number; key: string }; rewards: Reward[] }) {
   const { t, tx, actions } = useApp();
   useModules(['journey']);
-  // The day text may speak of every reward of the day. Until all of them are built (days 2 and 10
-  // name the numbers world and the personal symbol of V06), only the built rewards are named (D-54).
-  const complete = (milestoneAt(milestone.day)?.rewards.length ?? 0) === rewards.length;
+  // The day text may speak of every reward of the day. Until all of them exist, only the built
+  // rewards are named (D-54); same rule as the milestone list on the journey page.
+  const day = milestoneAt(milestone.day);
+  const complete = day ? milestoneTextShown(day) : false;
   const key = complete ? milestoneTextKey(milestone.day) : null;
   const text = key ? tx('journey', key) : '';
   const labels = [...new Set(rewards.map((r) => rewardLabel(t, r)).filter((l): l is string => l !== null))];
@@ -57,7 +67,7 @@ export function MilestoneMoment({ milestone, rewards }: { milestone: { day: numb
   };
   return (
     <section className="panel panel--brass milestone-moment rise" aria-labelledby="ms-title">
-      <p className="eyebrow">{t.milestone.eyebrow}</p>
+      <p className="eyebrow">{onlyNewThings(rewards) ? t.milestone.eyebrowNew : t.milestone.eyebrow}</p>
       <h2 id="ms-title" className="display h3">
         {fmt(t.today.journeyDay, { n: milestone.day })}
       </h2>

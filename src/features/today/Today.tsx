@@ -357,7 +357,7 @@ export function Today() {
                 <p className="small today__footer">{t.today.comeBack}</p>
                 <p className="small today__footer">{t.common.symbolic}</p>
                 {today.locale !== locale ? (
-                  <p className="small today__footer">{fmt(t.today.storedLocale, { lang: t.languages[today.locale] })}</p>
+                  <p className="small today__footer">{fmt(t.today.storedLocale, { lang: t.languageNames[today.locale] })}</p>
                 ) : null}
               </div>
             </>

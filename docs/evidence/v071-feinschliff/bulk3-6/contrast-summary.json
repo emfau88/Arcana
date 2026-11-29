@@ -1,0 +1,38 @@
+{
+  "what": "0.7.1 Bulks 3, 4, 6 (S-82, lean per D-83): contrast as a minimum per reading text (p95 of the background, MASTER_ROADMAP_V2 section 6 R2)",
+  "build": "feature/v071-feinschliff, vite preview of the 0.7.1 build",
+  "runs": [
+    {
+      "run": "de-360x800",
+      "screens": 41,
+      "texts": 1158,
+      "belowMinimum": 0,
+      "changedTexts": [
+        { "screen": "welcome", "key": "p.lead.welcome__body", "p95": 5.21, "min": 4.5, "pass": true },
+        { "screen": "archetyp", "key": "p.small.archetype__basis (birth date invitation)", "p95": 10.31, "min": 4.5, "pass": true },
+        { "screen": "heute-enthuellung", "key": "button.btn.btn--ritual (Botschaft lesen)", "p95": 12.24, "min": 4.5, "pass": true }
+      ],
+      "tightest": { "screen": "geburtsdatum", "key": "span.tabbar__label", "p95": 4.64, "min": 4.5 }
+    },
+    {
+      "run": "en-412x915",
+      "screens": 41,
+      "texts": 1173,
+      "belowMinimum": 0,
+      "changedTexts": [
+        { "screen": "welcome", "key": "p.lead.welcome__body", "p95": 7.7, "min": 4.5, "pass": true },
+        { "screen": "archetyp", "key": "p.small.archetype__basis (birth date invitation)", "p95": 10.45, "min": 4.5, "pass": true },
+        { "screen": "heute-enthuellung", "key": "button.btn.btn--ritual (Read your message)", "p95": 12.42, "min": 4.5, "pass": true }
+      ]
+    }
+  ],
+  "browserCheck": {
+    "script": "scratchpad s31.mjs (Playwright, 360 x 800, de, clock on 1 and 2 Dec 2026)",
+    "welcome": "Ziehe jeden Tag eine Karte, entdecke deinen Archetyp und deine Lebenszahl ...",
+    "invitation": "present under the reveal, link to #/me/birthdate?from=/today",
+    "mainAction": "Botschaft lesen",
+    "gear": "leads to #/me/settings",
+    "day2Eyebrow": "NEU AUF DEINER REISE",
+    "consoleErrors": 0
+  }
+}
