@@ -38,6 +38,14 @@ function targetOf(rewards: readonly Reward[]): string {
   return '/grimoire/journey?from=/today';
 }
 
+/**
+ * A day that only brings a new world or card back (days 2, 4, 5, 6) is "new on your journey", not a
+ * milestone: six milestones in a row took the weight out of the word (review 29.11.2026, 0.7.1).
+ */
+export function onlyNewThings(rewards: ReadonlyArray<Reward>): boolean {
+  return rewards.length > 0 && rewards.every((r) => r.id.startsWith('cardback:') || r.id.startsWith('world-intro:'));
+}
+
 /** Shown once on "Today" after the card, on a journey day that opened something (A6). */
 export function MilestoneMoment({ milestone, rewards }: { milestone: { day: number; key: string }; rewards: Reward[] }) {
   const { t, tx, actions } = useApp();
@@ -59,7 +67,7 @@ export function MilestoneMoment({ milestone, rewards }: { milestone: { day: numb
   };
   return (
     <section className="panel panel--brass milestone-moment rise" aria-labelledby="ms-title">
-      <p className="eyebrow">{t.milestone.eyebrow}</p>
+      <p className="eyebrow">{onlyNewThings(rewards) ? t.milestone.eyebrowNew : t.milestone.eyebrow}</p>
       <h2 id="ms-title" className="display h3">
         {fmt(t.today.journeyDay, { n: milestone.day })}
       </h2>

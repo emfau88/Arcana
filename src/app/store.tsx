@@ -45,6 +45,7 @@ import type {
 } from '../domain/types.ts';
 import { detectLocale, MESSAGES, type Messages } from '../i18n/index.ts';
 import { onResume } from '../platform/native.ts';
+import { askToKeepStorage } from '../platform/persist.ts';
 import { CoreOnlyProvider, type EntitlementProvider, type Right } from '../domain/entitlements.ts';
 import { IndexedDbRepository } from '../platform/storage/indexeddb.ts';
 import type { Snapshot, StorageRepository, StoreData } from '../platform/storage/repository.ts';
@@ -503,6 +504,8 @@ export function AppProvider({ children, repo: repoProp, clock = systemClock, rng
           const stored = await repo.addDailyIfAbsent(record);
           dispatch({ type: 'daily', record: stored });
           dispatch({ type: 'today', key: stored.dateKey });
+          // From the first stored card on there is something to keep (F-20, web only).
+          askToKeepStorage();
           return stored;
         })();
         inflightDaily.current = run;

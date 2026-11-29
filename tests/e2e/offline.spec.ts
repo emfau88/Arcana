@@ -40,7 +40,7 @@ test('content modules: onboarding works offline after start; a missing language 
   // English texts were never loaded: the switch says so and keeps German.
   await page.getByRole('button', { name: de.archetype.toToday }).click();
   await page.getByRole('link', { name: de.nav.profile }).click();
-  await page.getByRole('button', { name: de.profile.settings }).click();
+  await page.getByRole('button', { name: de.profile.settings, exact: true }).click();
   await page.getByRole('radio', { name: 'English' }).click();
   await expect(page.getByText(de.errors.contentLoad)).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('lang', 'de');

@@ -357,6 +357,15 @@ export function ArchetypeReveal({ parsed }: { parsed: ParsedRoute }) {
           </section>
         </div>
         <p className="small archetype__basis">{manual ? t.archetype.basisManual : fmt(t.archetype.basis, { n: answered })}</p>
+        {/* G13 (0.7.1): one calm invitation to the second pillar, only on the first reveal and without a date. */}
+        {!fromProfile && !state.personal?.birthDate ? (
+          <p className="small archetype__basis archetype__invite">
+            {t.archetype.birthInvite}{' '}
+            <button type="button" className="text-link" onClick={() => navigate('/me/birthdate?from=/today')}>
+              {t.archetype.birthInviteAction} <span aria-hidden="true">›</span>
+            </button>
+          </p>
+        ) : null}
         {/* Design plan point 5, variant B (D-64): no second fold-out here; "Why?" above explains the same in full. */}
       </div>
       {/* Direct child of the screen, so it sticks from the first moment it appears (also with a second voice or large text). */}

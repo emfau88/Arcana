@@ -157,7 +157,7 @@ test('language switch and deleting all local data from every store', async ({ pa
   await completeOnboarding(page, de);
   await page.getByRole('link', { name: de.nav.profile }).click();
   // Language, motion, privacy and deletion live on their own page since V04 (#/me/settings).
-  await page.getByRole('button', { name: de.profile.settings }).click();
+  await page.getByRole('button', { name: de.profile.settings, exact: true }).click();
   await expect(page).toHaveURL(/#\/me\/settings$/);
   await page.getByRole('radio', { name: 'English' }).click();
   await expect(page.getByRole('heading', { level: 1, name: en.profile.settings })).toBeVisible();

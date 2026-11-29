@@ -265,7 +265,7 @@ if (only === 'all') await shot('profil-lang', { long: true });
 await page.locator('.pillar').scrollIntoViewIfNeeded();
 await settle(400);
 await shot('profil-zahlen');
-await page.getByRole('button', { name: L ? 'Einstellungen' : 'Settings' }).click();
+await page.getByRole('button', { name: L ? 'Einstellungen' : 'Settings', exact: true }).click();
 await page.waitForSelector('h1');
 await settle(600);
 await shot('einstellungen', { long: only === 'all' });

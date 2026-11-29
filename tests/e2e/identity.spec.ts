@@ -136,7 +136,7 @@ test('V05.5: card backs open on journey days 2, 5 and 10 and change every face-d
   const problems = guard(page);
   await completeOnboarding(page, de);
   await page.getByRole('link', { name: de.nav.profile }).click();
-  await page.getByRole('button', { name: de.profile.settings }).click();
+  await page.getByRole('button', { name: de.profile.settings, exact: true }).click();
   // Before journey day 2 there is nothing to choose, and nothing locked is shown.
   await expect(page.getByRole('heading', { level: 1, name: de.profile.settings })).toBeVisible();
   await expect(page.getByRole('heading', { name: de.profile.cardBack })).toHaveCount(0);
