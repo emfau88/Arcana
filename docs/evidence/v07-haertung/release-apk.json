@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-29",
+  "build": "release (assembleRelease, local test key, S-59)",
+  "package": "com.energycrafted.personaloracle.dev",
+  "versionName": "0.6.0 (V07 in progress)",
+  "apkBytes": 13843094,
+  "debuggable": false,
+  "permissions": [
+    "com.energycrafted.personaloracle.dev.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION (AndroidX, internal)"
+  ],
+  "internetPermission": false,
+  "webFiles": 241,
+  "sourceMaps": 0,
+  "serverUrl": "none (assets/capacitor.config.json)",
+  "externalUrlsInWebFiles": "only XML namespaces (w3.org) and React error links as text, no requests",
+  "logcatLines": 6035,
+  "logcatObjectObject": 0,
+  "note": "Cold start in release was measured with a variant that only adds loggingBehavior \"production\" to the generated capacitor.config.json, because the timing reads Capacitor log lines; the shipped release logs nothing of that."
+}
