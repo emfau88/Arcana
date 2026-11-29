@@ -199,3 +199,46 @@ Gemessen mit `scripts/perf.mjs` unter den festen Bedingungen, 3 Runden. In jeder
 | APK | Debug 15,0 MB, Release 13,8 MB (unsigniert) | Debug 14,2 MB, Release 12,9 MB | ≤ 25 MB | PASS | – |
 
 **Ergebnis:** V06 ist nicht messbar langsamer als v0.5.0: Im selben Lauf liegen die Kennzahlen innerhalb weniger Prozent, nur LCP in Runde 1 nicht, wo V06 ein schwereres Kartenbild zog; die Schrittgrenze hält. Die beiden absoluten Grenzen aus B-08 reißen weiter, wie bei v0.5.0 im selben Lauf; das deckt die Ausnahme des Eigentümers (D-67), behoben wird B-08 spätestens in V07.5. Der Erststart liegt normiert für beide Builds höher als in QG-V05 (1.500–1.704 ms), weil die Referenz diesmal beim Erststart schneller lief (roh 830–850 statt 918–929 ms); der Erststart schwankt zwischen Läufen stärker als „Heute“, und die Normierung überträgt das. Das V06-Ziel für das Start-JS (≤ 146,8 kB) ist als Prüfgröße entfallen (D-71); Grenze 160 kB und Stufe +8 kB halten.
+
+## V07.0 · Schnellerer Start (B-08, Audit F-03, D-76), 29.11.2026
+
+**Verfahren geändert.** Das Serienverfahren aus QG-V06 (`scripts/perf.mjs`, je Runde drei Builds nacheinander zu je 5 Läufen) war an diesem Abend nicht brauchbar: Die Rechnerlast schwankte während der Serien so stark, dass schon die Referenz zwischen den Runden von 734 bis 1.882 ms (Erststart, roh) sprang und v0.6.0 in Runde 2 bei „Heute“ 1.467–1.914 ms lag statt ≈ 1.100 ms. Normiert man auf eine Referenz, die zu einer anderen Zeit lief, misst man die Last, nicht die App. Rohdaten der drei Runden (mit einem Zwischenstand von V07.0): `docs/visual/perf/v07-b08-series.json`.
+
+Neu ist darum `scripts/perf-ab.mjs`: dieselben festen Bedingungen wie `perf.mjs`, aber die Builds wechseln sich **Lauf für Lauf** ab, und die Reihenfolge dreht sich in jedem Lauf um. Eine Lastspitze trifft so alle Builds gleich. Gemessen werden Erststart und „Heute“ sichtbar, je mit FCP und LCP, 10 Läufe pro Build, Median. Gegenprobe: v0.6.0 landet damit normiert bei 1.936 ms Erststart und 1.307 ms „Heute“, also dort, wo QG-V06 V06 mit dem Serienverfahren an einem ruhigeren Rechner sah (1.884–1.947 ms und 1.238–1.273 ms).
+
+```
+npm run build                                   # je Build in einem eigenen Ordner, dann vite preview auf eigenem Port
+node scripts/perf-ab.mjs --runs 10 --out docs/visual/perf/<name>.json ref=http://127.0.0.1:5191/ v060=http://127.0.0.1:5192/ v07=http://127.0.0.1:5193/
+```
+
+**Ursachen** (Chrome-Trace mit Netzwerk-Wasserfall, gleiche Bedingungen):
+
+1. Das Vorladen der übrigen Screens im Leerlauf begann schon ≈ 490 ms nach dem Start, mitten im Laden. Rund 20 Chunks und Stylesheets konkurrierten mit den Bildern und dem Hauptthread.
+2. Beim ersten Start zeichnete die App zuerst den ganzen „Heute“-Screen, samt Anfrage für Raumbild und Karte, und leitete erst danach auf Willkommen um.
+3. Orakel, Fragebogen mit Enthüllung und die Detailseiten des Grimoires lagen im Start-JS, und der erste Start wartete auf das Textmodul der Fragen.
+
+**Behebung** (drei Schritte; auf dem Bildschirm fällt nur ein kurzes Zwischenbild weg):
+
+- A: Orakel, Fragebogen mit Enthüllung und die Grimoire-Details sind eigene Chunks. Willkommen und die gemeinsamen Teile der Detailseiten liegen in eigenen kleinen Dateien, damit kein Chunk Orakel oder Grimoire mitzieht. Der erste Start wartet nicht mehr auf die Texte der Fragen. Start-JS 149,6 → 143,7 kB gzip. A allein brachte den Erststart nicht unter die Grenze (Serie, Runde 1: normiert ≈ 1.660 ms).
+- B: Das Vorladen beginnt erst nach dem `load`-Ereignis des Browsers und dann im Leerlauf.
+- C: Beim ersten Start zeichnet die App direkt das Ziel der Weiterleitung, also Willkommen. Sichtbar ist nur, dass „Heute“ nicht mehr für einen Frame aufblitzt, bevor Willkommen erscheint. Im Trace steht Willkommen jetzt nach ≈ 500 ms im DOM statt nach ≈ 860 ms (v0.6.0).
+
+**Zwei Korrekturen nach den Prüfungen** (beide wirken erst nach dem ersten Bild; das Start-JS bleibt bei 143,7 kB):
+
+- Die Weiterleitung liest die Adresse beim Ausführen neu, statt eine ältere Kopie zu nutzen. Seit C stehen „Heute“ und die Tab-Leiste schon da, bevor die Weiterleitung die Adresse korrigiert. Ein Sprung in dieser Lücke wurde von der verspäteten Weiterleitung überschrieben; im E2E-Test war das der Sprung auf „Ich“. Gegenprobe mit 30 Wiederholungen: Die alte Fassung scheiterte 4-mal, die neue nie.
+- Ausgelagerte Screens erscheinen sofort, wenn ihr Chunk schon geladen ist (`src/app/chunk.tsx` statt `React.lazy`). `lazy` zeigte beim ersten Öffnen eines Screens in jedem Fall kurz die leere Ersatzfläche, und React lässt sie mindestens 300 ms stehen. Auf dem Emulator dauerte es vom Tippen auf „Begin“ bis zur ersten Frage 330–350 ms, davon rund 300 ms mit leerer Fläche. Jetzt sind es 30–75 ms ohne leere Fläche, auch bei sofortigem Tippen (`scripts/android-tap-latency.mjs`, Bild `docs/visual/evidence/v07-0-android.webp`). Nach demselben Mechanismus zeigten vermutlich schon seit V04 die damals ausgelagerten Screens (Ich, Entdecken, Buch und weitere) beim ersten Öffnen diese leere Fläche; für v0.6.0 ist das nicht gemessen. Auch dort entfällt sie jetzt.
+
+**Ergebnis auf dem Endstand** (`docs/visual/perf/v07-b08-ab-final.json`, 29.11.2026 gegen 1 Uhr, CPU-Last 40 % vor und 46 % nach dem Lauf, Emulator vorher beendet; normiert wie bisher: Wert × Basiswert ÷ Referenz im selben Lauf):
+
+| Kennzahl | V07.0 normiert (roh) | v0.6.0 im selben Lauf, normiert (roh) | Referenz `03abb3c` roh | Grenze (§6) | Urteil |
+|---|---|---|---|---|---|
+| Erststart | **1.561 ms** (895, Läufe 855–929) | 1.930 ms (1.107) | 761 ms (737–807) | ≤ 1.600 ms | **PASS**, 39 ms Abstand |
+| „Heute“ sichtbar | **1.166 ms** (1.042, Läufe 986–1.123) | 1.202 ms (1.074) | 890 ms (754–915) | ≤ 1.250 ms | **PASS** |
+| FCP „Heute“ | 381 ms (450) | 393 ms (464) | 586 ms | ≤ 900 ms | PASS |
+| LCP „Heute“ | 993 ms (922) | 995 ms (924) | 832 ms | ≤ 1.400 ms | PASS |
+| FCP / LCP Erststart, roh | 446 / 632 ms | 462 / 902 ms | 474 / 672 ms | – | – |
+| Start-JS | 143,7 kB gzip | 147,6 kB | – | ≤ 160 kB | PASS |
+
+Zwei Läufe davor, auf dem Stand vor den beiden Korrekturen: Erststart 1.567 und 1.586 ms, „Heute“ 1.159 und 1.222 ms; v0.6.0 im selben Lauf 1.953 und 1.936 ms beziehungsweise 1.278 und 1.307 ms (`docs/visual/perf/v07-b08-ab-1.json` nur „sichtbar“, `docs/visual/perf/v07-b08-ab.json` mit FCP und LCP). Über alle drei Läufe liegt V07.0 unter beiden Grenzen: Erststart 1.561–1.586 ms, „Heute“ 1.159–1.222 ms. Gegenüber v0.6.0 ist der Erststart roh 18–20 % schneller, „Heute“ 3–9 %. „Heute“ schwankt zwischen den Läufen stärker: v0.6.0 lag im letzten Lauf mit 1.202 ms ebenfalls unter der Grenze, in den beiden anderen darüber.
+
+**Einordnung:** B-08 ist mit Option 1 behoben, ohne die Optik zu ändern. Sichtbar ist nur, dass zwei kurze Zwischenbilder wegfallen: das Aufblitzen von „Heute“ beim ersten Start und die leere Fläche beim ersten Öffnen eines ausgelagerten Screens. Der Erststart hat 14–39 ms Abstand zur Grenze (1–2,5 %). Die Leistungsmessung auf dem Endstand in V07.5 prüft das erneut; reicht es dann nicht, folgt Option 2 (nur die aktive Sprache im Start-JS, unsichtbar). Nicht neu gemessen, weil die Änderung sie nicht berührt: Übertragung und Bilder, Enthüllung, Leerlauf, APK. Android-Emulator (Debug-Build, nach den Korrekturen): `scripts/android-evidence.mjs` 13/13 PASS, Kaltstart bis zum ersten Screen Median 1,38 s (Grenze 3,0 s).
