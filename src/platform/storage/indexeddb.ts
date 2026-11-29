@@ -11,6 +11,7 @@ import type {
   SeenFlag,
   Settings,
 } from '../../domain/types.ts';
+import { DB_NAME } from './name.ts';
 import { SCHEMA_VERSION, StorageError, type Snapshot, type StorageRepository, type StoreData } from './repository.ts';
 import {
   isDailyRecord,
@@ -26,11 +27,6 @@ import {
   normalizeSeen,
 } from './validate.ts';
 
-// A separate design preview on the same origin (GitHub Pages /preview/) gets its own
-// database so it never reads or migrates the data of the main preview.
-const DB_NAME = import.meta.env.VITE_STORAGE_NAMESPACE
-  ? `personal-oracle-${import.meta.env.VITE_STORAGE_NAMESPACE}`
-  : 'personal-oracle';
 const KV = 'kv';
 const DAILY = 'daily';
 const READINGS = 'readings';

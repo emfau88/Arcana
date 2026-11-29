@@ -22,11 +22,37 @@ import {
   type SignCardLayout,
   type TextBlock,
 } from './layout.ts';
+import liningDigitsUrl from './arcana-lining-digits.woff2?url';
 import { SHARE_SIZE, type ArchetypeShareModel, type DayCardShareModel, type ExLibrisShareModel, type JourneyShareModel, type LifeNumberShareModel, type ShareFormat, type SignShareModel } from './model.ts';
+
+/*
+ * Lining digits for the share cards (V07.1): the ten digits of Cormorant Garamond with its lining
+ * figures as default (scripts/lining-digits.py, SIL OFL 1.1). A canvas cannot switch figures with
+ * font-variant-numeric; listed first in a canvas font, this face supplies 0-9 and Cormorant Garamond
+ * the rest. Registered here when a card is drawn, not as @font-face in a stylesheet: the share
+ * stylesheet is preloaded while "Heute" settles, and a new font face there made Chrome count the
+ * world painting as a fresh paint about 300 ms later, which moved LCP (QG-V07).
+ */
+let liningDigits: Promise<void> | null = null;
+function registerLiningDigits(): Promise<void> {
+  liningDigits ??= (async () => {
+    if (typeof FontFace === 'undefined') return;
+    const face = new FontFace('Arcana Lining Digits', `url(${liningDigitsUrl}) format('woff2-variations')`, {
+      style: 'normal',
+      weight: '300 700',
+      unicodeRange: 'U+0030-0039',
+      display: 'swap',
+    });
+    document.fonts.add(face);
+    await face.load();
+  })().catch(() => undefined);
+  return liningDigits;
+}
 
 /** Waits for the card fonts; on failure the system fallback is used rather than blocking. */
 export async function loadCardFonts(): Promise<void> {
   if (typeof document === 'undefined' || !('fonts' in document)) return;
+  await registerLiningDigits();
   await Promise.all(
     [
       ['600 92px "Cormorant Garamond Variable"'],

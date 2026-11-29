@@ -1,6 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
-import { warmImage } from './warm.ts';
+import { SMALL_SCREEN, WORLD_IMAGES, type WorldScene } from './world-images.ts';
 import './world.css';
+
+export { warmWorld, type WorldScene } from './world-images.ts';
+
+const base = import.meta.env.BASE_URL;
+const CORNERS = ['tl', 'tr', 'bl', 'br'] as const;
 
 /**
  * Layer 1 of every screen (docs/visual/ART_DIRECTION.md §1): an illustrated world behind
@@ -11,40 +16,6 @@ import './world.css';
  * Everything here is static after a short entrance: a few stars twinkle three times
  * (≈10 s) and then the scene is completely still (E5). Reduced motion: no animation.
  */
-export type WorldScene = 'today' | 'calm' | 'welcome' | 'profile' | 'profile-calm' | 'starmap' | 'grimoire' | 'oracle' | 'discover' | 'discover-calm';
-
-const base = import.meta.env.BASE_URL;
-/** Painted backgrounds by scene; filled when the assets from ASSET_REQUESTS.md arrive. */
-const WORLD_IMAGES: Partial<Record<WorldScene, { src: string; srcSmall: string; foliage?: string }>> = {
-  // A01 "Nachtterrasse" + A02 "Pflanzenecken" (ChatGPT, 26.11.2026; masters outside the repo)
-  today: { src: 'world/bg-today.webp', srcSmall: 'world/bg-today-720.webp', foliage: 'world/fg-today' },
-  // V03.5: the same night world, dimmed, as the neutral backdrop of screens without their own
-  // world yet (ASSET_REQUESTS: A01 "neutraler Hintergrund in V03"). Same file: no extra download.
-  calm: { src: 'world/bg-today.webp', srcSmall: 'world/bg-today-720.webp' },
-  // B2 (26.11.2026, D-55): A06 welcome and questions, A05 reveal and "Ich", A19 star map.
-  welcome: { src: 'world/bg-welcome.webp', srcSmall: 'world/bg-welcome-720.webp' },
-  profile: { src: 'world/bg-profile.webp', srcSmall: 'world/bg-profile-720.webp' },
-  'profile-calm': { src: 'world/bg-profile.webp', srcSmall: 'world/bg-profile-720.webp' },
-  starmap: { src: 'world/bg-starmap.webp', srcSmall: 'world/bg-starmap-720.webp' },
-  // B3 (S-50): A04 the grimoire library, behind the book and its chapters (V05.3).
-  grimoire: { src: 'world/bg-grimoire.webp', srcSmall: 'world/bg-grimoire-720.webp' },
-  // B3 (S-50, S-58): A03 the observatory; the cards of the oracle stand on its table (V05.6).
-  oracle: { src: 'world/bg-oracle.webp', srcSmall: 'world/bg-oracle-720.webp' },
-  // B4 (V06.5): A32 the hall of knowledge with the armillary sphere; dimmed behind the long pages.
-  discover: { src: 'world/bg-discover.webp', srcSmall: 'world/bg-discover-720.webp' },
-  'discover-calm': { src: 'world/bg-discover.webp', srcSmall: 'world/bg-discover-720.webp' },
-};
-const CORNERS = ['tl', 'tr', 'bl', 'br'] as const;
-const SMALL_SCREEN = '(max-width: 520px)';
-
-/** Loads and decodes the painting of `scene` ahead of a screen change (B-13): the same file the <picture> below picks. */
-export function warmWorld(scene: WorldScene): void {
-  const image = WORLD_IMAGES[scene];
-  if (!image) return;
-  const small = typeof window.matchMedia === 'function' && window.matchMedia(SMALL_SCREEN).matches;
-  warmImage(`${base}${small ? image.srcSmall : image.src}`);
-}
-
 interface Star {
   x: number;
   y: number;

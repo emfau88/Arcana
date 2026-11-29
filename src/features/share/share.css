@@ -44,16 +44,4 @@
   margin: 0;
   accent-color: var(--brass-400);
 }
-/*
- * Lining digits for the share cards (V07.1): the ten digits of Cormorant Garamond with its lining
- * figures as default (scripts/lining-digits.py, SIL OFL 1.1). A canvas cannot switch figures with
- * font-variant-numeric; listed first, this face supplies 0-9 and Cormorant Garamond the rest.
- */
-@font-face {
-  font-family: 'Arcana Lining Digits';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 300 700;
-  src: url('../../share/arcana-lining-digits.woff2') format('woff2-variations');
-  unicode-range: U+0030-0039;
-}
+/* The lining digits of the share cards are registered by src/share/render.ts when a card is drawn (QG-V07). */

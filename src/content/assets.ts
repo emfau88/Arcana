@@ -12,6 +12,9 @@ export type PortraitSize = 240 | 720 | 1024;
 
 export const portraitSrc = (id: ArchetypeId, size: PortraitSize = 720) => `${base}archetypes/archetype-${id}${size === 720 ? '' : `-${size}`}.webp`;
 
+/** Card image or its 240 × 360 thumbnail (card backs included). */
+export const cardSrc = (assetId: string, thumb = false) => `${base}cards/${thumb ? 'thumbs/' : ''}${assetId}.webp`;
+
 /** Card art, 720 × 1080 (B1, deck v2); the same file the screens use. */
 export const cardArtSrc = (assetId: string) => `${base}cards/${assetId}.webp`;
 
