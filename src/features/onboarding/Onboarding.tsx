@@ -8,65 +8,14 @@ import { getArchetype } from '../../content/index.ts';
 import { scoreArchetype } from '../../domain/archetypes.ts';
 import type { ThemeId } from '../../domain/types.ts';
 import { fmt } from '../../i18n/index.ts';
-import { IconBack, IconInfo, IconMoon } from '../../ui/Icons.tsx';
+import { IconBack, IconInfo } from '../../ui/Icons.tsx';
 import { Flank } from '../../ui/Ornaments.tsx';
-import { cardSrc } from '../../ui/OracleCard.tsx';
 import { Sigil } from '../../ui/Sigil.tsx';
 import { useToast } from '../../ui/feedback.tsx';
 import { ArchetypePortrait } from '../../ui/Portrait.tsx';
 import { warmFont, warmImage, whenIdle } from '../../ui/warm.ts';
 import { warmWorld } from '../../ui/World.tsx';
-
-/* ----------------------------------------------------------------- Welcome */
-
-export function Welcome() {
-  const { t, actions } = useApp();
-  const toast = useToast();
-  const [busy, setBusy] = useState(false);
-  const skip = async () => {
-    setBusy(true);
-    try {
-      await actions.skipOnboarding();
-      navigate('/today', { replace: true });
-    } catch {
-      toast(t.errors.writeFailed, 'error');
-      setBusy(false);
-    }
-  };
-  return (
-    <div className="screen screen--center welcome">
-      <div className="welcome__fan rise" aria-hidden="true">
-        <span className="welcome__ring" />
-        <img src={cardSrc('card-back', true)} alt="" className="welcome__card welcome__card--l" />
-        <img src={cardSrc('card-back', true)} alt="" className="welcome__card welcome__card--r" />
-        <img src={cardSrc('card-back')} alt="" className="welcome__card welcome__card--c" />
-      </div>
-      <p className="welcome__wordmark rise rise-1" aria-hidden="true">
-        {t.common.appName}
-      </p>
-      <Flank className="screen-head__flank rise rise-1">{t.welcome.eyebrow}</Flank>
-      <h1 className="display h1 welcome__title rise rise-2" tabIndex={-1}>
-        {t.welcome.title}
-      </h1>
-      <p className="lead welcome__body rise rise-3">{t.welcome.body}</p>
-      <p className="notice welcome__note rise rise-3">
-        <IconInfo size={18} />
-        <span>{t.welcome.symbolic}</span>
-      </p>
-      <div className="btn-stack welcome__actions rise rise-4">
-        <button type="button" className="btn btn--primary btn--block" onClick={() => navigate('/onboarding/1')}>
-          {t.welcome.start}
-        </button>
-        <p className="small welcome__privacy">
-          <IconMoon size={14} /> {t.welcome.privacy}
-        </p>
-        <button type="button" className="btn btn--quiet" onClick={skip} disabled={busy}>
-          {t.welcome.skipAll}
-        </button>
-      </div>
-    </div>
-  );
-}
+import { onRadioGroupKey } from '../../ui/radiogroup.ts';
 
 /* --------------------------------------------------------------- Questions */
 
@@ -95,11 +44,23 @@ export function Questionnaire({ step }: { step: number }) {
 
   // Returning people load the questionnaire texts in the background (B-08); if that did not
   // work (web offline), try again here and say so if it still fails.
+  // Since B-08 the first start does not wait for them either: until they are there the question
+  // area stays empty (normally a few milliseconds, they load while the welcome is shown).
   const hasTexts = Boolean(state.modules.identity);
+  const [textsFailed, setTextsFailed] = useState(false);
+  const [textsAttempt, setTextsAttempt] = useState(0);
   useEffect(() => {
     if (hasTexts) return;
-    actions.ensureModules().catch(() => toast(t.errors.contentLoad, 'error'));
-  }, [hasTexts, actions, toast, t]);
+    let off = false;
+    actions.ensureModules().catch(() => {
+      if (off) return;
+      setTextsFailed(true);
+      toast(t.errors.contentLoad, 'error');
+    });
+    return () => {
+      off = true;
+    };
+  }, [hasTexts, textsAttempt, actions, toast, t]);
 
   // B-13: the reveal follows the theme step. Its italic serif, the room A05 and the portraits load
   // now, so the screen change does not wait for them (reference emulator: the second long frame of
@@ -174,12 +135,33 @@ export function Questionnaire({ step }: { step: number }) {
       </div>
       <p className="eyebrow onboarding__count">{fmt(t.onboarding.progress, { n: step, total })}</p>
 
-      {question ? (
+      {question && !hasTexts ? (
+        <div className="onboarding__body" aria-busy={!textsFailed}>
+          {textsFailed ? (
+            <div className="empty">
+              <h1 className="display h2" tabIndex={-1}>
+                {t.errors.contentTitle}
+              </h1>
+              <p className="muted">{t.errors.contentBody}</p>
+              <button
+                type="button"
+                className="btn btn--primary"
+                onClick={() => {
+                  setTextsFailed(false);
+                  setTextsAttempt((n) => n + 1);
+                }}
+              >
+                {t.common.retry}
+              </button>
+            </div>
+          ) : null}
+        </div>
+      ) : question ? (
         <div key={question.id} className="onboarding__body fade">
           <h1 className="display h2 onboarding__prompt" id="q-prompt" tabIndex={-1}>
             {tx('identity', `question.${question.id}.prompt`)}
           </h1>
-          <div className="choice-list" role="radiogroup" aria-labelledby="q-prompt">
+          <div className="choice-list" role="radiogroup" onKeyDown={onRadioGroupKey} aria-labelledby="q-prompt">
             {question.answers.map((a) => (
               <button
                 key={a.id}
@@ -204,7 +186,7 @@ export function Questionnaire({ step }: { step: number }) {
           <h1 className="display h2 onboarding__prompt" id="theme-prompt" tabIndex={-1}>
             {t.onboarding.themeTitle}
           </h1>
-          <div className="choice-list" role="radiogroup" aria-labelledby="theme-prompt">
+          <div className="choice-list" role="radiogroup" onKeyDown={onRadioGroupKey} aria-labelledby="theme-prompt">
             {pack.themes.map((th) => (
               <button
                 key={th.id}

@@ -5,21 +5,28 @@ import { useModules } from '../../app/useModules.ts';
 import { getArchetype, resolveTheme } from '../../content/index.ts';
 import { ModuleLoadError } from '../../content/modules/registry.ts';
 import { QUESTIONNAIRE_VERSION } from '../../domain/archetypes.ts';
+import { lastBackup } from '../../domain/backup-reminder.ts';
 import { CARD_BACKS, openBacks } from '../../domain/cardbacks.ts';
+import { dateFromKey } from '../../domain/clock.ts';
 import { journeyDays } from '../../domain/progress.ts';
 import { LOCALES, type ArchetypeId, type Locale, type MotionPreference } from '../../domain/types.ts';
 import { useScreenText } from '../../i18n/screens.ts';
-import { fmt } from '../../i18n/index.ts';
+import { fmt, formatDate } from '../../i18n/index.ts';
 import { ConfirmDialog, useToast } from '../../ui/feedback.tsx';
 import { Flank } from '../../ui/Ornaments.tsx';
 import { backSrc, CardBackContext } from '../../ui/OracleCard.tsx';
 import { Sigil } from '../../ui/Sigil.tsx';
-import { DetailHeader } from '../grimoire/Grimoire.tsx';
+import { DetailHeader } from '../grimoire/DetailShell.tsx';
 import { ArchetypePortrait } from '../../ui/Portrait.tsx';
 import { ArchetypeProfile } from '../identity/Identity.tsx';
 import { NumbersPillar } from '../pillar/Pillar.tsx';
 
-export const APP_VERSION = '0.6.0';
+import { APP_VERSION } from '../../app/version.ts';
+import { onRadioGroupKey } from '../../ui/radiogroup.ts';
+import { reminderSupported } from '../../platform/native.ts';
+import { DailyReminder } from './DailyReminder.tsx';
+
+export { APP_VERSION };
 /** Gesehen-Markierung: the offer of questionnaire v2 was dismissed (E9, D-47). */
 export const OFFER_V2_KEY = 'offer:questionnaire-v2';
 
@@ -173,7 +180,7 @@ export function Profile() {
             {t.profile.chooseTitle}
           </h2>
           <p className="small profile__hint">{t.profile.chooseHint}</p>
-          <div className="choice-list" role="radiogroup" aria-labelledby="prof-choose-title">
+          <div className="choice-list" role="radiogroup" onKeyDown={onRadioGroupKey} aria-labelledby="prof-choose-title">
             {pack.archetypes.map((a) => (
               <button key={a.id} type="button" role="radio" aria-checked={current === a.id} className="choice choice--sigil" onClick={() => pick(a.id)}>
                 <Sigil archetype={a.id} size={40} />
@@ -210,7 +217,7 @@ export function Profile() {
         <h2 id="prof-theme" className="panel__label">
           {t.profile.theme}
         </h2>
-        <div className="choice-list" role="radiogroup" aria-labelledby="prof-theme">
+        <div className="choice-list" role="radiogroup" onKeyDown={onRadioGroupKey} aria-labelledby="prof-theme">
           {pack.themes.map((th) => (
             <button key={th.id} type="button" role="radio" aria-checked={theme === th.id} className="choice" onClick={() => void guard(() => actions.setTheme(th.id))}>
               <span className="choice__mark" aria-hidden="true" />
@@ -243,6 +250,7 @@ export function Profile() {
 
 export function Settings({ parsed }: { parsed: ParsedRoute }) {
   const { t, pack, state, actions } = useApp();
+  const s = useScreenText();
   const toast = useToast();
   const guard = useGuard();
   const locale = state.settings.locale;
@@ -261,6 +269,7 @@ export function Settings({ parsed }: { parsed: ParsedRoute }) {
 
   const back = useContext(CardBackContext);
   const open = openBacks(journeyDays(factsOf(state)));
+  const last = lastBackup(state.events);
 
   const motions: { id: MotionPreference; label: string }[] = [
     { id: 'system', label: t.profile.motionSystem },
@@ -284,7 +293,7 @@ export function Settings({ parsed }: { parsed: ParsedRoute }) {
             <span className="setting__label" id="set-lang">
               {t.profile.language}
             </span>
-            <div className="segmented" role="radiogroup" aria-labelledby="set-lang">
+            <div className="segmented" role="radiogroup" onKeyDown={onRadioGroupKey} aria-labelledby="set-lang">
               {LOCALES.map((l: Locale) => (
                 <button key={l} type="button" role="radio" aria-checked={locale === l} lang={l} onClick={() => void guard(() => actions.setLocale(l))}>
                   {t.languages[l]}
@@ -296,7 +305,7 @@ export function Settings({ parsed }: { parsed: ParsedRoute }) {
             <span className="setting__label" id="set-motion">
               {t.profile.motion}
             </span>
-            <div className="segmented" role="radiogroup" aria-labelledby="set-motion">
+            <div className="segmented" role="radiogroup" onKeyDown={onRadioGroupKey} aria-labelledby="set-motion">
               {motions.map((m) => (
                 <button key={m.id} type="button" role="radio" aria-checked={state.settings.motion === m.id} onClick={() => void guard(() => actions.setMotion(m.id))}>
                   {m.label}
@@ -314,7 +323,7 @@ export function Settings({ parsed }: { parsed: ParsedRoute }) {
           </h2>
           <div className="panel backs">
             <p className="small muted backs__body">{t.profile.cardBackBody}</p>
-            <div className="backs__list" role="radiogroup" aria-labelledby="set-backs">
+            <div className="backs__list" role="radiogroup" onKeyDown={onRadioGroupKey} aria-labelledby="set-backs">
               {open.map((id) => (
                 <button
                   key={id}
@@ -334,6 +343,18 @@ export function Settings({ parsed }: { parsed: ParsedRoute }) {
         </section>
       ) : null}
 
+      <div className="profile__group">
+        <button type="button" className="row-link" onClick={() => navigate('/me/backup')}>
+          <span className="row-link__text">
+            <span>{s.backup.title}</span>
+            <span className="small">{last ? fmt(s.backup.rowLast, { date: formatDate(dateFromKey(last.dateKey), locale) }) : s.backup.rowNone}</span>
+          </span>
+          <span aria-hidden="true">›</span>
+        </button>
+      </div>
+
+      {reminderSupported() ? <DailyReminder /> : null}
+
       <section className="profile__group" aria-labelledby="prof-privacy">
         <h2 id="prof-privacy" className="panel__label">
           {t.profile.privacy}
@@ -341,6 +362,13 @@ export function Settings({ parsed }: { parsed: ParsedRoute }) {
         <div className="panel">
           <p className="muted">{t.profile.privacyBody}</p>
         </div>
+        <button type="button" className="row-link" onClick={() => navigate('/me/privacy')}>
+          <span className="row-link__text">
+            <span>{s.privacy.row}</span>
+            <span className="small">{s.privacy.rowHint}</span>
+          </span>
+          <span aria-hidden="true">›</span>
+        </button>
         <button type="button" className="btn btn--danger btn--block" onClick={() => setConfirm(true)}>
           {t.profile.delete}
         </button>
@@ -356,6 +384,13 @@ export function Settings({ parsed }: { parsed: ParsedRoute }) {
           <p className="small">{t.profile.aboutBody}</p>
           <p className="small">{t.common.symbolic}</p>
         </div>
+        <button type="button" className="row-link" onClick={() => navigate('/me/licenses')}>
+          <span className="row-link__text">
+            <span>{s.licenses.row}</span>
+            <span className="small">{s.licenses.rowHint}</span>
+          </span>
+          <span aria-hidden="true">›</span>
+        </button>
       </section>
 
       <ConfirmDialog

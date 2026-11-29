@@ -15,6 +15,7 @@ import {
 } from '../domain/oracle.ts';
 import type { CardBackId } from '../domain/cardbacks.ts';
 import { isPlausibleBirthDate } from '../domain/numerology.ts';
+import { isReminderTime } from '../domain/reminder.ts';
 import { editedEntry, erasedEntry, newJournalEntry, type JournalItem, type WritableKind } from '../domain/journal.ts';
 import { lensKey } from '../domain/lens.ts';
 import { cardEncounters, journeyDayToday, type Facts } from '../domain/progress.ts';
@@ -37,6 +38,7 @@ import type {
   Profile,
   Reading,
   ReadingDraft,
+  ReminderSetting,
   SeenFlag,
   Settings,
   ThemeId,
@@ -45,7 +47,7 @@ import { detectLocale, MESSAGES, type Messages } from '../i18n/index.ts';
 import { onResume } from '../platform/native.ts';
 import { CoreOnlyProvider, type EntitlementProvider, type Right } from '../domain/entitlements.ts';
 import { IndexedDbRepository } from '../platform/storage/indexeddb.ts';
-import type { StorageRepository } from '../platform/storage/repository.ts';
+import type { Snapshot, StorageRepository, StoreData } from '../platform/storage/repository.ts';
 
 export interface AppState {
   /** 'stale' = a newer version of the app took over the database in another tab. */
@@ -210,6 +212,21 @@ export interface AppActions {
   toggleFavorite(kind: FavoriteKind, id: string): Promise<boolean>;
   /** Notes an angel number encounter as a journal entry (H3); it counts as a day of the journey. */
   recordEncounter(raw: string, note: string, place: string): Promise<JournalEntry>;
+  /** Everything stored, read fresh from the database, for a backup file (V07.3, app/backup.ts). */
+  loadSnapshot(): Promise<Snapshot>;
+  /** A new 'backup.created' event, not stored yet: it goes into the file it describes. */
+  newBackupEvent(): ActivityEvent;
+  /** Stores that event once the file was handed over (saved or downloaded). */
+  recordBackup(event: ActivityEvent): Promise<void>;
+  /**
+   * Restore (V07.3): replaces all backed-up data in one transaction, then loads the app state
+   * again from the database, so every screen shows the restored data (F-07).
+   */
+  restoreBackup(data: StoreData): Promise<void>;
+  /** Switches the quiet backup hint on "Heute" on or off (V07.3). */
+  setBackupReminder(on: boolean): Promise<void>;
+  /** Saves the daily reminder choice (V07.2); the planning follows it (`useReminderSync`). */
+  setReminder(reminder: ReminderSetting): Promise<void>;
 }
 
 interface AppContextValue {
@@ -243,6 +260,24 @@ export function factsOf(s: Pick<AppState, 'dailies' | 'readings' | 'journal' | '
 
 function defaultSettings(): Settings {
   return { locale: detectLocale(), motion: 'system', onboardingDone: false };
+}
+
+/** The app state from a fresh read of the database (start and restore). */
+function loadedState(snap: Snapshot, settings: Settings, now: Date): Partial<AppState> {
+  return {
+    settings,
+    profile: snap.profile,
+    dailies: snap.dailies,
+    readings: snap.readings,
+    journal: snap.journal,
+    events: snap.events,
+    personal: snap.personal,
+    favorites: snap.favorites,
+    draft: snap.draft,
+    seen: snap.seen,
+    skippedCorrupt: snap.skippedCorrupt,
+    todayKey: localDateKey(now),
+  };
 }
 
 export function AppProvider({ children, repo: repoProp, clock = systemClock, rng = cryptoRng, pack = CONTENT, entitlements = CoreOnlyProvider }: AppProviderProps) {
@@ -286,38 +321,17 @@ export function AppProvider({ children, repo: repoProp, clock = systemClock, rng
         const snap = await repo.loadAll();
         const settings = snap.settings ?? defaultSettings();
         const pending = settings.locale === guess ? early : loadModules(STARTUP_MODULES, settings.locale);
-        // B-08: returning people start on "Heute", which needs no module text. They see it at once
-        // and the texts arrive in the background. A first start (questionnaire) waits for them.
-        let modules: LoadedModules = {};
-        if (snap.profile) {
-          pending.then(
-            (m) => {
-              if (!cancelled) dispatch({ type: 'modules', modules: m, locale: settings.locale });
-            },
-            () => undefined, // loaded again on demand (ensureModules)
-          );
-        } else {
-          modules = await pending;
-        }
-        if (cancelled) return;
-        dispatch({
-          type: 'loaded',
-          state: {
-            modules,
-            settings,
-            profile: snap.profile,
-            dailies: snap.dailies,
-            readings: snap.readings,
-            journal: snap.journal,
-            events: snap.events,
-            personal: snap.personal,
-            favorites: snap.favorites,
-            draft: snap.draft,
-            seen: snap.seen,
-            skippedCorrupt: snap.skippedCorrupt,
-            todayKey: localDateKey(clock.now()),
+        // B-08: neither "Heute" nor the welcome needs module text, so nobody waits for it. The
+        // texts arrive in the background; the questions show them once they are there and load
+        // them again on demand if this load failed (audit F-03: the first start waited for them).
+        pending.then(
+          (m) => {
+            if (!cancelled) dispatch({ type: 'modules', modules: m, locale: settings.locale });
           },
-        });
+          () => undefined, // loaded again on demand (ensureModules)
+        );
+        if (cancelled) return;
+        dispatch({ type: 'loaded', state: { ...loadedState(snap, settings, clock.now()), modules: {} } });
       } catch (e) {
         if (!cancelled) dispatch({ type: 'error', kind: e instanceof ModuleLoadError ? 'content' : 'storage' });
       }
@@ -448,30 +462,29 @@ export function AppProvider({ children, repo: repoProp, clock = systemClock, rng
       revealToday() {
         if (inflightDaily.current) return inflightDaily.current;
         const run = (async () => {
-          const key = localDateKey(clock.now());
+          // Audit F-13: the moment of the tap decides the day, also when loading crosses midnight.
+          const now = clock.now();
+          const key = localDateKey(now);
           const known = stateRef.current.dailies.find((d) => d.dateKey === key);
           if (known) return known;
-          // A4: reflections 2–3 and ritual 2 live in cards-deep. If it cannot load, the core texts stay.
+          // The record is stored for good, so it waits for its texts: the lens per archetype and card
+          // (identity; since B-08 the start no longer waits for it) and reflections 2–3 and ritual 2
+          // (cards-deep). Each that cannot load falls back on its own: general lens, core texts.
           const locale = stateRef.current.settings.locale;
-          let loaded = stateRef.current.modules['cards-deep'];
-          if (!loaded) {
-            try {
-              const m = await loadModules(['cards-deep'], locale);
-              loaded = m['cards-deep'];
-              dispatch({ type: 'modules', modules: m, locale });
-            } catch {
-              /* variant 0 */
-            }
-          }
+          const missing = (['identity', 'cards-deep'] as const).filter((id) => !stateRef.current.modules[id]);
+          const fresh: LoadedModules = Object.assign({}, ...(await Promise.all(missing.map((id) => loadModules([id], locale).catch(() => ({}))))));
+          if (Object.keys(fresh).length > 0) dispatch({ type: 'modules', modules: fresh, locale });
           const s = stateRef.current;
           const existing = s.dailies.find((d) => d.dateKey === key);
           if (existing) return existing;
-          // The deep texts must be in the language of the record (a switch during loading drops them).
-          const deep = s.settings.locale === locale ? loaded : undefined;
+          // Texts must be in the language of the record (a switch during loading drops them).
+          const same = s.settings.locale === locale;
+          const identity = same ? (s.modules.identity ?? fresh.identity) : s.modules.identity;
+          const deep = same ? (s.modules['cards-deep'] ?? fresh['cards-deep']) : undefined;
           const facts = factsOf(s);
           const record = createDailyRecord({
             pack,
-            clock,
+            clock: { now: () => now },
             rng,
             themeId: s.profile?.themeId ?? pack.defaultTheme,
             archetypeId: s.profile?.archetypeId ?? null,
@@ -480,7 +493,7 @@ export function AppProvider({ children, repo: repoProp, clock = systemClock, rng
             lens: {
               journeyDay: journeyDayToday(facts, key),
               complementId: s.profile?.secondaryArchetypeId ?? null,
-              text: (archetypeId, cardId) => s.modules.identity?.[lensKey(archetypeId, cardId)],
+              text: (archetypeId, cardId) => identity?.[lensKey(archetypeId, cardId)],
             },
             variety: {
               encounters: (cardId) => cardEncounters(facts).get(cardId)?.days.size ?? 0,
@@ -653,6 +666,35 @@ export function AppProvider({ children, repo: repoProp, clock = systemClock, rng
         await repo.putJournalEntry(entry);
         dispatch({ type: 'journal', entry });
         return entry;
+      },
+
+      loadSnapshot: () => repo.loadAll(),
+
+      newBackupEvent() {
+        const now = clock.now();
+        return { id: newId(rng), type: 'backup.created', dateKey: localDateKey(now), at: now.toISOString(), refs: {} };
+      },
+
+      async recordBackup(event) {
+        dispatch({ type: 'event', event: await repo.appendEvent(event) });
+      },
+
+      async restoreBackup(data) {
+        await repo.replaceAll(data);
+        const snap = await repo.loadAll();
+        const settings = snap.settings ?? defaultSettings();
+        const prev = stateRef.current;
+        // Texts of another language first, as with a switch; offline they load again on demand.
+        const modules: LoadedModules =
+          settings.locale === prev.settings.locale ? prev.modules : await loadModules(STARTUP_MODULES, settings.locale).catch(() => ({}));
+        dispatch({ type: 'loaded', state: { ...loadedState(snap, settings, clock.now()), modules, pendingAnswers: {}, pendingTheme: null } });
+      },
+
+      setBackupReminder: (on) => persistSettings({ ...stateRef.current.settings, backupReminder: on }),
+
+      async setReminder(reminder) {
+        if (!isReminderTime(reminder.time)) throw new Error('invalid reminder time');
+        await persistSettings({ ...stateRef.current.settings, reminder: { on: reminder.on, time: reminder.time } });
       },
     }),
     [repo, clock, rng, pack, persistSettings, loadSpreadTexts],

@@ -4,7 +4,7 @@
  * journal, rituals and numbers live here; archetypes and journey keep their pages from V04.
  * Everything shown is derived from stored facts. Loaded as its own chunk.
  */
-import { useEffect, useMemo, useState, type JSX } from 'react';
+import { memo, useEffect, useMemo, useRef, useState, type JSX } from 'react';
 import { navigate, type BookPage, type ParsedRoute } from '../../app/router.ts';
 import { factsOf, useApp } from '../../app/store.tsx';
 import { useModules } from '../../app/useModules.ts';
@@ -18,6 +18,7 @@ import { numerology } from '../../domain/numerology.ts';
 import { cardEncounters, cardLevel, journeyDays, journeyDayToday, levelCounts } from '../../domain/progress.ts';
 import { discoveredSymbols, PERSONAL_SYMBOL_DAY, personalSymbol } from '../../domain/symbol-discovery.ts';
 import { LEVEL_PHASE } from '../../domain/study.ts';
+import type { DailyRecord, Reading } from '../../domain/types.ts';
 import { availableChapters, availableReviews, unseenKeys } from '../../domain/unlocks.ts';
 import { fmt, formatDate, toRoman } from '../../i18n/index.ts';
 import { useScreenText } from '../../i18n/screens.ts';
@@ -27,7 +28,7 @@ import { MoonPhase } from '../../ui/MoonPhase.tsx';
 import { Flank } from '../../ui/Ornaments.tsx';
 import { OracleCard } from '../../ui/OracleCard.tsx';
 import { PillarCard } from '../pillar/Pillar.tsx';
-import { DetailHeader } from './Grimoire.tsx';
+import { DetailHeader } from './DetailShell.tsx';
 import './book.css';
 
 const base = import.meta.env.BASE_URL;
@@ -176,6 +177,9 @@ function ExLibris() {
           {s.exBirthdate}
         </button>
       )}
+      <button type="button" className="text-link book__exlibris-share" onClick={() => navigate('/share/ex-libris?from=/grimoire')}>
+        {s.exShare}
+      </button>
     </section>
   );
 }
@@ -268,6 +272,14 @@ function CardsChapter() {
 
 /* ---------------------------------------------------------- III · Journal */
 
+/**
+ * Rows the journal draws at first and adds each time the end of the list comes near (audit F-17).
+ * With 1,000 days, readings and entries the full list was 3,000 rows, 8,000 card images and a
+ * 3-second block on the emulator; drawn in steps it looks the same and opens at once. Without
+ * IntersectionObserver (old engines, jsdom) everything is drawn at once as before.
+ */
+const JOURNAL_STEP = typeof IntersectionObserver === 'undefined' ? Number.POSITIVE_INFINITY : 50;
+
 function JournalChapter() {
   const { t, pack, state, actions } = useApp();
   const s = useScreenText().book;
@@ -276,15 +288,37 @@ function JournalChapter() {
   const { dailies, readings, journal, events } = state;
   const items = useMemo(() => journalItems({ dailies, readings, journal, events }), [dailies, readings, journal, events]);
   const index = useMemo(() => indexJournal(items, pack, locale), [items, pack, locale]);
-  const filters = availableFilters(items);
+  const filters = useMemo(() => availableFilters(items), [items]);
   const [text, setText] = useState('');
   const [filter, setFilter] = useState<JournalFilter | null>(null);
   const [written, setWritten] = useState(false);
   const [draft, setDraft] = useState('');
   const [busy, setBusy] = useState(false);
   const [doomed, setDoomed] = useState<JournalItem | null>(null);
-  const shown = queryJournal(index, { text, filters: filter ? [filter] : [], written });
+  const shown = useMemo(() => queryJournal(index, { text, filters: filter ? [filter] : [], written }), [index, text, filter, written]);
   const searching = text.trim().length > 0 || filter !== null || written;
+  const dailyByKey = useMemo(() => new Map(dailies.map((d) => [d.dateKey, d])), [dailies]);
+  const readingById = useMemo(() => new Map(readings.map((r) => [r.id, r])), [readings]);
+  // Every change of search or filter starts again with the first rows, also when it returns to an
+  // earlier one (otherwise clearing the search would draw all rows of the long list at once).
+  const query = JSON.stringify([text, filter, written]);
+  const [page, setPage] = useState({ query, limit: JOURNAL_STEP });
+  if (page.query !== query) setPage({ query, limit: JOURNAL_STEP });
+  const limit = page.query === query ? page.limit : JOURNAL_STEP;
+  const visible = shown.length > limit ? shown.slice(0, limit) : shown;
+  const hasMore = visible.length < shown.length;
+  const end = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = end.current;
+    if (!hasMore || !el) return;
+    const grow = () => setPage((p) => ({ query, limit: (p.query === query ? p.limit : JOURNAL_STEP) + JOURNAL_STEP }));
+    // The app scrolls inside its main area, so that is the root; the margin draws the next rows
+    // well before the end of the list comes into view.
+    const root = el.closest('main');
+    const io = new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && grow(), { root, rootMargin: '1200px 0px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [hasMore, query, visible.length]);
   const count = items.length === 0 ? s.journalCountNone : items.length === 1 ? s.journalCountOne : fmt(s.journalCount, { n: items.length });
 
   const save = async () => {
@@ -369,10 +403,17 @@ function JournalChapter() {
             {searching ? (shown.length === 0 ? s.noResults : shown.length === 1 ? s.resultsOne : fmt(s.results, { n: shown.length })) : ''}
           </p>
           <ul className="history journal">
-            {shown.map((item) => (
-              <JournalRow key={item.key} item={item} onDelete={() => setDoomed(item)} />
+            {visible.map((item) => (
+              <JournalRow
+                key={item.key}
+                item={item}
+                daily={item.source === 'daily' ? dailyByKey.get(item.id) : undefined}
+                reading={item.source === 'reading' ? readingById.get(item.id) : undefined}
+                onDelete={setDoomed}
+              />
             ))}
           </ul>
+          {hasMore ? <div ref={end} aria-hidden="true" /> : null}
         </>
       )}
 
@@ -390,7 +431,18 @@ function JournalChapter() {
   );
 }
 
-function JournalRow({ item, onDelete }: { item: JournalItem; onDelete(): void }) {
+/** Memoised: while the list grows in steps, rows already drawn are not drawn again. */
+const JournalRow = memo(function JournalRow({
+  item,
+  daily,
+  reading,
+  onDelete,
+}: {
+  item: JournalItem;
+  daily?: DailyRecord;
+  reading?: Reading;
+  onDelete(item: JournalItem): void;
+}) {
   const { t, pack, state } = useApp();
   const s = useScreenText().book;
   const locale = state.settings.locale;
@@ -403,10 +455,9 @@ function JournalRow({ item, onDelete }: { item: JournalItem; onDelete(): void })
   let to: string | null;
   if (item.source === 'daily') {
     eyebrow = t.grimoire.daily;
-    title = state.dailies.find((d) => d.dateKey === item.id)?.content.cardTitle ?? titles;
+    title = daily?.content.cardTitle ?? titles;
     to = `/grimoire/day/${item.id}?from=${from}`;
   } else if (item.source === 'reading') {
-    const reading = state.readings.find((r) => r.id === item.id);
     eyebrow = item.spreadName ?? t.grimoire.reading;
     title = reading?.content.themeLabel ?? titles;
     to = `/grimoire/reading/${item.id}?from=${from}`;
@@ -415,7 +466,7 @@ function JournalRow({ item, onDelete }: { item: JournalItem; onDelete(): void })
     title = titles;
     to = cards[0] ? `/grimoire/card/${cards[0].id}?from=${from}` : null;
   }
-  const sub = item.source === 'daily' ? (state.dailies.find((d) => d.dateKey === item.id)?.content.themeLabel ?? '') : item.source === 'reading' ? titles : '';
+  const sub = item.source === 'daily' ? (daily?.content.themeLabel ?? '') : item.source === 'reading' ? titles : '';
   const body = (
     <>
       {cards.length ? (
@@ -444,14 +495,14 @@ function JournalRow({ item, onDelete }: { item: JournalItem; onDelete(): void })
       {item.text ? (
         <div className="journal__words">
           <p className="italic-serif journal__text">{item.text}</p>
-          <button type="button" className="text-link journal__delete" onClick={onDelete}>
+          <button type="button" className="text-link journal__delete" onClick={() => onDelete(item)}>
             {s.delete}
           </button>
         </div>
       ) : null}
     </li>
   );
-}
+});
 
 /* ------------------------------------------------------------ IV · Rituals */
 

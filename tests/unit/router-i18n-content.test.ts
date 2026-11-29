@@ -1,3 +1,4 @@
+import { TEMPLATES } from '../../src/share/templates.ts';
 import { describe, expect, it } from 'vitest';
 import { backTarget, originOf, parsePath } from '../../src/app/router.ts';
 import { CONTENT } from '../../src/content/index.ts';
@@ -35,6 +36,11 @@ describe('router', () => {
     expect(parsePath('#/profile').route).toEqual({ name: 'profile' });
     expect(parsePath('#/me/settings').route).toEqual({ name: 'settings' });
     expect(parsePath('#/me/other').route.name).toBe('notfound');
+    // V07.5 (F-22): privacy and licenses below the settings.
+    expect(parsePath('#/me/privacy').route).toEqual({ name: 'privacy' });
+    expect(parsePath('#/me/licenses').route).toEqual({ name: 'licenses' });
+    expect(parsePath('#/me/privacy/x').route.name).toBe('notfound');
+    expect(parsePath('#/me/licenses/x').route.name).toBe('notfound');
     expect(parsePath('#/archetype/why?from=/me').route).toEqual({ name: 'why' });
     expect(parsePath('#/reveal').route).toEqual({ name: 'archetype' });
     expect(parsePath('#/archetype/x').route.name).toBe('notfound');
@@ -48,16 +54,26 @@ describe('router', () => {
     expect(parsePath('#/grimoire/chapter/2').route).toEqual({ name: 'chapter', id: '2' });
     expect(parsePath('#/share/archetype').route).toEqual({ name: 'share', template: 'archetype', id: '' });
     expect(parsePath('#/share/archetype/seeker').route).toEqual({ name: 'share', template: 'archetype', id: 'seeker' });
-    expect(parsePath('#/share/day').route.name).toBe('notfound');
+    // V07.1: J1, J3 and J5; the template table decides whether an id is valid (share-templates.test.ts).
+    expect(parsePath('#/share/day').route).toEqual({ name: 'share', template: 'day', id: '' });
+    expect(parsePath('#/share/angel/11:11').route).toEqual({ name: 'share', template: 'angel', id: '11:11' });
+    expect(parsePath('#/share/symbol/eye').route).toEqual({ name: 'share', template: 'symbol', id: 'eye' });
+    expect(parsePath('#/share/journey').route).toEqual({ name: 'share', template: 'journey', id: '' });
+    expect(parsePath('#/share/ex-libris').route).toEqual({ name: 'share', template: 'ex-libris', id: '' });
+    expect(parsePath('#/share/moon').route.name).toBe('notfound');
+    expect(parsePath('#/share/symbol/eye/x').route.name).toBe('notfound');
     // J4 (V06.6): always the person's own life path number, never one taken from the address.
     expect(parsePath('#/share/number').route).toEqual({ name: 'share', template: 'number', id: '' });
-    expect(parsePath('#/share/number/7').route.name).toBe('notfound');
+    expect(TEMPLATES.number.invalidId('7')).toBe(true);
   });
 
   it('leads back from the V04 screens to where they were opened', () => {
     const back = (h: string) => backTarget(parsePath(h));
     expect(back('#/me')).toBe('/today');
     expect(back('#/me/settings')).toBe('/me');
+    expect(back('#/me/privacy')).toBe('/me/settings');
+    expect(back('#/me/licenses')).toBe('/me/settings');
+    expect(back('#/me/privacy?from=/welcome')).toBe('/me/settings');
     expect(back('#/archetype?from=/me')).toBe('/me');
     expect(back('#/archetype/why?from=/me')).toBe('/me');
     expect(back('#/archetype/why?from=/archetype')).toBe('/archetype');
@@ -72,6 +88,11 @@ describe('router', () => {
     expect(back('#/grimoire/chapter/1')).toBe('/grimoire/journey');
     expect(back('#/share/archetype?from=/me')).toBe('/me');
     expect(back('#/share/number?from=/me')).toBe('/me');
+    expect(back('#/share/day?from=/today')).toBe('/today');
+    expect(back('#/share/angel/11:11?from=/discover/angel/11:11')).toBe('/discover/angel/11:11');
+    expect(back('#/share/symbol/eye?from=/discover/symbols/eye')).toBe('/discover/symbols/eye');
+    expect(back('#/share/journey?from=/grimoire/journey')).toBe('/grimoire/journey');
+    expect(back('#/share/ex-libris?from=/grimoire')).toBe('/grimoire');
     expect(back('#/discover/symbols/key?from=/grimoire/symbols')).toBe('/grimoire/symbols');
     expect(back('#/discover/numbers/7?from=/grimoire/numbers')).toBe('/grimoire/numbers');
     expect(back('#/me/birthdate?from=/grimoire')).toBe('/grimoire');

@@ -1,0 +1,1355 @@
+{
+  "note": "scripts/perf.mjs, 3 rounds x 3 builds x 5 runs, one build after the other. v07 = intermediate build (step A: own chunks, no wait for the question texts), before steps B and C. The reference swung between rounds (first launch 734-1882 ms), so these rounds are not used for the verdict (see docs/visual/PERFORMANCE.md \"V07.0\").",
+  "rounds": {
+    "round1": {
+      "ref": {
+        "measuredAt": "2026-11-28T22:55:23.379Z",
+        "baseUrl": "http://127.0.0.1:5191/",
+        "conditions": {
+          "viewport": "412x915@2",
+          "cpu": "4x",
+          "net": "40ms/10Mbit",
+          "cache": "disabled",
+          "runs": 5
+        },
+        "scenarios": {
+          "first-launch": {
+            "ready": {
+              "median": 964,
+              "runs": [
+                1141,
+                910,
+                964,
+                922,
+                970
+              ]
+            },
+            "fcp": {
+              "median": 516,
+              "runs": [
+                644,
+                484,
+                516,
+                512,
+                524
+              ]
+            },
+            "lcp": {
+              "median": 936,
+              "runs": [
+                1160,
+                908,
+                852,
+                936,
+                968
+              ]
+            },
+            "kb": {
+              "median": 406,
+              "runs": [
+                406,
+                406,
+                406,
+                406,
+                406
+              ]
+            },
+            "imgKb": {
+              "median": 214,
+              "runs": [
+                214,
+                214,
+                214,
+                214,
+                214
+              ]
+            }
+          },
+          "today": {
+            "ready": {
+              "median": 899,
+              "runs": [
+                869,
+                899,
+                877,
+                965,
+                911
+              ]
+            },
+            "fcp": {
+              "median": 704,
+              "runs": [
+                696,
+                704,
+                432,
+                728,
+                708
+              ]
+            },
+            "lcp": {
+              "median": 816,
+              "runs": [
+                784,
+                816,
+                772,
+                892,
+                840
+              ]
+            },
+            "kb": {
+              "median": 492,
+              "runs": [
+                388,
+                492,
+                492,
+                492,
+                492
+              ]
+            },
+            "imgKb": {
+              "median": 261,
+              "runs": [
+                196,
+                261,
+                261,
+                261,
+                261
+              ]
+            }
+          },
+          "reveal": {
+            "fps": {
+              "median": 54,
+              "runs": [
+                54
+              ]
+            },
+            "worstFrameMs": {
+              "median": 133,
+              "runs": [
+                133
+              ]
+            },
+            "jank": {
+              "median": 1,
+              "runs": [
+                1
+              ]
+            }
+          },
+          "idle": {
+            "runningAnimations": {
+              "median": 0,
+              "runs": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        }
+      },
+      "v060": {
+        "measuredAt": "2026-11-28T22:56:48.280Z",
+        "baseUrl": "http://127.0.0.1:5192/",
+        "conditions": {
+          "viewport": "412x915@2",
+          "cpu": "4x",
+          "net": "40ms/10Mbit",
+          "cache": "disabled",
+          "runs": 5
+        },
+        "scenarios": {
+          "first-launch": {
+            "ready": {
+              "median": 1181,
+              "runs": [
+                1199,
+                1128,
+                1162,
+                1181,
+                1224
+              ]
+            },
+            "fcp": {
+              "median": 504,
+              "runs": [
+                512,
+                500,
+                504,
+                540,
+                504
+              ]
+            },
+            "lcp": {
+              "median": 972,
+              "runs": [
+                512,
+                920,
+                972,
+                976,
+                1044
+              ]
+            },
+            "kb": {
+              "median": 656,
+              "runs": [
+                656,
+                656,
+                656,
+                656,
+                656
+              ]
+            },
+            "imgKb": {
+              "median": 361,
+              "runs": [
+                361,
+                361,
+                361,
+                361,
+                361
+              ]
+            }
+          },
+          "today": {
+            "ready": {
+              "median": 1108,
+              "runs": [
+                1132,
+                1042,
+                1125,
+                1095,
+                1108
+              ]
+            },
+            "fcp": {
+              "median": 488,
+              "runs": [
+                488,
+                468,
+                464,
+                488,
+                512
+              ]
+            },
+            "lcp": {
+              "median": 1000,
+              "runs": [
+                1408,
+                1008,
+                988,
+                980,
+                1000
+              ]
+            },
+            "kb": {
+              "median": 776,
+              "runs": [
+                680,
+                776,
+                776,
+                776,
+                776
+              ]
+            },
+            "imgKb": {
+              "median": 442,
+              "runs": [
+                347,
+                442,
+                442,
+                442,
+                442
+              ]
+            }
+          },
+          "reveal": {
+            "fps": {
+              "median": 58,
+              "runs": [
+                58
+              ]
+            },
+            "worstFrameMs": {
+              "median": 33,
+              "runs": [
+                33
+              ]
+            },
+            "jank": {
+              "median": 0,
+              "runs": [
+                0
+              ]
+            }
+          },
+          "idle": {
+            "runningAnimations": {
+              "median": 0,
+              "runs": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        }
+      },
+      "v07": {
+        "measuredAt": "2026-11-28T22:58:13.374Z",
+        "baseUrl": "http://127.0.0.1:5193/",
+        "conditions": {
+          "viewport": "412x915@2",
+          "cpu": "4x",
+          "net": "40ms/10Mbit",
+          "cache": "disabled",
+          "runs": 5
+        },
+        "scenarios": {
+          "first-launch": {
+            "ready": {
+              "median": 1204,
+              "runs": [
+                1224,
+                1204,
+                1196,
+                1062,
+                1231
+              ]
+            },
+            "fcp": {
+              "median": 472,
+              "runs": [
+                488,
+                468,
+                472,
+                472,
+                456
+              ]
+            },
+            "lcp": {
+              "median": 952,
+              "runs": [
+                980,
+                952,
+                944,
+                872,
+                976
+              ]
+            },
+            "kb": {
+              "median": 670,
+              "runs": [
+                670,
+                670,
+                670,
+                670,
+                670
+              ]
+            },
+            "imgKb": {
+              "median": 361,
+              "runs": [
+                361,
+                361,
+                361,
+                361,
+                361
+              ]
+            }
+          },
+          "today": {
+            "ready": {
+              "median": 1170,
+              "runs": [
+                1130,
+                1170,
+                1171,
+                1171,
+                1160
+              ]
+            },
+            "fcp": {
+              "median": 460,
+              "runs": [
+                464,
+                464,
+                432,
+                416,
+                460
+              ]
+            },
+            "lcp": {
+              "median": 1052,
+              "runs": [
+                1416,
+                1052,
+                956,
+                1092,
+                1044
+              ]
+            },
+            "kb": {
+              "median": 835,
+              "runs": [
+                694,
+                835,
+                835,
+                835,
+                835
+              ]
+            },
+            "imgKb": {
+              "median": 488,
+              "runs": [
+                347,
+                488,
+                488,
+                488,
+                488
+              ]
+            }
+          },
+          "reveal": {
+            "fps": {
+              "median": 58,
+              "runs": [
+                58
+              ]
+            },
+            "worstFrameMs": {
+              "median": 33,
+              "runs": [
+                33
+              ]
+            },
+            "jank": {
+              "median": 0,
+              "runs": [
+                0
+              ]
+            }
+          },
+          "idle": {
+            "runningAnimations": {
+              "median": 0,
+              "runs": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        }
+      }
+    },
+    "round2": {
+      "ref": {
+        "measuredAt": "2026-11-28T22:59:31.092Z",
+        "baseUrl": "http://127.0.0.1:5191/",
+        "conditions": {
+          "viewport": "412x915@2",
+          "cpu": "4x",
+          "net": "40ms/10Mbit",
+          "cache": "disabled",
+          "runs": 5
+        },
+        "scenarios": {
+          "first-launch": {
+            "ready": {
+              "median": 751,
+              "runs": [
+                795,
+                751,
+                781,
+                734,
+                750
+              ]
+            },
+            "fcp": {
+              "median": 436,
+              "runs": [
+                436,
+                540,
+                416,
+                520,
+                404
+              ]
+            },
+            "lcp": {
+              "median": 680,
+              "runs": [
+                696,
+                680,
+                700,
+                664,
+                668
+              ]
+            },
+            "kb": {
+              "median": 406,
+              "runs": [
+                406,
+                406,
+                406,
+                406,
+                406
+              ]
+            },
+            "imgKb": {
+              "median": 214,
+              "runs": [
+                214,
+                214,
+                214,
+                214,
+                214
+              ]
+            }
+          },
+          "today": {
+            "ready": {
+              "median": 886,
+              "runs": [
+                760,
+                904,
+                906,
+                886,
+                870
+              ]
+            },
+            "fcp": {
+              "median": 568,
+              "runs": [
+                568,
+                624,
+                412,
+                396,
+                592
+              ]
+            },
+            "lcp": {
+              "median": 828,
+              "runs": [
+                708,
+                836,
+                852,
+                828,
+                808
+              ]
+            },
+            "kb": {
+              "median": 560,
+              "runs": [
+                388,
+                560,
+                560,
+                560,
+                560
+              ]
+            },
+            "imgKb": {
+              "median": 330,
+              "runs": [
+                196,
+                330,
+                330,
+                330,
+                330
+              ]
+            }
+          },
+          "reveal": {
+            "fps": {
+              "median": 59,
+              "runs": [
+                59
+              ]
+            },
+            "worstFrameMs": {
+              "median": 50,
+              "runs": [
+                50
+              ]
+            },
+            "jank": {
+              "median": 0,
+              "runs": [
+                0
+              ]
+            }
+          },
+          "idle": {
+            "runningAnimations": {
+              "median": 0,
+              "runs": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        }
+      },
+      "v060": {
+        "measuredAt": "2026-11-28T23:01:03.102Z",
+        "baseUrl": "http://127.0.0.1:5192/",
+        "conditions": {
+          "viewport": "412x915@2",
+          "cpu": "4x",
+          "net": "40ms/10Mbit",
+          "cache": "disabled",
+          "runs": 5
+        },
+        "scenarios": {
+          "first-launch": {
+            "ready": {
+              "median": 1412,
+              "runs": [
+                1354,
+                1412,
+                1505,
+                1433,
+                1138
+              ]
+            },
+            "fcp": {
+              "median": 612,
+              "runs": [
+                600,
+                680,
+                532,
+                688,
+                612
+              ]
+            },
+            "lcp": {
+              "median": 1296,
+              "runs": [
+                1120,
+                1380,
+                1296,
+                1528,
+                1232
+              ]
+            },
+            "kb": {
+              "median": 656,
+              "runs": [
+                656,
+                656,
+                656,
+                656,
+                656
+              ]
+            },
+            "imgKb": {
+              "median": 361,
+              "runs": [
+                361,
+                361,
+                361,
+                361,
+                361
+              ]
+            }
+          },
+          "today": {
+            "ready": {
+              "median": 1745,
+              "runs": [
+                1467,
+                1778,
+                1914,
+                1745,
+                1642
+              ]
+            },
+            "fcp": {
+              "median": 576,
+              "runs": [
+                576,
+                772,
+                440,
+                672,
+                524
+              ]
+            },
+            "lcp": {
+              "median": 1680,
+              "runs": [
+                1844,
+                2356,
+                1368,
+                1680,
+                1376
+              ]
+            },
+            "kb": {
+              "median": 802,
+              "runs": [
+                680,
+                680,
+                802,
+                802,
+                802
+              ]
+            },
+            "imgKb": {
+              "median": 461,
+              "runs": [
+                347,
+                347,
+                461,
+                461,
+                461
+              ]
+            }
+          },
+          "reveal": {
+            "fps": {
+              "median": 48,
+              "runs": [
+                48,
+                47
+              ]
+            },
+            "worstFrameMs": {
+              "median": 100,
+              "runs": [
+                83,
+                117
+              ]
+            },
+            "jank": {
+              "median": 1,
+              "runs": [
+                1,
+                1
+              ]
+            }
+          },
+          "idle": {
+            "runningAnimations": {
+              "median": 0,
+              "runs": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        }
+      },
+      "v07": {
+        "measuredAt": "2026-11-28T23:02:35.207Z",
+        "baseUrl": "http://127.0.0.1:5193/",
+        "conditions": {
+          "viewport": "412x915@2",
+          "cpu": "4x",
+          "net": "40ms/10Mbit",
+          "cache": "disabled",
+          "runs": 5
+        },
+        "scenarios": {
+          "first-launch": {
+            "ready": {
+              "median": 1346,
+              "runs": [
+                1346,
+                1428,
+                1601,
+                1297,
+                1244
+              ]
+            },
+            "fcp": {
+              "median": 672,
+              "runs": [
+                604,
+                700,
+                728,
+                648,
+                672
+              ]
+            },
+            "lcp": {
+              "median": 1256,
+              "runs": [
+                604,
+                1488,
+                728,
+                1300,
+                1256
+              ]
+            },
+            "kb": {
+              "median": 670,
+              "runs": [
+                670,
+                670,
+                670,
+                670,
+                670
+              ]
+            },
+            "imgKb": {
+              "median": 361,
+              "runs": [
+                361,
+                361,
+                361,
+                361,
+                361
+              ]
+            }
+          },
+          "today": {
+            "ready": {
+              "median": 1523,
+              "runs": [
+                1340,
+                1456,
+                1523,
+                2471,
+                2427
+              ]
+            },
+            "fcp": {
+              "median": 564,
+              "runs": [
+                388,
+                548,
+                564,
+                592,
+                736
+              ]
+            },
+            "lcp": {
+              "median": 1668,
+              "runs": [
+                1888,
+                1356,
+                1280,
+                1668,
+                1772
+              ]
+            },
+            "kb": {
+              "median": 787,
+              "runs": [
+                694,
+                787,
+                787,
+                787,
+                787
+              ]
+            },
+            "imgKb": {
+              "median": 440,
+              "runs": [
+                347,
+                440,
+                440,
+                440,
+                440
+              ]
+            }
+          },
+          "reveal": {
+            "fps": {
+              "median": 46,
+              "runs": [
+                46
+              ]
+            },
+            "worstFrameMs": {
+              "median": 133,
+              "runs": [
+                133
+              ]
+            },
+            "jank": {
+              "median": 1,
+              "runs": [
+                1
+              ]
+            }
+          },
+          "idle": {
+            "runningAnimations": {
+              "median": 0,
+              "runs": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        }
+      }
+    },
+    "round3": {
+      "ref": {
+        "measuredAt": "2026-11-28T23:04:07.459Z",
+        "baseUrl": "http://127.0.0.1:5191/",
+        "conditions": {
+          "viewport": "412x915@2",
+          "cpu": "4x",
+          "net": "40ms/10Mbit",
+          "cache": "disabled",
+          "runs": 5
+        },
+        "scenarios": {
+          "first-launch": {
+            "ready": {
+              "median": 1446,
+              "runs": [
+                1446,
+                1109,
+                1364,
+                1882,
+                1668
+              ]
+            },
+            "fcp": {
+              "median": 852,
+              "runs": [
+                576,
+                724,
+                900,
+                888,
+                852
+              ]
+            },
+            "lcp": {
+              "median": 1292,
+              "runs": [
+                1552,
+                1268,
+                1292,
+                888,
+                1508
+              ]
+            },
+            "kb": {
+              "median": 406,
+              "runs": [
+                406,
+                406,
+                406,
+                406,
+                406
+              ]
+            },
+            "imgKb": {
+              "median": 214,
+              "runs": [
+                214,
+                214,
+                214,
+                214,
+                214
+              ]
+            }
+          },
+          "today": {
+            "ready": {
+              "median": 1511,
+              "runs": [
+                1739,
+                1511,
+                3758,
+                1033,
+                1151
+              ]
+            },
+            "fcp": {
+              "median": 708,
+              "runs": [
+                1216,
+                708,
+                2392,
+                480,
+                508
+              ]
+            },
+            "lcp": {
+              "median": 1432,
+              "runs": [
+                1720,
+                1432,
+                3156,
+                1020,
+                1028
+              ]
+            },
+            "kb": {
+              "median": 520,
+              "runs": [
+                388,
+                520,
+                520,
+                520,
+                520
+              ]
+            },
+            "imgKb": {
+              "median": 290,
+              "runs": [
+                196,
+                290,
+                290,
+                290,
+                290
+              ]
+            }
+          },
+          "reveal": {
+            "fps": {
+              "median": 47,
+              "runs": [
+                47
+              ]
+            },
+            "worstFrameMs": {
+              "median": 117,
+              "runs": [
+                117
+              ]
+            },
+            "jank": {
+              "median": 4,
+              "runs": [
+                4
+              ]
+            }
+          },
+          "idle": {
+            "runningAnimations": {
+              "median": 0,
+              "runs": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        }
+      },
+      "v060": {
+        "measuredAt": "2026-11-28T23:05:32.720Z",
+        "baseUrl": "http://127.0.0.1:5192/",
+        "conditions": {
+          "viewport": "412x915@2",
+          "cpu": "4x",
+          "net": "40ms/10Mbit",
+          "cache": "disabled",
+          "runs": 5
+        },
+        "scenarios": {
+          "first-launch": {
+            "ready": {
+              "median": 1160,
+              "runs": [
+                1321,
+                1155,
+                1105,
+                1170,
+                1160
+              ]
+            },
+            "fcp": {
+              "median": 512,
+              "runs": [
+                544,
+                516,
+                496,
+                512,
+                472
+              ]
+            },
+            "lcp": {
+              "median": 968,
+              "runs": [
+                952,
+                984,
+                912,
+                968,
+                988
+              ]
+            },
+            "kb": {
+              "median": 656,
+              "runs": [
+                656,
+                656,
+                656,
+                656,
+                656
+              ]
+            },
+            "imgKb": {
+              "median": 361,
+              "runs": [
+                361,
+                361,
+                361,
+                361,
+                361
+              ]
+            }
+          },
+          "today": {
+            "ready": {
+              "median": 1037,
+              "runs": [
+                969,
+                1037,
+                1131,
+                1045,
+                1033
+              ]
+            },
+            "fcp": {
+              "median": 468,
+              "runs": [
+                476,
+                464,
+                440,
+                468,
+                488
+              ]
+            },
+            "lcp": {
+              "median": 944,
+              "runs": [
+                1248,
+                904,
+                908,
+                952,
+                944
+              ]
+            },
+            "kb": {
+              "median": 746,
+              "runs": [
+                680,
+                746,
+                746,
+                746,
+                746
+              ]
+            },
+            "imgKb": {
+              "median": 412,
+              "runs": [
+                347,
+                412,
+                412,
+                412,
+                412
+              ]
+            }
+          },
+          "reveal": {
+            "fps": {
+              "median": 57,
+              "runs": [
+                57
+              ]
+            },
+            "worstFrameMs": {
+              "median": 33,
+              "runs": [
+                33
+              ]
+            },
+            "jank": {
+              "median": 0,
+              "runs": [
+                0
+              ]
+            }
+          },
+          "idle": {
+            "runningAnimations": {
+              "median": 0,
+              "runs": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        }
+      },
+      "v07": {
+        "measuredAt": "2026-11-28T23:06:58.160Z",
+        "baseUrl": "http://127.0.0.1:5193/",
+        "conditions": {
+          "viewport": "412x915@2",
+          "cpu": "4x",
+          "net": "40ms/10Mbit",
+          "cache": "disabled",
+          "runs": 5
+        },
+        "scenarios": {
+          "first-launch": {
+            "ready": {
+              "median": 1214,
+              "runs": [
+                1215,
+                1196,
+                1214,
+                1193,
+                1218
+              ]
+            },
+            "fcp": {
+              "median": 444,
+              "runs": [
+                484,
+                432,
+                444,
+                424,
+                468
+              ]
+            },
+            "lcp": {
+              "median": 968,
+              "runs": [
+                968,
+                964,
+                984,
+                932,
+                968
+              ]
+            },
+            "kb": {
+              "median": 670,
+              "runs": [
+                670,
+                670,
+                670,
+                670,
+                670
+              ]
+            },
+            "imgKb": {
+              "median": 361,
+              "runs": [
+                361,
+                361,
+                361,
+                361,
+                361
+              ]
+            }
+          },
+          "today": {
+            "ready": {
+              "median": 1070,
+              "runs": [
+                1017,
+                1159,
+                1169,
+                1006,
+                1070
+              ]
+            },
+            "fcp": {
+              "median": 452,
+              "runs": [
+                436,
+                452,
+                444,
+                456,
+                452
+              ]
+            },
+            "lcp": {
+              "median": 928,
+              "runs": [
+                1332,
+                892,
+                932,
+                928,
+                928
+              ]
+            },
+            "kb": {
+              "median": 774,
+              "runs": [
+                694,
+                774,
+                774,
+                774,
+                774
+              ]
+            },
+            "imgKb": {
+              "median": 427,
+              "runs": [
+                347,
+                427,
+                427,
+                427,
+                427
+              ]
+            }
+          },
+          "reveal": {
+            "fps": {
+              "median": 59,
+              "runs": [
+                59
+              ]
+            },
+            "worstFrameMs": {
+              "median": 33,
+              "runs": [
+                33
+              ]
+            },
+            "jank": {
+              "median": 0,
+              "runs": [
+                0
+              ]
+            }
+          },
+          "idle": {
+            "runningAnimations": {
+              "median": 0,
+              "runs": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

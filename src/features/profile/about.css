@@ -1,0 +1,59 @@
+/* Privacy and licenses (V07.5): reading pages in the panels of the settings. */
+.about__intro {
+  margin: 0 0 var(--s-5);
+}
+.about__panel {
+  display: grid;
+  gap: var(--s-3);
+}
+.about__list {
+  display: grid;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.about__list--plain > li {
+  display: grid;
+  gap: 2px;
+  padding-block: var(--s-1);
+  border-bottom: 1px solid var(--surface-line);
+}
+.about__list--plain > li:last-child {
+  border-bottom: 0;
+}
+.about__name {
+  overflow-wrap: anywhere;
+}
+.about__meta {
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+.about__item > summary {
+  min-height: 48px;
+  padding-block: var(--s-2);
+  cursor: pointer;
+}
+.about__item > summary > span {
+  display: block;
+}
+.about__item > summary::marker {
+  color: var(--brass-400);
+}
+.about__text {
+  margin: var(--s-2) 0 0;
+  padding: var(--s-3);
+  max-height: 24rem;
+  overflow: auto;
+  border-radius: var(--r-s);
+  background: rgba(8, 6, 16, 0.55);
+  color: var(--text-1);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.about__generated {
+  margin: var(--s-4) 0 0;
+}

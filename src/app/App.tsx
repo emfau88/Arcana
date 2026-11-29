@@ -1,62 +1,107 @@
 import { World, type WorldScene } from '../ui/World.tsx';
-import { Component, lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { activeBack } from '../domain/cardbacks.ts';
 import { journeyDays } from '../domain/progress.ts';
-import { ArchetypeReveal, Questionnaire, Welcome } from '../features/onboarding/Onboarding.tsx';
-import { CardDetail, DayDetail, ReadingDetail } from '../features/grimoire/Grimoire.tsx';
-import { Oracle } from '../features/oracle/Oracle.tsx';
+import { Welcome } from '../features/onboarding/Welcome.tsx';
 import { Today } from '../features/today/Today.tsx';
 import { onHardwareBack } from '../platform/native.ts';
 import { Sigil } from '../ui/Sigil.tsx';
 import { CardBackContext } from '../ui/OracleCard.tsx';
 import { TabBar } from '../ui/TabBar.tsx';
+import { chunk } from './chunk.tsx';
+import { ScreenBoundary } from './ScreenBoundary.tsx';
 import { useMotionClass } from './motion.ts';
-import { goBack, navigate, useRoute, type ParsedRoute, type Route } from './router.ts';
+import { useReminderSync } from './useReminderSync.ts';
+import { currentRoute, goBack, navigate, useRoute, type ParsedRoute, type Route } from './router.ts';
 import { factsOf, useApp } from './store.tsx';
 
 const FLOW_ROUTES = new Set(['welcome', 'onboarding', 'archetype']);
+/** Reachable before the questions too: a new device can read in a backup first (V07.3). */
+const OPEN_ROUTES = new Set([...FLOW_ROUTES, 'backup']);
 
 /*
  * Screens away from the first path (V04 step limit: start JS ≤ +8 KB per package) load as their
  * own chunks. They are fetched once the app is idle, so they are ready offline afterwards; inside
- * the Android app they are local files anyway.
+ * the Android app they are local files anyway. B-08 (audit F-03): the oracle, the questions with
+ * the reveal and the grimoire details joined them; the start carries only Welcome and Today. A
+ * screen whose chunk is there renders at once, without the fallback of `React.lazy` (`chunk.tsx`).
  */
-const loadIdentity = () => import('../features/identity/Identity.tsx');
-const loadJourney = () => import('../features/journey/JourneyScreens.tsx');
-const loadProfile = () => import('../features/profile/Profile.tsx');
-const loadShare = () => import('../features/share/SharePreview.tsx');
-const loadBook = () => import('../features/grimoire/Book.tsx');
-const loadDiscover = () => import('../features/discover/Discover.tsx');
-const loadPillar = () => import('../features/pillar/Pillar.tsx');
-const WhyScreen = lazy(() => loadIdentity().then((m) => ({ default: m.WhyScreen })));
-const ArchetypeLibrary = lazy(() => loadIdentity().then((m) => ({ default: m.ArchetypeLibrary })));
-const ArchetypeDetail = lazy(() => loadIdentity().then((m) => ({ default: m.ArchetypeDetail })));
-const JourneyPage = lazy(() => loadJourney().then((m) => ({ default: m.JourneyPage })));
-const ReviewDetail = lazy(() => loadJourney().then((m) => ({ default: m.ReviewDetail })));
-const ChapterDetail = lazy(() => loadJourney().then((m) => ({ default: m.ChapterDetail })));
-const Profile = lazy(() => loadProfile().then((m) => ({ default: m.Profile })));
-const Settings = lazy(() => loadProfile().then((m) => ({ default: m.Settings })));
-const SharePreview = lazy(() => loadShare().then((m) => ({ default: m.SharePreview })));
-const Book = lazy(() => loadBook().then((m) => ({ default: m.Book })));
-const BookChapter = lazy(() => loadBook().then((m) => ({ default: m.BookChapter })));
-const DiscoverHub = lazy(() => loadDiscover().then((m) => ({ default: m.DiscoverHub })));
-const NumbersPage = lazy(() => loadDiscover().then((m) => ({ default: m.NumbersPage })));
-const NumberPage = lazy(() => loadDiscover().then((m) => ({ default: m.NumberPage })));
-const AngelsPage = lazy(() => loadDiscover().then((m) => ({ default: m.AngelsPage })));
-const AngelPage = lazy(() => loadDiscover().then((m) => ({ default: m.AngelPage })));
-const SymbolsPage = lazy(() => loadDiscover().then((m) => ({ default: m.SymbolsPage })));
-const SymbolPage = lazy(() => loadDiscover().then((m) => ({ default: m.SymbolPage })));
-const BirthdatePage = lazy(() => loadDiscover().then((m) => ({ default: m.BirthdatePage })));
+const onboardingChunk = chunk(() => import('../features/onboarding/Onboarding.tsx'));
+const oracleChunk = chunk(() => import('../features/oracle/Oracle.tsx'));
+const grimoireChunk = chunk(() => import('../features/grimoire/Grimoire.tsx'));
+const identityChunk = chunk(() => import('../features/identity/Identity.tsx'));
+const journeyChunk = chunk(() => import('../features/journey/JourneyScreens.tsx'));
+const profileChunk = chunk(() => import('../features/profile/Profile.tsx'));
+const shareChunk = chunk(() => import('../features/share/SharePreview.tsx'));
+const bookChunk = chunk(() => import('../features/grimoire/Book.tsx'));
+const discoverChunk = chunk(() => import('../features/discover/Discover.tsx'));
+const pillarChunk = chunk(() => import('../features/pillar/Pillar.tsx'));
+const backupChunk = chunk(() => import('../features/profile/Backup.tsx'));
+const aboutChunk = chunk(() => import('../features/profile/About.tsx'));
+const Questionnaire = onboardingChunk.screen((m) => m.Questionnaire);
+const ArchetypeReveal = onboardingChunk.screen((m) => m.ArchetypeReveal);
+const Oracle = oracleChunk.screen((m) => m.Oracle);
+const CardDetail = grimoireChunk.screen((m) => m.CardDetail);
+const DayDetail = grimoireChunk.screen((m) => m.DayDetail);
+const ReadingDetail = grimoireChunk.screen((m) => m.ReadingDetail);
+const WhyScreen = identityChunk.screen((m) => m.WhyScreen);
+const ArchetypeLibrary = identityChunk.screen((m) => m.ArchetypeLibrary);
+const ArchetypeDetail = identityChunk.screen((m) => m.ArchetypeDetail);
+const JourneyPage = journeyChunk.screen((m) => m.JourneyPage);
+const ReviewDetail = journeyChunk.screen((m) => m.ReviewDetail);
+const ChapterDetail = journeyChunk.screen((m) => m.ChapterDetail);
+const Profile = profileChunk.screen((m) => m.Profile);
+const Settings = profileChunk.screen((m) => m.Settings);
+const SharePreview = shareChunk.screen((m) => m.SharePreview);
+const Book = bookChunk.screen((m) => m.Book);
+const BookChapter = bookChunk.screen((m) => m.BookChapter);
+const DiscoverHub = discoverChunk.screen((m) => m.DiscoverHub);
+const NumbersPage = discoverChunk.screen((m) => m.NumbersPage);
+const NumberPage = discoverChunk.screen((m) => m.NumberPage);
+const AngelsPage = discoverChunk.screen((m) => m.AngelsPage);
+const AngelPage = discoverChunk.screen((m) => m.AngelPage);
+const SymbolsPage = discoverChunk.screen((m) => m.SymbolsPage);
+const SymbolPage = discoverChunk.screen((m) => m.SymbolPage);
+const BirthdatePage = discoverChunk.screen((m) => m.BirthdatePage);
+const BackupPage = backupChunk.screen((m) => m.BackupPage);
+const PrivacyPage = aboutChunk.screen((m) => m.PrivacyPage);
+const LicensesPage = aboutChunk.screen((m) => m.LicensesPage);
 
-/** `texts` loads content modules the first path needs later (the reveal after the questions). */
+/**
+ * `texts` loads content modules the first path needs later (the reveal after the questions).
+ * B-08: starts only after the page has loaded and then at the next idle moment, so fetching and
+ * running the chunks never competes with the first screen (it used to start while the database
+ * was still opening).
+ */
 function prefetchScreens(texts: () => Promise<unknown>): () => void {
-  const go = () => void Promise.all([loadIdentity(), loadJourney(), loadProfile(), loadShare(), loadBook(), loadDiscover(), loadPillar(), texts()]).catch(() => undefined);
-  if (typeof window.requestIdleCallback === 'function') {
-    const id = window.requestIdleCallback(go, { timeout: 4000 });
-    return () => window.cancelIdleCallback(id);
-  }
-  const id = window.setTimeout(go, 1500);
-  return () => window.clearTimeout(id);
+  let idle = 0;
+  let timer = 0;
+  const go = () =>
+    void Promise.all([
+      onboardingChunk.load(),
+      oracleChunk.load(),
+      grimoireChunk.load(),
+      identityChunk.load(),
+      journeyChunk.load(),
+      profileChunk.load(),
+      shareChunk.load(),
+      bookChunk.load(),
+      discoverChunk.load(),
+      pillarChunk.load(),
+      backupChunk.load(),
+      texts(),
+    ]).catch(() => undefined);
+  const schedule = () => {
+    if (typeof window.requestIdleCallback === 'function') idle = window.requestIdleCallback(go, { timeout: 4000 });
+    else timer = window.setTimeout(go, 1500);
+  };
+  if (document.readyState === 'complete') schedule();
+  else window.addEventListener('load', schedule, { once: true });
+  return () => {
+    window.removeEventListener('load', schedule);
+    if (idle) window.cancelIdleCallback(idle);
+    window.clearTimeout(timer);
+  };
 }
 
 /** A lazy screen moves focus to its heading once it is there (same rule as App for loaded screens). */
@@ -65,30 +110,6 @@ function FocusHeading({ enabled }: { enabled: boolean }) {
     if (enabled) document.querySelector<HTMLElement>('#main h1[tabindex="-1"]')?.focus({ preventScroll: true });
   }, [enabled]);
   return null;
-}
-
-/** A screen chunk that cannot be loaded (offline before the prefetch) shows the content error. */
-class ScreenBoundary extends Component<{ title: string; body: string; action: string; children: ReactNode }, { failed: boolean }> {
-  override state = { failed: false };
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-  override render() {
-    if (!this.state.failed) return this.props.children;
-    return (
-      <div className="screen screen--center">
-        <div className="empty">
-          <h1 className="display h2" tabIndex={-1}>
-            {this.props.title}
-          </h1>
-          <p className="muted">{this.props.body}</p>
-          <button type="button" className="btn btn--primary" onClick={() => window.location.reload()}>
-            {this.props.action}
-          </button>
-        </div>
-      </div>
-    );
-  }
 }
 
 /** Painted world behind each screen (V04.6: A06 welcome, A05 reveal and "Ich", A19 star map). */
@@ -145,14 +166,17 @@ export function App() {
   const firstRoute = useRef(true);
   const [initialPath] = useState(parsed.path);
   useMotionClass();
+  useReminderSync();
   const { dailies, readings, journal, events } = state;
   const back = useMemo(
     () => activeBack(state.settings.cardBack, journeyDays(factsOf({ dailies, readings, journal, events }))),
     [state.settings.cardBack, dailies, readings, journal, events],
   );
 
-  // The archetype texts (reveal sentence, second voice) come along, so the reveal is complete offline too.
-  useEffect(() => prefetchScreens(() => actions.loadModules(['archetypes'])), [actions]);
+  // The archetype texts (reveal sentence, second voice) come along, so the reveal is complete offline
+  // too. Only once the first screen is there (B-08).
+  const ready = state.status === 'ready';
+  useEffect(() => (ready ? prefetchScreens(() => actions.loadModules(['archetypes'])) : undefined), [ready, actions]);
 
   useEffect(() => {
     parsedRef.current = parsed;
@@ -164,10 +188,13 @@ export function App() {
   }, [state.settings.locale, t]);
 
   // Route guards: first run goes through the welcome; finished onboarding opens on Today.
+  // B-08: the screen below already shows the guard's target, so the guard runs after the paint. It
+  // reads the address as it is now: a navigation since this render (a tap, a deep link) must not be
+  // overwritten by the late redirect.
   useEffect(() => {
     if (state.status !== 'ready') return;
-    const name = parsed.route.name;
-    if (!state.settings.onboardingDone && !FLOW_ROUTES.has(name)) navigate('/welcome', { replace: true });
+    const name = currentRoute().route.name;
+    if (!state.settings.onboardingDone && !OPEN_ROUTES.has(name)) navigate('/welcome', { replace: true });
     else if (state.settings.onboardingDone && name === 'welcome') navigate('/today', { replace: true });
   }, [state.status, state.settings.onboardingDone, parsed.route.name]);
 
@@ -232,7 +259,14 @@ export function App() {
     );
   }
 
-  const { route } = parsed;
+  // B-08: while the route guard above corrects the address, render its target at once. A first
+  // start used to render and commit all of "Heute" (requesting its room and card) before the
+  // redirect to the welcome; the URL change itself stays with the guard.
+  const route: Route = !state.settings.onboardingDone && !OPEN_ROUTES.has(parsed.route.name)
+    ? { name: 'welcome' }
+    : state.settings.onboardingDone && parsed.route.name === 'welcome'
+      ? { name: 'today' }
+      : parsed.route;
   const showNav = !FLOW_ROUTES.has(route.name) && state.settings.onboardingDone;
 
   let screen: ReactNode;
@@ -275,6 +309,15 @@ export function App() {
       break;
     case 'settings':
       screen = <Settings parsed={parsed} />;
+      break;
+    case 'backup':
+      screen = <BackupPage parsed={parsed} />;
+      break;
+    case 'privacy':
+      screen = <PrivacyPage parsed={parsed} />;
+      break;
+    case 'licenses':
+      screen = <LicensesPage parsed={parsed} />;
       break;
     case 'archetypes':
       screen = <ArchetypeLibrary parsed={parsed} />;
@@ -329,7 +372,13 @@ export function App() {
       <div className={`stage stage--scene-${scene} ${showNav ? '' : 'stage--no-nav'}`}>
         <World scene={scene} />
         <main ref={mainRef} className="stage__main" id="main">
-          <ScreenBoundary key={route.name} title={t.errors.contentTitle} body={t.errors.contentBody} action={t.common.reload}>
+          <ScreenBoundary
+            key={route.name}
+            load={{ title: t.errors.contentTitle, body: t.errors.contentBody, action: t.common.reload }}
+            other={{ title: t.errors.screenTitle, body: t.errors.screenBody, action: t.errors.screenAction }}
+            atHome={route.name === 'today'}
+            onHome={() => navigate('/today')}
+          >
             <CardBackContext.Provider value={back}>
               <Suspense fallback={<div className="screen" aria-busy="true" />}>
                 {screen}

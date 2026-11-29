@@ -205,18 +205,19 @@ try {
   const drift = compare(after.dump, again.dump).concat(compare(again.dump, after.dump));
   note('Cold restart: data identical, migration does not run again', drift.length === 0 && again.title === before.title ? 'PASS' : 'FAIL', drift.slice(0, 10).join('; '));
 
-  // Grimoire shows the collection and the history of the old data.
+  // Grimoire shows the book, and its journal chapter lists the old entries (since V05.3 the history
+  // lives in the chapter "Tagebuch" of the book, `#/grimoire/journal`, one `.journal__item` per entry).
   const wv = await webview();
   try {
     await wv.evaluate(`location.hash = '#/grimoire'`);
     await sleep(1500);
     shot('neu-grimoire');
-    const tab = await wv.evaluate(`(() => { const t = [...document.querySelectorAll('[role=tab]')][1]; t?.click(); return t?.textContent ?? null; })()`);
-    await sleep(1200);
-    const rows = await wv.evaluate(`document.querySelectorAll('.history__row').length`);
-    shot('neu-verlauf');
+    await wv.evaluate(`location.hash = '#/grimoire/journal'`);
+    await sleep(2000);
+    const rows = await wv.evaluate(`document.querySelectorAll('.journal__item').length`);
+    shot('neu-tagebuch');
     const expected = (before.dump.stores.readings?.records.length ?? 0) + (before.dump.stores.daily?.records.length ?? 0);
-    note('Grimoire history lists the old entries', rows === expected ? 'PASS' : 'CHECK', `tab "${tab}", ${rows} rows, expected ${expected}`);
+    note('Grimoire journal lists the old entries', rows === expected ? 'PASS' : 'FAIL', `${rows} entries, expected ${expected}`);
     await wv.evaluate(`location.hash = '#/today'`);
   } finally {
     wv.close();

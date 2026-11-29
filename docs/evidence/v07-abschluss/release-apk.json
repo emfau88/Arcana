@@ -1,0 +1,19 @@
+{
+ "build": "release, local test key (S-59), QG-V07",
+ "versionName": "0.7.0",
+ "versionCode": 8,
+ "bytes": 13898314,
+ "sha256": "c7f5128266f4962928e6671b3b9ea780e6edea43ff7fc4f94b5e186ee02c33f4",
+ "debuggable": false,
+ "allowBackup": false,
+ "serverUrl": null,
+ "webFiles": 249,
+ "sourceMaps": 0,
+ "permissions": [
+  "android.permission.RECEIVE_BOOT_COMPLETED",
+  "android.permission.WAKE_LOCK",
+  "android.permission.POST_NOTIFICATIONS",
+  "com.energycrafted.personaloracle.dev.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION (app-internal, AndroidX)"
+ ],
+ "debugApkBytes": 15148138
+}

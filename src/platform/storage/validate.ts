@@ -1,3 +1,4 @@
+import { isReminderTime } from '../../domain/reminder.ts';
 import { isValidDateKey } from '../../domain/clock.ts';
 import {
   ACTIVITY_TYPES,
@@ -26,7 +27,7 @@ const isObj = (v: unknown): v is Obj => typeof v === 'object' && v !== null && !
 const isStr = (v: unknown): v is string => typeof v === 'string';
 const isTheme = (v: unknown) => isStr(v) && (ALL_THEME_IDS as readonly string[]).includes(v);
 const isLocale = (v: unknown) => isStr(v) && (LOCALES as readonly string[]).includes(v);
-const isArchetypeOrNull = (v: unknown) => v === null || (isStr(v) && (ARCHETYPE_ORDER as readonly string[]).includes(v));
+export const isArchetypeOrNull = (v: unknown) => v === null || (isStr(v) && (ARCHETYPE_ORDER as readonly string[]).includes(v));
 /** Distinct cards of a reading: three in the classic spread, two to seven in the spreads of V05.2. */
 const isCardList = (v: unknown): v is string[] => Array.isArray(v) && v.length >= 2 && v.length <= 7 && v.every(isStr) && new Set(v).size === v.length;
 const isOptStr = (v: unknown) => v === undefined || isStr(v);
@@ -35,12 +36,23 @@ export function isSettings(v: unknown): v is Settings {
   return isObj(v) && isLocale(v.locale) && ['system', 'reduced', 'full'].includes(v.motion as string) && typeof v.onboardingDone === 'boolean';
 }
 
-/** Settings with the optional card back checked on its own: a broken choice is dropped (standard back). */
+const isReminderSetting = (v: unknown) => isObj(v) && typeof v.on === 'boolean' && isReminderTime(v.time) && Object.keys(v).every((k) => k === 'on' || k === 'time');
+
+/**
+ * Settings with the optional fields checked one by one: a broken card back is dropped (standard
+ * back), a broken backup reminder choice too (reminder on), a broken daily reminder (V07.2) as well
+ * (never set up: nothing is planned, the offer stays answered if it was).
+ */
 export function normalizeSettings(v: unknown): Settings | null {
   if (!isSettings(v)) return null;
-  if (v.cardBack === undefined || isStr(v.cardBack)) return v;
+  const backOk = v.cardBack === undefined || isStr(v.cardBack);
+  const reminderOk = v.backupReminder === undefined || typeof v.backupReminder === 'boolean';
+  const dailyOk = v.reminder === undefined || isReminderSetting(v.reminder);
+  if (backOk && reminderOk && dailyOk) return v;
   const s: Record<string, unknown> = { ...v };
-  delete s.cardBack;
+  if (!backOk) delete s.cardBack;
+  if (!reminderOk) delete s.backupReminder;
+  if (!dailyOk) delete s.reminder;
   return s as unknown as Settings;
 }
 

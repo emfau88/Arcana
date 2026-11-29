@@ -5,6 +5,7 @@ import {
   editedEntry,
   ENTRY_MAX,
   erasedEntry,
+  scrubErased,
   foldText,
   indexJournal,
   journalItems,
@@ -13,6 +14,7 @@ import {
 } from '../../src/domain/journal.ts';
 import { cardEncounters, cardLevel, journeyDays, type Facts } from '../../src/domain/progress.ts';
 import { studyFacts } from '../../src/domain/study.ts';
+import { newEncounterEntry } from '../../src/domain/angel.ts';
 import type { CardId, DailyRecord, JournalEntry, Reading } from '../../src/domain/types.ts';
 import { isDailyRecord, normalizeJournalEntry } from '../../src/platform/storage/validate.ts';
 
@@ -184,6 +186,23 @@ describe('writing and deleting (S-49)', () => {
     expect(cardLevel(cardEncounters(facts({ ...noted, note: '' })).get(TOWER))).toBe(4);
     // Without notedAt (a record from before 0.5 whose note was emptied) there is no reflection.
     expect(cardLevel(cardEncounters(facts(daily(1, TOWER))).get(TOWER))).toBe(3);
+  });
+});
+
+describe('deleting own words (S-49, audit F-05)', () => {
+  it('removes the text and the place word of an encounter, the sequence and the day stay', () => {
+    const e = newEncounterEntry('111', 'Am Gleis', 'Bahnhof', day(1), 'enc');
+    const gone = erasedEntry(e, day(2));
+    expect(gone).toMatchObject({ text: '', dateKey: e.dateKey, kind: 'number-encounter', refs: { sequence: '111' } });
+    expect(gone.refs.place).toBeUndefined();
+    expect(gone.deletedAt).toBe(day(2).toISOString());
+  });
+
+  it('scrubs entries deleted before the fix and leaves living entries alone', () => {
+    const living = newEncounterEntry('222', '', 'Park', day(1), 'live');
+    const old: JournalEntry = { ...living, id: 'old', deletedAt: day(2).toISOString() };
+    expect(scrubErased(living)).toBe(living);
+    expect(scrubErased(old).refs).toEqual({ sequence: '222' });
   });
 });
 

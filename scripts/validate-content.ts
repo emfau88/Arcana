@@ -6,6 +6,13 @@ import { CONTENT } from '../src/content/index.ts';
 import { loadModule, MODULE_VERSIONS, registeredModules } from '../src/content/modules/registry.ts';
 import { MODULE_RULES, validateModule } from '../src/content/modules/validate.ts';
 import { validateContent } from '../src/content/validate.ts';
+import { validateUiTexts } from '../src/content/validate-ui.ts';
+import { de } from '../src/i18n/de.ts';
+import { en } from '../src/i18n/en.ts';
+import { screensDe } from '../src/i18n/screens.de.ts';
+import { screensEn } from '../src/i18n/screens.en.ts';
+import { discoverDe } from '../src/i18n/discover.de.ts';
+import { discoverEn } from '../src/i18n/discover.en.ts';
 
 const root = join(import.meta.dirname, '..');
 const report = validateContent(CONTENT, 'p0');
@@ -37,6 +44,11 @@ for (const id of registeredModules()) {
   const state = m.errors.length ? `${m.errors.length} errors` : 'ok';
   console.log(`  ${id.padEnd(18)} ${String(MODULE_VERSIONS[id] ?? '?').padEnd(24)} ${String(m.keys).padStart(4)} keys DE/EN  ${state}`);
 }
+
+// Interface texts (audit F-14): the same forbidden phrasing as the modules, with named exceptions.
+const ui = validateUiTexts({ de, en, screensDe, screensEn, discoverDe, discoverEn });
+report.errors.push(...ui.errors);
+console.log(`  ${'interface texts'.padEnd(18)} ${''.padEnd(24)} ${String(ui.strings).padStart(4)} strings     ${ui.errors.length ? `${ui.errors.length} errors` : 'ok'}`);
 console.log('');
 for (const w of report.warnings) console.log(`WARN  ${w}`);
 for (const e of report.errors) console.log(`ERROR ${e}`);

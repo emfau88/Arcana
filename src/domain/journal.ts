@@ -157,10 +157,22 @@ export function newJournalEntry(kind: WritableKind, text: string, refs: JournalR
   return { id, kind, dateKey: localDateKey(now), text: clean, refs, createdAt: at, updatedAt: at };
 }
 
+/**
+ * A deleted entry keeps no own words (S-49, audit F-05): no text and no place word of an
+ * encounter. Date, kind and the other refs stay as the fact of that day. Entries not deleted are
+ * returned unchanged.
+ */
+export function scrubErased(entry: JournalEntry): JournalEntry {
+  if (entry.deletedAt === undefined || (entry.text === '' && entry.refs.place === undefined)) return entry;
+  const refs = { ...entry.refs };
+  delete refs.place;
+  return { ...entry, text: '', refs };
+}
+
 /** S-49: the words go, date, kind and refs stay as the fact of that day. */
 export function erasedEntry(entry: JournalEntry, now: Date): JournalEntry {
   const at = now.toISOString();
-  return { ...entry, text: '', updatedAt: at, deletedAt: at };
+  return scrubErased({ ...entry, updatedAt: at, deletedAt: at });
 }
 
 /** New text for an entry. Empty text deletes it. A deleted entry cannot be edited. */

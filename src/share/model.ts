@@ -7,8 +7,9 @@
  * runtime objects against a whitelist.
  */
 import type { ContentPack } from '../content/schema.ts';
+import type { LexiconSymbolId } from '../content/symbols.ts';
 import type { LifeNumber } from '../domain/numerology.ts';
-import type { ArchetypeId, Locale } from '../domain/types.ts';
+import type { ArchetypeId, CardId, Locale } from '../domain/types.ts';
 
 export type ShareFormat = 'story' | 'feed';
 export const SHARE_SIZE: Readonly<Record<ShareFormat, { width: number; height: number }>> = {
@@ -40,11 +41,110 @@ export interface LifeNumberShareModel {
   readonly essence: string;
 }
 
-/** Every share model (J1, J3, J5, J6 join in V07.1). */
-export type ShareModel = ArchetypeShareModel | LifeNumberShareModel;
+/**
+ * J1 daily card (V07.1): card art, name, keywords and essence of the card, optionally the day
+ * without the year. Built from the card id and the day only, never from the stored record (which
+ * also holds the note, F-06).
+ */
+export interface DayCardShareModel {
+  readonly template: 'day';
+  readonly cardId: CardId;
+  readonly assetId: string;
+  /** The numeral in the medallion of the card frame ('II'), as the app draws it over the art. */
+  readonly numeral: string;
+  readonly locale: Locale;
+  /** "Meine Tageskarte". */
+  readonly label: string;
+  /** "29. November" without the year, or '' when the person leaves the date out. */
+  readonly date: string;
+  readonly name: string;
+  readonly keywords: string;
+  readonly essence: string;
+}
+
+/**
+ * J3 angel number or symbol (V07.1): the sign, its name, a short meaning (the first sentence of the
+ * published meaning, which names the tradition) and the reflection question. Encounters, places and
+ * notes never reach it.
+ */
+export interface SignShareModel {
+  readonly template: 'angel' | 'symbol';
+  /** Curated sequence ('111') or lexicon symbol ('eye'). */
+  readonly signId: string;
+  /** As shown in the medallion ('11:11', '111'); '' for a symbol, whose picture is drawn instead. */
+  readonly display: string;
+  readonly locale: Locale;
+  /** "Engelszahl · symbolische Deutung". */
+  readonly label: string;
+  readonly name: string;
+  readonly meaning: string;
+  readonly question: string;
+}
+
+/** Row labels of the journey and Ex Libris cards (UI text, the same for everyone). */
+export interface ShareRowLabels {
+  readonly day: string;
+  readonly station: string;
+  readonly archetype: string;
+  readonly symbol: string;
+  readonly lifeNumber: string;
+  /** Title of the Ex Libris card ("Ex Libris"). */
+  readonly exLibris: string;
+}
+
+/**
+ * J5 journey day (V07.1): the day of the journey, today's station, the main archetype and, from day
+ * 10, the personal symbol. Counted from stored facts, never from texts the person wrote.
+ */
+export interface JourneyShareModel {
+  readonly template: 'journey';
+  readonly locale: Locale;
+  readonly label: string;
+  readonly day: number;
+  /** "XII · Der Gehängte". */
+  readonly station: string;
+  readonly archetype: string | null;
+  readonly symbolId: LexiconSymbolId | null;
+  readonly symbolName: string | null;
+  readonly labels: ShareRowLabels;
+}
+
+/**
+ * J5 Ex Libris (V07.1, D-76): archetype, personal symbol, journey day and of the numbers only the
+ * life path number. Never the birthday number or the personal year: together with the life path
+ * number they would narrow down the date of birth.
+ */
+export interface ExLibrisShareModel {
+  readonly template: 'ex-libris';
+  readonly locale: Locale;
+  readonly label: string;
+  readonly day: number;
+  readonly archetype: string | null;
+  readonly lifeNumber: LifeNumber | null;
+  readonly symbolId: LexiconSymbolId | null;
+  readonly symbolName: string | null;
+  readonly labels: ShareRowLabels;
+}
+
+/** Every share model (J6 joins with the moon in 1.1). */
+export type ShareModel = ArchetypeShareModel | LifeNumberShareModel | DayCardShareModel | SignShareModel | JourneyShareModel | ExLibrisShareModel;
 
 /** Fields that must never reach a share image (IA §6: private class). */
-export type PrivateField = 'answers' | 'scores' | 'note' | 'notes' | 'birthDate' | 'profile' | 'journal' | 'secondaryArchetypeId';
+export type PrivateField =
+  | 'answers'
+  | 'scores'
+  | 'note'
+  | 'notes'
+  | 'notedAt'
+  | 'birthDate'
+  | 'birthdayNumber'
+  | 'personalYear'
+  | 'profile'
+  | 'personal'
+  | 'journal'
+  | 'text'
+  | 'place'
+  | 'secondaryArchetypeId';
 
 /** Compile-time guard for one model: a private field makes it `never`. */
 export type NoPrivateFields<T> = Extract<keyof T, PrivateField> extends never ? true : never;
@@ -59,7 +159,15 @@ export const SHARE_MODEL_IS_PRIVATE_SAFE: EveryModelPrivateSafe<ShareModel> = tr
 export const SHARE_MODEL_KEYS: Readonly<Record<ShareModel['template'], readonly string[]>> = {
   archetype: ['template', 'archetypeId', 'locale', 'name', 'essence', 'strengths'],
   'life-number': ['template', 'number', 'locale', 'label', 'name', 'essence'],
+  day: ['template', 'cardId', 'assetId', 'numeral', 'locale', 'label', 'date', 'name', 'keywords', 'essence'],
+  angel: ['template', 'signId', 'display', 'locale', 'label', 'name', 'meaning', 'question'],
+  symbol: ['template', 'signId', 'display', 'locale', 'label', 'name', 'meaning', 'question'],
+  journey: ['template', 'locale', 'label', 'day', 'station', 'archetype', 'symbolId', 'symbolName', 'labels'],
+  'ex-libris': ['template', 'locale', 'label', 'day', 'archetype', 'lifeNumber', 'symbolId', 'symbolName', 'labels'],
 };
+
+/** Keys of the row labels of J5 (unit test). */
+export const SHARE_ROW_LABEL_KEYS: readonly (keyof ShareRowLabels)[] = ['day', 'station', 'archetype', 'symbol', 'lifeNumber', 'exLibris'];
 
 /**
  * Builds the archetype card from content only. `text` reads the module `archetypes`
@@ -86,8 +194,38 @@ export function lifeNumberShareModel(n: LifeNumber, locale: Locale, label: strin
   return { template: 'life-number', number: n, locale, label, name: text(`number.${n}.keywords`), essence: text(`number.${n}.essence`) };
 }
 
+/** The sentence of a meaning that names what the sign stands for (in DE and EN alike). */
+const MEANING_SENTENCE = /traditionell|traditionally|steht\b.*\bfür|stands for/i;
+
+/**
+ * The short meaning of J3: the first sentence of a published meaning that says what the sign
+ * stands for in the tradition ("Die 111 gilt traditionell als …", "Traditionell steht sie für …").
+ * Most meanings open with it; a few open with the form of the number ("Die 1234 ist eine Treppe"),
+ * and then the next such sentence is taken. A test checks all 22 sequences and 24 symbols in DE and EN.
+ */
+export function shortMeaning(text: string): string {
+  const sentences = text.trim().match(/[^.!?]+[.!?]+(?=\s|$)/g)?.map((s) => s.trim()) ?? [text.trim()];
+  return sentences.find((s) => MEANING_SENTENCE.test(s)) ?? sentences[0]!;
+}
+
 /** A model is complete when no text is empty (module loaded). */
 export function isComplete(model: ShareModel): boolean {
-  const texts = model.template === 'archetype' ? [model.name, model.essence, ...model.strengths] : [model.label, model.name, model.essence];
+  const texts = ((): string[] => {
+    switch (model.template) {
+      case 'archetype':
+        return [model.name, model.essence, ...model.strengths];
+      case 'life-number':
+        return [model.label, model.name, model.essence];
+      case 'day':
+        return [model.label, model.name, model.keywords, model.essence];
+      case 'angel':
+      case 'symbol':
+        return [model.label, model.name, model.meaning, model.question];
+      case 'journey':
+        return [model.label, model.station, ...(model.symbolId ? [model.symbolName ?? ''] : [])];
+      case 'ex-libris':
+        return [model.label, ...(model.symbolId ? [model.symbolName ?? ''] : [])];
+    }
+  })();
   return texts.every((s) => s.trim().length > 0);
 }

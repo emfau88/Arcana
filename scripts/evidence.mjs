@@ -262,7 +262,14 @@ await page.getByRole('button', { name: L ? 'Einstellungen' : 'Settings' }).click
 await page.waitForSelector('h1');
 await settle(600);
 await shot('einstellungen', { long: only === 'all' });
-await page.getByRole('button', { name: L ? 'Zurück' : 'Back' }).click();
+// V07.3: backup and restore, a sub-page of the settings.
+await page.getByRole('button', { name: L ? /^Sicherung/ : /^Backup/ }).click();
+await page.waitForSelector('.backup__panel');
+await settle(600);
+await shot('sicherung', { long: only === 'all' });
+await page.getByRole('button', { name: L ? 'Zurück' : 'Back', exact: true }).click();
+await settle(600);
+await page.getByRole('button', { name: L ? 'Zurück' : 'Back', exact: true }).click();
 await settle(600);
 // Manual archetype correction (all eight archetypes + open profile).
 await page.getByRole('button', { name: L ? 'Selbst wählen' : 'Choose it myself' }).click();

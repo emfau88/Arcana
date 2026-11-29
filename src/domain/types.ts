@@ -81,6 +81,20 @@ export interface Settings {
   onboardingDone: boolean;
   /** Chosen card back (V05.5, D-66). Missing or not open yet = the standard back. */
   cardBack?: string;
+  /** Quiet hint on "Heute" after every 30 journey days without a backup (V07.3). Missing = on. */
+  backupReminder?: boolean;
+  /**
+   * Daily reminder (V07.2, Android app only): a local notification at `time`. Missing = never set
+   * up (the offer on "Heute" may still come once); `on: false` = switched off, the time is kept.
+   */
+  reminder?: ReminderSetting;
+}
+
+/** The person's choice for the daily reminder (V07.2). */
+export interface ReminderSetting {
+  on: boolean;
+  /** Local wall-clock time, "HH:MM" (24 h). */
+  time: string;
 }
 
 /** Fully rendered, immutable daily content. Stored as-is so history never changes. */
@@ -235,8 +249,9 @@ export interface JournalEntry {
   deletedAt?: string;
 }
 
-export type ActivityType = 'card.studied' | 'ritual.done' | 'review.opened' | 'world.introduced';
-export const ACTIVITY_TYPES: readonly ActivityType[] = ['card.studied', 'ritual.done', 'review.opened', 'world.introduced'];
+/** 'backup.created' (V07.3): a backup file was handed to the system; the last one names "zuletzt gesichert". Not a journey day. */
+export type ActivityType = 'card.studied' | 'ritual.done' | 'review.opened' | 'world.introduced' | 'backup.created';
+export const ACTIVITY_TYPES: readonly ActivityType[] = ['card.studied', 'ritual.done', 'review.opened', 'world.introduced', 'backup.created'];
 
 export interface ActivityRefs {
   cardId?: CardId;

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Status bar icon of the daily reminder (V07.2): the four-point star of the app (StarGlyph),
+     one colour, as Android asks for small notification icons. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M12,1.5c0.55,5.7 1.75,8.65 3.95,9.95C17.5,12.3 19.9,12.45 22.5,12.5c-2.6,0.05 -5,0.2 -6.55,1.05C13.75,14.85 12.55,17.8 12,23.5c-0.55,-5.7 -1.75,-8.65 -3.95,-9.95C6.5,12.7 4.1,12.55 1.5,12.5c2.6,-0.05 5,-0.2 6.55,-1.05C10.25,10.15 11.45,7.2 12,1.5z" />
+</vector>

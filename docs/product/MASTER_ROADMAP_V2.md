@@ -11,9 +11,10 @@
 | **V02** Tagesorakel abschließen | 0.2 | abgeschlossen, Tag `v0.2.1` | 1–2 | B1 (fertig) | Freigabe Tagesorakel, Merge nach `main` |
 | **V03** Fundament und globales Designsystem | 0.3 | abgeschlossen, Tag `v0.3.0`: Datenmodell v2, Content-Module, Entitlements, Designsystem auf alle Screens | 3–4 | keine | QG-V03 |
 | **V04** Identität und Reise | 0.4 | abgeschlossen, Tag `v0.4.0` (0.4.1 mit Textdurchsicht und Design-Korrekturen, Tag `v0.4.1`): Fragebogen v2, Enthüllung, „Ich“, Linse je Karte, Narrenreise, Meilensteine, Sternkarte, Rückblicke, **teilbare Archetypkarte** | 7–8 | B2 (fertig) | QG-V04, Pages-Vorschau |
-| **V05** Karten, Legungen, Grimoire | 0.5 | Kartenvertiefung, Rollen-Legungen, Grimoire als Buch, Tagebuch | 7–8 | B3 | QG-V05, **geschlossener Test** |
-| **V06** Zahlen und Symbole | 0.6 | Entdecken-Tab, Numerologie als **zweite Säule der Identität**, Engelszahlen, Symbol-Lexikon | 6–7 | B4 | QG-V06, Test-Update |
-| **V07** Release 1.0 | 1.0 | weitere Teilen-Vorlagen, Erinnerung, **Sicherung und Wiederherstellung**, Edition (falls Billing freigegeben), Härtung (G3), Store (G4) | 7–8 | B5 | G3, G4 → **öffentlicher Release** |
+| **V05** Karten, Legungen, Grimoire | 0.5 | Kartenvertiefung, Rollen-Legungen, Grimoire als Buch, Tagebuch | 7–8 | B3 | QG-V05 (geschlossener Test seit D-73 am Ende) |
+| **V06** Zahlen und Symbole | 0.6 | Entdecken-Tab, Numerologie als **zweite Säule der Identität**, Engelszahlen, Symbol-Lexikon | 6–7 | B4 | QG-V06 |
+| **V07** Fertigstellung 1.0 | 0.7 | weitere Teilen-Vorlagen, Erinnerung, **Sicherung und Wiederherstellung**, Härtung (G3) | 4–5 | – | QG-V07 mit G3 |
+| **Veröffentlichung** (ohne V-Nummer, nur auf Zuruf, D-74) | 1.0 | Name und App-ID, Play-Konto, geschlossener Test falls nötig, Store-Eintrag (G4), Edition mit Play Billing (falls freigegeben) | 1–2, mit Edition ≈ 2 mehr | B5 (A18, A31) | G4 → **öffentlicher Release** |
 | 1.1 | 1.1 | Mondphasen und Rituale | 3–4 | B6 | Update |
 | 1.2 | 1.2 | erstes Premium-Deck, visueller PDF-Export, zwei Edition-Legungen, Mondreise, Sanfter Spiegel | 5–7 | B7 | Update |
 | 1.3+ | – | spirituelle Themenreisen, weitere Decks, Traumtagebuch, Namenszahlen, Jahreskreis, virtuelle Talismane (Backlog), ggf. Kleine Arkana | offen | offen | nach Marktdaten (G5) |
@@ -24,7 +25,7 @@
 
 Wird nach **jedem Bulk** abgehakt (AGENTS.md). `[x]` = erledigt und auf dem Arbeitsbranch gepusht, `[ ]` = offen. Details zu jedem Bulk in §3, Belege in `docs/PROJECT_STATUS.md`.
 
-**Aktuell:** V02 abgeschlossen (Tag `v0.2.1`). V03 freigegeben und gemergt (Pull Request [#3](https://github.com/emfau88/Arcana/pull/3), Tag `v0.3.0`); B-07 und die Leistungsmessung sind per Eigentümer-Ausnahme verschoben (D-52). V04 freigegeben und gemergt (Pull Request [#4](https://github.com/emfau88/Arcana/pull/4), `8b2419b`, Tag `v0.4.0`, D-61): alle Bulks fertig, B-07 mit Variante B (D-59), B-13 und B-14 behoben (S-30, S-31), Pages-Vorschau aktualisiert. **V05 läuft** seit der Freigabe vom 27.11.2026 (D-65) auf `feature/v05-karten`, Reihenfolge nach S-29: V05.1 bis V05.5 abgeschlossen, dazu die Korrektur der Enthüllung (Design-Plan Punkt 5); von V05.6 stehen das Orakel als Bühne, die Auswahl der Legungen (S-58) und das Testpaket mit Release-Build und Testanleitung (S-59, `docs/TESTPAKET.md`); offen sind E11 (App-Name und App-ID, beim Eigentümer) und QG-V05. Die Leistungsmessung vor QG-V05 (28.11.2026) reißt zwei Grenzen („Heute“ sichtbar, Erststart; `docs/visual/PERFORMANCE.md` „V05“); der Eigentümer hat eine Ausnahme gewählt, Behebung spätestens in V07.5 (D-67). QG-V05 ist geprüft (28.11.2026, PASS mit dieser Ausnahme, `docs/GATE_REPORTS.md`) und V05 gemergt (Pull Request [#8](https://github.com/emfau88/Arcana/pull/8), `50601a8`, **Tag `v0.5.0`**, D-68). V06 Zahlen und Symbole ist gemergt (Pull Request [#10](https://github.com/emfau88/Arcana/pull/10), `2c36982`, **Tag `v0.6.0`**, D-72; QG-V06 PASS mit Ausnahme D-67). Der geschlossene Test wartet auf E11, E15 und E17. E9 und E20 entschieden (D-47). Selbst entschiedene Punkte mit Alternativen: `docs/SELF_DECISIONS.md` (D-56). **0.4.1** (27.11.2026, Tag `v0.4.1`): Textdurchsicht aller Texte in DE und EN (D-62) und die Punkte 1, 3 und 4 des Design-Plans (D-63) sind gemergt; die Punkte 2, 5 und 6 sind an Mustern entschieden (D-64: Orakel A, Enthüllung B, Sternkarte A) und werden in V05 eingebaut.
+**Aktuell (29.11.2026):** V02 bis V06 sind abgeschlossen und gemergt (0.6.0 auf `main`, Tag `v0.6.0`); QG-V05 und QG-V06 PASS mit der Leistungsausnahme D-67. **V07 ist fertig** auf `feature/v07-release` (Version 0.7.0, QG-V07 PASS, D-80); Pull Request [#12](https://github.com/emfau88/Arcana/pull/12) wartet auf die Freigabe des Eigentümers, danach Tag `v0.7.0`. Name, App-ID und alles zu Google Play kommen ganz am Ende als eigener Schritt „Veröffentlichung“ (D-74). Der Verlauf bis 0.6.0 steht in den Abschnitten der Pakete unten und in `docs/archive/PROJECT_STATUS_HISTORY.md`.
 
 Beim **laufenden Paket** sind die Unterpunkte jedes Bulks ausgeklappt (aus „Fertig, wenn“ in §3), in Klammern erledigt/gesamt. Spätere Pakete zeigen nur ihre Bulks; ihre Unterpunkte werden beim Start ausgeklappt.
 
@@ -160,12 +161,12 @@ Beim **laufenden Paket** sind die Unterpunkte jedes Bulks ausgeklappt (aus „Fe
   - [x] Orakel als Bühne (Design-Plan Punkt 2, Variante A): Sternwarte A03, Karten in einer Reihe am Tisch, Themen als eine Zeile, Hauptaktion unten; jeder Lesetext ≥ 4,5 : 1 bei 412/360/320 px, DE/EN, 130 % (Browser, Android-Emulator, S-58)
   - [x] Auswahl und Anzeige der Legungen aus V05.2 im Orakel: nur erlaubte Legungen, Edition unsichtbar, Rückblick ab Tag 7 mit offener Fadenkarte, Fragen je Position; B-12 behoben, Kopfzeilen bei 130 % Schrift auf einer Linie (E2E DE und EN, Android-Emulator, S-58)
   - [x] Release-Build mit Testsignatur und Testanleitung: Version 0.5.0, eigener Testschlüssel nur lokal, Entwicklungs-ID, Rauchtest Emulator 9/9 (`docs/TESTPAKET.md`, S-59)
-  - [ ] App-Name und App-ID final (E11); geschlossener Test kann starten (Freigabe E11, E15, E17)
+  - [ ] App-Name und App-ID final (E11); geschlossener Test kann starten (Freigabe E11, E15, E17): **verschoben in den Schritt „Veröffentlichung“ (D-73, D-74)**
 - [ ] QG-V05, geschlossener Test, Tag `v0.5.0` (3/4)
   - [x] Leistungsmessung gegen die Referenz `03abb3c` mit den absoluten Obergrenzen aus §6, zusammen mit B-08 (D-52). **Gemessen 28.11.2026, FAIL mit Ausnahme des Eigentümers (D-67), Behebung spätestens V07.5:** „Heute“ sichtbar normiert 1.260–1.313 ms (≤ 1.250), Erststart 1.500–1.704 ms (≤ 1.600, zwei von drei Runden darüber); FCP, LCP, Übertragung, Bilder, Enthüllung, Leerlauf, Start-JS und APK PASS; Android-Kaltstart NOT RUN. 560-px-Karten versucht, ohne Gewinn, zurückgenommen (S-60). Optionen mit Aufwand in `docs/visual/PERFORMANCE.md` „V05“
   - [x] TalkBack-Grundcheck auf dem Emulator (TalkBack 16, `emulator-5554`, Einstellungen danach zurückgesetzt): TalkBack läuft mit der App ohne Absturz, alle bedienbaren Elemente haben Namen, die Lesereihenfolge auf „Heute“, im Orakel und im Grimoire ist logisch (Bedienungshilfen-Baum per uiautomator bei laufendem TalkBack), nach jedem Wechsel liegt der Fokus auf der Überschrift; zwei Vorlesefehler gefunden und unsichtbar behoben (Schlagworte und Kartennummer, S-61). **NOT RUN:** der Durchgang mit echten Wischgesten und Doppeltipp, weil TalkBack per adb eingespielte Gesten auf dem Emulator nicht als Gesten erkennt (ein Antippen löst direkt aus, die Tastaturnavigation erreicht nur die Tab-Leiste, auch in den Systemeinstellungen unzuverlässig); folgt von Hand auf einem echten Gerät in V07.5
   - [x] Check, alle E2E, Kontrast, Layout, DE/EN und Android auf dem Endstand; Pull Request nach `main`, Freigabe und Merge durch den Eigentümer, Tag `v0.5.0`. **Gemergt 28.11.2026** (Pull Request [#8](https://github.com/emfau88/Arcana/pull/8), `50601a8`, Tag `v0.5.0`, D-68). **Geprüft, PASS:** Check 253 Unit-Tests, E2E 51 bestanden und 0 fehlgeschlagen, Kontrast und Layout in fünf Läufen (DE 412, EN 360, DE 390, DE 360 und EN 412 bei 130 %) je 0 Verstöße, Android-Emulator 13/13, Kaltstart 1,87 s; Merge vom Eigentümer genannt (D-67), Gate-Bericht `docs/GATE_REPORTS.md` „QG-V05“
-  - [ ] Version 0.5 im geschlossenen Test (nur nach Freigabe)
+  - [ ] Version 0.5 im geschlossenen Test (nur nach Freigabe): verschoben in den Schritt „Veröffentlichung“ (D-73, D-74)
 
 ### V06 · Zahlen und Symbole (0.6)
 
@@ -177,19 +178,60 @@ Umsetzungsplan: `docs/V06_PLAN.md` (S-62, 28.11.2026), Branch `feature/v06-zahle
 - [x] V06.4 Symbol-Lexikon: 24 Symbole mit Bild und Kartenverweisen, Nachschlagen nie gesperrt (E2E, S-67, S-68)
 - [x] V06.5 Gestaltung: A32 als Welt, A33 als Symbolbilder, Medaillons im Code; Kontrast 0 Verstöße in vier Größen (S-68)
 - [x] V06.6 Zweite Säule verbinden: Zahlen-Säule auf „Ich“ mit Lebenskarte, Archetyp und Zahl, Jahreskarte; Gleichklang in „Heute“ nur ohne anderen Hinweis; Kapitel Zahlen und Symbole; Einladung statt Lücke (E2E); Lebenszahl teilen ohne Geburtsdatum (Typ-Test); Ex Libris (S-69)
-- [ ] QG-V06, Test-Update, Tag `v0.6.0` (2/3): QG-V06 PASS mit Ausnahme D-67, **gemergt 28.11.2026** (Pull Request [#10](https://github.com/emfau88/Arcana/pull/10), `2c36982`, Tag `v0.6.0`, D-72); offen: Test-Update an den geschlossenen Test (BLOCKED, E11, E15, E17)
+- [x] QG-V06 und Tag `v0.6.0`: QG-V06 PASS mit Ausnahme D-67, **gemergt 28.11.2026** (Pull Request [#10](https://github.com/emfau88/Arcana/pull/10), `2c36982`, Tag `v0.6.0`, D-72). Das Test-Update an den geschlossenen Test gehört seit D-73 und D-74 zum Schritt „Veröffentlichung“ und steht dort
 
-### V07 · Release 1.0
+### V07 · Fertigstellung 1.0
 
-- [ ] V07.1 Teilen (weitere Vorlagen)
-- [ ] V07.2 Erinnerung (E13)
-- [ ] V07.3 Sicherung und Wiederherstellung
-- [ ] V07.4 Edition (nur mit Freigabe E14/E15)
-- [ ] V07.5 Härtung (G3)
-  - [ ] B-08 beheben (D-67): „Heute“ sichtbar ≤ 1.250 ms und Erststart ≤ 1.600 ms gegen `03abb3c`, zuerst unsichtbar später laden (Option 1), bei Bedarf nur die aktive Sprache (Option 2); früher möglich, wenn der Eigentümer es einplant
-  - [ ] B-16 und B-18 beheben (S-71): Kontrast bei 320 px und 130 % (älter als V06, 8 Stellen auf Willkommen, Archetyp und Orakel) und der Platzhalter der Suche bei 200 % Systemschrift; 320 px bei 130 % wird Prüfgröße; sichtbare Änderungen nur mit Rückfrage
-- [ ] V07.6 Store (G4, E18)
-- [ ] Öffentlicher Release, Tag `v1.0.0`
+- [x] V07.0 Vorlauf aus dem Audit (D-76, S-74), erledigt 29.11.2026
+  - [x] F-02 Meilenstein-Liste nennt nur Gebautes
+  - [x] F-05 Löschen entfernt auch das Ort-Stichwort, auch in der Sicherungsdatei
+  - [x] F-03 / B-08 zuerst: schnellerer Start, Endstand „Heute“ sichtbar normiert 1.166 ms (≤ 1.250), Erststart 1.561 ms (≤ 1.600); über drei Läufe 1.159–1.222 und 1.561–1.586 ms; Wechsel-Verfahren `scripts/perf-ab.mjs` (`docs/visual/PERFORMANCE.md` „V07.0“)
+  - [x] F-12 Doku aufgeräumt (Status 72 → 16 KB, Verlauf im Archiv)
+  - [x] F-14 Inhalts-Gate für die Oberflächentexte
+  - [x] F-09 Prüfung je Pull Request und je Push auf `feature/**` (GitHub Actions)
+- [x] V07.1 Teilen (weitere Vorlagen), erledigt 29.11.2026 (D-80, S-77)
+  - [x] J1 Tageskarte (Tag ohne Jahr nur auf Wunsch), J3 Engelszahl und Symbol, J5 Reisetag und Ex Libris (nur Lebenszahl, D-76)
+  - [x] F-06 alle Vorlagen in einer Tabelle, Weißliste und Marker-Test je Vorlage; Bildvergleich DE und EN
+  - [x] Export auf dem Emulator 46–459 ms, auf dem Endstand im Release-Build Story 506–601 ms (≤ 1,5 s)
+- [x] V07.2 Erinnerung (E13), erledigt 29.11.2026 (D-80, S-78)
+  - [x] nur Android, im Web ausgeblendet; Angebot frühestens ab Reisetag 3 an einem Tag ohne anderen Hinweis, Ablehnen fragt nie erneut
+  - [x] 14 ungenaue Mitteilungen im Voraus, keine an einem Tag mit gezogener Karte, Neuplanung nach einer Wiederherstellung (F-04); keine Wecker-Berechtigung
+  - [x] Emulator `scripts/android-v07.mjs` 20/20, echte Mitteilung zugestellt; Texte ohne Druckwörter (Unit-Test)
+- [x] V07.3 Sicherung und Wiederherstellung (D-77, S-75), erledigt 29.11.2026
+  - [x] Seite unter Ich › Einstellungen › Sicherung: Erstellen mit Zählern und Haken fürs Geburtsdatum, Vorschau beim Wiederherstellen, Ersetzen in einer Transaktion, auch vor dem Onboarding erreichbar
+  - [x] F-01 strenge Prüfer gegen das Deck, Grenze 20 MB, Knopf „Jetzigen Stand vorher sichern“ in der Vorschau
+  - [x] F-07 Lücken im Ablauf: übersprungene Einträge genannt, fehlende Einstellungen ergänzt, Neuladen ohne Seitenwechsel, Geburtsdatum und Entwurf in der Vorschau, Fakt `backup.created`, Kriterium für ältere Sicherungen umformuliert
+  - [x] Hinweis auf „Heute“ nach je 30 Reisetagen ohne Sicherung, abschaltbar
+  - [x] Roundtrip identisch (E2E, tiefer Vergleich aller Speicher); defekte, fremde, neuere und ungültige Dateien ändern nichts
+  - [x] Emulator: Speichern über den Dialog des Systems und Einlesen über die Auswahl, identische Daten; dabei einen Absturz bei großen Sicherungen gefunden und behoben
+  - [x] F-17 mit 1.000 Einträgen je Speicher: Erstellen 93–95 ms (≤ 2 s), Wiederherstellen 792–1.105 ms (≤ 3 s); das Tagebuch blockierte 2,5–3 s und zeichnet jetzt in Schritten (60–75 ms)
+- [x] V07.5 Härtung (G3), erledigt 29.11.2026 (D-77, D-80)
+  - [x] B-08 beheben (D-67): in V07.0 vorgezogen und mit Option 1 behoben (S-74)
+  - [x] Unabhängige Punkte (D-77, S-76), erledigt 29.11.2026:
+    - [x] Release-Build auf dem Emulator: ganzer Ablauf PASS, Kaltstart Median 836–873 ms (Debug 1.314–1.413 ms), 13,8 MB, ohne Source-Maps und ohne `server.url`
+    - [x] B-04 im Release-Build: 0-mal `[object Object]` im Log
+    - [x] F-08 Zeitzonen-Tests: drei Zonen, beide Umstellungstage, Zonenwechsel bei laufender App, alte Legungen
+    - [x] F-13 Tageskarte wartet auf ihre Texte, Datum einmal bestimmt
+    - [x] F-15 Fehlermeldungen als `alert`, Pfeiltasten in allen Auswahlgruppen
+    - [x] F-16 keine Internet-Berechtigung, FileProvider nur `cache/share`, höchstens ein Bild im Cache (D-79)
+    - [x] F-18 Ladefehler und Programmfehler getrennt, Weg zu „Heute“
+    - [x] F-19 und alte Legungen aus 0.2 als bekannte Grenzen (D-78)
+    - [x] F-23 Matrix Q01–Q16 als versionierte Datei `docs/QA_MATRIX.md`
+    - [x] Lizenzliste `docs/THIRD_PARTY_LICENSES.md` (`scripts/licenses.mjs`)
+  - [x] Datenschutz- und Lizenzansicht in der App, Datenschutztext mit Geburtsdatum (F-22), freigegeben mit D-80 (S-79)
+  - [x] Upgrade 0.2 → 0.7 auf dem Emulator mit dem Endstand: 9/9 PASS im zweiten Anlauf (der erste brach direkt nach dem Booten des Emulators ab, weil der erste Start der alten App 5,2 s brauchte); Enthüllung 58,8 fps, Teilen 506–601 ms und Scrollen 59,7–60 fps im Release-Build des Endstands (S-80)
+  - [x] Leistungsmessung auf dem Endstand gegen `03abb3c` mit allen Grenzen aus §6: Erststart 1.505–1.518 ms, „Heute“ 1.115–1.208 ms, LCP 987–1.122 ms, alle unter der Grenze; statt Option 2 ein Vorlauf für die Bilder des ersten Screens, dazu die Ursache eines LCP-Rückschritts aus V07.1 behoben (S-80)
+  - [x] B-16 und B-18 behoben (S-79): Kontrast bei 320 × 640 px und 130 % in DE und EN 0 Verstöße, jetzt Prüfgröße; Platzhalter der Suche wird ausgeblendet, wenn er nicht passt
+- [x] QG-V07 mit G3: PASS (`docs/GATE_REPORTS.md`), Version 0.7.0, Pull Request [#12](https://github.com/emfau88/Arcana/pull/12); Merge und Tag `v0.7.0` nach Freigabe
+V07.4 Edition und V07.6 Store gehören seit D-74 zum Schritt „Veröffentlichung“; die übrigen Nummern bleiben, damit Verweise stimmen. „Fertigstellung 1.0“ meint den Funktionsumfang von 1.0: V07 endet als Version 0.7.0 (S-72), die Nummer 1.0.0 trägt erst der öffentliche Release im Schritt „Veröffentlichung“.
+
+### Veröffentlichung (Google Play, ohne V-Nummer, nur auf Zuruf des Eigentümers, D-74)
+
+- [ ] Name und App-ID (E11), Play-Konto mit Händlerprofil (E15), geschlossener Test nur falls nötig (E17)
+- [ ] Upload-Schlüssel und App-Bundle mit der finalen ID
+- [ ] Store-Eintrag (G4, E18): Name, Icon, Store-Texte DE/EN, Screenshots, Store-Grafik A18, Datenschutzerklärung, Inhaltsbewertung, Data-Safety-Angaben
+- [ ] Edition mit Play Billing (früher V07.4, nur mit Freigabe E14/E15)
+- [ ] Öffentlicher Release, Version und Tag `v1.0.0`
 
 ### Nach dem Release
 
@@ -218,8 +260,8 @@ Vorschlag aus dem Auftrag: V02 Tagesorakel · V03 Global Visual · V04 Spiritual
 | **„Visual Excellence“ entfällt als eigenes Paket** | Feinschliff ist Teil jedes Paket-Gates (Screenshot-Review, Kontrast, Perf). Was übrig bleibt, ist Härtung in V07 |
 | **„Spiritual Core“ wird geteilt** in V04 (Identität, Reise) und V05 (Karten, Legungen, Grimoire) | ein Paket mit allem wäre zu groß für eine überprüfbare Freigabe (> 12 Sitzungen) |
 | **„Esoteric Expansion“ wird V06 ohne Mond** | Mond ist ein natürlicher monatlicher Inhaltsstrom und das stärkste Argument für ein Update kurz nach dem Release (1.1) |
-| **Geschlossener Test schon ab 0.5** | früher Marktkontakt. Bei neuen privaten Google-Play-Konten kann ein geschlossener Test mit Mindestanzahl an Testern über mehrere Wochen Pflicht vor dem Produktionszugang sein (prüfen, E17). Ab 0.5 lohnt sich der Test inhaltlich |
-| **Monetarisierung ist kein eigenes Paket am Ende**, sondern ein Teil von V07, der den Release nie blockiert | Billing braucht Freigabe (E14, E15). Ohne Freigabe erscheint 1.0 kostenlos, die Edition folgt als 1.0.x |
+| **Geschlossener Test schon ab 0.5** | früher Marktkontakt. Bei neuen privaten Google-Play-Konten kann ein geschlossener Test mit Mindestanzahl an Testern über mehrere Wochen Pflicht vor dem Produktionszugang sein (prüfen, E17). Ab 0.5 lohnt sich der Test inhaltlich. **Seit D-73:** Name, App-ID und alles zu Google Play kommen ganz am Ende als eigener Schritt („Veröffentlichung“, D-74); ob und wie lange getestet wird, entscheidet sich dort (Pflicht je nach Konto, E17) |
+| **Monetarisierung ist kein eigenes Paket am Ende**, sondern ein Teil des Schritts „Veröffentlichung“ (seit D-74, vorher V07), der den Release nie blockiert | Billing braucht Freigabe (E14, E15). Ohne Freigabe erscheint 1.0 kostenlos, die Edition folgt als 1.0.x |
 
 ## 2 · Release-Umfang 1.0 (erster öffentlicher Release)
 
@@ -319,21 +361,21 @@ Schritte in der Checkliste §0.1. **Fertig, wenn** der Eigentümer den Tagesorak
 
 **Aufwand:** 6–7 Sitzungen. **Gate QG-V06:** Fertig-Kriterien, Test-Update an den geschlossenen Test (nach Freigabe).
 
-### V07 · Release 1.0
+### V07 · Fertigstellung 1.0
 
 **Ziel:** Veröffentlichungsreif, teilbar, ehrlich gehärtet.
-**Abhängigkeiten:** V06 und mindestens 2 Wochen Rückmeldungen aus dem geschlossenen Test. **Bilder:** Bulk B5 (A18, A22, A31 nur mit Billing). **Inhalte:** ≈ 130 Texte (Teilen, Erinnerung, Sicherung, Edition, Store-Texte, Datenschutzerklärung).
+**Abhängigkeiten:** V06. **Seit D-73** wartet V07 nicht auf einen geschlossenen Test: Name, App-ID und alles zu Google Play kommen ganz am Ende als eigener Schritt („Veröffentlichung“, D-74, S-72). **Bilder:** Bulk B5 (A18, A22, A31 nur mit Billing). **Inhalte:** ≈ 130 Texte (Teilen, Erinnerung, Sicherung, Edition, Store-Texte, Datenschutzerklärung).
 
 | Bulk | Arbeit | Fertig, wenn |
 |---|---|---|
 | V07.1 Teilen (weitere Vorlagen) | J1 Tageskarte, J3 Engelszahl/Symbol, J5 Meilenstein/Ex Libris auf dem Kern aus V04.7 (J4 kommt mit V06.6) | Export ≤ 1,5 s auf dem Referenz-Emulator. Kein Share-Modell erreicht Notizen, Antworten oder Geburtsdatum (Typ-Test). Bildvergleichstest |
 | V07.2 Erinnerung | lokale Benachrichtigung, Angebot ab Reisetag 3, Uhrzeit wählbar, Android-13-Berechtigung (E13) | Ablehnen wird nie erneut gefragt (E2E). Text ohne Druckwörter. Abschalten in Einstellungen wirkt sofort |
-| V07.3 Sicherung und Wiederherstellung | UI unter Ich › Einstellungen, Erstellen mit Vorschau, Prüfen, Ersetzen in einer Transaktion, Hinweis nach je 30 Reisetagen ohne Sicherung (`INFORMATION_ARCHITECTURE.md` §5.7, Format aus V03.1) | Roundtrip sichern → löschen → wiederherstellen identisch (E2E). Sicherungen aus 0.2.0 und 0.4 werden migriert. Neuere Sicherung wird ohne Änderung abgelehnt. 1.000 Einträge ≤ 2 s / ≤ 3 s. Emulator: Datei speichern und wieder einlesen. Kann bei Bedarf als Zusatz in 0.5 vorgezogen werden, falls Testnutzer neu installieren müssen |
-| V07.4 Edition (nur mit Freigabe E14/E15) | Edition-Inhalte, Play-Billing-Plugin, Kauf, Wiederherstellen, Edition-Seite | Kauf, Erstattung, offline und Wiederherstellen getestet mit Lizenztestern. Ohne Billing sind Edition-Inhalte unsichtbar (E2E) |
+| V07.3 Sicherung und Wiederherstellung | UI unter Ich › Einstellungen, Erstellen mit Vorschau, Prüfen, Ersetzen in einer Transaktion, Hinweis nach je 30 Reisetagen ohne Sicherung (`INFORMATION_ARCHITECTURE.md` §5.7, Format aus V03.1) | Roundtrip sichern → löschen → wiederherstellen identisch (E2E). Sicherungen älterer Formatversionen (Format seit V03.1, Version 0.3.0) werden gelesen und additiv migriert; vor 0.3.0 gab es keine Sicherung. Neuere Sicherung wird ohne Änderung abgelehnt. 1.000 Einträge ≤ 2 s / ≤ 3 s. Emulator: Datei speichern und wieder einlesen |
+| V07.4 Edition (seit D-74 im Schritt „Veröffentlichung“, nur mit Freigabe E14/E15) | Edition-Inhalte, Play-Billing-Plugin, Kauf, Wiederherstellen, Edition-Seite | Kauf, Erstattung, offline und Wiederherstellen getestet mit Lizenztestern. Ohne Billing sind Edition-Inhalte unsichtbar (E2E) |
 | V07.5 Härtung (G3) | Q01–Q16-Matrix, TalkBack, Zeitzonen, Upgrade 0.2 → 1.0, Kaltstart, Release-Build, Lizenzliste, B-08 (D-67) | alle Punkte des bisherigen G3 PASS oder begründet NOT RUN |
-| V07.6 Store (G4) | Name, Icon, Store-Texte DE/EN, Screenshots, Datenschutzerklärung, Inhaltsbewertung, Data-Safety-Angaben | Eigentümer gibt Store-Eintrag und Veröffentlichung ausdrücklich frei |
+| Schritt „Veröffentlichung“ (früher V07.6, G4, ohne V-Nummer, nur auf Zuruf, D-74) | E11 Name und App-ID, E15 Play-Konto, E17 geschlossener Test (falls das Konto ihn verlangt), Upload-Schlüssel und App-Bundle, Icon, Store-Texte DE/EN, Screenshots, Store-Grafik A18, Datenschutzerklärung, Inhaltsbewertung, Data-Safety-Angaben; Play Billing für V07.4, falls E14 freigegeben | Eigentümer gibt Store-Eintrag und Veröffentlichung ausdrücklich frei |
 
-**Aufwand:** 7–8 Sitzungen (ohne Billing 5–6). **Gate:** G3 (Agent), G4 (Eigentümer).
+**Aufwand:** V07 ohne Edition und Veröffentlichung etwa 4–5 Sitzungen (Schätzung nach D-74); die Veröffentlichung 1–2, mit Edition etwa 2 mehr. **Gate:** QG-V07 mit G3 (Agent); G4 (Eigentümer) gehört zur Veröffentlichung.
 
 ## 4 · Nach dem Release
 
@@ -414,9 +456,10 @@ Regeln:
 | 0.2 | Pages-Vorschau | Tagesorakel |
 | 0.3 | intern | Fundament |
 | 0.4 | Pages-Vorschau | Identität und Reise am Handy prüfen |
-| 0.5 | geschlossener Test (Play) | erste echte Nutzer |
-| 0.6 | geschlossener Test | Zahlen und Symbole |
-| 1.0 | öffentlich | Release |
+| 0.5 | Pages-Vorschau (geschlossener Test seit D-73 am Ende) | Karten, Legungen, Grimoire |
+| 0.6 | Pages-Vorschau | Zahlen und Symbole |
+| 0.7 | Pages-Vorschau | Fertigstellung 1.0: Funktionsumfang komplett, Härtung (G3) |
+| 1.0 | öffentlich | Release im Schritt „Veröffentlichung“ (D-74) |
 
 ## 7 · Testkonzept
 
@@ -454,27 +497,27 @@ Regeln:
 | E8 | Fünf Tabs mit „Entdecken“ ab V06 | **entschieden 28.11.2026 (D-69):** ja, „Entdecken“ an dritter Stelle | V06 |
 | E9 | Fragebogen v2 (7 Fragen) für Bestandsnutzer: Angebot zum Neubestimmen statt Zwang | **entschieden 26.11.2026 (D-47):** Angebot, Profil bleibt | V04 |
 | E10 | Kartenrücken als Meilenstein-Belohnung (A20–A22) | **entschieden 27.11.2026 (D-66):** ja, früh an den Reisetagen 2, 5 und 10 (Mondsichel, Sternenkompass, Goldenes Rad; S-51) | V05 |
-| E11 | Finaler App-Name und App-ID (lässt sich nach dem ersten Play-Upload nicht mehr ändern). Eigentümer 27.11.2026: Es gibt eine alte Live-App ohne Nutzer, die ARCANA ersetzen soll; ob ihr Eintrag überschrieben wird oder ein neuer entsteht, hängt am Kontotyp und am Erstellungsdatum des Play-Kontos (noch offen) | vor dem geschlossenen Test festlegen | V05.6 |
+| E11 | Finaler App-Name und App-ID (lässt sich nach dem ersten Play-Upload nicht mehr ändern). Eigentümer 27.11.2026: Es gibt eine alte Live-App ohne Nutzer, die ARCANA ersetzen soll; ob ihr Eintrag überschrieben wird oder ein neuer entsteht, hängt am Kontotyp und am Erstellungsdatum des Play-Kontos (noch offen) | vor dem ersten Upload festlegen | Schritt „Veröffentlichung“ (D-74) |
 | E12 | Namenszahlen erst ab 1.3 | ja | – |
-| E13 | Lokale Benachrichtigungen über das offizielle Capacitor-Plugin (Projektabhängigkeit, kostenlos, ohne Dienst) | ja | V07 |
-| E14 | Billing für 1.0 und Technik Option A (eigenes Plugin mit Play Billing) | Entscheidung bis V06 | V07 |
-| E15 | Play-Konto, Händlerprofil, öffentliche Adresse, Datenschutzerklärung, steuerliche Klärung | früh klären | V05.6 / V07 |
+| E13 | Lokale Benachrichtigungen über das offizielle Capacitor-Plugin (Projektabhängigkeit, kostenlos, ohne Dienst) | **entschieden 28.11.2026 (D-76):** ja, nur in der Android-App, im Web ausgeblendet | V07.2 |
+| E14 | Billing für 1.0 und Technik Option A (eigenes Plugin mit Play Billing) | offen, wird im Schritt „Veröffentlichung“ entschieden (D-74); ohne Freigabe erscheint 1.0 kostenlos | Schritt „Veröffentlichung“ (D-74) |
+| E15 | Play-Konto, Händlerprofil, öffentliche Adresse, Datenschutzerklärung, steuerliche Klärung | im Schluss-Schritt klären | Schritt „Veröffentlichung“ (D-74) |
 | E16 | Abo erst nach 1.1, nur mit Inhaltsstrom | ja | nach 1.1 |
-| E17 | Geschlossener Test: Kanal, Testergruppe (ggf. Mindestanzahl und Dauer für neue Konten prüfen) | ab 0.5 | V05.6 |
+| E17 | Geschlossener Test: Kanal, Testergruppe (ggf. Mindestanzahl und Dauer für neue Konten prüfen) | nur falls das Konto ihn verlangt oder gewünscht | Schritt „Veröffentlichung“ (D-74) |
 | E18 | Menschliches Lektorat vor 1.0 (Kosten) oder Prüfung durch den Eigentümer | mindestens Schaufenster-Texte durch Lektorat | V07 |
-| E19 | Sicherung auf Android: Datei über System-Teilen und Datei-Auswahl, oder zusätzlich das offizielle Capacitor-Dateisystem-Plugin (Projektabhängigkeit, kostenlos, ohne Dienst). Visueller PDF-Export später Free oder Edition | **entschieden 26.11.2026 (D-43):** Teilen/Auswahl zuerst, Plugin nur wenn nötig; PDF-Export Free | V03.1 |
+| E19 | Sicherung auf Android: Datei über System-Teilen und Datei-Auswahl, oder zusätzlich das offizielle Capacitor-Dateisystem-Plugin (Projektabhängigkeit, kostenlos, ohne Dienst). Visueller PDF-Export später Free oder Edition | **entschieden 26.11.2026 (D-43):** Teilen/Auswahl zuerst, Plugin nur wenn nötig; PDF-Export Free. Stand 28.11.2026: `@capacitor/filesystem` ist seit V04.7 für das Teilen eingebunden; die Sicherung kann es mitnutzen, ohne neue Abhängigkeit Umsetzung in V07.3: Speichern-Dialog des Systems über das kleine eigene Plugin `BackupFile`, keine neue Abhängigkeit (S-75) | V03.1, V07.3 |
 | E20 | Teilen auf Android über das offizielle Capacitor-Share-Plugin (Projektabhängigkeit, kostenlos, ohne Dienst) | **entschieden 26.11.2026 (D-47):** ja | V04 |
 
 ## 10 · Nächste Schritte
 
-Stand 28.11.2026. V02 bis V06 sind abgeschlossen und gemergt (0.6.0 auf `main`, Tag `v0.6.0`, D-72; V06 mit QG-V06 PASS mit Ausnahme D-67, Pull Request [#10](https://github.com/emfau88/Arcana/pull/10)). Der Branch `feature/v07-release` ist vom Tag angelegt. **V07 (Release 1.0) beginnt erst auf Zuruf des Eigentümers**; vorher empfohlen: ein lesendes Audit von Code, Doku und Leistung. Der geschlossene Test wartet auf E11, E15 und E17.
+Stand 29.11.2026. V02 bis V06 sind abgeschlossen und gemergt (0.6.0 auf `main`, Tag `v0.6.0`). V07 ist fertig auf `feature/v07-release` (0.7.0, QG-V07 PASS).
 
-1. **V05 fertig bauen:** Sternkarte als drei Ringe (Punkt 6 A, S-56), Korrektur der Enthüllung (Punkt 5 B, S-57) und Orakel als Bühne mit der Auswahl der Legungen und B-12 (Punkt 2 A, S-58) sind gebaut (28.11.2026), ebenso das Testpaket (Release-Build 0.5.0 mit Testsignatur und Testanleitung, S-59, `docs/TESTPAKET.md`); E11 (App-Name und App-ID) liegt beim Eigentümer, bis dahin bleibt der geschlossene Test BLOCKED. Der Branch `muster/design-plan` (S-42) wird nicht gemergt und kann nach QG-V05 gelöscht werden.
-2. **QG-V05 geprüft** (28.11.2026, PASS mit Ausnahme D-67, `docs/GATE_REPORTS.md`). Die Leistungsmessung gegen die Referenz ist gelaufen: „Heute“ sichtbar und Erststart liegen knapp über den Grenzen, alles andere hält (`docs/visual/PERFORMANCE.md` „V05“). **Eigentümer 28.11.2026 (D-67):** Ausnahme wie D-52, Behebung spätestens in V07.5 (Option 1, bei Bedarf Option 2), V05 nach den übrigen Prüfungen mergen. Es folgen Android-Kaltstart, TalkBack-Grundcheck, alle Prüfungen auf dem Endstand, Gate-Bericht und Pull Request nach `main`.
-3. **Eigentümer:** gesammelte Durchsicht der Prüfliste „Nachprüfen“ in `SELF_DECISIONS.md` (bleibt wie bei V04 für Rückmeldungen offen); E11 Name und App-ID, E15 und E17 Play-Konto und geschlossener Test (vor dem geschlossenen Test; das Testpaket steht); E19 (D-43), E9 und E20 (D-47), E10 (D-66) sowie E8 und das Ex Libris in V06.6 (D-69) sind entschieden.
-4. **Lücke im Plan:** Das Ex Libris (persönliche erste Seite, `PRODUCT_SYSTEMS.md` E4, Release 1.0) hat noch keinen Bulk. Es braucht die Kernzahlen und das Symbol, passt also zu V06.6; die Teilen-Vorlage J5 bleibt in V07.1. Die Veredelung an Reisetag 50 hängt daran. **Entschieden (D-69):** Einbau in V06.6. **Gebaut** (28.11.2026, S-69).
-5. **Zu prüfen vor dem geschlossenen Test:** V07.3 Sicherung und Wiederherstellung vorziehen, falls Tester neu installieren müssen (in §3 schon als Möglichkeit genannt).
-6. **Kleine Reste:** Design-Plan Punkte 8 (Mindestschrift 12 px) und 9 (Prüfbreite 375 px, automatische Prüfung je Pull Request), noch nicht beauftragt.
+1. **V07.0 Vorlauf** aus dem Audit (D-75, D-76): erledigt 29.11.2026 (S-74), siehe §0.1; B-08 ist damit behoben.
+2. **V07.3 Sicherung und Wiederherstellung** (mit F-01, F-07, F-17): erledigt 29.11.2026 (D-77, S-75). Danach die Punkte aus V07.5, die nicht von V07.1 und V07.2 abhängen (Release-Build und Kaltstart, F-08, F-23, Lizenzliste, F-13, F-15, F-16, F-18, F-19, B-04): erledigt 29.11.2026 (D-77, S-76). Danach auf Zuruf (D-80): V07.1 Teilen J1, J3, J5 (S-77), V07.2 Erinnerung (S-78), der Rest von V07.5 mit Datenschutz und Lizenzen, B-16, B-18, Upgrade 0.2 → 0.7 und der Leistung auf dem Endstand (S-79, S-80): erledigt 29.11.2026. QG-V07 PASS, Pull Request [#12](https://github.com/emfau88/Arcana/pull/12); **als Nächstes** die Freigabe des Eigentümers, dann Merge-Commit und Tag `v0.7.0`.
+3. **Ganz am Ende, nur auf Zuruf:** Schritt „Veröffentlichung“ (D-74): Name und App-ID (E11), Play-Konto (E15), geschlossener Test falls nötig (E17), Store-Eintrag (G4), Edition mit Play Billing (E14), Release 1.0.0.
+4. **Eigentümer, ein anderes Mal:** Prüfungen auf einem echten Gerät (TalkBack mit Gesten, Kaltstart, B-11, B-13); der Agent nutzt nur den Emulator (D-76).
+5. **Nach dem Release:** Jubiläen und der Meilenstein an Tag 50 (D-76), dann 1.1 Mondphasen.
+6. **Kleine Reste:** Design-Plan Punkt 8 (Mindestschrift 12 px) und die Prüfbreite 375 px aus Punkt 9, noch nicht beauftragt; die automatische Prüfung je Pull Request aus Punkt 9 steht seit V07.0 (F-09).
 
 ## 11 · Ergänzungen nach der Freigabe (26.11.2026)
 

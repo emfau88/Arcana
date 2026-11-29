@@ -148,7 +148,7 @@ Drei **gemeinsame Systeme** tragen alles: **Identität** (Wer bin ich?), **Reise
 | E1 | Buch-Präsentation: Pergament-Seiten (`--parchment`), Kapitel-Vignetten (A23–A29), Ornamente per SVG, Seitenwechsel als Übergang (reduziert: Überblenden) | 1.0 | Free |
 | E2 | **„Neu im Grimoire“**: kleiner Teal-Glanz an neuen Einträgen, bis sie angesehen wurden | 1.0 | Free |
 | E3 | Suche über Tagebuch und Lexika (lokal) | 1.0 | Free |
-| E4 | **Ex Libris**: persönliche erste Seite (Archetyp, Kernzahlen, Symbol, Reisetag), teilbar ohne private Daten. Gebaut in V06.6 (D-69), die Teilen-Vorlage J5 in V07.1 | 1.0 | Free |
+| E4 | **Ex Libris**: persönliche erste Seite (Archetyp, Kernzahlen, Symbol, Reisetag), teilbar ohne private Daten. Gebaut in V06.6 (D-69), die Teilen-Vorlage J5 in V07.1; das Teilen-Bild zeigt von den Zahlen nur die Lebenszahl (D-76) | 1.0 | Free |
 | E5 | **Lokale Sicherung und Wiederherstellung**: alle eigenen Daten als eine versionierte Datei exportieren und auf demselben oder einem neuen Gerät wiederherstellen (ersetzen nach Vorschau und Bestätigung). Geburtsdatum nur auf Wunsch enthalten. Details `INFORMATION_ARCHITECTURE.md` §5.7 | 1.0 (spätestens) | Free (Datensicherung ist kein Premium) |
 | E6 | **Visueller PDF-Export** des Grimoires (gestaltete Seiten zum Lesen oder Drucken), unabhängig von der Sicherung | 1.2+ | Free oder Edition (E19) |
 | E6 | Zusätzliche Kapitel (Mond 1.1, Träume 1.3+) erscheinen, wenn die Welt erscheint | 1.1+ | je nach Welt |
@@ -187,7 +187,7 @@ Drei **gemeinsame Systeme** tragen alles: **Identität** (Wer bin ich?), **Reise
 
 Die 6 Themen bleiben Filter für Rahmentexte und Botschaft (klassisch, Licht und Schatten, Neuanfang). Zwei Wege und Verbindung haben feste Themen.
 
-**Abnahme:** Jede Legung ergibt für jede Kartenkombination einen vollständigen Text (Matrix-Test). Kein Positionsname verspricht Zukunft oder Wissen über andere (Content-Gate). Edition-Legungen sind im Orakel sichtbar beschrieben, aber nie als Unterbrechung einer laufenden Legung.
+**Abnahme:** Jede Legung ergibt für jede Kartenkombination einen vollständigen Text (Matrix-Test). Kein Positionsname verspricht Zukunft oder Wissen über andere (Content-Gate). Ohne Billing sind Edition-Legungen unsichtbar (AGENTS.md: keine Attrappen); erst mit Billing werden sie im Orakel beschrieben, nie als Unterbrechung einer laufenden Legung.
 
 ---
 
@@ -263,7 +263,7 @@ Die 6 Themen bleiben Filter für Rahmentexte und Botschaft (klassisch, Licht und
 | J2 | Archetyp | Porträt, Name, Essenz, 3 Stärken | beide | **0.4 (V04)** |
 | J3 | Engelszahl / Symbol | Zahl bzw. Symbol, Kurzbedeutung, Reflexionsfrage | beide | 1.0 |
 | J4 | Lebenszahl | Zahl, Name, Essenz. **Kein Geburtsdatum, kein Rechenweg** | beide | 1.0 |
-| J5 | Meilenstein / Ex Libris | Reisetag, Station, Archetyp, Symbol | beide | 1.0 |
+| J5 | Meilenstein / Ex Libris | Reisetag, Station, Archetyp, Symbol; beim Ex Libris zusätzlich nur die Lebenszahl (D-76) | beide | 1.0 |
 | J6 | Mondphase | Phase, Deutungssatz | beide | 1.1 |
 
 **Technik:** lokal per Canvas mit eingebetteten Schriften, dezentes Branding (Emblem + „ARCANA“), Ausgabe über das System-Teilen (Web Share API im Browser, Capacitor Share im Android-Paket). Kein Server, keine Links mit Tracking.

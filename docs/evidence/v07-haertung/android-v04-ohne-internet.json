@@ -1,0 +1,75 @@
+{
+  "serial": "emulator-5554",
+  "package": "com.energycrafted.personaloracle.dev",
+  "original": {
+    "airplane": "0"
+  },
+  "after": {
+    "airplane": "0"
+  },
+  "metrics": {
+    "locale": "en",
+    "reveal": {
+      "frames": 289,
+      "fps": 59,
+      "janks": 1,
+      "worstMs": 100,
+      "hz": 60,
+      "long": [
+        {
+          "atMs": 76,
+          "ms": 100
+        }
+      ]
+    },
+    "shareOnline": {
+      "storyMs": 791,
+      "feedMs": 85
+    },
+    "shareOffline": {
+      "storyMs": 884,
+      "feedMs": 104
+    },
+    "shareSheetActivity": "topResumedActivity=ActivityRecord{116584393 u0 com.android.intentresolver/.ChooserActivityLauncher t437}",
+    "shareCache": [
+      "arcana-seeker-story.png"
+    ]
+  },
+  "results": [
+    {
+      "check": "Archetype reveal ≥ 50 fps (V04.2, emulator)",
+      "status": "PASS",
+      "detail": "{\"frames\":289,\"fps\":59,\"janks\":1,\"worstMs\":100,\"hz\":60,\"long\":[{\"atMs\":76,\"ms\":100}]}"
+    },
+    {
+      "check": "Reveal frames on the emulator: ≤ 2 frames > 50 ms, worst ≤ 120 ms (§6 rule, information)",
+      "status": "PASS",
+      "detail": "1 frames > 50 ms, worst 100 ms"
+    },
+    {
+      "check": "Share card export ≤ 1.5 s (online, first draw)",
+      "status": "PASS",
+      "detail": "story 791 ms, post 85 ms"
+    },
+    {
+      "check": "Share card export ≤ 1.5 s in airplane mode after a cold start",
+      "status": "PASS",
+      "detail": "story 884 ms, post 104 ms"
+    },
+    {
+      "check": "System share sheet opens with the image file (offline)",
+      "status": "PASS",
+      "detail": "topResumedActivity=ActivityRecord{116584393 u0 com.android.intentresolver/.ChooserActivityLauncher t437}"
+    },
+    {
+      "check": "F-16: second share opens the sheet; only its image is left in cache/share",
+      "status": "PASS",
+      "detail": "arcana-seeker-story.png"
+    },
+    {
+      "check": "Emulator settings restored",
+      "status": "PASS",
+      "detail": "{\"airplane\":\"0\"}"
+    }
+  ]
+}

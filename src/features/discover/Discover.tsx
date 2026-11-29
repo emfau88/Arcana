@@ -23,7 +23,7 @@ import { OracleCard } from '../../ui/OracleCard.tsx';
 import { Flank, StarGlyph } from '../../ui/Ornaments.tsx';
 import { Medallion } from '../../ui/Medallion.tsx';
 import { Prose } from '../../ui/Prose.tsx';
-import { DetailHeader } from '../grimoire/Grimoire.tsx';
+import { DetailHeader } from '../grimoire/DetailShell.tsx';
 import './discover.css';
 
 const base = import.meta.env.BASE_URL;
@@ -140,11 +140,46 @@ function CardRow({ cards, from }: { cards: readonly CardId[]; from: string }) {
 
 /* --------------------------------------------------------------------- Hub */
 
+/**
+ * B-18 (V07.5): with a large system font the placeholder no longer fits the search field and was cut
+ * off; it is then left out (the label above and the example line below say the same). Measured, not a
+ * container query: in the Android WebView the system font size works as text zoom, which `em` in a
+ * container query does not follow.
+ */
+function usePlaceholderFits(input: HTMLInputElement | null, text: string): boolean {
+  const [fits, setFits] = useState(true);
+  useEffect(() => {
+    if (!input || typeof ResizeObserver === 'undefined') return;
+    const ctx = document.createElement('canvas').getContext('2d');
+    if (!ctx) return;
+    let alive = true;
+    const check = () => {
+      if (!alive) return;
+      const cs = getComputedStyle(input);
+      ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+      const spacing = parseFloat(cs.letterSpacing) || 0;
+      const room = input.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      setFits(ctx.measureText(text).width + spacing * text.length <= room);
+    };
+    check();
+    const observer = new ResizeObserver(check);
+    observer.observe(input);
+    void document.fonts?.ready.then(check);
+    return () => {
+      alive = false;
+      observer.disconnect();
+    };
+  }, [input, text]);
+  return fits;
+}
+
 export function DiscoverHub({ parsed }: { parsed: ParsedRoute }) {
   const { tx } = useApp();
   const d = useDiscoverText();
   const { status } = useModules(['symbols']);
   const [query, setQuery] = useState('');
+  const [searchInput, setSearchInput] = useState<HTMLInputElement | null>(null);
+  const placeholderFits = usePlaceholderFits(searchInput, d.hub.searchPlaceholder);
   const hits = useMemo(() => searchDiscover(query, (id) => (status === 'ready' ? tx('symbols', `symbol.${id}.name`) : '')), [query, status, tx]);
   const from = originOf(parsed);
   const worlds: { path: string; title: string; body: string; emblem: ReactNode }[] = [
@@ -167,9 +202,10 @@ export function DiscoverHub({ parsed }: { parsed: ParsedRoute }) {
           {d.hub.searchLabel}
         </label>
         <input
+          ref={setSearchInput}
           id="discover-search"
           type="search"
-          className="discover__input"
+          className={placeholderFits ? 'discover__input' : 'discover__input discover__input--tight'}
           value={query}
           autoComplete="off"
           placeholder={d.hub.searchPlaceholder}
@@ -665,6 +701,11 @@ function AngelBody({ l, parsed }: { l: AngelLookup; parsed: ParsedRoute }) {
           </button>
         )}
         <FavoriteButton kind="angel" id={l.sequence} />
+        {l.curated ? (
+          <button type="button" className="btn btn--ghost discover__share" onClick={() => navigate(`/share/angel/${l.display}?from=${originOf(parsed)}`)}>
+            {d.angel.share}
+          </button>
+        ) : null}
       </div>
       <p className="small discover__symbolic">{t.common.symbolic}</p>
     </div>
@@ -748,6 +789,9 @@ function SymbolBody({ id, parsed }: { id: LexiconSymbolId; parsed: ParsedRoute }
       ) : null}
       <div className="discover__actions">
         <FavoriteButton kind="symbol" id={id} />
+        <button type="button" className="btn btn--ghost discover__share" onClick={() => navigate(`/share/symbol/${id}?from=${originOf(parsed)}`)}>
+          {d.symbol.share}
+        </button>
       </div>
       <p className="small discover__symbolic">{t.common.symbolic}</p>
     </div>

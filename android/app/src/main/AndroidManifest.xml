@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <application
         android:allowBackup="false"
@@ -37,7 +38,13 @@
         </provider>
     </application>
 
-    <!-- Permissions -->
-
-    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Permissions: no INTERNET. The app is fully offline and loads its bundled files through the
+         WebView asset loader (audit F-16, checked on the emulator in V07.5). Share and backup go
+         through system dialogs and need no permission.
+         The daily reminder (V07.2) brings, through the local notifications plugin:
+         POST_NOTIFICATIONS (asked only when the person says yes to the reminder),
+         RECEIVE_BOOT_COMPLETED (plans the reminders again after a restart) and WAKE_LOCK.
+         It plans inexact reminders only, so the exact alarm permission of the plugin is removed
+         (audit F-04): no "Alarms & reminders" request, no special access. -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" />
 </manifest>

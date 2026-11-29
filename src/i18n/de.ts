@@ -60,6 +60,8 @@ export const de = {
     howItWorks: 'So entsteht dein Archetyp: Jede Antwort gewichtet zwei der acht Archetypen. Der stärkste ergibt dein Profil; bei Gleichstand entscheidet eine feste, dokumentierte Regel.',
   },
   today: {
+    /* V07.1 J1 */
+    share: 'Karte teilen',
     eyebrow: 'Deine Tageskarte',
     journeyDay: 'Tag {n} deiner Reise',
     oracleToday: 'Dein Orakel heute',
@@ -161,7 +163,7 @@ export const de = {
     cardBackMore: 'Weitere Rücken kommen auf deiner Reise dazu.',
     backs: { standard: 'Klassisch', crescent: 'Mondsichel', compass: 'Sternenkompass', 'golden-wheel': 'Goldenes Rad' },
     privacy: 'Datenschutz',
-    privacyBody: 'Kein Konto, kein Tracking, keine Werbung. Profil, Karten und Notizen liegen nur auf diesem Gerät. Browser und Android-App speichern getrennt. Das Löschen von Website-Daten oder eine Deinstallation entfernt sie – es gibt kein Cloud-Backup.',
+    privacyBody: 'Kein Konto, kein Tracking, keine Werbung. Profil, Karten, Notizen und dein freiwilliges Geburtsdatum liegen nur auf diesem Gerät. Browser und Android-App speichern getrennt. Das Löschen von Website-Daten oder eine Deinstallation entfernt sie. Eine Kopie gibt es nur in einer Sicherungsdatei, die du selbst erstellst.',
     delete: 'Alle lokalen Daten löschen',
     deleteTitle: 'Wirklich alles löschen?',
     deleteBody: 'Profil, Tageskarten, Legungen und Notizen dieser App werden auf diesem Gerät entfernt. Das lässt sich nicht rückgängig machen. Andere Apps sind nicht betroffen.',
@@ -201,6 +203,9 @@ export const de = {
     contentTitle: 'Die Texte konnten nicht geladen werden',
     contentBody: 'Ein Teil der App fehlt gerade, oft wegen einer unterbrochenen Verbindung. Es wurde nichts gelöscht.',
     contentLoad: 'Die Texte dieser Sprache konnten gerade nicht geladen werden. Es wurde nichts verändert.',
+    screenTitle: 'Dieser Bereich lässt sich gerade nicht öffnen',
+    screenBody: 'Beim Anzeigen ist ein Fehler aufgetreten. Deine Daten sind unverändert. Von „Heute“ aus geht es weiter.',
+    screenAction: 'Zu „Heute“',
     staleBody: 'In einem anderen Fenster läuft eine aktualisierte Version der App. Lade neu, um weiterzumachen. Es wurde nichts gelöscht.',
   },
   languages: { de: 'Deutsch', en: 'English' },

@@ -263,6 +263,25 @@ try {
   note('System share sheet opens with the image file (offline)', chooser ? 'PASS' : 'FAIL', metrics.shareSheetActivity ?? '');
   sh('input keyevent KEYCODE_BACK'); // close the sheet without choosing a target: nothing is shared
   await sleep(800);
+
+  // ------------------------------------------------------------- audit F-16: share images in the cache
+  // Share images live only in cache/share (the one folder the FileProvider opens); writing the
+  // next one removes the last, so at most one is left. Checked by sharing the story after the post.
+  await wv.evaluate(`window.__po.click('[role="radio"]', ${JSON.stringify(s.share.story)})`);
+  await exportMs(wv, 'story'); // the page keeps one drawn format: wait until the story is drawn again
+  await wv.evaluate(`window.__po.click('button', ${JSON.stringify(s.share.action)})`);
+  let again = false;
+  for (let i = 0; i < 20 && !again; i++) {
+    await sleep(400);
+    again = sh('dumpsys activity activities')
+      .split(/\r?\n/)
+      .some((l) => /topResumedActivity|mResumedActivity/.test(l) && /Chooser|intentresolver|ResolverActivity/i.test(l));
+  }
+  sh('input keyevent KEYCODE_BACK');
+  await sleep(800);
+  const files = sh(`run-as ${PKG} ls cache/share`).split(/\r?\n/).map((f) => f.trim()).filter(Boolean);
+  metrics.shareCache = files;
+  note('F-16: second share opens the sheet; only its image is left in cache/share', again && files.length === 1 && /story/.test(files[0]) ? 'PASS' : 'FAIL', files.join(', '));
 } catch (err) {
   note('Run aborted', 'FAIL', String(err?.message ?? err));
   try {

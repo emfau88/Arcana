@@ -27,3 +27,21 @@
   margin-top: var(--s-3);
   text-align: center;
 }
+/* J1: the day without the year, a choice of the person (V07.1); like the checkbox of the backup page. */
+.share-page__option {
+  display: flex;
+  gap: var(--s-3);
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin: 0 auto var(--s-3);
+  cursor: pointer;
+}
+.share-page__option input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--brass-400);
+}
+/* The lining digits of the share cards are registered by src/share/render.ts when a card is drawn (QG-V07). */

@@ -1,0 +1,142 @@
+{
+  "serial": "emulator-5554",
+  "package": "com.energycrafted.personaloracle.dev",
+  "original": {
+    "font": "1.0",
+    "airplane": "0",
+    "animator": "null",
+    "transition": "1.0",
+    "window": "1.0",
+    "locale": ""
+  },
+  "after": {
+    "font": "1.0",
+    "airplane": "0",
+    "animator": "null",
+    "transition": "1.0",
+    "window": "1.0"
+  },
+  "metrics": {
+    "firstRunActivityMs": 1440,
+    "firstRunInteractiveMs": 4783,
+    "firstRun": {
+      "htmlMs": 1060,
+      "firstScreenMs": 1990
+    },
+    "coldStartActivityMs": 1402,
+    "coldStartInteractiveMs": 6946,
+    "coldStart": {
+      "htmlMs": 1029,
+      "firstScreenMs": 1772
+    },
+    "startup_debug": {
+      "runs": [
+        {
+          "htmlMs": 842,
+          "firstScreenMs": 1529
+        },
+        {
+          "htmlMs": 748,
+          "firstScreenMs": 1358
+        },
+        {
+          "htmlMs": 711,
+          "firstScreenMs": 1386
+        },
+        {
+          "htmlMs": 776,
+          "firstScreenMs": 1358
+        },
+        {
+          "htmlMs": 707,
+          "firstScreenMs": 1314
+        }
+      ],
+      "median": {
+        "htmlMs": 748,
+        "firstScreenMs": 1358
+      }
+    },
+    "offline": {
+      "htmlMs": 816,
+      "firstScreenMs": 1622
+    }
+  },
+  "results": [
+    {
+      "check": "First run shows the welcome screen",
+      "status": "PASS",
+      "detail": "locale en, activity 1440 ms, logcat {\"htmlMs\":1060,\"firstScreenMs\":1990}"
+    },
+    {
+      "check": "Questionnaire → archetype reveal",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Daily card revealed",
+      "status": "PASS",
+      "detail": "The Fool"
+    },
+    {
+      "check": "Three-card reading drawn, revealed, saved",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Back from Profile goes to Today",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Back on Today leaves the app (minimise)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Force-stop + cold start keeps today’s card",
+      "status": "PASS",
+      "detail": "The Fool; activity 1402 ms, logcat {\"htmlMs\":1029,\"firstScreenMs\":1772}"
+    },
+    {
+      "check": "Cold start → first screen, median of 5 (debug build, this emulator)",
+      "status": "PASS",
+      "detail": "{\"htmlMs\":748,\"firstScreenMs\":1358} runs 1529/1358/1386/1358/1314"
+    },
+    {
+      "check": "Cold start in airplane mode",
+      "status": "PASS",
+      "detail": "activity 1166 ms, logcat {\"htmlMs\":816,\"firstScreenMs\":1622}"
+    },
+    {
+      "check": "System font scale 1.3",
+      "status": "CHECK",
+      "detail": "see screenshots"
+    },
+    {
+      "check": "System font scale 2.0",
+      "status": "CHECK",
+      "detail": "see screenshots"
+    },
+    {
+      "check": "Reduced motion (animations off) reveals instantly",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Every clickable WebView node has a label (uiautomator)",
+      "status": "PASS",
+      "detail": "0 unnamed"
+    },
+    {
+      "check": "Touch targets ≥ 48 dp (126 px @420 dpi)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Emulator settings restored",
+      "status": "PASS",
+      "detail": "{\"font\":\"1.0\",\"airplane\":\"0\",\"animator\":\"null\",\"transition\":\"1.0\",\"window\":\"1.0\"}"
+    }
+  ]
+}

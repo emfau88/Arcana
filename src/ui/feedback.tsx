@@ -21,12 +21,22 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     const timer = window.setTimeout(() => setMsg(null), msg.tone === 'error' ? 6000 : 3200);
     return () => window.clearTimeout(timer);
   }, [msg]);
+  // Audit F-15: notes are read out politely, errors at once. The polite region is always there (a
+  // region that appears together with its text is often not read); an element with role "alert"
+  // is read out when it is inserted. Both sit in the same place, so nothing changes on screen.
   return (
     <ToastCtx.Provider value={show}>
       {children}
-      <div className="toast-region" role="status" aria-live="polite">
-        {msg ? (
-          <div key={msg.id} className={`toast ${msg.tone === 'error' ? 'toast--error' : ''}`}>
+      <div className="toast-region">
+        <div role="status" aria-live="polite">
+          {msg && msg.tone === 'info' ? (
+            <div key={msg.id} className="toast">
+              {msg.text}
+            </div>
+          ) : null}
+        </div>
+        {msg && msg.tone === 'error' ? (
+          <div key={msg.id} className="toast toast--error" role="alert">
             {msg.text}
           </div>
         ) : null}

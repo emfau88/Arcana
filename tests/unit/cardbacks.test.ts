@@ -1,7 +1,8 @@
+import { CONTENT } from '../../src/content/index.ts';
 import { describe, expect, it } from 'vitest';
 import { activeBack, backOpensOn, CARD_BACKS, openBacks } from '../../src/domain/cardbacks.ts';
 import { BUILD_FEATURES, hintForToday } from '../../src/domain/hints.ts';
-import { createBackup, parseBackup, serializeBackup } from '../../src/platform/storage/backup.ts';
+import { createBackup, parseBackup, restoreCatalog, serializeBackup } from '../../src/platform/storage/backup.ts';
 import { normalizeSettings } from '../../src/platform/storage/validate.ts';
 
 const base = { locale: 'de', motion: 'system', onboardingDone: true } as const;
@@ -37,7 +38,7 @@ describe('card backs (V05.5, D-66)', () => {
 
     const snapshot = { settings: { ...base, cardBack: 'golden-wheel' }, profile: null, personal: null, dailies: [], readings: [], journal: [], events: [], favorites: [], seen: [] };
     const file = createBackup(snapshot as never, { appVersion: '0.5.0', createdAt: '2026-11-27T20:00:00.000Z', includePersonal: false });
-    const restored = parseBackup(serializeBackup(file));
+    const restored = parseBackup(serializeBackup(file), { catalog: restoreCatalog(CONTENT), locale: 'de' });
     expect(restored.ok && restored.data.kv.settings).toEqual({ ...base, cardBack: 'golden-wheel' });
   });
 });

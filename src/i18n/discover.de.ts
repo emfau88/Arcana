@@ -81,6 +81,8 @@ export const discoverDe = {
     notedOne: 'Einmal festgehalten',
   },
   angel: {
+    /* V07.1 J3 */
+    share: 'Als Bild teilen',
     eyebrow: 'Engelszahl',
     timeNote: 'Als Uhrzeit gelesen, mit den Ziffern {digits}.',
     composed: 'Aus den Ziffern zusammengesetzt',
@@ -116,6 +118,7 @@ export const discoverDe = {
     favorites: 'Gemerkt',
   },
   symbol: {
+    share: 'Als Bild teilen',
     eyebrow: 'Symbol',
     imageAlt: 'Symbol: {name}',
     meaning: 'Bedeutung',

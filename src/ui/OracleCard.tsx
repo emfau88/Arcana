@@ -1,4 +1,5 @@
 import { createContext, useContext } from 'react';
+import { cardSrc } from '../content/assets.ts';
 import type { CardContent } from '../content/schema.ts';
 import type { CardBackId } from '../domain/cardbacks.ts';
 import type { Locale } from '../domain/types.ts';
@@ -6,7 +7,7 @@ import { toRoman } from '../i18n/index.ts';
 import './card.css';
 
 const base = import.meta.env.BASE_URL;
-export const cardSrc = (assetId: string, thumb = false) => `${base}cards/${thumb ? 'thumbs/' : ''}${assetId}.webp`;
+export { cardSrc };
 
 /** Image of a card back (V05.5): the standard back sits beside the cards, the others in `cards/backs/`. */
 export const backSrc = (id: CardBackId, thumb = false) =>

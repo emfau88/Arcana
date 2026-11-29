@@ -1,0 +1,113 @@
+{
+  "measuredAt": "2026-11-28T23:12:33.264Z",
+  "conditions": {
+    "viewport": "412x915@2",
+    "cpu": "4x",
+    "net": "40ms/10Mbit",
+    "cache": "disabled",
+    "runs": 10,
+    "order": "interleaved, alternating"
+  },
+  "builds": {
+    "ref": {
+      "url": "http://127.0.0.1:5191/",
+      "firstLaunch": {
+        "median": 757,
+        "runs": [
+          772,
+          744,
+          757,
+          755,
+          761,
+          788,
+          759,
+          757,
+          747,
+          754
+        ]
+      },
+      "today": {
+        "median": 851,
+        "runs": [
+          722,
+          875,
+          847,
+          882,
+          848,
+          867,
+          846,
+          857,
+          844,
+          853
+        ]
+      }
+    },
+    "v060": {
+      "url": "http://127.0.0.1:5192/",
+      "firstLaunch": {
+        "median": 1114,
+        "runs": [
+          1116,
+          1119,
+          1112,
+          1100,
+          1119,
+          1150,
+          1112,
+          1109,
+          1097,
+          1126
+        ]
+      },
+      "today": {
+        "median": 1092,
+        "runs": [
+          995,
+          1124,
+          992,
+          1097,
+          992,
+          1125,
+          1103,
+          1086,
+          993,
+          1181
+        ]
+      }
+    },
+    "v07": {
+      "url": "http://127.0.0.1:5193/",
+      "firstLaunch": {
+        "median": 894,
+        "runs": [
+          904,
+          898,
+          916,
+          896,
+          889,
+          890,
+          883,
+          884,
+          903,
+          891
+        ]
+      },
+      "today": {
+        "median": 990,
+        "runs": [
+          898,
+          969,
+          1041,
+          956,
+          1032,
+          1011,
+          956,
+          953,
+          1048,
+          1036
+        ]
+      }
+    }
+  },
+  "note": "scripts/perf-ab.mjs, first interleaved run (ready only, before FCP/LCP were added). v07 = final V07.0 build (steps A-C)."
+}

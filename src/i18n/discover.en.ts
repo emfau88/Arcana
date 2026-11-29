@@ -77,6 +77,7 @@ export const discoverEn: DiscoverMessages = {
     notedOne: 'Noted once',
   },
   angel: {
+    share: 'Share as image',
     eyebrow: 'Angel number',
     timeNote: 'Read as a time, with the digits {digits}.',
     composed: 'Composed from the digits',
@@ -112,6 +113,7 @@ export const discoverEn: DiscoverMessages = {
     favorites: 'Saved',
   },
   symbol: {
+    share: 'Share as image',
     eyebrow: 'Symbol',
     imageAlt: 'Symbol: {name}',
     meaning: 'Meaning',

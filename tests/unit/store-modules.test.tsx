@@ -14,11 +14,12 @@ function setup() {
 }
 
 describe('startup content modules (V03.3, B-08)', () => {
-  it('a first start waits for the questionnaire texts', async () => {
+  it('a first start shows the welcome at once; the questionnaire texts follow in the background (audit F-03)', async () => {
     const { wrapper } = setup();
     const { result } = renderHook(() => useApp(), { wrapper });
     await waitFor(() => expect(result.current.state.status).toBe('ready'));
-    expect(result.current.state.modules.identity).toBeDefined();
+    expect(result.current.state.profile).toBeNull();
+    await waitFor(() => expect(result.current.state.modules.identity).toBeDefined());
     expect(result.current.tx('identity', 'question.q-calling.prompt')).not.toBe('');
   });
 

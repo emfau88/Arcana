@@ -2,13 +2,17 @@
 
 Stand 28.11.2026 · Version **0.5.0** (versionCode 6) · Branch `feature/v05-karten` · V05.6, S-59
 
+> **Hinweis (29.11.2026):** Diese Anleitung beschreibt das Testpaket 0.5.0. Die App steht inzwischen auf 0.7.0 (versionCode 8). Der Release-Build 0.7.0 ist in QG-V07 nach derselben Bauanleitung mit demselben Testschlüssel gebaut und auf dem Emulator geprüft: 13,9 MB, SHA-256 `c7f5128266f4962928e6671b3b9ea780e6edea43ff7fc4f94b5e186ee02c33f4`, Berechtigungen nur `RECEIVE_BOOT_COMPLETED`, `WAKE_LOCK` und `POST_NOTIFICATIONS` (keine Internet-Berechtigung mehr, D-79), Nachweis `docs/evidence/v07-abschluss/release-apk.json`. Ein neues Testpaket zum Weitergeben entsteht bei Bedarf, spätestens im Schritt „Veröffentlichung“ (D-74).
+
 Das Testpaket ist ein Android-Build im Release-Modus, mit einer eigenen **Testsignatur** und der Entwicklungs-App-ID `com.energycrafted.personaloracle.dev` (Name „Arcana“). Es dient zum Ausprobieren auf dem Emulator und, wenn der Eigentümer es weitergibt, auf Testgeräten. Für Google Play ist es **nicht** gedacht.
+
+**Seit D-73 (28.11.2026):** Name, App-ID und alles zu Google Play kommen ganz am Ende als eigener Schritt („Veröffentlichung“, D-74). Die Punkte unten sind deshalb nicht blockiert, sondern bewusst ans Ende gelegt.
 
 | Für den geschlossenen Test fehlt noch | Wer | Status |
 |---|---|---|
-| Finaler App-Name und App-ID (E11, nach dem ersten Upload nicht mehr änderbar) | Eigentümer | **BLOCKED** |
-| Play-Konto: Kontotyp, Erstellungsdatum, alte App überschreiben oder neuer Eintrag (E15, E17) | Eigentümer | **BLOCKED** |
-| Kanal und Testergruppe des geschlossenen Tests (E17) | Eigentümer | **BLOCKED** |
+| Finaler App-Name und App-ID (E11, nach dem ersten Upload nicht mehr änderbar) | Eigentümer | am Ende (D-73) |
+| Play-Konto: Kontotyp, Erstellungsdatum, alte App überschreiben oder neuer Eintrag (E15, E17) | Eigentümer | am Ende (D-73) |
+| Kanal und Testergruppe des geschlossenen Tests (E17) | Eigentümer | am Ende (D-73) |
 | Upload-Schlüssel für Play (eigener Schlüssel außerhalb des Repos, nicht der Testschlüssel) | nach E11 und E15 | offen |
 | App-Bundle (AAB) mit der finalen ID | nach E11 | offen |
 

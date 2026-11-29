@@ -1,0 +1,53 @@
+{
+  "serial": "emulator-5554",
+  "package": "com.energycrafted.personaloracle.dev",
+  "old": "<temp>/app-0.2.0-schema1.apk",
+  "new": "android/app/build/outputs/apk/debug/app-debug.apk",
+  "results": [
+    {
+      "check": "Schema-1 build installed",
+      "status": "PASS",
+      "detail": "<temp>/app-0.2.0-schema1.apk"
+    },
+    {
+      "check": "Data created in the old build",
+      "status": "PASS",
+      "detail": "version 1, {\"daily\":1,\"kv\":3,\"readings\":1}, card \"The Magician\""
+    },
+    {
+      "check": "Current build installed over it (install -r)",
+      "status": "PASS",
+      "detail": "android/app/build/outputs/apk/debug/app-debug.apk"
+    },
+    {
+      "check": "Database upgraded to schema 2",
+      "status": "PASS",
+      "detail": "version 2"
+    },
+    {
+      "check": "Every schema-1 record unchanged after the update",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "New stores added and empty",
+      "status": "PASS",
+      "detail": "added events, favorites, journal, seen"
+    },
+    {
+      "check": "Same daily card after the update",
+      "status": "PASS",
+      "detail": "\"The Magician\" → \"The Magician\""
+    },
+    {
+      "check": "Cold restart: data identical, migration does not run again",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Grimoire journal lists the old entries",
+      "status": "PASS",
+      "detail": "2 entries, expected 2"
+    }
+  ]
+}
