@@ -1,0 +1,55 @@
+{
+ "sdk": "36",
+ "metrics": {
+  "today": {
+   "frames": 199,
+   "fps": 55.3,
+   "janks": 2,
+   "worstMs": 150,
+   "deepestPx": 1191
+  },
+  "symbols": {
+   "frames": 204,
+   "fps": 56.7,
+   "janks": 1,
+   "worstMs": 183,
+   "deepestPx": 378
+  },
+  "archetypes": {
+   "frames": 205,
+   "fps": 55.4,
+   "janks": 1,
+   "worstMs": 283,
+   "deepestPx": 809
+  },
+  "journey": {
+   "frames": 211,
+   "fps": 60,
+   "janks": 0,
+   "worstMs": 17,
+   "deepestPx": 790
+  }
+ },
+ "results": [
+  {
+   "check": "Scrolling \"today\" ≥ 50 fps (emulator)",
+   "status": "PASS",
+   "detail": "{\"frames\":199,\"fps\":55.3,\"janks\":2,\"worstMs\":150,\"deepestPx\":1191}"
+  },
+  {
+   "check": "Scrolling \"symbols\" ≥ 50 fps (emulator)",
+   "status": "PASS",
+   "detail": "{\"frames\":204,\"fps\":56.7,\"janks\":1,\"worstMs\":183,\"deepestPx\":378}"
+  },
+  {
+   "check": "Scrolling \"archetypes\" ≥ 50 fps (emulator)",
+   "status": "PASS",
+   "detail": "{\"frames\":205,\"fps\":55.4,\"janks\":1,\"worstMs\":283,\"deepestPx\":809}"
+  },
+  {
+   "check": "Scrolling \"journey\" ≥ 50 fps (emulator)",
+   "status": "PASS",
+   "detail": "{\"frames\":211,\"fps\":60,\"janks\":0,\"worstMs\":17,\"deepestPx\":790}"
+  }
+ ]
+}

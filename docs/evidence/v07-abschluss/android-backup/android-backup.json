@@ -1,0 +1,66 @@
+{
+  "serial": "emulator-5554",
+  "package": "com.energycrafted.personaloracle.dev",
+  "results": [
+    {
+      "check": "Create → system save dialog → file in Download",
+      "status": "PASS",
+      "detail": "arcana-sicherung-2026-11-29.json (2006 bytes)"
+    },
+    {
+      "check": "Read back through the system picker gives identical data in every store",
+      "status": "PASS",
+      "detail": "{\"daily\":1,\"events\":1,\"favorites\":0,\"journal\":0,\"kv\":2,\"readings\":0,\"seen\":0}"
+    },
+    {
+      "check": "1,000 entries per store: read and check the file → preview",
+      "status": "PASS",
+      "detail": "88 ms, 3588080 bytes"
+    },
+    {
+      "check": "1,000 entries per store: restore → \"Heute\" (limit 3 s)",
+      "status": "PASS",
+      "detail": "772 ms"
+    },
+    {
+      "check": "Stores after restoring the sample",
+      "status": "INFO",
+      "detail": "{\"daily\":1000,\"events\":0,\"favorites\":0,\"journal\":1000,\"kv\":2,\"readings\":1000,\"seen\":0}"
+    },
+    {
+      "check": "Cold start with 1,000 entries per store: first paint",
+      "status": "INFO",
+      "detail": "FCP 744 ms (WebView clock; \"Heute\" seen by 2034 ms incl. the DevTools connection)"
+    },
+    {
+      "check": "1,000 entries per store: create (tap → file ready for the save dialog, limit 2 s)",
+      "status": "PASS",
+      "detail": "89 ms"
+    },
+    {
+      "check": "1,000 entries per store: written through the system dialog",
+      "status": "PASS",
+      "detail": "3609545 bytes, ≈465 ms from the Save tap to the message (host clock, includes polling)"
+    },
+    {
+      "check": "The waiting copy in the app cache is gone after saving",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Screen destroyed while the dialog is open: file still written, no crash",
+      "status": "PASS",
+      "detail": "arcana-sicherung-2026-11-29 (2).json (3609740 bytes), crash log empty"
+    },
+    {
+      "check": "The waiting copy is gone afterwards",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "\"Don't keep activities\" restored",
+      "status": "PASS",
+      "detail": "null"
+    }
+  ]
+}

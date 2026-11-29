@@ -1,0 +1,172 @@
+{
+  "version": 2,
+  "stores": {
+    "daily": {
+      "keyPath": "dateKey",
+      "indexes": [],
+      "records": [
+        [
+          "2026-11-29",
+          {
+            "dateKey": "2026-11-29",
+            "deckId": "nocturne",
+            "cardId": "major-01-magician",
+            "themeId": "self",
+            "archetypeId": "alchemist",
+            "locale": "en",
+            "contentVersion": "p0-2026-11-26.1",
+            "content": {
+              "cardId": "major-01-magician",
+              "cardOrder": 1,
+              "cardTitle": "The Magician",
+              "essence": "Focus, skill and the power to turn an idea into action.",
+              "message": "You have more tools at hand than you currently notice. Look at the abilities you already bring and point them at one clear aim. Attention is your strongest means today.",
+              "lens": "Your transforming side may look for the raw material hidden in a difficult experience today.",
+              "reflection": "Which of my abilities am I using too little right now?",
+              "ritual": "Lay out four objects you need today and silently name one intention for each.",
+              "themeLabel": "Self-discovery"
+            },
+            "revealedAt": "2026-11-29T15:14:00.324Z",
+            "note": ""
+          }
+        ]
+      ]
+    },
+    "events": {
+      "keyPath": "id",
+      "indexes": [
+        "dateKey",
+        "type"
+      ],
+      "records": []
+    },
+    "favorites": {
+      "keyPath": "key",
+      "indexes": [],
+      "records": []
+    },
+    "journal": {
+      "keyPath": "id",
+      "indexes": [
+        "dateKey",
+        "kind"
+      ],
+      "records": []
+    },
+    "kv": {
+      "keyPath": null,
+      "indexes": [],
+      "records": [
+        [
+          "draft",
+          {
+            "id": "3837807b96ac8d3b747aa05b2c6cc261",
+            "deckId": "nocturne",
+            "themeId": "self",
+            "cardIds": [
+              "major-10-wheel",
+              "major-09-hermit",
+              "major-20-judgement"
+            ],
+            "revealed": [
+              true,
+              true,
+              true
+            ],
+            "createdAt": "2026-11-29T15:18:03.582Z"
+          }
+        ],
+        [
+          "profile",
+          {
+            "answers": {
+              "q-calling": "a-question",
+              "q-decision": "a-transform",
+              "q-place": "a-workshop",
+              "q-invite": "a-heavy"
+            },
+            "themeId": "self",
+            "archetypeId": "alchemist",
+            "archetypeSource": "questions",
+            "profileVersion": 1,
+            "updatedAt": "2026-11-29T15:13:19.036Z"
+          }
+        ],
+        [
+          "settings",
+          {
+            "locale": "en",
+            "motion": "system",
+            "onboardingDone": true
+          }
+        ]
+      ]
+    },
+    "readings": {
+      "keyPath": "id",
+      "indexes": [
+        "createdAt"
+      ],
+      "records": [
+        [
+          "e7a0a6fe4591ef4aa6a111bd8ae87644",
+          {
+            "id": "e7a0a6fe4591ef4aa6a111bd8ae87644",
+            "deckId": "nocturne",
+            "themeId": "self",
+            "cardIds": [
+              "major-05-hierophant",
+              "major-06-lovers",
+              "major-12-hanged-man"
+            ],
+            "locale": "en",
+            "contentVersion": "p0-2026-11-26.1",
+            "content": {
+              "themeLabel": "Self-discovery",
+              "intro": "This spread looks at yourself: where you stand, what holds you back and what carries you on.",
+              "positions": [
+                {
+                  "position": "situation",
+                  "positionLabel": "Situation",
+                  "cardId": "major-05-hierophant",
+                  "cardOrder": 5,
+                  "cardTitle": "The Hierophant",
+                  "essence": "Tradition, values and the knowledge we learn from one another.",
+                  "text": "Inherited rules and expectations shape this situation."
+                },
+                {
+                  "position": "challenge",
+                  "positionLabel": "Challenge",
+                  "cardId": "major-06-lovers",
+                  "cardOrder": 6,
+                  "cardTitle": "The Lovers",
+                  "essence": "Connection, choice and being in tune with your own heart.",
+                  "text": "Wanting to please everyone can drown out your own voice."
+                },
+                {
+                  "position": "impulse",
+                  "positionLabel": "Impulse",
+                  "cardId": "major-12-hanged-man",
+                  "cardOrder": 12,
+                  "cardTitle": "The Hanged Man",
+                  "essence": "Pausing, a change of perspective and the power of waiting.",
+                  "text": "Change your perspective on purpose and let the situation speak to you."
+                }
+              ],
+              "synthesisTitle": "The Hanged Man",
+              "synthesis": "Sometimes it helps to look at things the other way round. Being stuck need not mean standing still. Use the pause to find a new angle.",
+              "reflection": "What would my situation look like if I saw it from the other side?"
+            },
+            "createdAt": "2026-11-29T15:14:59.480Z",
+            "note": ""
+          }
+        ]
+      ]
+    },
+    "seen": {
+      "keyPath": "key",
+      "indexes": [],
+      "records": []
+    }
+  }
+}

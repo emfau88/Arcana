@@ -1,0 +1,72 @@
+{
+  "serial": "emulator-5554",
+  "package": "com.energycrafted.personaloracle.dev",
+  "original": {
+    "airplane": "0"
+  },
+  "after": {
+    "airplane": "0"
+  },
+  "metrics": {
+    "locale": "en",
+    "reveal": {
+      "frames": 288,
+      "fps": 58.8,
+      "janks": 1,
+      "worstMs": 100,
+      "hz": 60,
+      "long": [
+        {
+          "atMs": 75,
+          "ms": 100
+        }
+      ]
+    },
+    "shareOnline": {
+      "storyMs": 506,
+      "feedMs": 102
+    },
+    "shareOffline": {
+      "storyMs": 601,
+      "feedMs": 197
+    },
+    "shareSheetActivity": "topResumedActivity=ActivityRecord{25092556 u0 com.android.intentresolver/.ChooserActivityLauncher t592}"
+  },
+  "results": [
+    {
+      "check": "Archetype reveal ≥ 50 fps (V04.2, emulator)",
+      "status": "PASS",
+      "detail": "{\"frames\":288,\"fps\":58.8,\"janks\":1,\"worstMs\":100,\"hz\":60,\"long\":[{\"atMs\":75,\"ms\":100}]}"
+    },
+    {
+      "check": "Reveal frames on the emulator: ≤ 2 frames > 50 ms, worst ≤ 120 ms (§6 rule, information)",
+      "status": "PASS",
+      "detail": "1 frames > 50 ms, worst 100 ms"
+    },
+    {
+      "check": "Share card export ≤ 1.5 s (online, first draw)",
+      "status": "PASS",
+      "detail": "story 506 ms, post 102 ms"
+    },
+    {
+      "check": "Share card export ≤ 1.5 s in airplane mode after a cold start",
+      "status": "PASS",
+      "detail": "story 601 ms, post 197 ms"
+    },
+    {
+      "check": "System share sheet opens with the image file (offline)",
+      "status": "PASS",
+      "detail": "topResumedActivity=ActivityRecord{25092556 u0 com.android.intentresolver/.ChooserActivityLauncher t592}"
+    },
+    {
+      "check": "Run aborted",
+      "status": "FAIL",
+      "detail": "Command failed: adb -s emulator-5554 shell run-as com.energycrafted.personaloracle.dev ls cache/share\nrun-as: package not debuggable: com.energycrafted.personaloracle.dev\r\n"
+    },
+    {
+      "check": "Emulator settings restored",
+      "status": "PASS",
+      "detail": "{\"airplane\":\"0\"}"
+    }
+  ]
+}

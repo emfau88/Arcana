@@ -1,0 +1,121 @@
+{
+ "build": "QG-V07 end state, scripts/evidence.mjs --contrast (p95 over the scroll height, minimum per text; gradient display text is checked separately by the audit and left out of the tightest list)",
+ "runs": {
+  "de-412-100": {
+   "texts": 1096,
+   "belowMinimum": 0,
+   "screens": 38,
+   "gradientTextsChecked": 5,
+   "tightest": [
+    {
+     "screen": "geburtsdatum",
+     "text": "Ich",
+     "p95": 4.64,
+     "min": 4.5,
+     "marginPct": 3.1
+    },
+    {
+     "screen": "teilen-lebenszahl",
+     "text": "Ich",
+     "p95": 4.64,
+     "min": 4.5,
+     "marginPct": 3.1
+    },
+    {
+     "screen": "profil",
+     "text": "Ich",
+     "p95": 4.64,
+     "min": 4.5,
+     "marginPct": 3.1
+    }
+   ]
+  },
+  "en-360-100": {
+   "texts": 1083,
+   "belowMinimum": 0,
+   "screens": 38,
+   "gradientTextsChecked": 5,
+   "tightest": [
+    {
+     "screen": "geburtsdatum",
+     "text": "Me",
+     "p95": 4.58,
+     "min": 4.5,
+     "marginPct": 1.8
+    },
+    {
+     "screen": "teilen-lebenszahl",
+     "text": "Me",
+     "p95": 4.58,
+     "min": 4.5,
+     "marginPct": 1.8
+    },
+    {
+     "screen": "profil",
+     "text": "Me",
+     "p95": 4.58,
+     "min": 4.5,
+     "marginPct": 1.8
+    }
+   ]
+  },
+  "de-320-130": {
+   "texts": 1085,
+   "belowMinimum": 0,
+   "screens": 38,
+   "gradientTextsChecked": 11,
+   "tightest": [
+    {
+     "screen": "profil",
+     "text": "Ruhe, Grenzen und das, was dir Kraft gibt.",
+     "p95": 4.86,
+     "min": 4.5,
+     "marginPct": 8.0
+    },
+    {
+     "screen": "profil-zahlen",
+     "text": "Ruhe, Grenzen und das, was dir Kraft gibt.",
+     "p95": 4.86,
+     "min": 4.5,
+     "marginPct": 8.0
+    },
+    {
+     "screen": "profil-archetyp-waehlen",
+     "text": "Ruhe, Grenzen und das, was dir Kraft gibt.",
+     "p95": 4.86,
+     "min": 4.5,
+     "marginPct": 8.0
+    }
+   ]
+  },
+  "en-320-130": {
+   "texts": 1103,
+   "belowMinimum": 0,
+   "screens": 38,
+   "gradientTextsChecked": 11,
+   "tightest": [
+    {
+     "screen": "geburtsdatum",
+     "text": "Me",
+     "p95": 4.59,
+     "min": 4.5,
+     "marginPct": 2.0
+    },
+    {
+     "screen": "teilen-lebenszahl",
+     "text": "Me",
+     "p95": 4.59,
+     "min": 4.5,
+     "marginPct": 2.0
+    },
+    {
+     "screen": "profil",
+     "text": "Me",
+     "p95": 4.59,
+     "min": 4.5,
+     "marginPct": 2.0
+    }
+   ]
+  }
+ }
+}

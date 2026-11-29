@@ -1,0 +1,75 @@
+{
+  "serial": "emulator-5554",
+  "package": "com.energycrafted.personaloracle.dev",
+  "original": {
+    "airplane": "0"
+  },
+  "after": {
+    "airplane": "0"
+  },
+  "metrics": {
+    "locale": "en",
+    "reveal": {
+      "frames": 215,
+      "fps": 43.9,
+      "janks": 1,
+      "worstMs": 133,
+      "hz": 60,
+      "long": [
+        {
+          "atMs": 68,
+          "ms": 133
+        }
+      ]
+    },
+    "shareOnline": {
+      "storyMs": 1072,
+      "feedMs": 92
+    },
+    "shareOffline": {
+      "storyMs": 921,
+      "feedMs": 175
+    },
+    "shareSheetActivity": "topResumedActivity=ActivityRecord{258934916 u0 com.android.intentresolver/.ChooserActivityLauncher t571}",
+    "shareCache": [
+      "arcana-seeker-story.png"
+    ]
+  },
+  "results": [
+    {
+      "check": "Archetype reveal ≥ 50 fps (V04.2, emulator)",
+      "status": "FAIL",
+      "detail": "{\"frames\":215,\"fps\":43.9,\"janks\":1,\"worstMs\":133,\"hz\":60,\"long\":[{\"atMs\":68,\"ms\":133}]}"
+    },
+    {
+      "check": "Reveal frames on the emulator: ≤ 2 frames > 50 ms, worst ≤ 120 ms (§6 rule, information)",
+      "status": "CHECK",
+      "detail": "1 frames > 50 ms, worst 133 ms"
+    },
+    {
+      "check": "Share card export ≤ 1.5 s (online, first draw)",
+      "status": "PASS",
+      "detail": "story 1072 ms, post 92 ms"
+    },
+    {
+      "check": "Share card export ≤ 1.5 s in airplane mode after a cold start",
+      "status": "PASS",
+      "detail": "story 921 ms, post 175 ms"
+    },
+    {
+      "check": "System share sheet opens with the image file (offline)",
+      "status": "PASS",
+      "detail": "topResumedActivity=ActivityRecord{258934916 u0 com.android.intentresolver/.ChooserActivityLauncher t571}"
+    },
+    {
+      "check": "F-16: second share opens the sheet; only its image is left in cache/share",
+      "status": "PASS",
+      "detail": "arcana-seeker-story.png"
+    },
+    {
+      "check": "Emulator settings restored",
+      "status": "PASS",
+      "detail": "{\"airplane\":\"0\"}"
+    }
+  ]
+}

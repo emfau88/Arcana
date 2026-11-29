@@ -1,0 +1,75 @@
+{
+  "serial": "emulator-5554",
+  "package": "com.energycrafted.personaloracle.dev",
+  "original": {
+    "airplane": "0"
+  },
+  "after": {
+    "airplane": "0"
+  },
+  "metrics": {
+    "locale": "en",
+    "reveal": {
+      "frames": 290,
+      "fps": 59.2,
+      "janks": 1,
+      "worstMs": 83,
+      "hz": 60,
+      "long": [
+        {
+          "atMs": 78,
+          "ms": 83
+        }
+      ]
+    },
+    "shareOnline": {
+      "storyMs": 804,
+      "feedMs": 83
+    },
+    "shareOffline": {
+      "storyMs": 411,
+      "feedMs": 123
+    },
+    "shareSheetActivity": "topResumedActivity=ActivityRecord{238943058 u0 com.android.intentresolver/.ChooserActivityLauncher t573}",
+    "shareCache": [
+      "arcana-seeker-story.png"
+    ]
+  },
+  "results": [
+    {
+      "check": "Archetype reveal ≥ 50 fps (V04.2, emulator)",
+      "status": "PASS",
+      "detail": "{\"frames\":290,\"fps\":59.2,\"janks\":1,\"worstMs\":83,\"hz\":60,\"long\":[{\"atMs\":78,\"ms\":83}]}"
+    },
+    {
+      "check": "Reveal frames on the emulator: ≤ 2 frames > 50 ms, worst ≤ 120 ms (§6 rule, information)",
+      "status": "PASS",
+      "detail": "1 frames > 50 ms, worst 83 ms"
+    },
+    {
+      "check": "Share card export ≤ 1.5 s (online, first draw)",
+      "status": "PASS",
+      "detail": "story 804 ms, post 83 ms"
+    },
+    {
+      "check": "Share card export ≤ 1.5 s in airplane mode after a cold start",
+      "status": "PASS",
+      "detail": "story 411 ms, post 123 ms"
+    },
+    {
+      "check": "System share sheet opens with the image file (offline)",
+      "status": "PASS",
+      "detail": "topResumedActivity=ActivityRecord{238943058 u0 com.android.intentresolver/.ChooserActivityLauncher t573}"
+    },
+    {
+      "check": "F-16: second share opens the sheet; only its image is left in cache/share",
+      "status": "PASS",
+      "detail": "arcana-seeker-story.png"
+    },
+    {
+      "check": "Emulator settings restored",
+      "status": "PASS",
+      "detail": "{\"airplane\":\"0\"}"
+    }
+  ]
+}

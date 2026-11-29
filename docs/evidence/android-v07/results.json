@@ -1,0 +1,132 @@
+{
+  "metrics": {
+    "sdk": "36",
+    "locale": "en",
+    "alarmsWhenOn": 14,
+    "share": {
+      "share/day": {
+        "story": 459,
+        "feed": 69
+      },
+      "share/angel/1111": {
+        "story": 162,
+        "feed": 61
+      },
+      "share/symbol/eye": {
+        "story": 93,
+        "feed": 87
+      },
+      "share/journey": {
+        "story": 139,
+        "feed": 74
+      },
+      "share/ex-libris": {
+        "story": 73,
+        "feed": 46
+      }
+    },
+    "notificationDelayS": 94
+  },
+  "results": [
+    {
+      "check": "V07.2 offer on \"Heute\" at journey day 8 (first quiet day) after the card",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "V07.2 no permission asked before the offer is answered",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "V07.2 \"Yes\" opens the system permission dialog",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "V07.2 refused in Android: stored as off, offer gone",
+      "status": "PASS",
+      "detail": "{\"on\":false,\"time\":\"09:00\"}"
+    },
+    {
+      "check": "V07.2 refused: nothing planned",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "V07.2 answered offer does not come back (reload)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "V07.2 settings \"On\" asks Android again",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "V07.2 allowed: 14 inexact reminders planned from tomorrow at 09:00 device time (card of today drawn)",
+      "status": "PASS",
+      "detail": "14 planned, first 9:00, today false"
+    },
+    {
+      "check": "V07.2 own channel \"arcana-daily\"",
+      "status": "PASS",
+      "detail": "[[\"arcana-daily\",\"Daily reminder\",3],[\"default\",\"Default\",3]]"
+    },
+    {
+      "check": "V07.2 no exact alarm access asked",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "V07.2 new time 20:30 plans the window again",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "V07.2 switching off cancels at once",
+      "status": "PASS",
+      "detail": "alarms when on 14"
+    },
+    {
+      "check": "V07.1 share/day: export ≤ 1.5 s on the device",
+      "status": "PASS",
+      "detail": "story 459 ms, post 69 ms"
+    },
+    {
+      "check": "V07.1 share/angel/1111: export ≤ 1.5 s on the device",
+      "status": "PASS",
+      "detail": "story 162 ms, post 61 ms"
+    },
+    {
+      "check": "V07.1 share/symbol/eye: export ≤ 1.5 s on the device",
+      "status": "PASS",
+      "detail": "story 93 ms, post 87 ms"
+    },
+    {
+      "check": "V07.1 share/journey: export ≤ 1.5 s on the device",
+      "status": "PASS",
+      "detail": "story 139 ms, post 74 ms"
+    },
+    {
+      "check": "V07.1 share/ex-libris: export ≤ 1.5 s on the device",
+      "status": "PASS",
+      "detail": "story 73 ms, post 46 ms"
+    },
+    {
+      "check": "V07.2 card not drawn yet: today is planned too",
+      "status": "PASS",
+      "detail": "first 12:44 device time"
+    },
+    {
+      "check": "V07.2 the reminder arrives as a notification (inexact)",
+      "status": "PASS",
+      "detail": "about 94 s after the set minute"
+    },
+    {
+      "check": "V07.2 notification in its own channel with the calm text",
+      "status": "PASS",
+      "detail": ""
+    }
+  ]
+}

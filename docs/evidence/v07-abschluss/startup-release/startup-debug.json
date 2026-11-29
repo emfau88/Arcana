@@ -1,0 +1,61 @@
+{
+  "serial": "emulator-5554",
+  "package": "com.energycrafted.personaloracle.dev",
+  "original": {
+    "font": "1.0",
+    "airplane": "0",
+    "animator": "null",
+    "transition": "1.0",
+    "window": "1.0",
+    "locale": ""
+  },
+  "after": {
+    "font": "1.0",
+    "airplane": "0",
+    "animator": "null",
+    "transition": "1.0",
+    "window": "1.0"
+  },
+  "metrics": {
+    "startup_debug": {
+      "runs": [
+        {
+          "htmlMs": 922,
+          "firstScreenMs": 1613
+        },
+        {
+          "htmlMs": 354,
+          "firstScreenMs": 846
+        },
+        {
+          "htmlMs": 393,
+          "firstScreenMs": 857
+        },
+        {
+          "htmlMs": 358,
+          "firstScreenMs": 788
+        },
+        {
+          "htmlMs": 444,
+          "firstScreenMs": 972
+        }
+      ],
+      "median": {
+        "htmlMs": 393,
+        "firstScreenMs": 857
+      }
+    }
+  },
+  "results": [
+    {
+      "check": "Cold start → first screen, median of 5 (debug build, this emulator)",
+      "status": "PASS",
+      "detail": "{\"htmlMs\":393,\"firstScreenMs\":857} runs 1613/846/857/788/972"
+    },
+    {
+      "check": "Emulator settings restored",
+      "status": "PASS",
+      "detail": "{\"font\":\"1.0\",\"airplane\":\"0\",\"animator\":\"null\",\"transition\":\"1.0\",\"window\":\"1.0\"}"
+    }
+  ]
+}
