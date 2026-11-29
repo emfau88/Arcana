@@ -277,7 +277,7 @@ export const CARDS_B: readonly CardContent[] = [
       },
     },
     reflection: {
-      de: 'Wie sähe meine Lage aus, wenn ich sie von der anderen Seite betrachte?',
+      de: 'Wie sähe meine Lage aus, wenn ich sie von der anderen Seite betrachtete?',
       en: 'What would my situation look like if I saw it from the other side?',
     },
     ritual: {

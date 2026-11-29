@@ -23,7 +23,7 @@ export const CARDS_C: readonly CardContent[] = [
         en: 'A long-term goal can act like a guiding star. Remind yourself why you set out on a path. That clarity gives you stamina for the next steps.',
       },
       change: {
-        de: 'Nach einem Umbruch zeigt sich oft ein neues Licht. Lass dir Zeit, dich neu auszurichten. Du musst nicht alles sofort wissen, ein erster heller Punkt reicht zur Orientierung.',
+        de: 'Nach einem Umbruch zeigt sich oft ein neues Licht. Lass dir Zeit, dich neu auszurichten. Du musst nicht alles sofort wissen: Ein erster heller Punkt reicht zur Orientierung.',
         en: 'After an upheaval, a new light often appears. Give yourself time to reorient. You do not have to know everything at once – one bright point is enough to steer by.',
       },
       balance: {
@@ -135,7 +135,7 @@ export const CARDS_C: readonly CardContent[] = [
         en: 'You may feel a call towards something that suits you better. Take it seriously and examine it calmly. Your experience so far is the foundation for the next step.',
       },
       change: {
-        de: 'Ein Kapitel ist durchdacht, ein neues kann beginnen. Zieh Bilanz, bevor du entscheidest: Was hat sich bewährt, was nicht? Mit dieser Klarheit kannst du bewusst neu anfangen.',
+        de: 'Vielleicht ist ein Kapitel durchlebt, und ein neues kann beginnen. Zieh Bilanz, bevor du entscheidest: Was hat sich bewährt, was nicht? Mit dieser Klarheit kannst du bewusst neu anfangen.',
         en: 'One chapter has been thought through; a new one can begin. Look back before you decide: what has proved itself, and what has not? With that clarity you can begin anew, consciously.',
       },
       balance: {
@@ -166,7 +166,7 @@ export const CARDS_C: readonly CardContent[] = [
       en: 'Which call in me is waiting to be heard?',
     },
     ritual: {
-      de: 'Lies einen alten Eintrag, eine Nachricht oder sieh ein Foto von vor einem Jahr an und notiere, was sich seitdem in dir verändert hat.',
+      de: 'Lies einen alten Eintrag oder eine Nachricht, oder sieh dir ein Foto von vor einem Jahr an, und notiere, was sich seitdem in dir verändert hat.',
       en: 'Read an old entry or message, or look at a photo from a year ago, and note what has changed in you since then.',
     },
   }),

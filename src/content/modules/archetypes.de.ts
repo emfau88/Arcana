@@ -33,14 +33,14 @@ export const texts: TextTable = archetypeTable(
     },
     guardian: {
       description:
-        'Bei dir finden andere Halt. Menschen spüren in deiner Nähe, dass etwas verlässlich bleibt, auch wenn ringsum vieles in Bewegung ist. Du merkst früh, was ein Raum, eine Gruppe oder eine Beziehung braucht, und kümmerst dich darum, oft ohne viel Aufhebens. Fürsorge ist für dich keine Pflicht, sondern eine Form von Aufmerksamkeit.\n\nIn diesem Grimoire stehen dir drei Karten besonders nah: der Herrscher, der Ordnung und sichere Grenzen gibt, die Kraft, die mit sanfter Hand statt mit Härte führt, und die Mäßigkeit, die ausgleicht und Maß hält. Die Lilie ist dein Leitsymbol, ein Zeichen für Reinheit und Schutz, die nicht laut sein müssen.\n\nDeine Gabe ist Beständigkeit. Eine Einladung an dich kann sein, denselben Schutz, den du anderen schenkst, auch dir selbst zu gönnen und deine eigenen Bedürfnisse nicht erst am Ende des Tages zu bemerken.',
+        'Bei dir finden andere Halt. In deiner Nähe bleibt etwas verlässlich, auch wenn ringsum vieles in Bewegung ist. Du merkst früh, was ein Raum, eine Gruppe oder eine Beziehung braucht, und kümmerst dich darum, oft ohne viel Aufhebens. Fürsorge ist für dich keine Pflicht, sondern eine Form von Aufmerksamkeit.\n\nIn diesem Grimoire stehen dir drei Karten besonders nah: der Herrscher, der Ordnung und sichere Grenzen gibt, die Kraft, die mit sanfter Hand statt mit Härte führt, und die Mäßigkeit, die ausgleicht und Maß hält. Die Lilie ist dein Leitsymbol, ein Zeichen für Reinheit und Schutz, die nicht laut sein müssen.\n\nDeine Gabe ist Beständigkeit. Eine Einladung an dich kann sein, denselben Schutz, den du anderen schenkst, auch dir selbst zu gönnen und deine eigenen Bedürfnisse nicht erst am Ende des Tages zu bemerken.',
       strengths: [
         'Auf dich ist Verlass. Was du zusagst, trägst du durch, und andere können darauf bauen.',
         'Du spürst Grenzen fein, deine eigenen und die der anderen, und gehst achtsam mit ihnen um.',
         'In unruhigen Zeiten bleibst du ein ruhender Punkt, an dem sich andere sammeln können.',
       ],
       shadows: [
-        'Was würde geschehen, wenn du einmal um Hilfe bittest, statt sie nur zu geben?',
+        'Was würde geschehen, wenn du einmal um Hilfe bitten würdest, statt sie nur zu geben?',
         'Wann hältst du an Gewohntem fest, obwohl es dir längst zu eng geworden ist?',
       ],
       growth: 'Fürsorge so verteilen, dass auch für dich selbst etwas übrig bleibt.',
@@ -90,7 +90,7 @@ export const texts: TextTable = archetypeTable(
       growth: 'Auch kleinen, ruhigen Veränderungen ihren Wert zugestehen, nicht nur den großen Umbrüchen.',
       reflections: [
         'Welche Erfahrung von früher trägt heute eine Stärke in sich?',
-        'Woran klammere ich mich, und was würde geschehen, wenn ich es lockerer halte?',
+        'Woran klammere ich mich, und was würde geschehen, wenn ich es lockerer hielte?',
         'Wo darf ich heute einfach annehmen, statt zu verändern?',
         'Welcher Teil von mir ist gerade im Umbau?',
       ],
@@ -107,7 +107,7 @@ export const texts: TextTable = archetypeTable(
       ],
       shadows: [
         'Wann ist ein Aufbruch Neugier, und wann eher ein Ausweichen vor Nähe?',
-        'Was würdest du entdecken, wenn du an einem Ort länger bleibst als gewohnt?',
+        'Was würdest du entdecken, wenn du an einem Ort länger bleiben würdest als gewohnt?',
       ],
       growth: 'Freiheit und Verbindlichkeit so verbinden, dass beide Platz haben.',
       reflections: [
@@ -121,10 +121,10 @@ export const texts: TextTable = archetypeTable(
     },
     creator: {
       description:
-        'In dir steckt die Freude am Machen. Ideen bleiben bei dir selten nur Gedanken, sie wollen Form annehmen, sei es als Bild, als Text, als Projekt oder als liebevoll gedeckter Tisch. Du hast Freude am Gestalten und steckst andere oft mit deiner Begeisterung an. Schaffen ist für dich eine Art, mit der Welt zu sprechen.\n\nIn diesem Grimoire stehen dir drei Karten besonders nah: der Magier, der die vorhandenen Mittel zu etwas Neuem verbindet, die Herrscherin, die Wachstum und Fülle nährt, und die Sonne, die Freude und Lebendigkeit ausstrahlt. Der Stab ist dein Leitsymbol, ein Zeichen für Tatkraft und den Funken, der etwas in Gang setzt.\n\nDeine Gabe ist Ausdruck. Eine Einladung an dich kann sein, auch Unfertiges zu zeigen und deinen Wert nicht allein an dem zu messen, was am Ende daraus entsteht.',
+        'In dir steckt die Freude am Machen. Ideen bleiben bei dir selten nur Gedanken, sie wollen Form annehmen, sei es als Bild, als Text, als Projekt oder als liebevoll gedeckter Tisch. Du gestaltest gern und kannst andere mit deiner Begeisterung anstecken. Schaffen ist für dich eine Art, mit der Welt zu sprechen.\n\nIn diesem Grimoire stehen dir drei Karten besonders nah: der Magier, der die vorhandenen Mittel zu etwas Neuem verbindet, die Herrscherin, die Wachstum und Fülle nährt, und die Sonne, die Freude und Lebendigkeit ausstrahlt. Der Stab ist dein Leitsymbol, ein Zeichen für Tatkraft und den Funken, der etwas in Gang setzt.\n\nDeine Gabe ist Ausdruck. Eine Einladung an dich kann sein, auch Unfertiges zu zeigen und deinen Wert nicht allein an dem zu messen, was am Ende daraus entsteht.',
       strengths: [
         'Du siehst in einfachen Dingen Material für etwas Neues und fängst einfach an.',
-        'Deine Begeisterung steckt an und bringt andere dazu, selbst etwas zu wagen.',
+        'Deine Begeisterung kann anstecken und andere ermutigen, selbst etwas zu wagen.',
         'Du gibst Gefühlen und Ideen eine Form, die man sehen, hören oder anfassen kann.',
       ],
       shadows: [
@@ -143,11 +143,11 @@ export const texts: TextTable = archetypeTable(
     },
     sage: {
       description:
-        'Dich interessiert, was die Dinge im Innersten zusammenhält. Du hörst genau zu, wägst ab und nimmst dir Zeit, bevor du urteilst. Wissen ist für dich kein Besitz, sondern eine Lampe, die Klarheit in verworrene Lagen bringt, für dich und für andere. Viele schätzen deinen ruhigen Rat und deine Fähigkeit, das Wesentliche zu benennen.\n\nIn diesem Grimoire stehen dir drei Karten besonders nah: der Hierophant, der überliefertes Wissen weitergibt, die Gerechtigkeit, die ehrlich abwägt, und der Gehängte, der die Welt aus einem neuen Blickwinkel betrachtet und dadurch Einsicht gewinnt. Die Eule ist dein Leitsymbol, die auch im Dunkeln sieht und gerade in der Stille aufmerksam ist.\n\nDeine Gabe ist Klarheit. Eine Einladung an dich kann sein, dein Wissen mit Gefühl zu verbinden und dir Nähe zu erlauben, wo Abstand gerade bequemer wäre.',
+        'Dich interessiert, was die Dinge im Innersten zusammenhält. Du hörst genau zu, wägst ab und nimmst dir Zeit, bevor du urteilst. Wissen ist für dich kein Besitz, sondern eine Lampe, die Klarheit in verworrene Lagen bringt, für dich und für andere. Dein ruhiger Rat und deine Fähigkeit, das Wesentliche zu benennen, sind oft gefragt.\n\nIn diesem Grimoire stehen dir drei Karten besonders nah: der Hierophant, der überliefertes Wissen weitergibt, die Gerechtigkeit, die ehrlich abwägt, und der Gehängte, der die Welt aus einem neuen Blickwinkel betrachtet und dadurch Einsicht gewinnt. Die Eule ist dein Leitsymbol. Sie sieht auch im Dunkeln und ist gerade in der Stille aufmerksam.\n\nDeine Gabe ist Klarheit. Eine Einladung an dich kann sein, dein Wissen mit Gefühl zu verbinden und dir Nähe zu erlauben, wo Abstand gerade bequemer wäre.',
       strengths: [
         'Du kannst Verwirrendes ordnen und das Wesentliche in wenigen Worten benennen.',
         'Du urteilst nicht vorschnell, sondern hörst erst zu und prüfst, was wirklich gesagt wurde.',
-        'Andere vertrauen deinem Rat, weil du ehrlich bist, auch wenn es unbequem ist.',
+        'Dein Rat ist ehrlich, auch wenn das unbequem ist, und gerade darum verlässlich.',
       ],
       shadows: [
         'Wann versteckst du ein Gefühl hinter einer klugen Erklärung?',

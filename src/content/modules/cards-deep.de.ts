@@ -97,7 +97,7 @@ const cards: Record<string, DeepCard> = {
     },
     study: [
       'Das Herz im Weizen ist kein zartes Herz, sondern ein Schild aus Gold. Fürsorge kann schützen und stark sein. Wo in deinem Leben braucht etwas Zartes einen solchen Schutz?',
-      'Denk an etwas, das in deinem Leben gerade wächst: ein Vorhaben, eine Beziehung, eine Fähigkeit. Was braucht es von dir, um gut weiterzuwachsen, Zeit, Ruhe oder Aufmerksamkeit? Welche kleine Pflege könntest du ihm diese Woche schenken?',
+      'Denk an etwas, das in deinem Leben gerade wächst: ein Vorhaben, eine Beziehung, eine Fähigkeit. Was braucht es von dir, um gut weiterzuwachsen: Zeit, Ruhe oder Aufmerksamkeit? Welche kleine Pflege könntest du ihm diese Woche schenken?',
     ],
     question: 'Wie würde ich mich selbst versorgen, wenn ich mein eigener Garten wäre?',
     reflections: ['Wofür bin ich heute dankbar, das still gewachsen ist?', 'Wo darf ich mir mehr Zeit lassen, damit etwas reifen kann?'],
@@ -113,7 +113,7 @@ const cards: Record<string, DeepCard> = {
     symbols:
       'Ein leerer Thron aus dunklem Basalt steht auf breiten Stufen, seine Armlehnen enden in steinernen Widderköpfen. Auf dem Sitz liegen Reichsapfel und Zepter, dahinter glühen rote Berge in der Dämmerung. Niemand sitzt auf dem Thron: Die Verantwortung wartet darauf, übernommen zu werden.',
     roles: {
-      light: 'Deine Verlässlichkeit gibt dir Halt, für andere und für dich selbst.',
+      light: 'Deine Verlässlichkeit gibt Halt, anderen und dir selbst.',
       shadow: 'Vielleicht hältst du an einem Plan fest, der nicht mehr zu dem passt, was gerade ist.',
       root: 'Regeln und Erwartungen aus deiner Herkunft sind noch spürbar. Manche geben dir Halt, andere sind dir vielleicht zu eng geworden.',
       possibility: 'Ein klarer Rahmen könnte dir Freiheit schenken, statt sie zu nehmen.',
@@ -207,7 +207,7 @@ const cards: Record<string, DeepCard> = {
       'Wer immer sanft bleiben will, schluckt manchmal, was gesagt werden müsste. Dann wird aus Geduld Duldung, und die eigene Kraft richtet sich nach innen. Wo hältst du dich zurück, obwohl dir ein klares Wort zustünde?',
     keyword: 'Sanftheit ist hier keine Schwäche, sondern Kraft, die sich nicht beweisen muss. Sie hält das Wilde, statt es zu bekämpfen.',
     symbols:
-      'Ein ruhiger Löwe liegt mit gekreuzten Pranken im Morgenlicht, neben ihm wächst eine Blume aus einem gesprungenen Stein, umgeben von einem schwebenden Blütenkranz. Darüber schwebt eine goldene liegende Acht. Das Starke und das Zarte teilen dasselbe Licht, keines bedroht das andere.',
+      'Ein ruhiger Löwe liegt mit gekreuzten Pranken im Morgenlicht, neben ihm wächst eine Blume aus einem gesprungenen Stein, umgeben von einem schwebenden Blütenkranz. Darüber leuchtet eine goldene liegende Acht. Das Starke und das Zarte teilen dasselbe Licht, keines bedroht das andere.',
     roles: {
       light: 'Geduld mit dir selbst gibt dir mehr Kraft, als Druck es könnte.',
       shadow: 'Gut möglich, dass du deine Stärke unterschätzt, weil sie leise ist.',

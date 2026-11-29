@@ -46,7 +46,7 @@ export const texts: TextTable = {
   // ---- 444
   'seq.444.title': 'Fester Grund',
   'seq.444.meaning':
-    'Die 444 gilt traditionell als Zahl von Stabilität, Schutz und festem Fundament. Die Vier steht für die vier Himmelsrichtungen und die vier Ecken eines Hauses, dreifach betont sie Halt und Beständigkeit. Sie kann dich darin bestärken, bei der eigenen Arbeit zu bleiben, auch wenn sie mühsam ist. Sie lädt dazu ein, Ordnung zu schaffen und auf das zu bauen, was sich bewährt hat.',
+    'Die 444 gilt traditionell als Zahl von Stabilität, Schutz und festem Fundament. Die Vier steht für die vier Himmelsrichtungen und die vier Ecken eines Hauses, und dreifach betont sie Halt und Beständigkeit. Sie kann dich darin bestärken, bei der eigenen Arbeit zu bleiben, auch wenn sie mühsam ist. Sie lädt dazu ein, Ordnung zu schaffen und auf das zu bauen, was sich bewährt hat.',
   'seq.444.light': 'Was du Schritt für Schritt aufbaust, gibt dir Halt.',
   'seq.444.shadow': 'Hältst du an Sicherheit fest, wo eigentlich Bewegung nötig wäre?',
   'seq.444.reflection': 'Worauf kannst du dich gerade wirklich verlassen?',
@@ -154,7 +154,7 @@ export const texts: TextTable = {
   // ---- 1221
   'seq.1221.title': 'Spiegel der Begegnung',
   'seq.1221.meaning':
-    'Die 1221 ist eine Spiegelzahl: Die Eins umschließt eine doppelte Zwei. Traditionell steht sie für Beziehungen, in denen du dich selbst wiedererkennst, und für das Gleichgewicht zwischen dir und anderen. Was du in anderen siehst, sagt in dieser Deutung oft auch etwas über dich. Sie lädt dazu ein, Begegnungen als Spiegel zu nutzen, freundlich zu dir und zu ihnen.',
+    'Die 1221 ist eine Spiegelzahl: Zwei Einsen umschließen eine doppelte Zwei. Traditionell steht sie für Beziehungen, in denen du dich selbst wiedererkennst, und für das Gleichgewicht zwischen dir und anderen. Was du in anderen siehst, sagt in dieser Deutung oft auch etwas über dich. Sie lädt dazu ein, Begegnungen als Spiegel zu nutzen, freundlich zu dir und zu ihnen.',
   'seq.1221.light': 'In ehrlichen Begegnungen erkennst du dich selbst klarer.',
   'seq.1221.shadow': 'Ärgert dich an anderen gerade etwas, das du an dir selbst nicht magst?',
   'seq.1221.reflection': 'Welche Begegnung hat dir zuletzt etwas über dich gezeigt?',
@@ -172,7 +172,7 @@ export const texts: TextTable = {
   // ---- 1313
   'seq.1313.title': 'Wandel mit Ausdruck',
   'seq.1313.meaning':
-    'Die 1313 wechselt traditionell zwischen der Eins des Anfangs und der Drei des Ausdrucks. Die Dreizehn, die in ihr steckt, galt lange als Unglückszahl, in der Deutung der Engelszahlen aber steht sie für Wandel und Erneuerung. Die Folge steht für einen kreativen Umgang mit Veränderungen, bei dem du dich auch zeigen darfst. Sie erinnert daran, dass aus Umbrüchen Neues entstehen kann.',
+    'Die 1313 wechselt traditionell zwischen der Eins des Anfangs und der Drei des Ausdrucks. Die Dreizehn, die in ihr steckt, galt lange als Unglückszahl, in der Deutung der Engelszahlen aber steht sie für Wandel und Erneuerung. Die Folge beschreibt einen kreativen Umgang mit Veränderungen, bei dem du dich auch zeigen darfst. Sie erinnert daran, dass aus Umbrüchen Neues entstehen kann.',
   'seq.1313.light': 'Wer Wandel kreativ gestaltet, findet darin auch eigene Ausdrucksformen.',
   'seq.1313.shadow': 'Lässt du dich von alten Ängsten leiten, wo eigentlich Neugier gefragt wäre?',
   'seq.1313.reflection': 'Was möchtest du aus einer Veränderung machen, die gerade geschieht?',

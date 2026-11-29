@@ -41,7 +41,7 @@ export const CARDS_A: readonly CardContent[] = [
         en: 'Something new stands open, even if the path is not yet visible.',
       },
       challenge: {
-        de: 'Leichtsinn und Leichtigkeit liegen nah beieinander – achte auf deinen Boden.',
+        de: 'Leichtsinn und Leichtigkeit liegen nah beieinander – achte darauf, wohin du trittst.',
         en: 'Recklessness and lightness lie close together – mind where you step.',
       },
       impulse: {
@@ -83,7 +83,7 @@ export const CARDS_A: readonly CardContent[] = [
         en: 'You are not only exposed to change – you can also shape it. Consider which concrete step is in your hands. Small, deliberate actions often shift more than big plans.',
       },
       balance: {
-        de: 'Kraft entsteht dort, wo Absicht und Handlung zusammenfinden. Wähle heute eine Sache, die du ganz tust, statt vieles halb. Das sammelt dich.',
+        de: 'Kraft entsteht dort, wo Absicht und Handlung zusammenfinden. Wähle heute eine Sache, die du ganz tust, statt vieles halb. Das hilft dir, dich zu sammeln.',
         en: 'Strength arises where intention and action meet. Choose one thing today that you do fully rather than many things by halves. That gathers you.',
       },
       creativity: {
@@ -123,7 +123,7 @@ export const CARDS_A: readonly CardContent[] = [
     },
     themes: {
       self: {
-        de: 'Behandle dich heute so freundlich, wie du einen guten Garten behandeln würdest. Wachstum braucht Zeit, Wärme und Geduld. Was du pflegst, darf in seinem eigenen Tempo kommen.',
+        de: 'Behandle dich heute so freundlich, wie du einen guten Garten behandeln würdest. Wachstum braucht Zeit, Wärme und Geduld. Was du pflegst, darf in seinem eigenen Tempo gedeihen.',
         en: 'Treat yourself today as kindly as you would a good garden. Growth needs time, warmth and patience. What you tend is allowed to come at its own pace.',
       },
       love: {
@@ -247,7 +247,7 @@ export const CARDS_A: readonly CardContent[] = [
         en: 'Learning from others is not a weakness. Ask someone with experience for advice today, or share your own knowledge. Proven paths can be a good starting point.',
       },
       change: {
-        de: 'Vor einer Entscheidung lohnt der Blick auf deine Werte. Welche Möglichkeit passt zu dem, was dir grundsätzlich wichtig ist? Rat von außen kann helfen, die Entscheidung bleibt deine.',
+        de: 'Vor einer Entscheidung lohnt der Blick auf deine Werte. Welche Möglichkeit passt zu dem, was dir grundsätzlich wichtig ist? Rat von außen kann helfen, doch die Entscheidung bleibt deine.',
         en: 'Before a decision, it is worth looking at your values. Which option fits what matters to you at heart? Outside advice can help; the decision stays yours.',
       },
       balance: {
@@ -311,7 +311,7 @@ export const CARDS_A: readonly CardContent[] = [
         en: 'Balance arises when you are in harmony with yourself. Notice today where you say yes and mean no. An honest yes to yourself brings calm.',
       },
       creativity: {
-        de: 'Ideen werden lebendig, wenn zwei Dinge zusammenkommen, die vorher getrennt waren. Verbinde heute etwas Ungewohntes miteinander. Aus der Begegnung entsteht Neues.',
+        de: 'Ideen werden lebendig, wenn zwei Dinge zusammenkommen, die vorher getrennt waren. Kombiniere heute etwas, das sonst nicht zusammengehört. Aus der Begegnung entsteht Neues.',
         en: 'Ideas come alive when two things meet that were separate before. Combine something unusual today. Something new is born of the meeting.',
       },
     },

@@ -27,7 +27,7 @@ export const texts: TextTable = {
   'station.17.encounter': 'Nach dem Sturm leuchtet der Stern über stillem Wasser. Der Narr schöpft neue Hoffnung, langsam und ruhig. Was gibt dir heute leise Zuversicht?',
   'station.18.encounter': 'Der Mond taucht den Weg in Halbdunkel. Nicht alles ist zu erkennen, und doch führt der Pfad weiter. Welchem Traum oder Gefühl möchtest du heute nachspüren?',
   'station.19.encounter': 'Die Sonne steht hoch, und alles wird warm und deutlich. Der Narr lacht, weil der Weg leicht scheint. Was macht dir heute Freude?',
-  'station.20.encounter': 'Ein heller Ruf weckt den Narren aus einem langen Gang. Das Gericht lädt ein, zurückzuschauen und ein neues Kapitel zu beginnen. Was in dir möchte aufwachen?',
+  'station.20.encounter': 'Ein heller Ruf hallt über den Weg und weckt den Narren. Das Gericht lädt ein, zurückzuschauen und ein neues Kapitel zu beginnen. Was in dir möchte aufwachen?',
   'station.21.encounter': 'Die Welt öffnet sich wie ein Kreis, der sich schließt. Der Narr ist angekommen und spürt, wie viel Weg hinter ihm liegt. Was hast du auf dieser Runde gesammelt?',
 
   // ---- Runde 2: Wiederkehr
@@ -41,7 +41,7 @@ export const texts: TextTable = {
   'station.8.return': 'Die Kraft begrüßt den Narren wie eine alte Bekannte. Geduld ist inzwischen kein Fremdwort mehr. Wo hat deine sanfte Stärke dich schon getragen?',
   'station.9.return': 'Diesmal geht der Narr ein Stück mit dem Eremiten. Gemeinsam schweigen kann auch Nähe sein. Wie viel Rückzug brauchst du gerade?',
   'station.10.return': 'Das Glücksrad hat sich weitergedreht, seit der Narr zuletzt hier stand. Was oben war, ist vielleicht unten, und umgekehrt. Welche Wende erkennst du erst im Rückblick?',
-  'station.11.return': 'Die Waage der Gerechtigkeit schwingt noch, als der Narr zurückkehrt. Ausgleich ist kein Zustand, sondern eine Übung. Wo bist du heute fairer zu dir selbst?',
+  'station.11.return': 'Die Waage der Gerechtigkeit schwingt noch, als der Narr zurückkehrt. Ausgleich ist kein Zustand, sondern eine Übung. Wo kannst du heute fairer zu dir selbst sein?',
   'station.12.return': 'Wieder hängt der Gehängte still im Baum, und der Narr setzt sich dazu. Innehalten fällt beim zweiten Mal leichter. Welche Sicht hat sich dir seit damals geöffnet?',
   'station.13.return': 'Am Tor des Todes erinnert sich der Narr an das, was hier zurückblieb. Aus dem Abschied ist Raum geworden. Was hat in diesem Raum inzwischen Platz gefunden?',
   'station.14.return': 'Die Mäßigkeit gießt weiter, ruhig und geduldig. Der Narr erkennt die eigene Mischung genauer. Was tut dir in kleinen Mengen besonders gut?',
@@ -95,7 +95,7 @@ export const texts: TextTable = {
 
   // ---- Meilensteine (PROGRESSION_DESIGN §3)
   'milestone.day.1': 'Deine Reise hat begonnen. Die erste Karte ist gezogen, dein Archetyp hat sich gezeigt. Dein Grimoire trägt ab heute deinen Weg.',
-  'milestone.day.2': 'Ein neuer Kartenrücken für deine verdeckten Karten ist bereit: die Mondsichel. Neben den Karten wartet außerdem eine weitere Welt: deine Zahlen. Schau dich dort um, wann immer du magst: Nichts davon ist verschlossen.',
+  'milestone.day.2': 'Ein neuer Kartenrücken für deine verdeckten Karten ist bereit: die Mondsichel. Neben den Karten wartet eine weitere Welt: deine Zahlen. Schau dich dort um, wann immer du magst, denn nichts davon ist verschlossen.',
   'milestone.day.3': 'Das erste Kapitel deines Archetyps liegt bereit: Deine Gabe. Lies es in Ruhe, es bleibt im Grimoire.',
   'milestone.day.4': 'Engelszahlen sind eine weitere Welt zum Entdecken. Vielleicht kreuzt eine Zahlenfolge immer wieder deinen Weg. Hier kannst du sie festhalten und ihre symbolische Deutung lesen.',
   'milestone.day.5': 'Ein weiterer Kartenrücken ist bereit: der Sternenkompass. Wähle ihn, wenn er zu dir passt.',
