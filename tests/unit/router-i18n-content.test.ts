@@ -36,6 +36,11 @@ describe('router', () => {
     expect(parsePath('#/profile').route).toEqual({ name: 'profile' });
     expect(parsePath('#/me/settings').route).toEqual({ name: 'settings' });
     expect(parsePath('#/me/other').route.name).toBe('notfound');
+    // V07.5 (F-22): privacy and licenses below the settings.
+    expect(parsePath('#/me/privacy').route).toEqual({ name: 'privacy' });
+    expect(parsePath('#/me/licenses').route).toEqual({ name: 'licenses' });
+    expect(parsePath('#/me/privacy/x').route.name).toBe('notfound');
+    expect(parsePath('#/me/licenses/x').route.name).toBe('notfound');
     expect(parsePath('#/archetype/why?from=/me').route).toEqual({ name: 'why' });
     expect(parsePath('#/reveal').route).toEqual({ name: 'archetype' });
     expect(parsePath('#/archetype/x').route.name).toBe('notfound');
@@ -66,6 +71,9 @@ describe('router', () => {
     const back = (h: string) => backTarget(parsePath(h));
     expect(back('#/me')).toBe('/today');
     expect(back('#/me/settings')).toBe('/me');
+    expect(back('#/me/privacy')).toBe('/me/settings');
+    expect(back('#/me/licenses')).toBe('/me/settings');
+    expect(back('#/me/privacy?from=/welcome')).toBe('/me/settings');
     expect(back('#/archetype?from=/me')).toBe('/me');
     expect(back('#/archetype/why?from=/me')).toBe('/me');
     expect(back('#/archetype/why?from=/archetype')).toBe('/archetype');

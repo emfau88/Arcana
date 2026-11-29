@@ -163,7 +163,7 @@ export const de = {
     cardBackMore: 'Weitere Rücken kommen auf deiner Reise dazu.',
     backs: { standard: 'Klassisch', crescent: 'Mondsichel', compass: 'Sternenkompass', 'golden-wheel': 'Goldenes Rad' },
     privacy: 'Datenschutz',
-    privacyBody: 'Kein Konto, kein Tracking, keine Werbung. Profil, Karten und Notizen liegen nur auf diesem Gerät. Browser und Android-App speichern getrennt. Das Löschen von Website-Daten oder eine Deinstallation entfernt sie – es gibt kein Cloud-Backup.',
+    privacyBody: 'Kein Konto, kein Tracking, keine Werbung. Profil, Karten, Notizen und dein freiwilliges Geburtsdatum liegen nur auf diesem Gerät. Browser und Android-App speichern getrennt. Das Löschen von Website-Daten oder eine Deinstallation entfernt sie. Eine Kopie gibt es nur in einer Sicherungsdatei, die du selbst erstellst.',
     delete: 'Alle lokalen Daten löschen',
     deleteTitle: 'Wirklich alles löschen?',
     deleteBody: 'Profil, Tageskarten, Legungen und Notizen dieser App werden auf diesem Gerät entfernt. Das lässt sich nicht rückgängig machen. Andere Apps sind nicht betroffen.',

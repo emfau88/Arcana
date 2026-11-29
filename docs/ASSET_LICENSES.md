@@ -12,6 +12,9 @@
 | Archetyp-Sigillen, UI-Icons | `src/ui/Sigil.tsx`, `src/ui/Icons.tsx` | eigenes Werk (Inline-SVG) | Projekteigentum |
 | Schrift Cormorant Garamond (variabel) | `node_modules/@fontsource-variable/cormorant-garamond` → Build | Christian Thalmann / Fontsource | SIL Open Font License 1.1 |
 | Schrift Manrope (variabel) | `node_modules/@fontsource-variable/manrope` → Build | Mikhail Sharanda / Fontsource | SIL Open Font License 1.1 |
+| Ziffernschrift „Arcana Lining Digits“ (nur für Teilen-Bilder, V07.1) | `src/share/arcana-lining-digits.woff2` | abgeleitet aus Cormorant Garamond: nur die zehn Ziffern, als Versalziffern zur Standardform gemacht, mit eigenem Namen (die Vorlage hat keinen reservierten Namen); erzeugt mit `scripts/lining-digits.py` (S-77) | SIL Open Font License 1.1 (wie die Vorlage) |
+| Symbol der Erinnerung in der Android-Statusleiste (V07.2) | `android/app/src/main/res/drawable/ic_stat_arcana.xml` | eigenes Werk (Vektor, vierzackiger Stern, S-78) | Projekteigentum |
+| Lizenzliste in der App | `src/features/profile/licenses.json`, `docs/THIRD_PARTY_LICENSES.md` | erzeugt mit `scripts/licenses.mjs` aus den Lizenzdateien der Pakete (S-76, S-79) | Lizenztexte der jeweiligen Pakete |
 | Texte (Karten, Themen, Archetypen, Fragen, UI) DE/EN | `src/content/`, `src/i18n/` | eigenes Werk | Projekteigentum |
 | Kartennamen der Haupt-Arkana | – | traditionelle, gemeinfreie Bezeichnungen | gemeinfrei |
 

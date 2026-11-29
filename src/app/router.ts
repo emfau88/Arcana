@@ -22,6 +22,9 @@ export type Route =
   | { name: 'settings' }
   /** Backup and restore (V07.3), a sub-page of the settings. */
   | { name: 'backup' }
+  /** Privacy and licenses (V07.5, F-22), sub-pages of the settings. */
+  | { name: 'privacy' }
+  | { name: 'licenses' }
   /** Voluntary birth date (V06, G1). */
   | { name: 'birthdate' }
   /** The Discover tab (V06.1): hub, numbers, angel numbers, symbols. */
@@ -99,6 +102,8 @@ export function parsePath(rawPath: string): ParsedRoute {
         if (seg[1] === undefined) return { name: 'profile' };
         if (seg[1] === 'birthdate' && seg[2] === undefined) return { name: 'birthdate' };
         if (seg[1] === 'backup' && seg[2] === undefined) return { name: 'backup' };
+        if (seg[1] === 'privacy' && seg[2] === undefined) return { name: 'privacy' };
+        if (seg[1] === 'licenses' && seg[2] === undefined) return { name: 'licenses' };
         return seg[1] === 'settings' && seg[2] === undefined ? { name: 'settings' } : { name: 'notfound', path };
       case 'discover':
         if (seg.length > 3) return { name: 'notfound', path };
@@ -195,6 +200,8 @@ export function backTarget(parsed: ParsedRoute): string | 'exit' {
     case 'settings':
       return '/me';
     case 'backup':
+    case 'privacy':
+    case 'licenses':
       return safeFrom ?? '/me/settings';
     case 'birthdate':
       return safeFrom ?? '/me';

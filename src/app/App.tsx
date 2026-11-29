@@ -37,6 +37,7 @@ const bookChunk = chunk(() => import('../features/grimoire/Book.tsx'));
 const discoverChunk = chunk(() => import('../features/discover/Discover.tsx'));
 const pillarChunk = chunk(() => import('../features/pillar/Pillar.tsx'));
 const backupChunk = chunk(() => import('../features/profile/Backup.tsx'));
+const aboutChunk = chunk(() => import('../features/profile/About.tsx'));
 const Questionnaire = onboardingChunk.screen((m) => m.Questionnaire);
 const ArchetypeReveal = onboardingChunk.screen((m) => m.ArchetypeReveal);
 const Oracle = oracleChunk.screen((m) => m.Oracle);
@@ -63,6 +64,8 @@ const SymbolsPage = discoverChunk.screen((m) => m.SymbolsPage);
 const SymbolPage = discoverChunk.screen((m) => m.SymbolPage);
 const BirthdatePage = discoverChunk.screen((m) => m.BirthdatePage);
 const BackupPage = backupChunk.screen((m) => m.BackupPage);
+const PrivacyPage = aboutChunk.screen((m) => m.PrivacyPage);
+const LicensesPage = aboutChunk.screen((m) => m.LicensesPage);
 
 /**
  * `texts` loads content modules the first path needs later (the reveal after the questions).
@@ -163,10 +166,10 @@ export function App() {
   const firstRoute = useRef(true);
   const [initialPath] = useState(parsed.path);
   useMotionClass();
+  useReminderSync();
   const { dailies, readings, journal, events } = state;
   const back = useMemo(
     () => activeBack(state.settings.cardBack, journeyDays(factsOf({ dailies, readings, journal, events }))),
-  useReminderSync();
     [state.settings.cardBack, dailies, readings, journal, events],
   );
 
@@ -309,6 +312,12 @@ export function App() {
       break;
     case 'backup':
       screen = <BackupPage parsed={parsed} />;
+      break;
+    case 'privacy':
+      screen = <PrivacyPage parsed={parsed} />;
+      break;
+    case 'licenses':
+      screen = <LicensesPage parsed={parsed} />;
       break;
     case 'archetypes':
       screen = <ArchetypeLibrary parsed={parsed} />;

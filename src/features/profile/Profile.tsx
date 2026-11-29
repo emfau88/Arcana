@@ -362,6 +362,13 @@ export function Settings({ parsed }: { parsed: ParsedRoute }) {
         <div className="panel">
           <p className="muted">{t.profile.privacyBody}</p>
         </div>
+        <button type="button" className="row-link" onClick={() => navigate('/me/privacy')}>
+          <span className="row-link__text">
+            <span>{s.privacy.row}</span>
+            <span className="small">{s.privacy.rowHint}</span>
+          </span>
+          <span aria-hidden="true">›</span>
+        </button>
         <button type="button" className="btn btn--danger btn--block" onClick={() => setConfirm(true)}>
           {t.profile.delete}
         </button>
@@ -377,6 +384,13 @@ export function Settings({ parsed }: { parsed: ParsedRoute }) {
           <p className="small">{t.profile.aboutBody}</p>
           <p className="small">{t.common.symbolic}</p>
         </div>
+        <button type="button" className="row-link" onClick={() => navigate('/me/licenses')}>
+          <span className="row-link__text">
+            <span>{s.licenses.row}</span>
+            <span className="small">{s.licenses.rowHint}</span>
+          </span>
+          <span aria-hidden="true">›</span>
+        </button>
       </section>
 
       <ConfirmDialog

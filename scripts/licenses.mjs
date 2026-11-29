@@ -1,7 +1,11 @@
 // Third-party license list for release builds (V07.5, D-77).
 //
 // Usage:
-//   node scripts/licenses.mjs docs/THIRD_PARTY_LICENSES.md [--android <gradle-deps.txt>]
+//   node scripts/licenses.mjs docs/THIRD_PARTY_LICENSES.md [--android <gradle-deps.txt>] [--json src/features/profile/licenses.json]
+//
+// --json also writes the data of the license page in the app (Ich › Einstellungen › Lizenzen, V07.5):
+// the same packages and libraries, the license text of each web package and the Apache 2.0 terms
+// once (read from the local TypeScript package, which ships them verbatim).
 //
 // The web part comes from the production dependencies (`npm ls --omit=dev --all`): name, version,
 // license and the package's own license file, verbatim. The Android part comes from the release
@@ -18,6 +22,8 @@ const [out, ...rest] = process.argv.slice(2);
 if (!out) throw new Error('usage: node scripts/licenses.mjs <out.md> [--android <gradle-deps.txt>]');
 const androidAt = rest.indexOf('--android');
 const androidFile = androidAt >= 0 ? rest[androidAt + 1] : undefined;
+const jsonAt = rest.indexOf('--json');
+const jsonFile = jsonAt >= 0 ? rest[jsonAt + 1] : undefined;
 
 /* ------------------------------------------------------------------ npm */
 
@@ -128,4 +134,16 @@ for (const p of npm) {
   lines.push(p.text ? ['```text', p.text, '```'].join('\n') : `Keine Lizenzdatei im Paket; Lizenz laut package.json: ${p.license}.`, '');
 }
 writeFileSync(out, `${lines.join('\n').trimEnd()}\n`);
+if (jsonFile) {
+  const libs = androidFile ? androidLibraries(androidFile) : [];
+  const apache = readFileSync(join('node_modules', 'typescript', 'LICENSE.txt'), 'utf8').replace(/\r\n/g, '\n').replace(/[ \t]+\n/g, '\n').trim();
+  const data = {
+    generated: new Date().toISOString().slice(0, 10),
+    web: npm.map(({ name, version, license, source, text }) => ({ name, version, license, source, text })),
+    android: libs.map((l) => ({ id: `${l.group}:${l.artifact}`, version: l.version, license: l.licenses.map((x) => x.name).join('; ') || 'unbekannt' })),
+    apache,
+  };
+  writeFileSync(jsonFile, `${JSON.stringify(data, null, 1)}\n`);
+  console.log(`${jsonFile}: ${data.web.length} web, ${data.android.length} Android`);
+}
 console.log(`${out}: ${npm.length} npm packages${androidFile ? `, ${androidLibraries(androidFile).length} Android libraries` : ''}`);

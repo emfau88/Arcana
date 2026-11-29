@@ -32,6 +32,8 @@ function activeTab(route: Route): Tab | null {
       return 'grimoire';
     case 'profile':
     case 'settings':
+    case 'privacy':
+    case 'licenses':
     case 'birthdate':
     case 'why':
       return 'profile';

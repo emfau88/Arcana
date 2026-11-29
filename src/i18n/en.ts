@@ -164,7 +164,7 @@ export const en: Messages = {
     cardBackMore: 'More backs join you along your journey.',
     backs: { standard: 'Classic', crescent: 'Crescent Moon', compass: 'Star Compass', 'golden-wheel': 'Golden Wheel' },
     privacy: 'Privacy',
-    privacyBody: 'No account, no tracking, no ads. Your profile, cards and notes stay on this device only. The browser and the Android app store data separately. Clearing site data or uninstalling removes it – there is no cloud backup.',
+    privacyBody: 'No account, no tracking, no ads. Your profile, cards, notes and your optional date of birth stay on this device only. The browser and the Android app store data separately. Clearing site data or uninstalling removes them. A copy exists only in a backup file you create yourself.',
     delete: 'Delete all local data',
     deleteTitle: 'Really delete everything?',
     deleteBody: 'Your profile, daily cards, readings and notes for this app will be removed from this device. This cannot be undone. Other apps are not affected.',
