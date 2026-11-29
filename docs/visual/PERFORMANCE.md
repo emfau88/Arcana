@@ -280,3 +280,35 @@ Emulator `Pixel_7` (2 GB), vor den Messungen kalt gestartet. Kaltstart bis zum e
 Der erste Lauf nach einer Installation ist jeweils der bekannte Ausreißer. Der Release-Build startet rund 40 % schneller als der Debug-Build. Die Web-Dateien sind in beiden gleich; der Unterschied kommt aus dem Android-Teil (eine debuggbare App läuft langsamer, und das Baseline-Profil in der APK wird nur für Release angewendet). APK: Release 13,8 MB (≤ 25 MB). Rohdaten: `docs/evidence/v07-haertung/startup-*.json`, `release-apk.json`.
 
 Enthüllung (Debug, `scripts/android-v04.mjs`): 59 fps, ein Ruckler von 100 ms im zweiten Lauf nach dem Neustart des Emulators (PASS). Der erste Lauf direkt nach dem Booten lag bei 34 fps, drei Läufe auf dem Emulator, der vorher Stunden mit 1.000 Einträgen je Speicher gelaufen war, bei 43 fps. Das bestätigt die Regel, vor Messungen kalt zu starten und den ersten Lauf nicht zu werten. Maßgeblich ist die Endmessung bei QG-V07.
+
+## QG-V07 · Endstand von V07 gegen die Referenz (D-80, S-80), 29.11.2026
+
+Verfahren wie V07.0: `scripts/perf-ab.mjs`, Builds Lauf für Lauf im Wechsel, 10 Läufe je Build, Median, normiert auf die Referenz im selben Lauf (Wert × Basiswert ÷ Referenz-Messwert). Dazu einmal `scripts/perf.mjs` auf dem Endstand für Übertragung, Enthüllung und Leerlauf. Gemessen auf dem Build `index-BW2gFuMp.js`; danach kamen nur noch Textkorrekturen in DE und EN dazu (Start-JS unverändert 147,0 kB).
+
+**Zwei Befunde auf dem Weg dorthin** (Ursachen und Alternativen in `docs/SELF_DECISIONS.md` S-80):
+
+1. **LCP „Heute“** lag in der ersten Messung bei 1.632, 1.429 und 1.365 ms, rund 300 ms über v0.6.0. Bisektion: Die Ziffernschrift der Teilen-Bilder (V07.1) stand als `@font-face` im vorgeladenen Teilen-Stylesheet; ihr spätes Eintreffen ließ Chrome neu zeichnen und das Raumbild als größtes Element zählen. Jetzt meldet der Teilen-Code die Schrift erst beim Zeichnen an (`docs/visual/perf/v07-qg-vor-vorlauf-*.json` ist der Stand nach dieser Korrektur).
+2. **Erststart** danach 1.604–1.634 ms, knapp über 1.600 ms. Im selben Lauf: V07 1.615 ms, Endstand V07.0 1.588 ms (`v07-qg-vs-v070.json`). Eine Probe ohne alle englischen Texte (−17 kB Start-JS, also mehr als Option 2) brachte nur 21 ms roh (`v07-qg-option2-probe.json`). Der Erststart endet mit dem `load`-Ereignis, und das wartet auf die Bilder von Willkommen, die erst nach dem Lesen der Datenbank angefragt wurden. Behoben mit einem Vorlauf: Das erste Modul fragt nur, ob die Datenbank existiert, und lädt dann sofort die Bilder des wahrscheinlich ersten Screens (Willkommen oder „Heute“). Die Bilder starten bei ≈ 380 statt ≈ 470 ms, nichts wird doppelt geladen. Im selben Lauf danach: V07 1.532 ms, V07.0 1.609 ms; „Heute“ 1.152 statt 1.258 ms (`v07-qg-vorlauf-vs-v070.json`).
+
+**Ergebnis auf dem Endstand** (29.11.2026 gegen 16 Uhr, drei Läufe zu je 10 Wiederholungen, CPU-Last vor den Läufen 18, 10 und 13 %, Emulator aus: `docs/visual/perf/v07-qg-ab-1.json` bis `-3.json`, dazu `v07-qg-perf.json`):
+
+| Kennzahl | V07 normiert (roh), Läufe 1 / 2 / 3 | v0.6.0 im selben Lauf, normiert | Grenze (§6) | Urteil |
+|---|---|---|---|---|
+| Erststart | **1.505 / 1.518 / 1.514 ms** (846 / 851 / 866) | 1.969 / 1.962 / 1.925 ms | ≤ 1.600 ms | **PASS**, 82–95 ms Abstand |
+| „Heute“ sichtbar | **1.157 / 1.115 / 1.208 ms** (1.023 / 968 / 1.001) | 1.119 / 1.257 / 1.417 ms | ≤ 1.250 ms | **PASS** |
+| FCP „Heute“ | 387 / 554 / 449 ms (460 / 456 / 456) | 390 / 557 / 461 ms | ≤ 900 ms | PASS |
+| LCP „Heute“ | 987 / 1.018 / 1.122 ms (908 / 884 / 902) | 983 / 1.092 / 1.289 ms | ≤ 1.400 ms | PASS |
+| FCP / LCP Erststart, roh | 450–462 / 676–704 ms | 458–464 / 880–894 ms | – | – |
+| Referenz `03abb3c`, roh | Erststart 746 / 744 / 759 ms, „Heute“ 881 / 865 / 825 ms | – | – | – |
+| Übertragung „Heute“ / davon Bilder | 818 KB / 452 KB (je nach Karte, ein Lauf 714 / 347) | – | ≤ 900 / ≤ 600 KB | PASS |
+| Übertragung Erststart / Bilder | 648 KB / 320 KB | – | – | – |
+| Enthüllung (Browser, 4× CPU) | 59 fps, 0 Ruckler, schlechtester Frame 33 ms | – | ≥ 50 fps, ≤ 2, ≤ 120 ms | PASS |
+| Leerlauf 12 s nach der Enthüllung | 0 laufende Animationen | – | 0 | PASS |
+| Start-JS | 147,0 kB gzip (v0.6.0: 147,6 kB) | – | ≤ 160 kB, Stufe ≤ +8 kB | PASS |
+| Schrittgrenze gegen v0.6.0 | Erststart −24 / −23 / −21 %, „Heute“ +3,4 / −11,3 / −14,7 %, LCP +0,4 / −6,8 / −13,0 % | – | ≤ +10 % | PASS |
+
+**Einordnung:** Alle absoluten Grenzen aus §6 halten auf dem Endstand, ohne Ausnahme; die Ausnahme D-67 wird nicht mehr gebraucht. Der Erststart hat jetzt 5–6 % Abstand zur Grenze statt 1–2,5 % nach V07.0 und ist gegenüber v0.6.0 roh rund 23 % schneller. „Heute“ schwankt zwischen den Läufen wie bisher stärker; im dritten Lauf, mit der höchsten Last, lag auch v0.6.0 weit über der Grenze. Sichtbar hat sich durch die Leistungsarbeit in QG-V07 nichts geändert.
+
+**Android (Emulator `Pixel_7`, kalt gestartet, Endstand):** Release-Build: Kaltstart bis zum ersten Screen Median 857 ms (1.613 / 846 / 857 / 788 / 972 ms, Grenze 3,0 s; Variante mit `loggingBehavior: "production"`, S-76). Enthüllung 58,8 fps, ein Frame über 50 ms (100 ms, ≤ 120). Teilen Story 506 / 601 ms (online / Flugmodus), Beitrag 102 / 197 ms (≤ 1,5 s). Scrollen mit echten Wischgesten (`scripts/android-scroll.mjs`), drei Läufe: In Lauf 2 und 3 „Heute“ 59,7–60 fps, Symbole 59,7, Archetypen 60, Reise 59,7–60, kein Frame über 50 ms. Lauf 1 direkt nach der Installation und dem Gradle-Build kam auf 55,3 / 56,7 / 55,4 / 60 fps mit einzelnen Frames von 150, 183 und 283 ms, als die Bilder zum ersten Mal dekodiert wurden; die Regel ≥ 50 fps hält auch dort. Debug-Build: Kaltstart Median 1,36 s, Enthüllung 59,2 fps mit einem Frame von 83 ms, Teilen Story 804 / 411 ms. APK Release 13,9 MB (≤ 25 MB). Rohdaten: `docs/evidence/v07-abschluss/`.
+
+Der Kaltstart im Release-Build lag in einer ersten Messung auf dem Stand vor dem Vorlauf bei 1.083 ms, auf einem Emulator, der da schon Stunden lief. Nach dem Kaltstart des Emulators sind es auf dem Endstand 857 ms, wie in V07.5 (836–873 ms); das Erinnerungs-Plugin macht den Start also nicht messbar langsamer. Ebenso kam die Enthüllung im Debug-Build auf dem lange laufenden Emulator nur auf 43,9 fps mit einem Frame von 133 ms (FAIL, festgehalten in `debug-v04-langer-lauf`), nach dem Kaltstart des Emulators mit derselben APK auf 59,2 fps. Die Regel aus V07.5 bleibt: vor Messungen auf dem Emulator kalt starten und den ersten Lauf nach einer Installation nicht allein werten.

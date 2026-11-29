@@ -223,6 +223,68 @@ Version 0.6.0 (versionCode 7) · Pull Request [#10](https://github.com/emfau88/A
 
 Nachweise: `docs/visual/evidence/v06-qg-android.webp` (Systemschrift, Flugmodus, Entdecken, Säule und Tagesenergie bei 200 %), `docs/visual/PERFORMANCE.md` „QG-V06“, `docs/visual/perf/v06-qg-ab.json`.
 
+## QG-V07 · Fertigstellung 1.0 (mit G3) — PASS, 29.11.2026
+
+Version 0.7.0 (versionCode 8) · Branch `feature/v07-release` · Pull Request [#12](https://github.com/emfau88/Arcana/pull/12) · Merge und Tag `v0.7.0` erst nach Freigabe des Eigentümers (D-80)
+
+Umfang: V07.0 Vorlauf aus dem Audit (S-74), V07.1 Teilen J1, J3, J5 (S-77), V07.2 Erinnerung nur Android (S-78), V07.3 Sicherung und Wiederherstellung (S-75), V07.5 Härtung mit den unabhängigen Punkten (S-76), den sichtbaren Punkten Datenschutz, Lizenzen, B-16, B-18 (S-79) und der Leistung auf dem Endstand (S-80). V07.4 Edition und alles zu Google Play gehören zum Schritt „Veröffentlichung“ (D-74).
+
+### Matrix Q01–Q16 (Definition und Zuordnung: `docs/QA_MATRIX.md`)
+
+| ID | Ergebnis | Beleg |
+|---|---|---|
+| Q01 Isolation und Build | PASS | Eigener Ordner, eigenes Repo, eigene ID `com.energycrafted.personaloracle.dev`; Mirror/Heartvia nicht berührt. `npm run check`: Typecheck, ESLint mit 0 Warnungen, Inhalts-Gate 0 Fehler und 0 Warnungen, 399 Unit-Tests in 47 Dateien, Build, Start-JS 147,0 kB. E2E: 71 bestanden, 77 bewusst übersprungen, 0 fehlgeschlagen (zweiter voller Lauf auf dem Endstand). Im ersten vollen Lauf schlug ein Test einmal fehl (Sprachwechsel und „Alle Daten löschen“ bei 412 px); einzeln, im zweiten vollen Lauf und zwölfmal parallel wiederholt bestand er. Die Ursache wurde nicht erfasst (B-19, Beobachtung). Kein Test abgeschaltet. Der GitHub-Workflow `check` läuft zusätzlich auf dem Pull Request. |
+| Q02 Erststart | PASS | E2E Ablauf, Überspringen, offline. Emulator, Debug und Release: `scripts/android-evidence.mjs` ganz PASS (Willkommen, Fragen, Thema, Archetyp, Tageskarte, Orakel, Grimoire, Profil, Neustart, Flugmodus-Kaltstart; `docs/evidence/v07-abschluss/android-debug`, `android-release`) |
+| Q03 Profil | PASS | Unit-Tests Archetypen, Profile, Fragebogen v2; E2E offenes Profil, Korrektur von Hand, neue Fragen als Angebot |
+| Q04 Tageskarte | PASS | Unit-Tests Orakel, Linse, Tageskarte vor den Texten (F-13), Zeitzonen in drei Zonen und an beiden Umstellungstagen (F-08); E2E neuer Tag um Mitternacht; Emulator Kaltstart mit derselben Karte. Bewusste Grenze: verstellte Geräteuhr (D-78) |
+| Q05 Legung | PASS | Unit-Tests Legungen und Orakel; E2E alle sechs Themen, halb aufgedeckte Legung bleibt, Wochenrückblick; Emulator Orakel aufdecken und speichern (Debug und Release) |
+| Q06 Grimoire | PASS | Unit-Tests Buch, Tagebuch, Fortschritt; E2E drei Tipps zu jedem Eintrag, langes Tagebuch in Schritten (F-17); nach dem Update 0.2 → 0.7 stehen die alten Einträge im Tagebuch |
+| Q07 Speicher | PASS | Unit-Tests Speicher, Migration, Sicherung; E2E alles löschen, Roundtrip sichern → löschen → wiederherstellen, defekte Dateien; Emulator `scripts/android-backup.mjs` 10/10 (1.000 Einträge je Speicher: Vorschau 88 ms, Wiederherstellen 772 ms, Erstellen 89 ms; Screen während des Dialogs zerstört: Datei trotzdem geschrieben) |
+| Q08 Inhalt | PASS | Inhalts-Gate mit allen Modul- und Oberflächentexten gegen die Verbotslisten; neue Texte aus V07 (Teilen, Erinnerung, Sicherung, Datenschutz, Lizenzen, Fehler-Screen) in DE und EN ganz gelesen und geglättet |
+| Q09 Sprache | PASS | Unit-Tests Router und Texte; E2E Sprachwechsel, Wiederherstellen über Sprachen, Teilen-Bilder in DE und EN (Bildvergleich), Datenschutz und Lizenzen in beiden Sprachen; Mitteilung der Erinnerung in der Sprache der App |
+| Q10 Navigation | PASS | E2E fünf Tabs und neue Seiten mit Rückweg zu den Einstellungen (`tests/e2e/about.spec.ts`); Emulator Zurück-Regeln durch alle Ebenen |
+| Q11 Barrierefreiheit | PASS mit NOT RUN | Kontrast als Mindestwert je Lesetext: vier Läufe über 38 Screens, DE 412 × 915 (1.096 Texte), EN 360 × 800 (1.083), DE 320 × 640 bei 130 % (1.085), EN 320 × 640 bei 130 % (1.103), jeweils 0 unter dem Mindestwert (`docs/evidence/v07-abschluss/contrast-summary.json`); Tippziele ≥ 48 dp, Namen und Labels auf dem Emulator; Systemschrift 130 % und 200 % ohne Abschneiden (B-18 behoben); Pfeiltasten und `alert` (F-15); reduzierte Bewegung. **NOT RUN:** TalkBack mit echten Wischgesten auf einem echten Gerät (prüft der Eigentümer ein anderes Mal, D-76; der Grundcheck lief in QG-V05) |
+| Q12 Offline und Datenschutz | PASS | E2E strenge CSP, keine externe Anfrage; Emulator Flugmodus vom Erststart bis zur gespeicherten Legung. Release-APK: keine Internet-Berechtigung, nur `RECEIVE_BOOT_COMPLETED`, `WAKE_LOCK`, `POST_NOTIFICATIONS` (D-79, S-78), `allowBackup=false`, nicht debuggbar. Keine Geheimnisse im Diff (vor dem Push geprüft) |
+| Q13 Update | PASS | Emulator: 0.2.0 (Schema 1) mit Daten, darüber der Debug-Build 0.7.0 vom Endstand installiert: Schema 2, jeder alte Datensatz unverändert, neue Speicher leer, dieselbe Tageskarte, Kaltstart ohne zweite Migration, alte Einträge im Tagebuch (`docs/evidence/v07-abschluss/upgrade-0.2-0.7`); Unit-Tests der Migration |
+| Q14 Bezahlgrenze | PASS (Billing N/A) | Kostenloser Kern vollständig, keine Shop-Attrappen, keine bezahlten SDKs; Rechte-Adapter getestet. Billing gehört zum Schritt „Veröffentlichung“ (D-74) |
+| Q15 Leistung und Geräte | PASS | Siehe „Leistung“ unten; Layout bei 320, 360, 412 px und Desktop (E2E-Projekte), Emulator 412 dp |
+| Q16 Release-Build | PASS | Release-APK mit dem lokalen Testschlüssel (S-59): 13,9 MB (13.898.314 Bytes, SHA-256 `c7f5128266f4962928e6671b3b9ea780e6edea43ff7fc4f94b5e186ee02c33f4`), versionName 0.7.0, versionCode 8, nicht debuggbar, kein `server.url`, keine Source-Maps. AAB mit endgültiger ID und Signatur: Schritt „Veröffentlichung“ |
+
+### Leistung gegen die Referenz `03abb3c` (§6)
+
+| Kennzahl | Endstand, drei Läufe im Wechsel, normiert | Grenze | Urteil |
+|---|---|---|---|
+| Erststart | 1.505 / 1.518 / 1.514 ms (v0.6.0 im selben Lauf 1.925–1.969) | ≤ 1.600 ms | PASS |
+| „Heute“ sichtbar | 1.157 / 1.115 / 1.208 ms (v0.6.0 1.119–1.417) | ≤ 1.250 ms | PASS |
+| FCP / LCP „Heute“ | 387–554 / 987–1.122 ms | ≤ 900 / ≤ 1.400 ms | PASS |
+| Übertragung „Heute“ / davon Bilder | 818 / 452 KB | ≤ 900 / ≤ 600 KB | PASS |
+| Enthüllung im Browser (4× CPU), Leerlauf | 59 fps, 0 Ruckler, schlechtester Frame 33 ms; 0 laufende Animationen | ≥ 50 fps, ≤ 2, ≤ 120 ms; 0 | PASS |
+| Start-JS | 147,0 kB gzip (v0.6.0: 147,6) | ≤ 160 kB, Stufe ≤ +8 kB | PASS |
+| Schrittgrenze gegen v0.6.0 | Erststart −21 bis −24 %, „Heute“ +3,4 / −11,3 / −14,7 %, LCP +0,4 / −6,8 / −13,0 % | ≤ +10 % | PASS |
+| Android Release: Kaltstart bis zum ersten Screen | Median 857 ms (1.613 / 846 / 857 / 788 / 972) | ≤ 3,0 s | PASS |
+| Android Release: Enthüllung | 58,8 fps, ein Frame über 50 ms (100 ms) | ≥ 50 fps, ≤ 2 Frames > 50 ms, ≤ 120 ms | PASS |
+| Android Release: Scrollen mit echten Wischgesten | Läufe 2 und 3: „Heute“ 59,7–60, Symbole 59,7, Archetypen 60, Reise 59,7–60 fps, kein Frame über 50 ms. Lauf 1 direkt nach der Installation: 55,3–60 fps mit einzelnen Frames bis 283 ms | ≥ 50 fps | PASS |
+| Android: Teilen-Export | Release Story 506 / 601 ms, Beitrag 102 / 197 ms (online / Flugmodus); Debug Story 804 / 411 ms | ≤ 1,5 s | PASS |
+| Android Debug: Kaltstart, Enthüllung | Median 1,36 s; 59,2 fps, ein Frame 83 ms | ≤ 3,0 s; ≥ 50 fps | PASS |
+| APK Release | 13,9 MB | ≤ 25 MB | PASS |
+
+Gemessen nach einem Kaltstart des Emulators. Ein Lauf auf dem Emulator, der vorher stundenlang mit 1.000 Einträgen je Speicher gelaufen war, kam im Debug-Build auf 43,9 fps mit einem Frame von 133 ms und auf 1.072 ms für das Story-Bild (`docs/evidence/v07-abschluss/debug-v04-langer-lauf`, als FAIL festgehalten). Nach dem Kaltstart des Emulators waren es mit derselben APK 59,2 fps. Dasselbe Muster ist aus V07.5 bekannt (43 fps nach langem Lauf, 59 fps nach dem Neustart). Die Regel „vor Messungen kalt starten“ gilt weiter (S-80). Einzelheiten: `docs/visual/PERFORMANCE.md` „QG-V07“.
+
+### Weitere Prüfungen
+
+| Prüfung | Ergebnis |
+|---|---|
+| Teilen J1, J3, J5 | PASS: Weißliste- und Marker-Test je Vorlage, Bildvergleich DE und EN; Emulator Export in 46–459 ms (≤ 1,5 s), auf dem Endstand im Release-Build Story 506 / 601 ms (online / Flugmodus), Beitrag 102 / 197 ms, im Debug-Build Story 804 / 411 ms |
+| Erinnerung | PASS: `scripts/android-v07.mjs` 20/20 (Angebot an Reisetag 8, Ablehnen fragt nie erneut, 14 ungenaue Mitteilungen, keine Wecker-Berechtigung, Aus wirkt sofort, echte Mitteilung zugestellt); im Web ausgeblendet (E2E) |
+| B-16, B-18 | behoben (S-79), siehe Q11 |
+| Prüfliste „Nachprüfen“ | Die neuen Screens aus V07 stehen als Vorschlag zur gesammelten Durchsicht (D-57): Sicherung, Fehler-Screen, Teilen-Bilder, Erinnerung, Datenschutz und Lizenzen, Kontrast auf kleinen Bildschirmen |
+| Echtes Gerät | NOT RUN (D-76): TalkBack mit Gesten, Kaltstart, B-11, B-13, Favicon |
+| Geschlossener Test, Store | nicht Teil von QG-V07 (D-73, D-74) |
+
+Die Bilder der Nachweise liegen als Auswahl in WebP im Repo, die Ergebnisdateien (JSON) vollständig; die Rohbilder (≈ 170 MB PNG) sind zu groß für das Repo.
+
+Bekannte offene Punkte: siehe `docs/PROJECT_STATUS.md` „Offene Punkte“ und „Bekannte offene Fehler“.
+
 ## Nächstes Gate
 
-QG-V07 (Fertigstellung 1.0, Version 0.7.0, S-72), Branch `feature/v07-release` (vom Tag `v0.6.0`). V07 läuft seit 28.11.2026: Audit durch Fable 5.2 (D-75), danach der Vorlauf V07.0 (D-76). Name, App-ID und alles zu Google Play (E11, E15, E17, geschlossener Test, Store-Eintrag) kommen ganz am Ende als eigener Schritt („Veröffentlichung“, D-74); V07 wartet also nicht auf Rückmeldungen aus einem geschlossenen Test.
+Kein weiteres Paket-Gate vor 1.0. Nach der Freigabe von QG-V07 folgen Merge-Commit und Tag `v0.7.0`. Danach kommt nur auf Zuruf des Eigentümers der Schritt „Veröffentlichung“ (Name, App-ID, Google-Play-Konto, Store-Eintrag, Edition mit Play Billing; D-73, D-74). Dort wird die Version 1.0.0, mit eigener Prüfung des AAB mit endgültiger ID und Signatur. Jubiläen und der Meilenstein an Tag 50 kommen nach dem Release (D-76), danach 1.1 Mondphasen.

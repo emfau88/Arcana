@@ -152,3 +152,47 @@ Prüfungen auf dem Branch (27.11.2026, V05.2): `npm run check` PASS (227 Unit-Te
 Prüfungen auf dem Branch (27.11.2026, V05.4): `npm run check` PASS (241 Unit-Tests, Content-Gate 0 Fehler und 0 Warnungen, Start-JS 142,6 kB von 160 kB). Neue Tests: Chronik, Filter, Suche, Schreiben und Löschen (`tests/unit/journal.test.ts`) und der Store mit IndexedDB samt Neustart (`tests/unit/journal-store.test.tsx`). Suche über 1.000 Einträge: Median 9,0 ms mit Index-Aufbau (Grenze 50 ms). Playwright `tests/e2e/flow.spec.ts`: 22 bestanden, 30 übersprungen, 0 fehlgeschlagen (Notizen und Verlauf unverändert). Android-Emulator, E2E für das Löschen und Leistung gegen die Referenz: NOT RUN (noch kein Tagebuch-Screen; Leistung vor QG-V05, D-52).
 
 **Braucht den Eigentümer:** E11 App-Name und App-ID, E15 Play-Konto und E17 geschlossener Test (das Testpaket steht; seit D-73 separat ganz am Ende), E15 nur falls Edition-Inhalte sichtbar werden sollen. Der Eigentümer prüft gesammelt (`SELF_DECISIONS.md`, Nachprüfen). Die frühere G3-Liste (S11–S13) steckt in V07.5.
+
+## V07: Zwischenstände (29.11.2026)
+
+So stand der Abschnitt „Nächstes Arbeitspaket“ vor dem Ende von V07 in `docs/PROJECT_STATUS.md`.
+
+**V07 „Fertigstellung 1.0“** auf `feature/v07-release`. Gestartet am 28.11.2026 mit dem Audit durch Fable 5.2 (D-75, Bericht `docs/audits/AUDIT_FABLE_2026-11-28.md`, Einordnung S-73) und dem Auftrag des Eigentümers, zuerst den Vorlauf V07.0 umzusetzen (D-76). Inhalt und Abnahme der Bulks: `docs/product/MASTER_ROADMAP_V2.md` §5 „V07“.
+
+**V07.0 erledigt (29.11.2026, S-74).** Prüfungen auf dem Endstand:
+
+- `npm run check` PASS: 340 Unit-Tests in 38 Dateien, Inhalts-Gate mit 1.096 Oberflächentexten, Start-JS 143,7 kB (≤ 160).
+- E2E: 59 bestanden, 69 übersprungen (jede Spec läuft nur auf den für sie vorgesehenen Geräten), 0 fehlgeschlagen.
+- Browser (Produktions-Build in der Vorschau): Der erste Start zeigt sofort Willkommen. Fragebogen mit Texten, Enthüllung, „Heute“, Orakel und Kartenseite im Grimoire laufen ohne Konsolenfehler.
+- Android-Emulator (Debug-Build): `scripts/android-evidence.mjs` 13/13 PASS, Schrift 130 % und 200 % ohne Abschneiden, Kaltstart Median 1,38 s (≤ 3,0 s). Vom Tippen auf „Begin“ bis zur ersten Frage vergehen 30–75 ms ohne leere Fläche (`scripts/android-tap-latency.mjs`). Bild: `docs/visual/evidence/v07-0-android.webp`.
+- Leistung: siehe B-08.
+- Automatische Prüfung auf GitHub (F-09): Der erste Lauf beim Push von `de1744b` war grün, Check in 34 s und E2E in 2 min 39 s ([Lauf](https://github.com/emfau88/Arcana/actions/runs/46204653725)). GitHub weist darauf hin, dass `actions/checkout@v4` und `actions/setup-node@v4` noch auf das veraltete Node 20 zielen; sie laufen trotzdem (siehe Backlog).
+- Nicht geprüft: echtes Gerät (macht der Eigentümer ein anderes Mal, D-76).
+
+**V07.3 erledigt (29.11.2026, D-77, S-75).** Prüfungen auf dem Endstand:
+
+- `npm run check` PASS: 353 Unit-Tests in 40 Dateien (neu: strenge Prüfer, eingefrorene Sicherungsdatei, Hinweis, Wiederherstellen über Geräte und Sprachen), Inhalts-Gate mit 1.202 Oberflächentexten, Start-JS 144,6 kB (≤ 160; +0,9 kB für die Zeile in den Einstellungen und den Hinweis).
+- E2E: 65 bestanden, 75 übersprungen, 0 fehlgeschlagen. Neu: Roundtrip sichern → alles löschen → wiederherstellen mit tiefem Vergleich aller Speicher und ohne Netzwerkanfrage (drei Geräte), defekte, fremde, neuere und ungültige Dateien je Sprache, langes Tagebuch in Schritten.
+- Browser: Kontrast 0 Verstöße in DE 412 px (1.086 Texte) und EN 360 px, 320 px bei 130 % ohne Fehler; Bilder des Ablaufs in DE 412, EN 360 und DE 320 (`docs/evidence/v07-sicherung/browser-*`).
+- Android-Emulator (`scripts/android-backup.mjs`, Debug-Build): Erstellen öffnet den Speichern-Dialog, die Datei liegt in „Download“; nach dem Löschen der App-Daten über die Datei-Auswahl eingelesen, alle Speicher identisch. 1.000 Einträge je Speicher (3,6 MB): Erstellen 93–95 ms (≤ 2 s), Prüfen bis zur Vorschau 86–114 ms, Wiederherstellen bis „Heute“ 792–1.105 ms (≤ 3 s), die große Datei vollständig geschrieben. Auch wenn Android den Screen der App beendet, während der Dialog offen ist, wird die Datei geschrieben, ohne Absturz. Bilder: `docs/evidence/v07-sicherung/android-*`.
+- **Gefunden und behoben:** (1) Mit 1.000 Einträgen stürzte die App beim Öffnen des Speichern-Dialogs ab (`TransactionTooLargeException`: Capacitor legt die Optionen des Aufrufs im gespeicherten Zustand ab). Der Text wartet jetzt im privaten App-Cache. (2) Mit großem Bestand blockierte das Tagebuch im Grimoire 2,5–3 s (3.001 Zeilen, 8.000 Kartenbilder). Es zeichnet jetzt zuerst 50 Zeilen und lädt beim Scrollen nach: Öffnen 60–75 ms, jeder Schritt bis zum Ende ≤ 0,3 s, optisch gleich. Die übrigen Screens blieben mit 1.000 Einträgen unter 0,4 s (`scripts/android-large-data.mjs`, `docs/visual/PERFORMANCE.md` „V07.3“).
+- Nicht geprüft: echtes Gerät (D-76). Die neuen Screens sind ein Vorschlag zur gesammelten Durchsicht (D-57, Prüfliste in `docs/SELF_DECISIONS.md`).
+
+**V07.5, unabhängige Punkte erledigt (29.11.2026, D-77, S-76).** Prüfungen auf dem Endstand:
+
+- `npm run check` PASS: 371 Unit-Tests in 44 Dateien (neu: Zeitzonen, Tageskarte vor den Texten, Tastatur und Fehlermeldungen, Fehler-Rahmen), Inhalts-Gate PASS, Start-JS 145,1 kB (≤ 160; +0,5 kB).
+- E2E: 65 bestanden, 75 übersprungen, 0 fehlgeschlagen.
+- **Release-Build** mit dem Testschlüssel (S-59): 13,8 MB, nicht debuggbar, 241 Web-Dateien ohne Source-Maps, kein `server.url`, keine fremden Adressen. `scripts/android-evidence.mjs` im Release-Build ganz PASS (Erststart, Fragen, Tageskarte, Orakel, Zurück, Kaltstart mit derselben Karte, Flugmodus, reduzierte Bewegung, Namen, Tippziele ≥ 48 dp). Kaltstart bis zum ersten Screen, Median von je fünf: Release 873 und 836 ms, Debug 1.314 und 1.413 ms, auf demselben frisch gestarteten Emulator. Weil die Messung Log-Zeilen von Capacitor liest, lief sie mit einer Variante, die nur diese Zeilen einschaltet.
+- **B-04** geklärt: Im Release-Build steht kein `[object Object]` im Log (6.035 Zeilen); es war Debug-Ausgabe von Capacitor.
+- **F-16:** Die Android-App fordert keine Internet-Berechtigung mehr an (D-79). Debug und Release laufen ohne sie vollständig, auch Teilen und Sicherung (`scripts/android-backup.mjs` 10/10 mit 1.000 Einträgen). Der FileProvider gibt nur noch `cache/share` frei. Beim nächsten Teilen wird das vorige Bild gelöscht, es bleibt höchstens eins (neue Prüfung in `scripts/android-v04.mjs`).
+- **F-08:** Datumsregeln in UTC−10, UTC und UTC+14, an beiden Umstellungstagen 2026 und bei einem Zonenwechsel, während die App läuft (`tests/unit/timezones.test.tsx`).
+- **F-13:** Die Tageskarte wartet auch auf die Texte der Archetyp-Linse und legt das Datum einmal fest. Der neue Test schlägt mit dem alten Code fehl.
+- **F-15:** Fehlermeldungen werden sofort angesagt (`role="alert"`), Hinweise weiter höflich. In allen elf Auswahlgruppen bewegen Pfeiltasten, Pos1 und Ende den Fokus; gewählt wird weiter mit Leertaste oder Enter.
+- **F-18:** Der Fehler-Rahmen um jeden Screen trennt Ladefehler („Neu laden“) von Programmfehlern (Knopf „Zu „Heute““ und eine Zeile in der Konsole). Der neue Text steht in der Prüfliste (D-57).
+- **F-19** und die alten Legungen aus 0.2 sind als bekannte Grenzen festgehalten (D-78).
+- **F-23:** Matrix Q01–Q16 mit Zuordnung zu Tests und Skripten in `docs/QA_MATRIX.md`.
+- **Lizenzliste:** `docs/THIRD_PARTY_LICENSES.md`, erzeugt mit `scripts/licenses.mjs`: 12 Web-Pakete (MIT, ISC, 0BSD, OFL-1.1) mit Lizenztext und 55 Android-Bibliotheken (54 Apache 2.0, 1 MIT).
+- Enthüllung auf dem Emulator (Debug): 59 fps mit einem Ruckler von 100 ms nach einem Neustart des Emulators. Auf dem Emulator, der da schon Stunden mit großen Testdaten lief, waren es dreimal 43 fps, im ersten Lauf direkt nach dem Booten 34 fps. Maßgeblich ist die Endmessung bei QG-V07 auf einem kalt gestarteten Emulator.
+- Nicht geprüft: echtes Gerät (D-76); Reveal und Scroll im Release-Build (folgen mit der Endmessung). Bilder und Messwerte: `docs/evidence/v07-haertung/`.
+
+Danach auf Zuruf: V07.1 weitere Teilen-Vorlagen (J1, J3, J5; Ex Libris nur mit Lebenszahl, D-76), V07.2 Erinnerung (nur Android, im Web ausgeblendet, E13), dann der Rest von V07.5 (sichtbare Punkte nach Rückfrage, B-16, B-18, Upgrade 0.2 → 0.7, Leistungsmessung auf dem Endstand) und QG-V07. Jubiläen und der Meilenstein an Tag 50 kommen nach dem Release (D-76).

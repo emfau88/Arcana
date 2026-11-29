@@ -25,7 +25,7 @@
 
 Wird nach **jedem Bulk** abgehakt (AGENTS.md). `[x]` = erledigt und auf dem Arbeitsbranch gepusht, `[ ]` = offen. Details zu jedem Bulk in §3, Belege in `docs/PROJECT_STATUS.md`.
 
-**Aktuell (29.11.2026):** V02 bis V06 sind abgeschlossen und gemergt (0.6.0 auf `main`, Tag `v0.6.0`); QG-V05 und QG-V06 PASS mit der Leistungsausnahme D-67. **V07 läuft** auf `feature/v07-release`: Der Vorlauf V07.0 aus dem Audit ist erledigt (D-75, D-76, S-74), B-08 ist damit behoben; danach auf Zuruf Sicherung, Teilen, Erinnerung und Härtung. Name, App-ID und alles zu Google Play kommen ganz am Ende als eigener Schritt „Veröffentlichung“ (D-74). Der Verlauf bis 0.6.0 steht in den Abschnitten der Pakete unten und in `docs/archive/PROJECT_STATUS_HISTORY.md`.
+**Aktuell (29.11.2026):** V02 bis V06 sind abgeschlossen und gemergt (0.6.0 auf `main`, Tag `v0.6.0`); QG-V05 und QG-V06 PASS mit der Leistungsausnahme D-67. **V07 ist fertig** auf `feature/v07-release` (Version 0.7.0, QG-V07 PASS, D-80); Pull Request [#12](https://github.com/emfau88/Arcana/pull/12) wartet auf die Freigabe des Eigentümers, danach Tag `v0.7.0`. Name, App-ID und alles zu Google Play kommen ganz am Ende als eigener Schritt „Veröffentlichung“ (D-74). Der Verlauf bis 0.6.0 steht in den Abschnitten der Pakete unten und in `docs/archive/PROJECT_STATUS_HISTORY.md`.
 
 Beim **laufenden Paket** sind die Unterpunkte jedes Bulks ausgeklappt (aus „Fertig, wenn“ in §3), in Klammern erledigt/gesamt. Spätere Pakete zeigen nur ihre Bulks; ihre Unterpunkte werden beim Start ausgeklappt.
 
@@ -189,8 +189,14 @@ Umsetzungsplan: `docs/V06_PLAN.md` (S-62, 28.11.2026), Branch `feature/v06-zahle
   - [x] F-12 Doku aufgeräumt (Status 72 → 16 KB, Verlauf im Archiv)
   - [x] F-14 Inhalts-Gate für die Oberflächentexte
   - [x] F-09 Prüfung je Pull Request und je Push auf `feature/**` (GitHub Actions)
-- [ ] V07.1 Teilen (weitere Vorlagen)
-- [ ] V07.2 Erinnerung (E13)
+- [x] V07.1 Teilen (weitere Vorlagen), erledigt 29.11.2026 (D-80, S-77)
+  - [x] J1 Tageskarte (Tag ohne Jahr nur auf Wunsch), J3 Engelszahl und Symbol, J5 Reisetag und Ex Libris (nur Lebenszahl, D-76)
+  - [x] F-06 alle Vorlagen in einer Tabelle, Weißliste und Marker-Test je Vorlage; Bildvergleich DE und EN
+  - [x] Export auf dem Emulator 46–459 ms, auf dem Endstand im Release-Build Story 506–601 ms (≤ 1,5 s)
+- [x] V07.2 Erinnerung (E13), erledigt 29.11.2026 (D-80, S-78)
+  - [x] nur Android, im Web ausgeblendet; Angebot frühestens ab Reisetag 3 an einem Tag ohne anderen Hinweis, Ablehnen fragt nie erneut
+  - [x] 14 ungenaue Mitteilungen im Voraus, keine an einem Tag mit gezogener Karte, Neuplanung nach einer Wiederherstellung (F-04); keine Wecker-Berechtigung
+  - [x] Emulator `scripts/android-v07.mjs` 20/20, echte Mitteilung zugestellt; Texte ohne Druckwörter (Unit-Test)
 - [x] V07.3 Sicherung und Wiederherstellung (D-77, S-75), erledigt 29.11.2026
   - [x] Seite unter Ich › Einstellungen › Sicherung: Erstellen mit Zählern und Haken fürs Geburtsdatum, Vorschau beim Wiederherstellen, Ersetzen in einer Transaktion, auch vor dem Onboarding erreichbar
   - [x] F-01 strenge Prüfer gegen das Deck, Grenze 20 MB, Knopf „Jetzigen Stand vorher sichern“ in der Vorschau
@@ -199,7 +205,7 @@ Umsetzungsplan: `docs/V06_PLAN.md` (S-62, 28.11.2026), Branch `feature/v06-zahle
   - [x] Roundtrip identisch (E2E, tiefer Vergleich aller Speicher); defekte, fremde, neuere und ungültige Dateien ändern nichts
   - [x] Emulator: Speichern über den Dialog des Systems und Einlesen über die Auswahl, identische Daten; dabei einen Absturz bei großen Sicherungen gefunden und behoben
   - [x] F-17 mit 1.000 Einträgen je Speicher: Erstellen 93–95 ms (≤ 2 s), Wiederherstellen 792–1.105 ms (≤ 3 s); das Tagebuch blockierte 2,5–3 s und zeichnet jetzt in Schritten (60–75 ms)
-- [ ] V07.5 Härtung (G3)
+- [x] V07.5 Härtung (G3), erledigt 29.11.2026 (D-77, D-80)
   - [x] B-08 beheben (D-67): in V07.0 vorgezogen und mit Option 1 behoben (S-74)
   - [x] Unabhängige Punkte (D-77, S-76), erledigt 29.11.2026:
     - [x] Release-Build auf dem Emulator: ganzer Ablauf PASS, Kaltstart Median 836–873 ms (Debug 1.314–1.413 ms), 13,8 MB, ohne Source-Maps und ohne `server.url`
@@ -212,10 +218,11 @@ Umsetzungsplan: `docs/V06_PLAN.md` (S-62, 28.11.2026), Branch `feature/v06-zahle
     - [x] F-19 und alte Legungen aus 0.2 als bekannte Grenzen (D-78)
     - [x] F-23 Matrix Q01–Q16 als versionierte Datei `docs/QA_MATRIX.md`
     - [x] Lizenzliste `docs/THIRD_PARTY_LICENSES.md` (`scripts/licenses.mjs`)
-  - [ ] Sichtbares nur nach Rückfrage: Lizenz- und Datenschutzansicht in der App, Datenschutztext mit Geburtsdatum (F-22)
-  - [ ] Upgrade 0.2 → 0.7 auf dem Emulator mit dem Endstand; Reveal und Scroll im Release-Build
-  - [ ] Leistungsmessung auf dem Endstand gegen `03abb3c` mit allen Grenzen aus §6; der Erststart hat nach B-08 nur 1–2,5 % Abstand, reicht es nicht, folgt Option 2 (nur die aktive Sprache im Start-JS)
-  - [ ] B-16 und B-18 beheben (S-71): Kontrast bei 320 px und 130 % (älter als V06, 8 Stellen auf Willkommen, Archetyp und Orakel) und der Platzhalter der Suche bei 200 % Systemschrift; 320 px bei 130 % wird Prüfgröße; sichtbare Änderungen nur mit Rückfrage
+  - [x] Datenschutz- und Lizenzansicht in der App, Datenschutztext mit Geburtsdatum (F-22), freigegeben mit D-80 (S-79)
+  - [x] Upgrade 0.2 → 0.7 auf dem Emulator mit dem Endstand: 9/9 PASS im zweiten Anlauf (der erste brach direkt nach dem Booten des Emulators ab, weil der erste Start der alten App 5,2 s brauchte); Enthüllung 58,8 fps, Teilen 506–601 ms und Scrollen 59,7–60 fps im Release-Build des Endstands (S-80)
+  - [x] Leistungsmessung auf dem Endstand gegen `03abb3c` mit allen Grenzen aus §6: Erststart 1.505–1.518 ms, „Heute“ 1.115–1.208 ms, LCP 987–1.122 ms, alle unter der Grenze; statt Option 2 ein Vorlauf für die Bilder des ersten Screens, dazu die Ursache eines LCP-Rückschritts aus V07.1 behoben (S-80)
+  - [x] B-16 und B-18 behoben (S-79): Kontrast bei 320 × 640 px und 130 % in DE und EN 0 Verstöße, jetzt Prüfgröße; Platzhalter der Suche wird ausgeblendet, wenn er nicht passt
+- [x] QG-V07 mit G3: PASS (`docs/GATE_REPORTS.md`), Version 0.7.0, Pull Request [#12](https://github.com/emfau88/Arcana/pull/12); Merge und Tag `v0.7.0` nach Freigabe
 V07.4 Edition und V07.6 Store gehören seit D-74 zum Schritt „Veröffentlichung“; die übrigen Nummern bleiben, damit Verweise stimmen. „Fertigstellung 1.0“ meint den Funktionsumfang von 1.0: V07 endet als Version 0.7.0 (S-72), die Nummer 1.0.0 trägt erst der öffentliche Release im Schritt „Veröffentlichung“.
 
 ### Veröffentlichung (Google Play, ohne V-Nummer, nur auf Zuruf des Eigentümers, D-74)
@@ -503,10 +510,10 @@ Regeln:
 
 ## 10 · Nächste Schritte
 
-Stand 29.11.2026. V02 bis V06 sind abgeschlossen und gemergt (0.6.0 auf `main`, Tag `v0.6.0`). V07 läuft auf `feature/v07-release`.
+Stand 29.11.2026. V02 bis V06 sind abgeschlossen und gemergt (0.6.0 auf `main`, Tag `v0.6.0`). V07 ist fertig auf `feature/v07-release` (0.7.0, QG-V07 PASS).
 
 1. **V07.0 Vorlauf** aus dem Audit (D-75, D-76): erledigt 29.11.2026 (S-74), siehe §0.1; B-08 ist damit behoben.
-2. **V07.3 Sicherung und Wiederherstellung** (mit F-01, F-07, F-17): erledigt 29.11.2026 (D-77, S-75). Danach die Punkte aus V07.5, die nicht von V07.1 und V07.2 abhängen (Release-Build und Kaltstart, F-08, F-23, Lizenzliste, F-13, F-15, F-16, F-18, F-19, B-04): erledigt 29.11.2026 (D-77, S-76). Als Nächstes, auf Zuruf des Eigentümers: V07.1 weitere Teilen-Vorlagen (F-06; Ex Libris nur mit Lebenszahl, D-76), V07.2 Erinnerung (nur Android, E13, D-76; vorher die Zeitzonen-Tests F-08), V07.5 Härtung (G3) mit B-16, B-18 und der Leistungsmessung auf dem Endstand. Danach QG-V07, Pull Request, Tag `v0.7.0`.
+2. **V07.3 Sicherung und Wiederherstellung** (mit F-01, F-07, F-17): erledigt 29.11.2026 (D-77, S-75). Danach die Punkte aus V07.5, die nicht von V07.1 und V07.2 abhängen (Release-Build und Kaltstart, F-08, F-23, Lizenzliste, F-13, F-15, F-16, F-18, F-19, B-04): erledigt 29.11.2026 (D-77, S-76). Danach auf Zuruf (D-80): V07.1 Teilen J1, J3, J5 (S-77), V07.2 Erinnerung (S-78), der Rest von V07.5 mit Datenschutz und Lizenzen, B-16, B-18, Upgrade 0.2 → 0.7 und der Leistung auf dem Endstand (S-79, S-80): erledigt 29.11.2026. QG-V07 PASS, Pull Request [#12](https://github.com/emfau88/Arcana/pull/12); **als Nächstes** die Freigabe des Eigentümers, dann Merge-Commit und Tag `v0.7.0`.
 3. **Ganz am Ende, nur auf Zuruf:** Schritt „Veröffentlichung“ (D-74): Name und App-ID (E11), Play-Konto (E15), geschlossener Test falls nötig (E17), Store-Eintrag (G4), Edition mit Play Billing (E14), Release 1.0.0.
 4. **Eigentümer, ein anderes Mal:** Prüfungen auf einem echten Gerät (TalkBack mit Gesten, Kaltstart, B-11, B-13); der Agent nutzt nur den Emulator (D-76).
 5. **Nach dem Release:** Jubiläen und der Meilenstein an Tag 50 (D-76), dann 1.1 Mondphasen.
