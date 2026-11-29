@@ -458,30 +458,29 @@ export function AppProvider({ children, repo: repoProp, clock = systemClock, rng
       revealToday() {
         if (inflightDaily.current) return inflightDaily.current;
         const run = (async () => {
-          const key = localDateKey(clock.now());
+          // Audit F-13: the moment of the tap decides the day, also when loading crosses midnight.
+          const now = clock.now();
+          const key = localDateKey(now);
           const known = stateRef.current.dailies.find((d) => d.dateKey === key);
           if (known) return known;
-          // A4: reflections 2–3 and ritual 2 live in cards-deep. If it cannot load, the core texts stay.
+          // The record is stored for good, so it waits for its texts: the lens per archetype and card
+          // (identity; since B-08 the start no longer waits for it) and reflections 2–3 and ritual 2
+          // (cards-deep). Each that cannot load falls back on its own: general lens, core texts.
           const locale = stateRef.current.settings.locale;
-          let loaded = stateRef.current.modules['cards-deep'];
-          if (!loaded) {
-            try {
-              const m = await loadModules(['cards-deep'], locale);
-              loaded = m['cards-deep'];
-              dispatch({ type: 'modules', modules: m, locale });
-            } catch {
-              /* variant 0 */
-            }
-          }
+          const missing = (['identity', 'cards-deep'] as const).filter((id) => !stateRef.current.modules[id]);
+          const fresh: LoadedModules = Object.assign({}, ...(await Promise.all(missing.map((id) => loadModules([id], locale).catch(() => ({}))))));
+          if (Object.keys(fresh).length > 0) dispatch({ type: 'modules', modules: fresh, locale });
           const s = stateRef.current;
           const existing = s.dailies.find((d) => d.dateKey === key);
           if (existing) return existing;
-          // The deep texts must be in the language of the record (a switch during loading drops them).
-          const deep = s.settings.locale === locale ? loaded : undefined;
+          // Texts must be in the language of the record (a switch during loading drops them).
+          const same = s.settings.locale === locale;
+          const identity = same ? (s.modules.identity ?? fresh.identity) : s.modules.identity;
+          const deep = same ? (s.modules['cards-deep'] ?? fresh['cards-deep']) : undefined;
           const facts = factsOf(s);
           const record = createDailyRecord({
             pack,
-            clock,
+            clock: { now: () => now },
             rng,
             themeId: s.profile?.themeId ?? pack.defaultTheme,
             archetypeId: s.profile?.archetypeId ?? null,
@@ -490,7 +489,7 @@ export function AppProvider({ children, repo: repoProp, clock = systemClock, rng
             lens: {
               journeyDay: journeyDayToday(facts, key),
               complementId: s.profile?.secondaryArchetypeId ?? null,
-              text: (archetypeId, cardId) => s.modules.identity?.[lensKey(archetypeId, cardId)],
+              text: (archetypeId, cardId) => identity?.[lensKey(archetypeId, cardId)],
             },
             variety: {
               encounters: (cardId) => cardEncounters(facts).get(cardId)?.days.size ?? 0,
