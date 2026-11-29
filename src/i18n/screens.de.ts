@@ -233,7 +233,7 @@ export const screensDe = {
     /* J1 daily card (V07.1) */
     dayTitle: 'Tageskarte',
     dayLabel: 'Meine Tageskarte',
-    dayPrivacy: 'Das Bild enthält nur Bild, Name, Stichworte und Essenz der Karte, auf Wunsch den Tag ohne Jahr. Keine Notizen, keine Antworten, kein Geburtsdatum. Es entsteht auf diesem Gerät, geteilt wird nur, was du im System auswählst.',
+    dayPrivacy: 'Das Bild zeigt nur die Karte mit Bild, Name, Stichworten und Essenz, auf Wunsch den Tag ohne Jahr. Keine Notizen, keine Antworten, kein Geburtsdatum. Es entsteht auf diesem Gerät, geteilt wird nur, was du im System auswählst.',
     dayUnavailable: 'Heute ist noch keine Karte gezogen. Sobald du sie aufgedeckt hast, kannst du sie hier teilen.',
     dayPreviewAlt: 'Vorschau der Tageskarte {name}',
     dateOption: 'Tag zeigen (ohne Jahr)',
@@ -278,7 +278,7 @@ export const screensDe = {
     includeBirthdate: 'Geburtsdatum einschließen',
     includeBirthdateHint: 'Ohne Haken bleibt dein Geburtsdatum nur auf diesem Gerät.',
     plain: 'Die Datei ist nicht verschlüsselt. Wer sie öffnet, kann deine Notizen lesen. Bewahre sie so sorgsam auf wie ein Tagebuch.',
-    unreadable: 'Unlesbare Einträge: {n}. Sie bleiben auf dem Gerät, können aber nicht in die Datei.',
+    unreadable: 'Unlesbare Einträge: {n}. Sie bleiben auf dem Gerät, kommen aber nicht in die Datei.',
     create: 'Sicherungsdatei erstellen',
     working: 'Einen Moment …',
     saved: 'Sicherung gespeichert.',
