@@ -8,6 +8,9 @@ import { isNative } from '../platform/native.ts';
 
 export type ShareOutcome = 'shared' | 'downloaded' | 'cancelled';
 
+/** Folder in the app cache for share images; `android/app/src/main/res/xml/file_paths.xml` opens only this one. */
+const SHARE_DIR = 'share';
+
 function blobToBase64(blob: Blob): Promise<string> {
   return new Promise((resolve, reject) => {
     const r = new FileReader();
@@ -22,7 +25,11 @@ const isAbort = (e: unknown) => e instanceof Error && (e.name === 'AbortError' |
 export async function shareImage(blob: Blob, fileName: string, title: string): Promise<ShareOutcome> {
   if (isNative()) {
     const [{ Filesystem, Directory }, { Share }] = await Promise.all([import('@capacitor/filesystem'), import('@capacitor/share')]);
-    const written = await Filesystem.writeFile({ path: fileName, data: await blobToBase64(blob), directory: Directory.Cache });
+    // Audit F-16: share images live in cache/share, the only folder the FileProvider opens. The
+    // receiving app may read the file after the sheet has closed (a chat uploads it later), so the
+    // image of the last share is removed only when the next one is written: at most one is left.
+    await Filesystem.rmdir({ path: SHARE_DIR, directory: Directory.Cache, recursive: true }).catch(() => undefined);
+    const written = await Filesystem.writeFile({ path: `${SHARE_DIR}/${fileName}`, data: await blobToBase64(blob), directory: Directory.Cache, recursive: true });
     try {
       await Share.share({ title, files: [written.uri], dialogTitle: title });
       return 'shared';

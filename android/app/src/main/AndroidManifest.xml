@@ -37,7 +37,7 @@
         </provider>
     </application>
 
-    <!-- Permissions -->
-
-    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Permissions: none. The app is fully offline and loads its bundled files through the
+         WebView asset loader, so it does not ask for INTERNET (audit F-16, checked on the
+         emulator in V07.5). Share and backup go through system dialogs and need no permission. -->
 </manifest>
