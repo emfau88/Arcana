@@ -19,6 +19,7 @@ import { Flank } from '../../ui/Ornaments.tsx';
 import { IconCheck, IconEye, IconSparkle } from '../../ui/Icons.tsx';
 import { OracleCard } from '../../ui/OracleCard.tsx';
 import './oracle-stage.css';
+import { onRadioGroupKey } from '../../ui/radiogroup.ts';
 
 /** Number of cards in a row, for the stage layout (cards stand on the painted table). */
 const stageStyle = (n: number) => ({ '--n': n }) as CSSProperties;
@@ -95,7 +96,7 @@ function OracleEntry() {
 
       {offered.length > 1 ? (
         <>
-          <div className="theme-row oracle-stage__spreads" role="radiogroup" aria-label={t.oracle.chooseSpread}>
+          <div className="theme-row oracle-stage__spreads" role="radiogroup" onKeyDown={onRadioGroupKey} aria-label={t.oracle.chooseSpread}>
             {offered.map((s) => (
               <button key={s.id} type="button" role="radio" aria-checked={spread.id === s.id} className="theme-pill" onClick={() => setChosen(s.id)}>
                 {texts?.[`spread.${s.id}.name`]}
@@ -107,7 +108,7 @@ function OracleEntry() {
       ) : null}
 
       {fixedTheme ? null : (
-        <div className="theme-row" role="radiogroup" aria-label={t.oracle.chooseTheme}>
+        <div className="theme-row" role="radiogroup" onKeyDown={onRadioGroupKey} aria-label={t.oracle.chooseTheme}>
           {pack.themes.map((th) => (
             <button key={th.id} type="button" role="radio" aria-checked={theme === th.id} className="theme-pill" onClick={() => setTheme(th.id)}>
               {th.label[locale]}

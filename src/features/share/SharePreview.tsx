@@ -18,6 +18,7 @@ import { useToast } from '../../ui/feedback.tsx';
 import { Flank } from '../../ui/Ornaments.tsx';
 import { DetailHeader, NotFound } from '../grimoire/DetailShell.tsx';
 import './share.css';
+import { onRadioGroupKey } from '../../ui/radiogroup.ts';
 
 interface Rendered {
   format: ShareFormat;
@@ -126,7 +127,7 @@ export function SharePreview({ template, id, parsed }: { template: ShareTemplate
         </div>
       ) : (
         <>
-          <div className="segmented share-page__formats" role="radiogroup" aria-label={s.share.formatLabel}>
+          <div className="segmented share-page__formats" role="radiogroup" onKeyDown={onRadioGroupKey} aria-label={s.share.formatLabel}>
             {(['story', 'feed'] as const).map((f) => (
               <button key={f} type="button" role="radio" aria-checked={format === f} onClick={() => setFormat(f)}>
                 {f === 'story' ? s.share.story : s.share.feed}

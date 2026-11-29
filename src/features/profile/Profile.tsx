@@ -22,6 +22,7 @@ import { ArchetypeProfile } from '../identity/Identity.tsx';
 import { NumbersPillar } from '../pillar/Pillar.tsx';
 
 import { APP_VERSION } from '../../app/version.ts';
+import { onRadioGroupKey } from '../../ui/radiogroup.ts';
 
 export { APP_VERSION };
 /** Gesehen-Markierung: the offer of questionnaire v2 was dismissed (E9, D-47). */
@@ -177,7 +178,7 @@ export function Profile() {
             {t.profile.chooseTitle}
           </h2>
           <p className="small profile__hint">{t.profile.chooseHint}</p>
-          <div className="choice-list" role="radiogroup" aria-labelledby="prof-choose-title">
+          <div className="choice-list" role="radiogroup" onKeyDown={onRadioGroupKey} aria-labelledby="prof-choose-title">
             {pack.archetypes.map((a) => (
               <button key={a.id} type="button" role="radio" aria-checked={current === a.id} className="choice choice--sigil" onClick={() => pick(a.id)}>
                 <Sigil archetype={a.id} size={40} />
@@ -214,7 +215,7 @@ export function Profile() {
         <h2 id="prof-theme" className="panel__label">
           {t.profile.theme}
         </h2>
-        <div className="choice-list" role="radiogroup" aria-labelledby="prof-theme">
+        <div className="choice-list" role="radiogroup" onKeyDown={onRadioGroupKey} aria-labelledby="prof-theme">
           {pack.themes.map((th) => (
             <button key={th.id} type="button" role="radio" aria-checked={theme === th.id} className="choice" onClick={() => void guard(() => actions.setTheme(th.id))}>
               <span className="choice__mark" aria-hidden="true" />
@@ -290,7 +291,7 @@ export function Settings({ parsed }: { parsed: ParsedRoute }) {
             <span className="setting__label" id="set-lang">
               {t.profile.language}
             </span>
-            <div className="segmented" role="radiogroup" aria-labelledby="set-lang">
+            <div className="segmented" role="radiogroup" onKeyDown={onRadioGroupKey} aria-labelledby="set-lang">
               {LOCALES.map((l: Locale) => (
                 <button key={l} type="button" role="radio" aria-checked={locale === l} lang={l} onClick={() => void guard(() => actions.setLocale(l))}>
                   {t.languages[l]}
@@ -302,7 +303,7 @@ export function Settings({ parsed }: { parsed: ParsedRoute }) {
             <span className="setting__label" id="set-motion">
               {t.profile.motion}
             </span>
-            <div className="segmented" role="radiogroup" aria-labelledby="set-motion">
+            <div className="segmented" role="radiogroup" onKeyDown={onRadioGroupKey} aria-labelledby="set-motion">
               {motions.map((m) => (
                 <button key={m.id} type="button" role="radio" aria-checked={state.settings.motion === m.id} onClick={() => void guard(() => actions.setMotion(m.id))}>
                   {m.label}
@@ -320,7 +321,7 @@ export function Settings({ parsed }: { parsed: ParsedRoute }) {
           </h2>
           <div className="panel backs">
             <p className="small muted backs__body">{t.profile.cardBackBody}</p>
-            <div className="backs__list" role="radiogroup" aria-labelledby="set-backs">
+            <div className="backs__list" role="radiogroup" onKeyDown={onRadioGroupKey} aria-labelledby="set-backs">
               {open.map((id) => (
                 <button
                   key={id}

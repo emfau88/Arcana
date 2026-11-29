@@ -13,6 +13,7 @@ import { ConfirmDialog, useToast } from '../../ui/feedback.tsx';
 import { Flank } from '../../ui/Ornaments.tsx';
 import { DetailHeader } from '../grimoire/DetailShell.tsx';
 import './backup.css';
+import { onRadioGroupKey } from '../../ui/radiogroup.ts';
 
 type Texts = ScreenMessages['backup'];
 type Counts = { days: number; readings: number; entries: number };
@@ -226,7 +227,7 @@ export function BackupPage({ parsed }: { parsed: ParsedRoute }) {
         </h2>
         <div className="panel backup__panel">
           <p className="small">{b.reminderBody}</p>
-          <div className="segmented" role="radiogroup" aria-labelledby="backup-reminder">
+          <div className="segmented" role="radiogroup" onKeyDown={onRadioGroupKey} aria-labelledby="backup-reminder">
             {([true, false] as const).map((on) => (
               <button
                 key={String(on)}

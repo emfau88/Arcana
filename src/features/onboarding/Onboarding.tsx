@@ -15,6 +15,7 @@ import { useToast } from '../../ui/feedback.tsx';
 import { ArchetypePortrait } from '../../ui/Portrait.tsx';
 import { warmFont, warmImage, whenIdle } from '../../ui/warm.ts';
 import { warmWorld } from '../../ui/World.tsx';
+import { onRadioGroupKey } from '../../ui/radiogroup.ts';
 
 /* --------------------------------------------------------------- Questions */
 
@@ -160,7 +161,7 @@ export function Questionnaire({ step }: { step: number }) {
           <h1 className="display h2 onboarding__prompt" id="q-prompt" tabIndex={-1}>
             {tx('identity', `question.${question.id}.prompt`)}
           </h1>
-          <div className="choice-list" role="radiogroup" aria-labelledby="q-prompt">
+          <div className="choice-list" role="radiogroup" onKeyDown={onRadioGroupKey} aria-labelledby="q-prompt">
             {question.answers.map((a) => (
               <button
                 key={a.id}
@@ -185,7 +186,7 @@ export function Questionnaire({ step }: { step: number }) {
           <h1 className="display h2 onboarding__prompt" id="theme-prompt" tabIndex={-1}>
             {t.onboarding.themeTitle}
           </h1>
-          <div className="choice-list" role="radiogroup" aria-labelledby="theme-prompt">
+          <div className="choice-list" role="radiogroup" onKeyDown={onRadioGroupKey} aria-labelledby="theme-prompt">
             {pack.themes.map((th) => (
               <button
                 key={th.id}
