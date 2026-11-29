@@ -1,0 +1,415 @@
+{
+ "note": "Audit F-17, emulator-5554 (Pixel 7 AVD), debug build. \"vorher\": the journal drew every row at once; \"nachher\": in steps of 50 (S-75); \"frisch\": a new app with one daily card. scripts/android-large-data.mjs",
+ "vorher": {
+  "label": "gross",
+  "counts": {
+   "daily": 1000,
+   "readings": 1000,
+   "journal": 1000,
+   "events": 2
+  },
+  "maxLongTaskMs": 3047,
+  "longTaskCount": 13,
+  "reveal": {
+   "titleMs": 762,
+   "longTasks": []
+  },
+  "rows": [
+   {
+    "round": 1,
+    "hash": "#/grimoire",
+    "settledMs": 161,
+    "longTasks": []
+   },
+   {
+    "round": 1,
+    "hash": "#/grimoire/journal",
+    "settledMs": 2538,
+    "longTasks": [
+     3047,
+     950,
+     691
+    ]
+   },
+   {
+    "round": 1,
+    "hash": "#/grimoire/journey",
+    "settledMs": 554,
+    "longTasks": [
+     54,
+     318,
+     82,
+     100
+    ]
+   },
+   {
+    "round": 1,
+    "hash": "#/grimoire/cards",
+    "settledMs": 33,
+    "longTasks": []
+   },
+   {
+    "round": 1,
+    "hash": "#/grimoire/card/major-17-star",
+    "settledMs": 225,
+    "longTasks": [
+     80
+    ]
+   },
+   {
+    "round": 1,
+    "hash": "#/me",
+    "settledMs": 21,
+    "longTasks": []
+   },
+   {
+    "round": 1,
+    "hash": "#/discover",
+    "settledMs": 9,
+    "longTasks": []
+   },
+   {
+    "round": 1,
+    "hash": "#/oracle",
+    "settledMs": 22,
+    "longTasks": []
+   },
+   {
+    "round": 1,
+    "hash": "#/today",
+    "settledMs": 120,
+    "longTasks": [
+     64
+    ]
+   },
+   {
+    "round": 2,
+    "hash": "#/grimoire",
+    "settledMs": 29,
+    "longTasks": []
+   },
+   {
+    "round": 2,
+    "hash": "#/grimoire/journal",
+    "settledMs": 2784,
+    "longTasks": [
+     3002,
+     592,
+     424
+    ]
+   },
+   {
+    "round": 2,
+    "hash": "#/grimoire/journey",
+    "settledMs": 136,
+    "longTasks": [
+     129
+    ]
+   },
+   {
+    "round": 2,
+    "hash": "#/grimoire/cards",
+    "settledMs": 35,
+    "longTasks": []
+   },
+   {
+    "round": 2,
+    "hash": "#/grimoire/card/major-17-star",
+    "settledMs": 45,
+    "longTasks": []
+   },
+   {
+    "round": 2,
+    "hash": "#/me",
+    "settledMs": 14,
+    "longTasks": []
+   },
+   {
+    "round": 2,
+    "hash": "#/discover",
+    "settledMs": 7,
+    "longTasks": []
+   },
+   {
+    "round": 2,
+    "hash": "#/oracle",
+    "settledMs": 20,
+    "longTasks": []
+   },
+   {
+    "round": 2,
+    "hash": "#/today",
+    "settledMs": 258,
+    "longTasks": []
+   }
+  ]
+ },
+ "nachher": {
+  "label": "gross-final",
+  "counts": {
+   "daily": 1000,
+   "readings": 1000,
+   "journal": 1000,
+   "events": 2
+  },
+  "maxLongTaskMs": 79,
+  "longTaskCount": 3,
+  "reveal": {
+   "titleMs": 751,
+   "longTasks": []
+  },
+  "scroll": {
+   "rows": 3001,
+   "ms": 12785,
+   "maxLongTaskMs": 275,
+   "count": "3001 EintrÃ¤ge"
+  },
+  "rows": [
+   {
+    "round": 1,
+    "hash": "#/grimoire",
+    "settledMs": 208,
+    "longTasks": [
+     56
+    ]
+   },
+   {
+    "round": 1,
+    "hash": "#/grimoire/journal",
+    "settledMs": 72,
+    "longTasks": [
+     79
+    ]
+   },
+   {
+    "round": 1,
+    "hash": "#/grimoire/journey",
+    "settledMs": 136,
+    "longTasks": []
+   },
+   {
+    "round": 1,
+    "hash": "#/grimoire/cards",
+    "settledMs": 24,
+    "longTasks": []
+   },
+   {
+    "round": 1,
+    "hash": "#/grimoire/card/major-17-star",
+    "settledMs": 203,
+    "longTasks": []
+   },
+   {
+    "round": 1,
+    "hash": "#/me",
+    "settledMs": 25,
+    "longTasks": []
+   },
+   {
+    "round": 1,
+    "hash": "#/discover",
+    "settledMs": 11,
+    "longTasks": []
+   },
+   {
+    "round": 1,
+    "hash": "#/oracle",
+    "settledMs": 19,
+    "longTasks": []
+   },
+   {
+    "round": 1,
+    "hash": "#/today",
+    "settledMs": 42,
+    "longTasks": []
+   },
+   {
+    "round": 2,
+    "hash": "#/grimoire",
+    "settledMs": 34,
+    "longTasks": []
+   },
+   {
+    "round": 2,
+    "hash": "#/grimoire/journal",
+    "settledMs": 63,
+    "longTasks": [
+     65
+    ]
+   },
+   {
+    "round": 2,
+    "hash": "#/grimoire/journey",
+    "settledMs": 34,
+    "longTasks": []
+   },
+   {
+    "round": 2,
+    "hash": "#/grimoire/cards",
+    "settledMs": 23,
+    "longTasks": []
+   },
+   {
+    "round": 2,
+    "hash": "#/grimoire/card/major-17-star",
+    "settledMs": 46,
+    "longTasks": []
+   },
+   {
+    "round": 2,
+    "hash": "#/me",
+    "settledMs": 18,
+    "longTasks": []
+   },
+   {
+    "round": 2,
+    "hash": "#/discover",
+    "settledMs": 7,
+    "longTasks": []
+   },
+   {
+    "round": 2,
+    "hash": "#/oracle",
+    "settledMs": 28,
+    "longTasks": []
+   },
+   {
+    "round": 2,
+    "hash": "#/today",
+    "settledMs": 254,
+    "longTasks": []
+   }
+  ]
+ },
+ "frisch": {
+  "label": "frisch",
+  "counts": {
+   "daily": 0,
+   "readings": 0,
+   "journal": 0,
+   "events": 0
+  },
+  "maxLongTaskMs": 0,
+  "longTaskCount": 0,
+  "reveal": {
+   "titleMs": 730,
+   "longTasks": []
+  },
+  "scroll": {
+   "rows": 1,
+   "ms": 504,
+   "maxLongTaskMs": 0,
+   "count": "1 entry"
+  },
+  "rows": [
+   {
+    "round": 1,
+    "hash": "#/grimoire",
+    "settledMs": 126,
+    "longTasks": []
+   },
+   {
+    "round": 1,
+    "hash": "#/grimoire/journal",
+    "settledMs": 9,
+    "longTasks": []
+   },
+   {
+    "round": 1,
+    "hash": "#/grimoire/journey",
+    "settledMs": 39,
+    "longTasks": []
+   },
+   {
+    "round": 1,
+    "hash": "#/grimoire/cards",
+    "settledMs": 6,
+    "longTasks": []
+   },
+   {
+    "round": 1,
+    "hash": "#/grimoire/card/major-17-star",
+    "settledMs": 5,
+    "longTasks": []
+   },
+   {
+    "round": 1,
+    "hash": "#/me",
+    "settledMs": 9,
+    "longTasks": []
+   },
+   {
+    "round": 1,
+    "hash": "#/discover",
+    "settledMs": 13,
+    "longTasks": []
+   },
+   {
+    "round": 1,
+    "hash": "#/oracle",
+    "settledMs": 23,
+    "longTasks": []
+   },
+   {
+    "round": 1,
+    "hash": "#/today",
+    "settledMs": 336,
+    "longTasks": []
+   },
+   {
+    "round": 2,
+    "hash": "#/grimoire",
+    "settledMs": 10,
+    "longTasks": []
+   },
+   {
+    "round": 2,
+    "hash": "#/grimoire/journal",
+    "settledMs": 4,
+    "longTasks": []
+   },
+   {
+    "round": 2,
+    "hash": "#/grimoire/journey",
+    "settledMs": 8,
+    "longTasks": []
+   },
+   {
+    "round": 2,
+    "hash": "#/grimoire/cards",
+    "settledMs": 5,
+    "longTasks": []
+   },
+   {
+    "round": 2,
+    "hash": "#/grimoire/card/major-17-star",
+    "settledMs": 4,
+    "longTasks": []
+   },
+   {
+    "round": 2,
+    "hash": "#/me",
+    "settledMs": 6,
+    "longTasks": []
+   },
+   {
+    "round": 2,
+    "hash": "#/discover",
+    "settledMs": 6,
+    "longTasks": []
+   },
+   {
+    "round": 2,
+    "hash": "#/oracle",
+    "settledMs": 8,
+    "longTasks": []
+   },
+   {
+    "round": 2,
+    "hash": "#/today",
+    "settledMs": 74,
+    "longTasks": []
+   }
+  ]
+ }
+}
