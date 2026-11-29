@@ -225,4 +225,4 @@ Nachweise: `docs/visual/evidence/v06-qg-android.webp` (Systemschrift, Flugmodus,
 
 ## Nächstes Gate
 
-QG-V07 (Release 1.0), Branch `feature/v07-release` (vom Tag `v0.6.0`). V07 beginnt erst auf Zuruf des Eigentümers. Name, App-ID und alles zu Google Play (E11, E15, E17, geschlossener Test, Store-Eintrag) kommen ganz am Ende als eigener Schritt („Veröffentlichung“, D-74); V07 wartet also nicht auf Rückmeldungen aus einem geschlossenen Test. Vorher empfohlen: ein lesendes Audit von Code, Doku und Leistung.
+QG-V07 (Fertigstellung 1.0, Version 0.7.0, S-72), Branch `feature/v07-release` (vom Tag `v0.6.0`). V07 läuft seit 28.11.2026: Audit durch Fable 5.2 (D-75), danach der Vorlauf V07.0 (D-76). Name, App-ID und alles zu Google Play (E11, E15, E17, geschlossener Test, Store-Eintrag) kommen ganz am Ende als eigener Schritt („Veröffentlichung“, D-74); V07 wartet also nicht auf Rückmeldungen aus einem geschlossenen Test.

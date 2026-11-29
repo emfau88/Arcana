@@ -1,6 +1,6 @@
 # BACKLOG
 
-Priorität: P0 = Produktkern (G2/G3), später = nach Eigentümerfreigabe. Keine P1/P2-Funktionen ohne Freigabe.
+Offene Einzelpunkte. Umfang und Reihenfolge kommen seit 26.11.2026 aus der Produktvision V2 (`docs/product/MASTER_ROADMAP_V2.md`), nicht mehr aus der P0/P1/P2-Liste von G2. Neue Funktionen nur nach Freigabe des Eigentümers.
 
 > **Seit 26.11.2026 gilt die Produktvision V2.** Neue Funktionen, Pakete und ihre Reihenfolge stehen in `docs/product/MASTER_ROADMAP_V2.md` (Bulks mit „Fertig, wenn“). Diese Liste führt nur noch offene Einzelpunkte aus G2/G3 und dem Design-Feinschliff; sie werden in den passenden Bulk übernommen (G3-Härtung → V07.5, IndexedDB-Upgrade → V03.1, Grimoire-Hervorhebung → V05.3, Fragebogen → V04.1).
 
@@ -14,8 +14,8 @@ Priorität: P0 = Produktkern (G2/G3), später = nach Eigentümerfreigabe. Keine 
 
 ## Härtung (G3)
 
-- [ ] Release-Modus-Testbuild mit zulässiger Testsignatur, SHA-256, Größe, Startup, Reveal und Scroll. Kaltstart auf ruhigem Rechner nachmessen (zuletzt 3,8 s unter Last). Testbuild, Signatur, SHA-256 und Größe erledigt (V05.6, S-59, `docs/TESTPAKET.md`); Startup, Reveal und Scroll im Release-Build folgen in QG-V05 (die Browser-Messung ist gelaufen, `docs/visual/PERFORMANCE.md` „V05“).
-- [ ] TalkBack von Hand mit echten Wischgesten und Doppeltipp, auf einem echten Gerät (V07.5). Der Grundcheck in QG-V05 (Namen, Lesereihenfolge, Fokus nach dem Wechsel, S-61) lief auf dem Emulator; Gesten lassen sich dort per adb nicht einspielen, und die Tastaturnavigation von TalkBack erreichte nur die Tab-Leiste. Auf dem Gerät prüfen, ob der Inhalt per Wischen in der richtigen Reihenfolge erreichbar ist.
+- [ ] Release-Modus-Testbuild mit zulässiger Testsignatur, SHA-256, Größe, Startup, Reveal und Scroll. Kaltstart auf ruhigem Rechner nachmessen (zuletzt 3,8 s unter Last). Testbuild, Signatur, SHA-256 und Größe erledigt (V05.6, S-59, `docs/TESTPAKET.md`); Startup, Reveal und Scroll im Release-Build folgen in V07.5 auf dem Emulator (die Browser-Messung läuft je Gate, `docs/visual/PERFORMANCE.md`).
+- [ ] TalkBack von Hand mit echten Wischgesten und Doppeltipp, auf einem echten Gerät (prüft der Eigentümer selbst, D-76; der Agent nutzt kein physisches Handy). Der Grundcheck in QG-V05 (Namen, Lesereihenfolge, Fokus nach dem Wechsel, S-61) lief auf dem Emulator; Gesten lassen sich dort per adb nicht einspielen, und die Tastaturnavigation von TalkBack erreichte nur die Tab-Leiste. Auf dem Gerät prüfen, ob der Inhalt per Wischen in der richtigen Reihenfolge erreichbar ist.
 - [x] Upgrade-Pfad der IndexedDB (Schema-Version 2) testen: Unit-Tests mit drei Fixtures (V03.1) und Android 0.2.0 → 0.3.0 mit echtem Datenbestand, 9/9 PASS (QG-V03, `scripts/android-migration.mjs`).
 - [ ] Zeitzonenwechsel bei laufender App und Tageswechsel im Hintergrund (Android) gezielt testen.
 - [ ] Optionaler PWA-Cache (Service Worker) prüfen: Offline auch im Browser.
@@ -25,7 +25,7 @@ Priorität: P0 = Produktkern (G2/G3), später = nach Eigentümerfreigabe. Keine 
 
 ## Audit 28.11.2026 (D-75, S-73, Bericht `docs/audits/AUDIT_FABLE_2026-11-28.md`)
 
-- [ ] V07.0 Vorlauf: F-02, F-05, F-03 (B-08), F-12, F-14; F-09 Prüfung je Pull Request nach Freigabe.
+- [x] V07.0 Vorlauf: F-02, F-05, F-03 (B-08), F-12, F-14, F-09 Prüfung je Pull Request (erledigt 29.11.2026, S-74).
 - [ ] V07.3 Sicherung: F-01 strenge Prüfer und Sicherheitskopie vor dem Ersetzen, F-07 Lücken im Ablauf, F-17 mit 1.000 Einträgen messen.
 - [ ] V07.1 Teilen: F-06 Vorlagen als Tabelle, Whitelist und Test je Vorlage, Ex-Libris-Bild nach Entscheidung.
 - [ ] Vor V07.2: F-08 Zeitzonen-Tests (drei Zonen, Zeitumstellung, alte Legungen ohne `dateKey`); V07.2 nach F-04.
@@ -57,10 +57,10 @@ Priorität: P0 = Produktkern (G2/G3), später = nach Eigentümerfreigabe. Keine 
 - [ ] V07.5, echtes Gerät: Bildschirmwechsel auf bildreiche Screens (Enthüllung, „Heute“, Grimoire) mit `scripts/android-trace.mjs` messen; auf dem Emulator bleibt ein langer Frame von 100–230 ms (B-13, S-31).
 - [ ] V07.5, echtes Gerät: Das Android-WebView holt `favicon.svg` bei jeder Navigation und liest es als SVG-Dokument (38–54 ms Hauptthread). Auf dem Emulator ohne messbare Wirkung auf die Frames; auf dem Gerät prüfen, ob sich das Entfernen in der App lohnt (S-31).
 
-## Leistung (B-08, Ausnahme des Eigentümers D-67, Behebung spätestens in V07.5)
+## Leistung (B-08, in V07.0 behoben, Endmessung in V07.5)
 
-- [ ] Option 1, kleine Variante (unsichtbar, ≈ 1,5–2 h mit Messung): Orakel, Willkommen mit Fragebogen und die Detailteile des Grimoires als eigene Chunks laden und im Leerlauf vorladen; die Identität erst nach dem ersten Bild berechnen. Ziel: „Heute“ sichtbar ≤ 1.250 ms, Erststart ≤ 1.600 ms (`docs/visual/PERFORMANCE.md` „V05“).
-- [ ] Option 2, große Variante (unsichtbar, weitere ≈ 1,5–2 h, riskanter): nur die aktive Sprache der Oberflächen- und Kartentexte im Start-JS, die andere beim Sprachwechsel nachladen.
+- [x] Option 1 umgesetzt in V07.0 (S-74): Endstand „Heute“ sichtbar normiert 1.166 ms, Erststart 1.561 ms, beide unter der Grenze, der Erststart mit 1–2,5 % Abstand. Ursprüngliche Beschreibung, kleine Variante (unsichtbar, ≈ 1,5–2 h mit Messung): Orakel, Willkommen mit Fragebogen und die Detailteile des Grimoires als eigene Chunks laden und im Leerlauf vorladen; die Identität erst nach dem ersten Bild berechnen. Ziel: „Heute“ sichtbar ≤ 1.250 ms, Erststart ≤ 1.600 ms (`docs/visual/PERFORMANCE.md` „V05“).
+- [ ] Reserve, falls die Endmessung in V07.5 den Erststart über 1.600 ms sieht: Option 2, große Variante (unsichtbar, weitere ≈ 1,5–2 h, riskanter): nur die aktive Sprache der Oberflächen- und Kartentexte im Start-JS, die andere beim Sprachwechsel nachladen.
 - [ ] Falls weder 1 noch 2 reicht: Raumbild auf „Heute“ nach der Karte laden (sichtbar, nur nach Rückfrage).
 
 ## Bekannte Kleinigkeiten

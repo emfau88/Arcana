@@ -187,7 +187,7 @@ Drei **gemeinsame Systeme** tragen alles: **Identität** (Wer bin ich?), **Reise
 
 Die 6 Themen bleiben Filter für Rahmentexte und Botschaft (klassisch, Licht und Schatten, Neuanfang). Zwei Wege und Verbindung haben feste Themen.
 
-**Abnahme:** Jede Legung ergibt für jede Kartenkombination einen vollständigen Text (Matrix-Test). Kein Positionsname verspricht Zukunft oder Wissen über andere (Content-Gate). Edition-Legungen sind im Orakel sichtbar beschrieben, aber nie als Unterbrechung einer laufenden Legung.
+**Abnahme:** Jede Legung ergibt für jede Kartenkombination einen vollständigen Text (Matrix-Test). Kein Positionsname verspricht Zukunft oder Wissen über andere (Content-Gate). Ohne Billing sind Edition-Legungen unsichtbar (AGENTS.md: keine Attrappen); erst mit Billing werden sie im Orakel beschrieben, nie als Unterbrechung einer laufenden Legung.
 
 ---
 

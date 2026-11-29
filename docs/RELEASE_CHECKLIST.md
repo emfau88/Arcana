@@ -1,6 +1,6 @@
 # RELEASE_CHECKLIST
 
-Stand G2: noch kein Release-Kandidat. Die Liste wird in G3/G4 abgehakt.
+Stand 28.11.2026 (0.6.0): noch kein Release-Kandidat. G3 ist Bulk V07.5, G4 gehört zum Schritt „Veröffentlichung“ (D-74); dort wird diese Liste abgehakt. Einzelne Punkte tragen das Datum, an dem sie vorab erledigt wurden.
 
 ## G3 — technischer Kandidat
 - [ ] `npm ci && npm run check && npm run test:e2e` grün auf sauberem Checkout

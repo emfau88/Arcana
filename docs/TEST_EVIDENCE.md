@@ -1,5 +1,7 @@
 # TEST_EVIDENCE — G2 (aktualisiert mit Kartendeck v2)
 
+> **Historischer Nachweis zu G2 (Version 0.2.0).** Die Nachweise der späteren Pakete stehen in `docs/GATE_REPORTS.md` (QG-V03 bis QG-V06) und in der Tabelle „Gates“ von `docs/PROJECT_STATUS.md`.
+
 **Datum:** 26.11.2026 · **Version:** 0.2.0 · Alle Screenshots sind echte Aufnahmen (Playwright-Chromium bzw. `adb screencap` vom Emulator), verkleinert als WebP. Es gibt keine Mockups. Die G1-Werte stehen in der Git-Historie dieser Datei.
 
 ## Automatische Prüfungen

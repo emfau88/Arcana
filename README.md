@@ -5,11 +5,11 @@
 Link auf dem Handy öffnen (Chrome oder Safari). Die App läuft komplett im Browser. Alle Eingaben bleiben lokal auf deinem Gerät, es gibt kein Konto, keinen Server und kein Tracking.
 
 > **Stand: Version 0.6.0 (28.11.2026).** Fünf von sechs Paketen bis zum Release 1.0 sind fertig: Tagesorakel (V02), Fundament (V03), Identität und Reise (V04), Karten, Legungen und Grimoire (V05) sowie Zahlen und Symbole (V06).
-> Enthalten sind 22 gemalte Karten (Deck v2, siehe [docs/ASSET_LICENSES.md](docs/ASSET_LICENSES.md)), 6 Themen, 8 Archetypen mit Fragebogen und die Narrenreise, alles in Deutsch und Englisch. Dazu kommen Kartenvertiefung mit Kartenstudium, Legungen mit Rollen, das Grimoire als Buch mit Tagebuch und Kartenrücken, dazu der Tab „Entdecken“ mit Zahlen aus dem freiwilligen Geburtsdatum, Engelszahlen und einem Symbol-Lexikon. Als Nächstes kommt V07 (Release 1.0). Die Seite wird bei jedem Push auf `main` automatisch neu gebaut.
+> Enthalten sind 22 gemalte Karten (Deck v2, siehe [docs/ASSET_LICENSES.md](docs/ASSET_LICENSES.md)), 6 Themen, 8 Archetypen mit Fragebogen und die Narrenreise, alles in Deutsch und Englisch. Dazu kommen Kartenvertiefung mit Kartenstudium, Legungen mit Rollen, das Grimoire als Buch mit Tagebuch und Kartenrücken, dazu der Tab „Entdecken“ mit Zahlen aus dem freiwilligen Geburtsdatum, Engelszahlen und einem Symbol-Lexikon. Als Nächstes kommt V07 (Fertigstellung 1.0: Sicherung, weitere Teilen-Vorlagen, Erinnerung, Härtung). Die Seite wird bei jedem Push auf `main` automatisch neu gebaut.
 
 ---
 
-ARCANA ist ein persönliches, symbolisches Orakel mit drei verbindenden Systemen: **Identität** (acht Archetypen aus sieben freiwilligen Fragen, mit „Warum?“ als nachvollziehbarer Rechnung), **Reise** (Narrenreise mit 63 Stationen, Meilensteine ohne Streak-Druck, Sternkarte, Wochen- und Monatsrückblick) und **Grimoire** (Sammlung, Verlauf, Notizen, Kapitel). Dazu kommen eine Tageskarte pro Kalendertag mit einer Linse je Archetyp, ein Drei-Karten-Orakel (Situation, Herausforderung, Impuls) und eine teilbare Archetypkarte. Die Deutungen sind Reflexionsimpulse, keine Vorhersage und keine Diagnose.
+ARCANA ist ein persönliches, symbolisches Orakel mit drei verbindenden Systemen: **Identität** (acht Archetypen aus sieben freiwilligen Fragen, mit „Warum?“ als nachvollziehbarer Rechnung), **Reise** (Narrenreise mit 63 Stationen, Meilensteine ohne Streak-Druck, Sternkarte, Wochen- und Monatsrückblick) und **Grimoire** (ein Buch mit Ex Libris und sieben Kapiteln: Karten, Archetypen, Tagebuch, Rituale, Reise, Symbole, Zahlen). Dazu kommen eine Tageskarte pro Kalendertag mit einer Linse je Archetyp, ein Orakel mit mehreren Legungen, der Tab „Entdecken“ mit Zahlen, Engelszahlen und Symbol-Lexikon sowie teilbare Bilder von Archetyp und Lebenszahl. Die Deutungen sind Reflexionsimpulse, keine Vorhersage und keine Diagnose.
 
 Der Plan bis 1.0 steht in [docs/product/MASTER_ROADMAP_V2.md](docs/product/MASTER_ROADMAP_V2.md).
 
@@ -54,16 +54,17 @@ adb -s emulator-5554 install -r android\app\build\outputs\apk\debug\app-debug.ap
 
 | Pfad | Inhalt |
 |---|---|
-| `src/domain` | Reine Logik: Archetypen-Scoring und „Warum?“, Tagesorakel, Linsen, Readings, Reise, Meilensteine, Rückblicke, Sternkarte, Rechte; Uhr und Zufall injizierbar |
-| `src/content` | Kuratierte DE/EN-Inhalte, Schema und Validator; `modules/` lädt Identität, Archetypen, Kapitel und Reise je Sprache nach |
+| `src/domain` | Reine Logik: Archetypen-Scoring und „Warum?“, Tagesorakel, Linsen, Legungen, Reise, Meilensteine, Rückblicke, Kartenstufen und Studium, Tagebuch, Numerologie, Engelszahlen, Rechte; Uhr und Zufall injizierbar |
+| `src/content` | Kuratierte DE/EN-Inhalte, Schema und Validator (auch für die Oberflächentexte); `modules/` lädt neun Textmodule je Sprache nach: Identität, Archetypen, Kapitel, Reise, Kartenvertiefung, Legungen, Zahlen, Engelszahlen, Symbole |
 | `src/platform` | IndexedDB-Speicher (Schema 2 mit Migration), Android-Brücke, Textzoom |
-| `src/features` | Heute, Orakel, Grimoire, Identität („Ich“), Reise, Teilen, Einstellungen, Onboarding |
+| `src/features` | Heute, Orakel, Grimoire (Buch), Karten, Entdecken, Zahlen-Säule, Identität („Ich“), Reise, Teilen, Einstellungen, Onboarding |
 | `src/share`, `src/ui`, `src/i18n` | Renderer der Teilen-Karte, gemeinsame Bausteine, Oberflächentexte DE/EN |
 | `art/` | Vektorgeneratoren für Icons, Textur, Kartenrahmen und das alte Vektordeck |
 | `scripts/assets/` | Export des gemalten Kartendecks aus den PNG-Mastern (Python + Pillow) |
 | `android/` | Capacitor-Android-Projekt |
 | `tests/` | Unit- und E2E-Tests |
-| `docs/` | Status, Entscheidungen, Gate-Berichte, Testnachweise, Screenshots |
+| `docs/` | Status, Entscheidungen, Gate-Berichte, Audit, Produktplan, Screenshots; Verlauf bis 0.6.0 in `docs/archive/` |
+| `.github/workflows/` | Pages-Vorschau und die Prüfung je Pull Request (`check.yml`) |
 
 Der aktuelle Stand steht in [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md), die Gate-Berichte (G0–G2, danach je Paket) in [docs/GATE_REPORTS.md](docs/GATE_REPORTS.md), die Entscheidungen in [docs/DECISIONS.md](docs/DECISIONS.md) und [docs/SELF_DECISIONS.md](docs/SELF_DECISIONS.md).
 
