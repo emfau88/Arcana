@@ -4,6 +4,7 @@ import { useModules } from '../../app/useModules.ts';
 import { milestoneTextKey } from '../../domain/journey.ts';
 import { isCardBackId } from '../../domain/cardbacks.ts';
 import { milestoneAt, type Reward } from '../../domain/progress.ts';
+import { milestoneTextShown } from '../../domain/unlocks.ts';
 import { fmt, type Messages } from '../../i18n/index.ts';
 import { StarGlyph } from '../../ui/Ornaments.tsx';
 
@@ -41,9 +42,10 @@ function targetOf(rewards: readonly Reward[]): string {
 export function MilestoneMoment({ milestone, rewards }: { milestone: { day: number; key: string }; rewards: Reward[] }) {
   const { t, tx, actions } = useApp();
   useModules(['journey']);
-  // The day text may speak of every reward of the day. Until all of them are built (days 2 and 10
-  // name the numbers world and the personal symbol of V06), only the built rewards are named (D-54).
-  const complete = (milestoneAt(milestone.day)?.rewards.length ?? 0) === rewards.length;
+  // The day text may speak of every reward of the day. Until all of them exist, only the built
+  // rewards are named (D-54); same rule as the milestone list on the journey page.
+  const day = milestoneAt(milestone.day);
+  const complete = day ? milestoneTextShown(day) : false;
   const key = complete ? milestoneTextKey(milestone.day) : null;
   const text = key ? tx('journey', key) : '';
   const labels = [...new Set(rewards.map((r) => rewardLabel(t, r)).filter((l): l is string => l !== null))];

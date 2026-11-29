@@ -400,6 +400,13 @@ export function Settings({ parsed }: { parsed: ParsedRoute }) {
         confirmLabel={t.profile.deleteConfirm}
         cancelLabel={t.common.cancel}
         danger
+        secondary={{
+          label: t.profile.deleteBackupFirst,
+          onClick: () => {
+            setConfirm(false);
+            navigate('/me/backup?from=/me/settings');
+          },
+        }}
         onConfirm={() => void wipe()}
         onCancel={() => setConfirm(false)}
       />

@@ -92,14 +92,24 @@ export function builtRewards(m: Milestone): Reward[] {
 const PRESENT_WITHOUT_MOMENT: ReadonlySet<string> = new Set(['grimoire-cover', 'review-spread']);
 
 /**
+ * The day's own text may speak of every reward of that day, so it is shown only when all of them
+ * exist in this build: built, or present without a moment of their own. One rule for the moment on
+ * "Today" and the list on the journey page; the moment alone used to miss the review spread, so
+ * day 7 showed no text there (independent review 29.11.2026, 0.7.1 Bulk 1).
+ */
+export function milestoneTextShown(m: Milestone): boolean {
+  const present = m.rewards.filter((r) => PRESENT_WITHOUT_MOMENT.has(r.id)).length;
+  return builtRewards(m).length + present === m.rewards.length;
+}
+
+/**
  * One entry of the milestone list on the journey page (audit F-02, D-76). The day's own text may
  * speak of every reward of that day, so it is shown only when all of them exist; otherwise only
  * the built rewards are named, and a day with nothing built is left out (D-54: nothing announced early).
  */
 export function milestoneListEntry(m: Milestone): { milestone: Milestone; showText: boolean; rewards: Reward[] } | null {
   const rewards = builtRewards(m);
-  const present = m.rewards.filter((r) => PRESENT_WITHOUT_MOMENT.has(r.id)).length;
-  const showText = rewards.length + present === m.rewards.length;
+  const showText = milestoneTextShown(m);
   if (!showText && rewards.length === 0) return null;
   return { milestone: m, showText, rewards };
 }

@@ -167,8 +167,9 @@ export const en: Messages = {
     privacyBody: 'No account, no tracking, no ads. Your profile, cards, notes and your optional date of birth stay on this device only. The browser and the Android app store data separately. Clearing site data or uninstalling removes them. A copy exists only in a backup file you create yourself.',
     delete: 'Delete all local data',
     deleteTitle: 'Really delete everything?',
-    deleteBody: 'Your profile, daily cards, readings and notes for this app will be removed from this device. This cannot be undone. Other apps are not affected.',
+    deleteBody: 'Your profile, date of birth, daily cards, readings, notes and angel number encounters: everything this app has stored on this device will be removed. This cannot be undone. If you want to keep anything, create a backup first. Other apps are not affected.',
     deleteConfirm: 'Delete permanently',
+    deleteBackupFirst: 'Back up first',
     deleted: 'All local data has been deleted.',
     about: 'About this version',
     version: 'Version {v} · content {c}',
@@ -210,4 +211,5 @@ export const en: Messages = {
     staleBody: 'An updated version of the app is running in another window. Reload to continue. Nothing has been deleted.',
   },
   languages: { de: 'Deutsch', en: 'English' },
+  languageNames: { de: 'German', en: 'English' },
 };

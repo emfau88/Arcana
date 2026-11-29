@@ -145,7 +145,7 @@ export function DayDetail({ dateKey, parsed }: { dateKey: string; parsed: Parsed
         </section>
         <p className="small detail__original">
           {fmt(t.detail.original, { date: formatDate(dateFromKey(record.dateKey), locale) })}
-          {record.locale !== locale ? ` · ${fmt(t.today.storedLocale, { lang: t.languages[record.locale] })}` : ''}
+          {record.locale !== locale ? ` · ${fmt(t.today.storedLocale, { lang: t.languageNames[record.locale] })}` : ''}
         </p>
         <NoteEditor key={record.dateKey} initial={record.note} onSave={(note) => actions.updateDailyNote(record.dateKey, note)} />
       </div>
@@ -175,7 +175,7 @@ export function ReadingDetail({ id, parsed }: { id: string; parsed: ParsedRoute 
       <Interpretation content={reading.content} />
       <p className="small detail__original">
         {fmt(t.detail.original, { date: formatDate(toDate(reading.createdAt), locale) })}
-        {reading.locale !== locale ? ` · ${fmt(t.today.storedLocale, { lang: t.languages[reading.locale] })}` : ''}
+        {reading.locale !== locale ? ` · ${fmt(t.today.storedLocale, { lang: t.languageNames[reading.locale] })}` : ''}
       </p>
       <NoteEditor key={reading.id} initial={reading.note} onSave={(note) => actions.updateReadingNote(reading.id, note)} />
     </div>

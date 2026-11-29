@@ -56,12 +56,14 @@ export interface ConfirmProps {
   confirmLabel: string;
   cancelLabel: string;
   danger?: boolean;
+  /** A calm way out that does something useful first, e.g. "Back up first" before deleting (0.7.1). */
+  secondary?: { label: string; onClick(): void };
   onConfirm(): void;
   onCancel(): void;
 }
 
 /** Native <dialog> for focus trapping, Escape and screen-reader semantics. */
-export function ConfirmDialog({ open, title, body, confirmLabel, cancelLabel, danger, onConfirm, onCancel }: ConfirmProps) {
+export function ConfirmDialog({ open, title, body, confirmLabel, cancelLabel, danger, secondary, onConfirm, onCancel }: ConfirmProps) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const d = ref.current;
@@ -88,6 +90,11 @@ export function ConfirmDialog({ open, title, body, confirmLabel, cancelLabel, da
         <button type="button" className={`btn ${danger ? 'btn--danger' : 'btn--primary'}`} onClick={onConfirm}>
           {confirmLabel}
         </button>
+        {secondary ? (
+          <button type="button" className="btn btn--ghost" onClick={secondary.onClick}>
+            {secondary.label}
+          </button>
+        ) : null}
         <button type="button" className="btn btn--quiet" onClick={onCancel} autoFocus>
           {cancelLabel}
         </button>

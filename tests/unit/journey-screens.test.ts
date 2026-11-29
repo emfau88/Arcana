@@ -5,7 +5,7 @@ import { createDailyRecord } from '../../src/domain/oracle.ts';
 import { seededRng } from '../../src/domain/random.ts';
 import { RING_RADII, STARMAP_VIEW, starMapModel, starPosition, wayPath } from '../../src/domain/starmap.ts';
 import type { DailyRecord, Profile } from '../../src/domain/types.ts';
-import { availableChapters, availableReviews, builtRewards, milestoneListEntry, milestoneMoment, unseenKeys } from '../../src/domain/unlocks.ts';
+import { availableChapters, availableReviews, builtRewards, milestoneListEntry, milestoneMoment, milestoneTextShown, unseenKeys } from '../../src/domain/unlocks.ts';
 import { milestoneAt } from '../../src/domain/progress.ts';
 
 const clock: Clock = { now: () => new Date(2026, 10, 1, 9) };
@@ -133,6 +133,17 @@ describe('what the journey has opened (V04.4/V04.5)', () => {
     expect(entry(150)?.rewards.map((r) => r.id)).toEqual(['review:month:5']);
     // Day 365: the yearbook alone, not built.
     expect(entry(365)).toBeNull();
+  });
+
+  it('one text rule for the moment on "Today" and the journey list; day 7 keeps its text (0.7.1 Bulk 1)', () => {
+    // Day 7 opens the weekly review (built) and the review spread (present without a moment of its
+    // own); the moment used to count only the built one and showed no text (review 29.11.2026).
+    expect(milestoneMoment(days(7), true, [])?.rewards.map((r) => r.id)).toEqual(['review:week:1']);
+    expect(milestoneTextShown(milestoneAt(7)!)).toBe(true);
+    for (let d = 1; d <= 400; d++) {
+      const m = milestoneAt(d);
+      if (m) expect(milestoneTextShown(m), `day ${d}`).toBe(milestoneListEntry(m)?.showText ?? false);
+    }
   });
 
   it('shows the milestone moment once, only when today is recorded and it opens something built', () => {

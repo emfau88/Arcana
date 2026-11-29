@@ -166,8 +166,9 @@ export const de = {
     privacyBody: 'Kein Konto, kein Tracking, keine Werbung. Profil, Karten, Notizen und dein freiwilliges Geburtsdatum liegen nur auf diesem Gerät. Browser und Android-App speichern getrennt. Das Löschen von Website-Daten oder eine Deinstallation entfernt sie. Eine Kopie gibt es nur in einer Sicherungsdatei, die du selbst erstellst.',
     delete: 'Alle lokalen Daten löschen',
     deleteTitle: 'Wirklich alles löschen?',
-    deleteBody: 'Profil, Tageskarten, Legungen und Notizen dieser App werden auf diesem Gerät entfernt. Das lässt sich nicht rückgängig machen. Andere Apps sind nicht betroffen.',
+    deleteBody: 'Profil, Geburtsdatum, Tageskarten, Legungen, Notizen und Begegnungen mit Engelszahlen: Alles, was diese App auf diesem Gerät gespeichert hat, wird entfernt. Das lässt sich nicht rückgängig machen. Wenn du etwas behalten möchtest, erstelle vorher eine Sicherung. Andere Apps sind nicht betroffen.',
     deleteConfirm: 'Endgültig löschen',
+    deleteBackupFirst: 'Vorher sichern',
     deleted: 'Alle lokalen Daten wurden gelöscht.',
     about: 'Über diese Version',
     version: 'Version {v} · Inhalte {c}',
@@ -208,7 +209,10 @@ export const de = {
     screenAction: 'Zu „Heute“',
     staleBody: 'In einem anderen Fenster läuft eine aktualisierte Version der App. Lade neu, um weiterzumachen. Es wurde nichts gelöscht.',
   },
+  /** Each language in its own name, for the language switch. */
   languages: { de: 'Deutsch', en: 'English' },
+  /** Language names inside a sentence of this language (“Gespeichert auf Englisch”, 0.7.1). */
+  languageNames: { de: 'Deutsch', en: 'Englisch' },
 } as const;
 
 export type Widen<T> = T extends string ? string : { [K in keyof T]: Widen<T[K]> };
