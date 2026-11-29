@@ -1,9 +1,9 @@
 # PROJECT_STATUS — Personal Oracle (Arbeitstitel ARCANA)
 
-**Stand:** 29.11.2026 · **Version:** 0.7.0 auf `main` (Tag `v0.7.0`, Merge `cd12379`) · **Paket:** Feinschliff **0.7.1** auf `feature/v071-feinschliff` fertig, Pull Request wartet auf Freigabe (D-82, D-83); V07 „Fertigstellung 1.0“ ist fertig und gemergt, **QG-V07 PASS** (D-80, D-81)
+**Stand:** 29.11.2026 · **Version:** 0.7.1 auf `main` (Tag `v0.7.1`, Merge `baf51fd`) · Feinschliff 0.7.1 gemergt (D-82, D-83, D-84); V07 „Fertigstellung 1.0“ fertig und gemergt, **QG-V07 PASS** (D-80, D-81) · **Kein Paket läuft**
 
-- **Fertig, wartet auf Freigabe:** 0.7.1 Feinschliff aus der unabhängigen Prüfung vom 29.11.2026 (Bulks in `docs/product/MASTER_ROADMAP_V2.md` §0.1). Ohne 200 % Schrift und ohne Google Play (D-82); seit D-83 schlank mit minimalen Tests, Bulk 2, 5 und 7 zurückgestellt.
-- **Fertig und gemergt:** V02 Tagesorakel bis V07 Fertigstellung 1.0 (Tags `v0.2.1` bis `v0.7.0`); G0 bis G2 PASS; QG-V05 und QG-V06 PASS mit der Leistungsausnahme D-67, QG-V07 PASS ohne Ausnahme (Pull Request [#12](https://github.com/emfau88/Arcana/pull/12)).
+- **Fertig und gemergt:** 0.7.1 Feinschliff aus der unabhängigen Prüfung vom 29.11.2026 (Bulks in `docs/product/MASTER_ROADMAP_V2.md` §0.1). Ohne 200 % Schrift und ohne Google Play (D-82); seit D-83 schlank mit minimalen Tests, Bulk 2, 5 und 7 zurückgestellt. Pull Request [#14](https://github.com/emfau88/Arcana/pull/14), Merge `baf51fd`, Tag `v0.7.1` (D-84).
+- **Davor gemergt:** V02 Tagesorakel bis V07 Fertigstellung 1.0 (Tags `v0.2.1` bis `v0.7.0`); G0 bis G2 PASS; QG-V05 und QG-V06 PASS mit der Leistungsausnahme D-67, QG-V07 PASS ohne Ausnahme (Pull Request [#12](https://github.com/emfau88/Arcana/pull/12)).
 - **V07 im Einzelnen:** V07.0 Vorlauf aus dem Audit (S-74), V07.1 Teilen J1, J3, J5 (S-77), V07.2 Erinnerung nur in der Android-App (S-78), V07.3 Sicherung und Wiederherstellung (S-75), V07.5 Härtung mit allen Punkten (S-76, S-79, S-80). Die Leistungsgrenzen halten wieder alle, ohne Ausnahme; B-08, B-16 und B-18 sind behoben. Bericht: `docs/GATE_REPORTS.md` „QG-V07“.
 - **Ganz am Ende, ohne V-Nummer, nur auf Zuruf des Eigentümers:** Schritt „Veröffentlichung“ mit Name, App-ID, Google-Play-Konto, Store-Eintrag und Edition mit Play Billing; erst dort wird es 1.0.0 (D-73, D-74).
 - **Arbeitsweise:** Der Agent entscheidet offene Punkte selbst und hält die Alternativen in `docs/SELF_DECISIONS.md` fest (D-56); neue Screens entstehen als Vorschlag zur gesammelten Durchsicht (D-57). Prüfungen auf einem echten Gerät macht der Eigentümer selbst, der Agent nutzt nur den Emulator (AGENTS.md Regel 4, D-76).
@@ -16,7 +16,7 @@ Ein neuer Agent liest zuerst diese Datei, dann `AGENTS.md`, `docs/DECISIONS.md` 
 | Was | Wo |
 |---|---|
 | Projektroot (neu, isoliert) | `%USERPROFILE%\Documents\PersonalOracle-Web` |
-| Git | eigenes Repo, Remote `https://github.com/emfau88/Arcana` (öffentlich). `main` = freigegebener Stand (0.7.0, Tag `v0.7.0`), `feature/v07-release` = V07 (gemergt als #12, steht auf `main`), `feature/v071-feinschliff` = Feinschliff 0.7.1 (fertig, wartet auf Freigabe, D-82, D-83). Die Branches der früheren Pakete sind gemergt und bleiben als Referenz (Liste im Archiv). Sicherung je Paket mit Commits, Push, Nachweisen und Tags (D-40, `AGENTS.md`) |
+| Git | eigenes Repo, Remote `https://github.com/emfau88/Arcana` (öffentlich). `main` = freigegebener Stand (0.7.1, Tag `v0.7.1`), `feature/v07-release` = V07 (gemergt als #12, steht auf `main`), `feature/v071-feinschliff` = Feinschliff 0.7.1 (gemergt als #14, steht auf `main`, D-84). Die Branches der früheren Pakete sind gemergt und bleiben als Referenz (Liste im Archiv). Sicherung je Paket mit Commits, Push, Nachweisen und Tags (D-40, `AGENTS.md`) |
 | Preview (Handy) | https://emfau88.github.io/Arcana/ (GitHub Pages aus `main`, Workflow `.github/workflows/pages.yml`) |
 | Prüfung je Pull Request | `.github/workflows/check.yml`: `npm run check` und die E2E-Tests auf GitHub Actions für jeden Pull Request nach `main` und jeden Push auf `feature/**` (Audit F-09, D-76) |
 | Design-Vorschau | https://emfau88.github.io/Arcana/preview/ (Branch `design/visual-overhaul`, eigene Datenbank, D-29) |
@@ -81,11 +81,11 @@ Fortschritt je Paket und Bulk als Checkliste: `docs/product/MASTER_ROADMAP_V2.md
   - [x] V07.5 Härtung: Release-Build und Kaltstart, F-08, F-13, F-15, F-16, F-18, F-19, F-23, B-04, Lizenzliste (S-76); Datenschutz und Lizenzen in der App mit F-22, B-16, B-18 (S-79); Upgrade 0.2 → 0.7, Enthüllung, Teilen und Scrollen im Release-Build, Leistung auf dem Endstand (S-80).
   - [x] QG-V07 mit G3: PASS (`docs/GATE_REPORTS.md`), Version 0.7.0, Pull Request [#12](https://github.com/emfau88/Arcana/pull/12).
 - [x] **Eigentümer:** Pull Request [#12](https://github.com/emfau88/Arcana/pull/12) freigegeben (D-81): Merge-Commit `cd12379`, Tag `v0.7.0`, Pages-Vorschau geprüft.
-- [ ] **0.7.1 Feinschliff** auf `feature/v071-feinschliff` (D-82), Bulks mit Unterpunkten in `MASTER_ROADMAP_V2.md` §0.1:
+- [x] **0.7.1 Feinschliff** auf `feature/v071-feinschliff` (D-82), gemergt 29.11.2026 (D-84), Bulks mit Unterpunkten in `MASTER_ROADMAP_V2.md` §0.1:
   - [x] Bulk 0 Start; Bulk 1 Schnelle Fehler (S-81): Kontrast des Hinweises „wiederhergestellt“ 1,35 → 8,4 : 1, Text an Reisetag 7, „Saved in German“, Löschdialog mit Geburtsdatum und „Vorher sichern“, vier Doku-Fehler. Check 400 Unit-Tests, E2E 73/0, Kontrast 360/412 DE/EN 0 Verstöße (`docs/evidence/v071-feinschliff/bulk1/`)
   - [x] Schlank nach D-83 (S-82): Bulk 3 Einstieg und erste Woche (Willkommen mit Lebenszahl, Einladung zum Geburtsdatum, „Neu auf deiner Reise“ an Tag 2, 4, 5, 6, „Botschaft lesen“), Bulk 4 nur das Zahnrad oben auf „Ich“, Bulk 6 nur F-20 und F-21, Bildanfrage A35/A36 (`docs/evidence/v071-feinschliff/bulk3-6/`)
   - [x] QG-0.7.1, schlank: Version 0.7.1 (versionCode 9), Check 402 Unit-Tests, E2E 73/0 im zweiten Lauf (B-20), Kontrast DE 360 und EN 412 je 0 unter dem Mindestwert; Leistung und Android NOT RUN nach D-83 (`docs/GATE_REPORTS.md` „QG-0.7.1“)
-  - [ ] Pull Request [#14](https://github.com/emfau88/Arcana/pull/14) nach `main`: Freigabe, Merge, Tag `v0.7.1` (Eigentümer)
+  - [x] Pull Request [#14](https://github.com/emfau88/Arcana/pull/14) mit vier grünen GitHub-Checks freigegeben, Merge `baf51fd`, Tag `v0.7.1` (D-84); #13 (Doku nach V07) kam damit mit
   - [ ] Zurückgestellt (D-83, `BACKLOG.md`): Bulk 2 Sprachwechsel, Bulk 5 Orakel schmal, Bulk 7 Legungstexte, Profil einklappen, B-19, große Dateien aufteilen
   - [ ] Eigentümer: D-08 Archetyp-Namen, Lektorat (E18), Bilder A35 App-Icon und A36 Sigillen (`docs/visual/ASSET_REQUESTS.md`), Bulk 9 echtes Gerät
 - [ ] **Eigentümer, bei Gelegenheit:** die neuen Screens aus V07 gesammelt durchsehen (Prüfliste „Nachprüfen“ in `docs/SELF_DECISIONS.md`, D-57): Sicherung, Fehler-Screen, Teilen-Bilder, Erinnerung, Datenschutz und Lizenzen, Kontrast auf kleinen Bildschirmen.
@@ -122,9 +122,9 @@ Behobene Fehler bis 0.7.0 (B-01 bis B-10, B-12 bis B-18) stehen im Archiv.
 - Release-APK: 13,9 MB (13.898.314 Bytes, SHA-256 `c7f5128266f4962928e6671b3b9ea780e6edea43ff7fc4f94b5e186ee02c33f4`), versionName 0.7.0, versionCode 8, nicht debuggbar, nur die Berechtigungen `RECEIVE_BOOT_COMPLETED`, `WAKE_LOCK`, `POST_NOTIFICATIONS`.
 - Nicht geprüft: echtes Gerät (D-76). Bekannte offene Fehler: B-11 (Beobachtung, echtes Gerät), B-19 (einmal fehlgeschlagener E2E-Test, Beobachtung).
 
-**0.7.1 Feinschliff** ist fertig (schlank nach D-83, Bericht „QG-0.7.1“ in `docs/GATE_REPORTS.md`) und wartet auf die Freigabe des Pull Requests.
+**0.7.1 Feinschliff** ist fertig und gemergt (schlank nach D-83, Bericht „QG-0.7.1“ in `docs/GATE_REPORTS.md`; Pull Request #14, `baf51fd`, Tag `v0.7.1`, D-84).
 
-**Als Nächstes:** Freigabe und Merge von 0.7.1 mit Tag `v0.7.1`; die Punkte des Eigentümers (D-08, Lektorat, Bilder A35/A36, echtes Gerät); danach nur auf Zuruf der Schritt „Veröffentlichung“ (D-74). Die Pages-Vorschau zeigt 0.7.0 (gleiches Start-Bundle wie der geprüfte Build, D-81). Jubiläen und der Meilenstein an Tag 50 kommen nach dem Release (D-76).
+**Als Nächstes:** die Punkte des Eigentümers (D-08, Lektorat, Bilder A35/A36, echtes Gerät); danach nur auf Zuruf der Schritt „Veröffentlichung“ (D-74). Die Pages-Vorschau zeigt 0.7.1 (D-84). Jubiläen und der Meilenstein an Tag 50 kommen nach dem Release (D-76).
 
 ## Schnellprüfung
 
