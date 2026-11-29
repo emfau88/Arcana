@@ -87,6 +87,7 @@ Nicht hier, sondern weiter beim Eigentümer: Veröffentlichung, Kosten, Billing,
 | S-75 | 29.11.2026 | Sicherung und Wiederherstellung (V07.3, D-77) | strenge Prüfer gegen das Deck, 20 MB Grenze; Sicherheitskopie als Knopf in der Vorschau; Speichern-Dialog des Systems über ein kleines eigenes Plugin, Text wartet im App-Cache; eigene Seite `#/me/backup`, auch vor dem Onboarding; Hinweis nach je 30 Reisetagen, abschaltbar; Fakt `backup.created`; Tagebuch zeichnet in Schritten von 50 (F-17) | D-77, IA §5.7, Audit F-01, F-07, F-17 |
 | S-76 | 29.11.2026 | Unabhängige Punkte aus V07.5 (D-77) | F-13 Tageskarte wartet auf beide Textmodule, Datum einmal; F-15 Fehler als `alert`, Pfeiltasten bewegen nur den Fokus; F-18 Ladefehler und Programmfehler getrennt; F-16 ohne `INTERNET`, FileProvider nur `cache/share`, höchstens ein Bild bleibt; F-08 Tests in drei Zonen; F-23 `docs/QA_MATRIX.md`; Lizenzliste per Skript; Release-Kaltstart mit Log-Variante gemessen | D-77, D-78, D-79, Audit F-08, F-13, F-15, F-16, F-18, F-19, F-23 |
 | S-81 | 29.11.2026 | Schnelle Fehler aus der Prüfung (0.7.1 Bulk 1, D-82) | Hinweis „wiederhergestellt“ mit derselben dunklen Fläche wie „Gespeichert“; eine Textregel für Meilenstein-Moment und Reise-Liste; eigene Sprachnamen im Satz; Löschdialog nennt alles und bietet „Vorher sichern“ als dritten Knopf | D-82, Prüfung 29.11.2026 |
+| S-82 | 29.11.2026 | Schlanker Rest von 0.7.1 (D-83) | Willkommen mit Lebenszahl; Einladung zum Geburtsdatum unter der Enthüllung; „Neu auf deiner Reise“ an Tag 2, 4, 5, 6; „Botschaft lesen“; Zahnrad oben auf „Ich“; `storage.persist()` nur im Web; Actions auf Hashes der bisherigen Versionen; Bildanfrage A35, A36 | D-82, D-83, Audit F-20, F-21, G13 |
 
 ## Nachprüfen (Prüfliste für den Eigentümer)
 
@@ -1249,3 +1250,23 @@ Inhaltsversionen: `numbers-2026-11-28.3`, `angels-2026-11-28.2`, `symbols-2026-1
 **Wechsel kostet:** je eine Zeile in `oracle-stage.css`, `MilestoneMoment.tsx`, den drei Stellen mit `languageNames`; der dritte Knopf ist eine optionale Eigenschaft von `ConfirmDialog`.
 
 **Nachweise:** `docs/evidence/v071-feinschliff/bulk1/` (Vorher/Nachher als WebP, Zusammenfassung der vier Kontrastläufe als `contrast-summary.json`: DE 360 8,38, EN 360 8,16, DE 412 9,57, EN 412 9,49 : 1 für den Hinweis, je 0 Texte unter dem Mindestwert); `npm run check` 400 Unit-Tests; E2E 73 bestanden, 0 fehlgeschlagen (zwei neue Tests: Löschdialog mit „Vorher sichern“, „Saved in German“).
+
+## S-82 · Schlanker Rest von 0.7.1 (D-83)
+
+**Entschieden:**
+
+- **Willkommen:** „Ziehe jeden Tag eine Karte, entdecke deinen Archetyp und deine Lebenszahl und sammle deine Reise in deinem eigenen Grimoire.“ (EN gleich). Vorher kamen Zahlen und Reise nicht vor, obwohl sie zwei der drei Säulen sind.
+- **Einladung zum Geburtsdatum (G13):** eine ruhige Zeile unter der Enthüllung mit dem Link „Geburtsdatum eintragen“, nur beim ersten Durchgang (nicht aus „Ich“) und nur ohne gespeichertes Datum. Nach dem Speichern führt „Zurück“ zu „Heute“, nicht noch einmal durch die Enthüllung.
+- **„Neu auf deiner Reise“** statt „Meilenstein“ an Tagen, die nur eine neue Welt oder einen Kartenrücken bringen (Tag 2, 4, 5, 6). „Meilenstein“ bleibt für Kapitel, Rückblicke und Sternbilder (Tag 3, 7, 10 …). Nur die Überschrift ändert sich.
+- **Knopf nach der Enthüllung:** „Botschaft lesen“ / „Read your message“ statt „Reise fortsetzen“ (E-A, Empfehlung aus dem Plan; der Eigentümer hat mit D-83 die übrigen Bulks ohne Einzelrückfrage freigegeben). Das Verhalten aus D-35 bleibt: Der Knopf scrollt zur Botschaft.
+- **Einstellungen auf „Ich“:** ein rundes Zahnrad oben rechts im Kopf (48 px, Farben der Ghost-Knöpfe, Name „Einstellungen“ für Screenreader), eigene Zeichnung im Stil der vorhandenen Icons. Die Zeile am Ende der Seite bleibt. Tests finden den Knopf seitdem mit `exact: true`.
+- **F-20:** `askToKeepStorage()` (`src/platform/persist.ts`) nach der ersten gespeicherten Tageskarte, einmal je Sitzung, nur im Web, ohne eigene Anzeige.
+- **F-21:** alle Actions auf den Commit, auf den ihr bisheriges Tag zeigt (`# v4` als Kommentar). Kein Versionssprung (aktuell wären es v5 bis v7).
+
+**Warum:** kleine Änderungen mit großer Wirkung für neue Nutzer; alles andere ist nach D-83 zurückgestellt.
+
+**Alternativen:** Einstellungen als ganze Zeile oben (schiebt das Porträt nach unten); Profil einklappen (größerer Umbau, zurückgestellt). Für die erste Woche: Hinweise an Tag 4 bis 6 ganz weglassen (dann fehlt die Einführung der Welten). Actions auf die neuesten Versionen heben (eigene Prüfung nötig).
+
+**Wechsel kostet:** je ein Text in `de.ts`/`en.ts`; Zahnrad: ein Knopf in `Profile.tsx` und ein Block in `screens.css`; F-20: eine Zeile in `store.tsx`.
+
+**Nachweise:** `docs/evidence/v071-feinschliff/bulk3-6/`.

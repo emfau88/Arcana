@@ -242,15 +242,28 @@ Grundlage: unabhängige Prüfung von 0.7.0 am 29.11.2026 (Bericht lokal, nicht i
   - [x] Sprachnamen im Satz übersetzt („Saved in German“, „Gespeichert auf Englisch“), E2E
   - [x] Löschdialog nennt Geburtsdatum und Begegnungen und bietet „Vorher sichern“ an, E2E (nichts wird gelöscht)
   - [x] Doku-Fehler: `QA_MATRIX.md` Q03, `PROJECT_STATUS.md` Einstellungen und 200 %, `GATE_REPORTS.md` Q11 (Nachtrag: 200 % nur für „Heute“ belegt)
-- [ ] Bulk 2 · Sprachwechsel auf „Heute“: gespeicherte Tageskarte ganz in ihrer Sprache, Hinweis oben, Grimoire geprüft, E2E
-- [ ] Bulk 3 · Einstieg und erste Woche: Willkommen mit Zahlen und Reise, Einladung zum Geburtsdatum auf der Enthüllung (G13), „Neu für dich“ statt „Meilenstein“ an Tag 2, 4, 5, 6, Knopf „Reise fortsetzen“ umbenennen (E-A)
-- [ ] Bulk 4 · „Ich“ aufräumen: zwei Muster, Freigabe (E-B), Einstellungen oben, Profil einklappbar, Ziel etwa 3 Bildschirme bei 360 × 800
-- [ ] Bulk 5 · Orakel auf schmalem Bildschirm: Hinweis aufs Weiterwischen der Reihen, Themenbeschreibung nicht hinter dem festen Knopf
-- [ ] Bulk 6 · Technik: F-20 dauerhafter Speicher im Browser, F-21 Actions auf feste Hashes, B-19 mit vollem Protokoll, `Discover.tsx` und `Book.tsx` aufteilen
-- [ ] Bulk 7 · Legungstexte: Positionstexte der klassischen Legung auf zwei Sätze (22 × 3 × DE/EN), einsätzige Rollentexte angleichen
-- [ ] Bulk 8 · Texte und Bilder für 1.0: D-08, Lektorat (E18), Icon und Sigillen im Stil von Deck v2 (neuer Bild-Bulk)
+Seit D-83 (Eigentümer, 29.11.2026) schlank: nur das Wichtige, minimale Tests. Bulk 2, 5 und 7 sowie Teile von 4 und 6 sind zurückgestellt (`docs/BACKLOG.md`).
+
+- [ ] Bulk 2 · Sprachwechsel auf „Heute“: zurückgestellt (D-83; die App startet in der Gerätesprache, ein Wechsel ist selten)
+- [x] Bulk 3 · Einstieg und erste Woche (4/4), erledigt 29.11.2026 (S-82)
+  - [x] Willkommen nennt Archetyp, Lebenszahl und Grimoire
+  - [x] Einladung zum Geburtsdatum unter der Enthüllung (G13), nur beim ersten Durchgang und ohne gespeichertes Datum
+  - [x] „Neu auf deiner Reise“ statt „Meilenstein“ an Tag 2, 4, 5, 6 (`onlyNewThings`)
+  - [x] Knopf „Reise fortsetzen“ heißt „Botschaft lesen“ / „Read your message“ (E-A)
+- [x] Bulk 4 · „Ich“, schlank (1/1), erledigt 29.11.2026 (S-82): Zahnrad für die Einstellungen oben rechts; Profil einklappen zurückgestellt (D-83)
+- [ ] Bulk 5 · Orakel auf schmalem Bildschirm: zurückgestellt (D-83)
+- [x] Bulk 6 · Technik, schlank (2/2), erledigt 29.11.2026 (S-82): F-20 `storage.persist()` nur im Web, F-21 Actions auf feste Hashes; B-19 und das Aufteilen großer Dateien zurückgestellt (D-83)
+- [ ] Bulk 7 · Legungstexte: zurückgestellt (D-83)
+- [ ] Bulk 8 · Texte und Bilder für 1.0 (1/4)
+  - [x] Bildanfrage A35 App-Icon und A36 Sigillen in `docs/visual/ASSET_REQUESTS.md`
+  - [ ] Bilder A35/A36 erzeugen (Eigentümer)
+  - [ ] D-08 Archetyp-Namen (Eigentümer)
+  - [ ] Lektorat E18 (Eigentümer: selbst oder extern)
 - [ ] Bulk 9 · Echtes Gerät (Eigentümer): TalkBack mit Gesten, Kaltstart, B-11, B-13, Favicon
-- [ ] Bulk 10 · Abschluss QG-0.7.1: Check, E2E, Kontrast, Layout, Leistung gegen §6, Android, Doku, Pull Request, Freigabe, Tag `v0.7.1`
+- [ ] Bulk 10 · Abschluss QG-0.7.1, schlank nach D-83
+  - [x] `npm run check` grün (402 Unit-Tests), E2E 73/0, Kontrast DE 360 × 800 und EN 412 × 915 je 0 Texte unter dem Mindestwert
+  - [x] Leistung gegen §6 und Android: NOT RUN nach D-83 (keine Änderung an Bildern, Laden oder nativer Schicht)
+  - [ ] Pull Request, Freigabe, Merge, Tag `v0.7.1`
 
 ### Veröffentlichung (Google Play, ohne V-Nummer, nur auf Zuruf des Eigentümers, D-74)
 

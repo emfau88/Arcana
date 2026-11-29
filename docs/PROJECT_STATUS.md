@@ -1,8 +1,8 @@
 # PROJECT_STATUS — Personal Oracle (Arbeitstitel ARCANA)
 
-**Stand:** 29.11.2026 · **Version:** 0.7.0 auf `main` (Tag `v0.7.0`, Merge `cd12379`) · **Paket:** Feinschliff **0.7.1** auf `feature/v071-feinschliff` läuft (D-82); V07 „Fertigstellung 1.0“ ist fertig und gemergt, **QG-V07 PASS** (D-80, D-81)
+**Stand:** 29.11.2026 · **Version:** 0.7.0 auf `main` (Tag `v0.7.0`, Merge `cd12379`) · **Paket:** Feinschliff **0.7.1** auf `feature/v071-feinschliff` fertig, Pull Request wartet auf Freigabe (D-82, D-83); V07 „Fertigstellung 1.0“ ist fertig und gemergt, **QG-V07 PASS** (D-80, D-81)
 
-- **Läuft:** 0.7.1 Feinschliff aus der unabhängigen Prüfung vom 29.11.2026, elf Bulks in `docs/product/MASTER_ROADMAP_V2.md` §0.1. Ohne 200 % Schrift und ohne Google Play (D-82).
+- **Fertig, wartet auf Freigabe:** 0.7.1 Feinschliff aus der unabhängigen Prüfung vom 29.11.2026 (Bulks in `docs/product/MASTER_ROADMAP_V2.md` §0.1). Ohne 200 % Schrift und ohne Google Play (D-82); seit D-83 schlank mit minimalen Tests, Bulk 2, 5 und 7 zurückgestellt.
 - **Fertig und gemergt:** V02 Tagesorakel bis V07 Fertigstellung 1.0 (Tags `v0.2.1` bis `v0.7.0`); G0 bis G2 PASS; QG-V05 und QG-V06 PASS mit der Leistungsausnahme D-67, QG-V07 PASS ohne Ausnahme (Pull Request [#12](https://github.com/emfau88/Arcana/pull/12)).
 - **V07 im Einzelnen:** V07.0 Vorlauf aus dem Audit (S-74), V07.1 Teilen J1, J3, J5 (S-77), V07.2 Erinnerung nur in der Android-App (S-78), V07.3 Sicherung und Wiederherstellung (S-75), V07.5 Härtung mit allen Punkten (S-76, S-79, S-80). Die Leistungsgrenzen halten wieder alle, ohne Ausnahme; B-08, B-16 und B-18 sind behoben. Bericht: `docs/GATE_REPORTS.md` „QG-V07“.
 - **Ganz am Ende, ohne V-Nummer, nur auf Zuruf des Eigentümers:** Schritt „Veröffentlichung“ mit Name, App-ID, Google-Play-Konto, Store-Eintrag und Edition mit Play Billing; erst dort wird es 1.0.0 (D-73, D-74).
@@ -16,7 +16,7 @@ Ein neuer Agent liest zuerst diese Datei, dann `AGENTS.md`, `docs/DECISIONS.md` 
 | Was | Wo |
 |---|---|
 | Projektroot (neu, isoliert) | `%USERPROFILE%\Documents\PersonalOracle-Web` |
-| Git | eigenes Repo, Remote `https://github.com/emfau88/Arcana` (öffentlich). `main` = freigegebener Stand (0.7.0, Tag `v0.7.0`), `feature/v07-release` = V07 (gemergt als #12, steht auf `main`), `feature/v071-feinschliff` = Feinschliff 0.7.1 (läuft, D-82). Die Branches der früheren Pakete sind gemergt und bleiben als Referenz (Liste im Archiv). Sicherung je Paket mit Commits, Push, Nachweisen und Tags (D-40, `AGENTS.md`) |
+| Git | eigenes Repo, Remote `https://github.com/emfau88/Arcana` (öffentlich). `main` = freigegebener Stand (0.7.0, Tag `v0.7.0`), `feature/v07-release` = V07 (gemergt als #12, steht auf `main`), `feature/v071-feinschliff` = Feinschliff 0.7.1 (fertig, wartet auf Freigabe, D-82, D-83). Die Branches der früheren Pakete sind gemergt und bleiben als Referenz (Liste im Archiv). Sicherung je Paket mit Commits, Push, Nachweisen und Tags (D-40, `AGENTS.md`) |
 | Preview (Handy) | https://emfau88.github.io/Arcana/ (GitHub Pages aus `main`, Workflow `.github/workflows/pages.yml`) |
 | Prüfung je Pull Request | `.github/workflows/check.yml`: `npm run check` und die E2E-Tests auf GitHub Actions für jeden Pull Request nach `main` und jeden Push auf `feature/**` (Audit F-09, D-76) |
 | Design-Vorschau | https://emfau88.github.io/Arcana/preview/ (Branch `design/visual-overhaul`, eigene Datenbank, D-29) |
@@ -83,14 +83,17 @@ Fortschritt je Paket und Bulk als Checkliste: `docs/product/MASTER_ROADMAP_V2.md
 - [x] **Eigentümer:** Pull Request [#12](https://github.com/emfau88/Arcana/pull/12) freigegeben (D-81): Merge-Commit `cd12379`, Tag `v0.7.0`, Pages-Vorschau geprüft.
 - [ ] **0.7.1 Feinschliff** auf `feature/v071-feinschliff` (D-82), Bulks mit Unterpunkten in `MASTER_ROADMAP_V2.md` §0.1:
   - [x] Bulk 0 Start; Bulk 1 Schnelle Fehler (S-81): Kontrast des Hinweises „wiederhergestellt“ 1,35 → 8,4 : 1, Text an Reisetag 7, „Saved in German“, Löschdialog mit Geburtsdatum und „Vorher sichern“, vier Doku-Fehler. Check 400 Unit-Tests, E2E 73/0, Kontrast 360/412 DE/EN 0 Verstöße (`docs/evidence/v071-feinschliff/bulk1/`)
-  - [ ] Bulk 2 Sprachwechsel, Bulk 3 Einstieg und erste Woche, Bulk 4 „Ich“ (Muster zur Freigabe), Bulk 5 Orakel schmal, Bulk 6 Technik, Bulk 7 Legungstexte
-  - [ ] Bulk 8 Texte und Bilder (D-08, Lektorat, Icon und Sigillen), Bulk 9 echtes Gerät (Eigentümer), Bulk 10 QG-0.7.1
+  - [x] Schlank nach D-83 (S-82): Bulk 3 Einstieg und erste Woche (Willkommen mit Lebenszahl, Einladung zum Geburtsdatum, „Neu auf deiner Reise“ an Tag 2, 4, 5, 6, „Botschaft lesen“), Bulk 4 nur das Zahnrad oben auf „Ich“, Bulk 6 nur F-20 und F-21, Bildanfrage A35/A36 (`docs/evidence/v071-feinschliff/bulk3-6/`)
+  - [x] QG-0.7.1, schlank: Version 0.7.1 (versionCode 9), Check 402 Unit-Tests, E2E 73/0 im zweiten Lauf (B-20), Kontrast DE 360 und EN 412 je 0 unter dem Mindestwert; Leistung und Android NOT RUN nach D-83 (`docs/GATE_REPORTS.md` „QG-0.7.1“)
+  - [ ] Pull Request nach `main`, Freigabe, Merge, Tag `v0.7.1` (Eigentümer)
+  - [ ] Zurückgestellt (D-83, `BACKLOG.md`): Bulk 2 Sprachwechsel, Bulk 5 Orakel schmal, Bulk 7 Legungstexte, Profil einklappen, B-19, große Dateien aufteilen
+  - [ ] Eigentümer: D-08 Archetyp-Namen, Lektorat (E18), Bilder A35 App-Icon und A36 Sigillen (`docs/visual/ASSET_REQUESTS.md`), Bulk 9 echtes Gerät
 - [ ] **Eigentümer, bei Gelegenheit:** die neuen Screens aus V07 gesammelt durchsehen (Prüfliste „Nachprüfen“ in `docs/SELF_DECISIONS.md`, D-57): Sicherung, Fehler-Screen, Teilen-Bilder, Erinnerung, Datenschutz und Lizenzen, Kontrast auf kleinen Bildschirmen.
 - [ ] **Eigentümer, ein anderes Mal:** Prüfungen auf einem echten Gerät (TalkBack mit Wischgesten, Kaltstart, B-11, B-13, Favicon); bis dahin NOT RUN (D-76). Der TalkBack-Grundcheck auf dem Emulator lief in QG-V05 (S-61).
 - [ ] Schritt „Veröffentlichung“ (nur auf Zuruf, D-74): Name „ARCANA“ und App-ID (E11), Kontotyp und Erstellungsdatum des Play-Kontos (E15, E17; die alte App hat laut Eigentümer keine Nutzer), geschlossener Test nur falls nötig, Store-Eintrag, Edition mit Play Billing (E14).
 - [ ] Menschliches Lektorat der Texte vor dem Release (E18).
 - [ ] Design-Plan Punkt 8 (Mindestschrift 12 px) und die Prüfbreite 375 px aus Punkt 9: noch nicht beauftragt.
-- [ ] Archetyp-Sigillen und App-Icon an Deck v2 angleichen (noch Vektorstil, `BACKLOG.md`).
+- [ ] Archetyp-Sigillen und App-Icon an Deck v2 angleichen (noch Vektorstil, `BACKLOG.md`); die Bildanfrage steht seit 0.7.1 als A35 und A36 in `docs/visual/ASSET_REQUESTS.md`.
 - [ ] D-08 (geschlechtsinklusive DE-Archetypnamen) wartet noch auf ein Eigentümerurteil.
 - [ ] Offene Produktentscheidungen: `MASTER_ROADMAP_V2.md` §9 (entschieden sind E8, E9, E10, E13, E19, E20).
 - [ ] Bei Gelegenheit: selbst entschiedene Punkte durchsehen (`docs/SELF_DECISIONS.md`, Prüfliste „Nachprüfen“, D-56); dazu das Angebots-Panel „Drei neue Fragen“ im Profil (`visual/evidence/v04-angebot-profil-360.webp`) und die Rückmeldung zum G2-Bericht.
@@ -104,6 +107,7 @@ Behobene Fehler bis 0.7.0 (B-01 bis B-10, B-12 bis B-18) stehen im Archiv.
 |---|---|---|---|
 | B-11 | Android-Emulator: In den ersten 1–2 s nach dem Start zeigt der Bildschirm Zwischenzustände beim Zeichnen (Lichtschein als graue Fläche, Rahmen halb gezeichnet). Tritt mit 0.2.0 genauso auf, Endbild nach wenigen Sekunden korrekt | Beobachtung, kein Rückschritt; auf echtem Gerät in V07.5 prüfen | `visual/evidence/v03-android-migration.webp` |
 | B-19 | E2E: Im ersten vollen Lauf auf dem Endstand von V07 schlug „language switch and deleting all local data from every store“ (412 px) einmal fehl. Die Fehlermeldung ging verloren, weil nur das Ende der Ausgabe gesichert wurde | **Beobachtung:** einzeln, im zweiten vollen Lauf (71/71) und zwölfmal parallel wiederholt bestanden. Bei einem erneuten Auftreten die volle Ausgabe und den Playwright-Trace sichern | `tests/e2e/flow.spec.ts`, `docs/GATE_REPORTS.md` „QG-V07“ |
+| B-20 | E2E 0.7.1: Im ersten vollen Lauf schlugen auf `desktop-de` zwei Tests an Zeitgrenzen fehl: Tastatur bei reduzierter Bewegung („Deine Botschaft“ nicht innerhalb von 1,5 s sichtbar) und Sicherung hin und zurück (Meldung „Sicherungsdatei heruntergeladen.“ nicht gesehen) | **Beobachtung:** beide einzeln dreimal bestanden, zweiter voller Lauf 73/0. Vermutlich Last durch parallele Läufe; bei erneutem Auftreten den Playwright-Trace sichern | `tests/e2e/`, `docs/GATE_REPORTS.md` „QG-0.7.1“ |
 
 ## Nächstes Arbeitspaket
 
@@ -118,7 +122,9 @@ Behobene Fehler bis 0.7.0 (B-01 bis B-10, B-12 bis B-18) stehen im Archiv.
 - Release-APK: 13,9 MB (13.898.314 Bytes, SHA-256 `c7f5128266f4962928e6671b3b9ea780e6edea43ff7fc4f94b5e186ee02c33f4`), versionName 0.7.0, versionCode 8, nicht debuggbar, nur die Berechtigungen `RECEIVE_BOOT_COMPLETED`, `WAKE_LOCK`, `POST_NOTIFICATIONS`.
 - Nicht geprüft: echtes Gerät (D-76). Bekannte offene Fehler: B-11 (Beobachtung, echtes Gerät), B-19 (einmal fehlgeschlagener E2E-Test, Beobachtung).
 
-**Als Nächstes:** der Feinschliff 0.7.1 (D-82, Bulks in `MASTER_ROADMAP_V2.md` §0.1), danach nur auf Zuruf der Schritt „Veröffentlichung“ (D-74). Die Pages-Vorschau zeigt 0.7.0 (gleiches Start-Bundle wie der geprüfte Build, D-81). Jubiläen und der Meilenstein an Tag 50 kommen nach dem Release (D-76).
+**0.7.1 Feinschliff** ist fertig (schlank nach D-83, Bericht „QG-0.7.1“ in `docs/GATE_REPORTS.md`) und wartet auf die Freigabe des Pull Requests.
+
+**Als Nächstes:** Freigabe und Merge von 0.7.1 mit Tag `v0.7.1`; die Punkte des Eigentümers (D-08, Lektorat, Bilder A35/A36, echtes Gerät); danach nur auf Zuruf der Schritt „Veröffentlichung“ (D-74). Die Pages-Vorschau zeigt 0.7.0 (gleiches Start-Bundle wie der geprüfte Build, D-81). Jubiläen und der Meilenstein an Tag 50 kommen nach dem Release (D-76).
 
 ## Schnellprüfung
 
