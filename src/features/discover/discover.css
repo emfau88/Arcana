@@ -94,6 +94,12 @@
   gap: var(--s-2);
   margin-bottom: var(--s-5);
 }
+/* B-18 (V07.5): with a large system font the placeholder no longer fits the field and was cut off.
+   Where it does not fit (measured in Discover.tsx) it is left out; the label above and the example
+   line below say the same. Nothing changes where it fits. */
+.discover__input--tight::placeholder {
+  color: transparent;
+}
 .discover-search .small {
   margin: 0;
 }
