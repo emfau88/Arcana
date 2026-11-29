@@ -65,6 +65,8 @@ Offene Einzelpunkte. Umfang und Reihenfolge kommen seit 26.11.2026 aus der Produ
 
 ## Bekannte Kleinigkeiten
 
+- [ ] GitHub-Prüfung `check.yml`: `actions/checkout`, `actions/setup-node` und `actions/upload-artifact` auf die Versionen für Node 24 heben, sobald geprüft ist, welche das sind. GitHub meldet Node 20 als veraltet und erzwingt Node 24; der Lauf ist grün (29.11.2026).
+
 - [ ] Capacitor-Bridge loggt im Debug-Build `[object Object]`-Zeilen in Logcat (Bridge-eigenes Logging, kein App-Fehler). In Release-Builds prüfen.
 - [ ] Der erste Kaltstart direkt nach `pm clear` ist langsam (~7 s bis zum ersten Screen im Emulator, WebView-Initialisierung). Spätere Starts liegen im Median bei 2,4 s. Auf einem echten Gerät in G3 messen.
 - [ ] Android-Build braucht lokal `ANDROID_HOME` (oder `android/local.properties`, nicht versioniert), siehe README.

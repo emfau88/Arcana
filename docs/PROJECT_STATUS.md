@@ -113,7 +113,7 @@ Behobene Fehler (B-01 bis B-03, B-05 bis B-07, B-09, B-10, B-12 bis B-15, B-17) 
 - Browser (Produktions-Build in der Vorschau): Der erste Start zeigt sofort Willkommen. Fragebogen mit Texten, Enthüllung, „Heute“, Orakel und Kartenseite im Grimoire laufen ohne Konsolenfehler.
 - Android-Emulator (Debug-Build): `scripts/android-evidence.mjs` 13/13 PASS, Schrift 130 % und 200 % ohne Abschneiden, Kaltstart Median 1,38 s (≤ 3,0 s). Vom Tippen auf „Begin“ bis zur ersten Frage vergehen 30–75 ms ohne leere Fläche (`scripts/android-tap-latency.mjs`). Bild: `docs/visual/evidence/v07-0-android.webp`.
 - Leistung: siehe B-08.
-- Die automatische Prüfung auf GitHub (F-09) läuft mit dem Push dieses Stands zum ersten Mal; ihr Ergebnis folgt im nächsten Doku-Commit.
+- Automatische Prüfung auf GitHub (F-09): Der erste Lauf beim Push von `de1744b` war grün, Check in 34 s und E2E in 2 min 39 s ([Lauf](https://github.com/emfau88/Arcana/actions/runs/46204653725)). GitHub weist darauf hin, dass `actions/checkout@v4` und `actions/setup-node@v4` noch auf das veraltete Node 20 zielen; sie laufen trotzdem (siehe Backlog).
 - Nicht geprüft: echtes Gerät (macht der Eigentümer ein anderes Mal, D-76).
 
 Danach, in dieser Reihenfolge und erst auf Zuruf: V07.3 Sicherung und Wiederherstellung, V07.1 weitere Teilen-Vorlagen (J1, J3, J5; Ex Libris nur mit Lebenszahl, D-76), V07.2 Erinnerung (nur Android, im Web ausgeblendet, E13), V07.5 Härtung (G3) mit B-16, B-18 und der Leistungsmessung auf dem Endstand. Jubiläen und der Meilenstein an Tag 50 kommen nach dem Release (D-76).
