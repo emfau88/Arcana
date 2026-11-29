@@ -14,6 +14,8 @@ import { currentRoute, goBack, navigate, useRoute, type ParsedRoute, type Route 
 import { factsOf, useApp } from './store.tsx';
 
 const FLOW_ROUTES = new Set(['welcome', 'onboarding', 'archetype']);
+/** Reachable before the questions too: a new device can read in a backup first (V07.3). */
+const OPEN_ROUTES = new Set([...FLOW_ROUTES, 'backup']);
 
 /*
  * Screens away from the first path (V04 step limit: start JS ≤ +8 KB per package) load as their
@@ -32,6 +34,7 @@ const shareChunk = chunk(() => import('../features/share/SharePreview.tsx'));
 const bookChunk = chunk(() => import('../features/grimoire/Book.tsx'));
 const discoverChunk = chunk(() => import('../features/discover/Discover.tsx'));
 const pillarChunk = chunk(() => import('../features/pillar/Pillar.tsx'));
+const backupChunk = chunk(() => import('../features/profile/Backup.tsx'));
 const Questionnaire = onboardingChunk.screen((m) => m.Questionnaire);
 const ArchetypeReveal = onboardingChunk.screen((m) => m.ArchetypeReveal);
 const Oracle = oracleChunk.screen((m) => m.Oracle);
@@ -57,6 +60,7 @@ const AngelPage = discoverChunk.screen((m) => m.AngelPage);
 const SymbolsPage = discoverChunk.screen((m) => m.SymbolsPage);
 const SymbolPage = discoverChunk.screen((m) => m.SymbolPage);
 const BirthdatePage = discoverChunk.screen((m) => m.BirthdatePage);
+const BackupPage = backupChunk.screen((m) => m.BackupPage);
 
 /**
  * `texts` loads content modules the first path needs later (the reveal after the questions).
@@ -79,6 +83,7 @@ function prefetchScreens(texts: () => Promise<unknown>): () => void {
       bookChunk.load(),
       discoverChunk.load(),
       pillarChunk.load(),
+      backupChunk.load(),
       texts(),
     ]).catch(() => undefined);
   const schedule = () => {
@@ -207,7 +212,7 @@ export function App() {
   useEffect(() => {
     if (state.status !== 'ready') return;
     const name = currentRoute().route.name;
-    if (!state.settings.onboardingDone && !FLOW_ROUTES.has(name)) navigate('/welcome', { replace: true });
+    if (!state.settings.onboardingDone && !OPEN_ROUTES.has(name)) navigate('/welcome', { replace: true });
     else if (state.settings.onboardingDone && name === 'welcome') navigate('/today', { replace: true });
   }, [state.status, state.settings.onboardingDone, parsed.route.name]);
 
@@ -275,7 +280,7 @@ export function App() {
   // B-08: while the route guard above corrects the address, render its target at once. A first
   // start used to render and commit all of "Heute" (requesting its room and card) before the
   // redirect to the welcome; the URL change itself stays with the guard.
-  const route: Route = !state.settings.onboardingDone && !FLOW_ROUTES.has(parsed.route.name)
+  const route: Route = !state.settings.onboardingDone && !OPEN_ROUTES.has(parsed.route.name)
     ? { name: 'welcome' }
     : state.settings.onboardingDone && parsed.route.name === 'welcome'
       ? { name: 'today' }
@@ -322,6 +327,9 @@ export function App() {
       break;
     case 'settings':
       screen = <Settings parsed={parsed} />;
+      break;
+    case 'backup':
+      screen = <BackupPage parsed={parsed} />;
       break;
     case 'archetypes':
       screen = <ArchetypeLibrary parsed={parsed} />;

@@ -20,6 +20,8 @@ export type Route =
   | { name: 'reading'; id: string }
   | { name: 'profile' }
   | { name: 'settings' }
+  /** Backup and restore (V07.3), a sub-page of the settings. */
+  | { name: 'backup' }
   /** Voluntary birth date (V06, G1). */
   | { name: 'birthdate' }
   /** The Discover tab (V06.1): hub, numbers, angel numbers, symbols. */
@@ -93,6 +95,7 @@ export function parsePath(rawPath: string): ParsedRoute {
       case 'profile': // V04: "Profil" became "Ich" (#/me); the old path stays valid.
         if (seg[1] === undefined) return { name: 'profile' };
         if (seg[1] === 'birthdate' && seg[2] === undefined) return { name: 'birthdate' };
+        if (seg[1] === 'backup' && seg[2] === undefined) return { name: 'backup' };
         return seg[1] === 'settings' && seg[2] === undefined ? { name: 'settings' } : { name: 'notfound', path };
       case 'discover':
         if (seg.length > 3) return { name: 'notfound', path };
@@ -188,6 +191,8 @@ export function backTarget(parsed: ParsedRoute): string | 'exit' {
       return safeFrom ?? '/grimoire';
     case 'settings':
       return '/me';
+    case 'backup':
+      return safeFrom ?? '/me/settings';
     case 'birthdate':
       return safeFrom ?? '/me';
     case 'discover':

@@ -1136,6 +1136,14 @@ h1[tabindex='-1']:focus {
 .milestone-moment__actions .btn {
   flex: 1 1 120px;
 }
+/* Backup hint (V07.3): the quiet sibling of the milestone moment, on the same dense ground. */
+.backup-hint {
+  display: grid;
+  gap: var(--s-2);
+  margin-top: var(--s-4);
+  text-align: left;
+  background: linear-gradient(180deg, rgba(34, 26, 56, 0.95), rgba(16, 18, 40, 0.95));
+}
 
 /* ---------------------------------------------- Small screens (320 px) */
 @media (max-width: 359px) {

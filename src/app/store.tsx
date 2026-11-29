@@ -45,7 +45,7 @@ import { detectLocale, MESSAGES, type Messages } from '../i18n/index.ts';
 import { onResume } from '../platform/native.ts';
 import { CoreOnlyProvider, type EntitlementProvider, type Right } from '../domain/entitlements.ts';
 import { IndexedDbRepository } from '../platform/storage/indexeddb.ts';
-import type { StorageRepository } from '../platform/storage/repository.ts';
+import type { Snapshot, StorageRepository, StoreData } from '../platform/storage/repository.ts';
 
 export interface AppState {
   /** 'stale' = a newer version of the app took over the database in another tab. */
@@ -210,6 +210,19 @@ export interface AppActions {
   toggleFavorite(kind: FavoriteKind, id: string): Promise<boolean>;
   /** Notes an angel number encounter as a journal entry (H3); it counts as a day of the journey. */
   recordEncounter(raw: string, note: string, place: string): Promise<JournalEntry>;
+  /** Everything stored, read fresh from the database, for a backup file (V07.3, app/backup.ts). */
+  loadSnapshot(): Promise<Snapshot>;
+  /** A new 'backup.created' event, not stored yet: it goes into the file it describes. */
+  newBackupEvent(): ActivityEvent;
+  /** Stores that event once the file was handed over (saved or downloaded). */
+  recordBackup(event: ActivityEvent): Promise<void>;
+  /**
+   * Restore (V07.3): replaces all backed-up data in one transaction, then loads the app state
+   * again from the database, so every screen shows the restored data (F-07).
+   */
+  restoreBackup(data: StoreData): Promise<void>;
+  /** Switches the quiet backup hint on "Heute" on or off (V07.3). */
+  setBackupReminder(on: boolean): Promise<void>;
 }
 
 interface AppContextValue {
@@ -243,6 +256,24 @@ export function factsOf(s: Pick<AppState, 'dailies' | 'readings' | 'journal' | '
 
 function defaultSettings(): Settings {
   return { locale: detectLocale(), motion: 'system', onboardingDone: false };
+}
+
+/** The app state from a fresh read of the database (start and restore). */
+function loadedState(snap: Snapshot, settings: Settings, now: Date): Partial<AppState> {
+  return {
+    settings,
+    profile: snap.profile,
+    dailies: snap.dailies,
+    readings: snap.readings,
+    journal: snap.journal,
+    events: snap.events,
+    personal: snap.personal,
+    favorites: snap.favorites,
+    draft: snap.draft,
+    seen: snap.seen,
+    skippedCorrupt: snap.skippedCorrupt,
+    todayKey: localDateKey(now),
+  };
 }
 
 export function AppProvider({ children, repo: repoProp, clock = systemClock, rng = cryptoRng, pack = CONTENT, entitlements = CoreOnlyProvider }: AppProviderProps) {
@@ -296,24 +327,7 @@ export function AppProvider({ children, repo: repoProp, clock = systemClock, rng
           () => undefined, // loaded again on demand (ensureModules)
         );
         if (cancelled) return;
-        dispatch({
-          type: 'loaded',
-          state: {
-            modules: {},
-            settings,
-            profile: snap.profile,
-            dailies: snap.dailies,
-            readings: snap.readings,
-            journal: snap.journal,
-            events: snap.events,
-            personal: snap.personal,
-            favorites: snap.favorites,
-            draft: snap.draft,
-            seen: snap.seen,
-            skippedCorrupt: snap.skippedCorrupt,
-            todayKey: localDateKey(clock.now()),
-          },
-        });
+        dispatch({ type: 'loaded', state: { ...loadedState(snap, settings, clock.now()), modules: {} } });
       } catch (e) {
         if (!cancelled) dispatch({ type: 'error', kind: e instanceof ModuleLoadError ? 'content' : 'storage' });
       }
@@ -650,6 +664,30 @@ export function AppProvider({ children, repo: repoProp, clock = systemClock, rng
         dispatch({ type: 'journal', entry });
         return entry;
       },
+
+      loadSnapshot: () => repo.loadAll(),
+
+      newBackupEvent() {
+        const now = clock.now();
+        return { id: newId(rng), type: 'backup.created', dateKey: localDateKey(now), at: now.toISOString(), refs: {} };
+      },
+
+      async recordBackup(event) {
+        dispatch({ type: 'event', event: await repo.appendEvent(event) });
+      },
+
+      async restoreBackup(data) {
+        await repo.replaceAll(data);
+        const snap = await repo.loadAll();
+        const settings = snap.settings ?? defaultSettings();
+        const prev = stateRef.current;
+        // Texts of another language first, as with a switch; offline they load again on demand.
+        const modules: LoadedModules =
+          settings.locale === prev.settings.locale ? prev.modules : await loadModules(STARTUP_MODULES, settings.locale).catch(() => ({}));
+        dispatch({ type: 'loaded', state: { ...loadedState(snap, settings, clock.now()), modules, pendingAnswers: {}, pendingTheme: null } });
+      },
+
+      setBackupReminder: (on) => persistSettings({ ...stateRef.current.settings, backupReminder: on }),
     }),
     [repo, clock, rng, pack, persistSettings, loadSpreadTexts],
   );

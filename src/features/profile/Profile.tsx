@@ -5,11 +5,13 @@ import { useModules } from '../../app/useModules.ts';
 import { getArchetype, resolveTheme } from '../../content/index.ts';
 import { ModuleLoadError } from '../../content/modules/registry.ts';
 import { QUESTIONNAIRE_VERSION } from '../../domain/archetypes.ts';
+import { lastBackup } from '../../domain/backup-reminder.ts';
 import { CARD_BACKS, openBacks } from '../../domain/cardbacks.ts';
+import { dateFromKey } from '../../domain/clock.ts';
 import { journeyDays } from '../../domain/progress.ts';
 import { LOCALES, type ArchetypeId, type Locale, type MotionPreference } from '../../domain/types.ts';
 import { useScreenText } from '../../i18n/screens.ts';
-import { fmt } from '../../i18n/index.ts';
+import { fmt, formatDate } from '../../i18n/index.ts';
 import { ConfirmDialog, useToast } from '../../ui/feedback.tsx';
 import { Flank } from '../../ui/Ornaments.tsx';
 import { backSrc, CardBackContext } from '../../ui/OracleCard.tsx';
@@ -19,7 +21,9 @@ import { ArchetypePortrait } from '../../ui/Portrait.tsx';
 import { ArchetypeProfile } from '../identity/Identity.tsx';
 import { NumbersPillar } from '../pillar/Pillar.tsx';
 
-export const APP_VERSION = '0.6.0';
+import { APP_VERSION } from '../../app/version.ts';
+
+export { APP_VERSION };
 /** Gesehen-Markierung: the offer of questionnaire v2 was dismissed (E9, D-47). */
 export const OFFER_V2_KEY = 'offer:questionnaire-v2';
 
@@ -243,6 +247,7 @@ export function Profile() {
 
 export function Settings({ parsed }: { parsed: ParsedRoute }) {
   const { t, pack, state, actions } = useApp();
+  const s = useScreenText();
   const toast = useToast();
   const guard = useGuard();
   const locale = state.settings.locale;
@@ -261,6 +266,7 @@ export function Settings({ parsed }: { parsed: ParsedRoute }) {
 
   const back = useContext(CardBackContext);
   const open = openBacks(journeyDays(factsOf(state)));
+  const last = lastBackup(state.events);
 
   const motions: { id: MotionPreference; label: string }[] = [
     { id: 'system', label: t.profile.motionSystem },
@@ -333,6 +339,16 @@ export function Settings({ parsed }: { parsed: ParsedRoute }) {
           </div>
         </section>
       ) : null}
+
+      <div className="profile__group">
+        <button type="button" className="row-link" onClick={() => navigate('/me/backup')}>
+          <span className="row-link__text">
+            <span>{s.backup.title}</span>
+            <span className="small">{last ? fmt(s.backup.rowLast, { date: formatDate(dateFromKey(last.dateKey), locale) }) : s.backup.rowNone}</span>
+          </span>
+          <span aria-hidden="true">›</span>
+        </button>
+      </div>
 
       <section className="profile__group" aria-labelledby="prof-privacy">
         <h2 id="prof-privacy" className="panel__label">
