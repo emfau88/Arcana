@@ -226,7 +226,7 @@ Umsetzungsplan: `docs/V06_PLAN.md` (S-62, 28.11.2026), Branch `feature/v06-zahle
 - [x] QG-V07 mit G3: PASS (`docs/GATE_REPORTS.md`), Version 0.7.0, Pull Request [#12](https://github.com/emfau88/Arcana/pull/12); gemergt als `cd12379`, Tag `v0.7.0` (D-81)
 V07.4 Edition und V07.6 Store gehören seit D-74 zum Schritt „Veröffentlichung“; die übrigen Nummern bleiben, damit Verweise stimmen. „Fertigstellung 1.0“ meint den Funktionsumfang von 1.0: V07 endet als Version 0.7.0 (S-72), die Nummer 1.0.0 trägt erst der öffentliche Release im Schritt „Veröffentlichung“.
 
-### 0.7.1 · Feinschliff (kein V-Paket, wie 0.4.1) · Branch `feature/v071-feinschliff` · läuft
+### 0.7.1 · Feinschliff (kein V-Paket, wie 0.4.1) · Branch `feature/v071-feinschliff` · gemergt als `baf51fd`, Tag `v0.7.1` (D-84)
 
 Grundlage: unabhängige Prüfung von 0.7.0 am 29.11.2026 (Bericht lokal, nicht im Repo), freigegeben mit D-82. Bewusst nicht enthalten: 200 % Schriftgröße, alles zu Google Play und Upload, Mindestschrift 12 px. Entscheidungen des Eigentümers: E-A Name für „Reise fortsetzen“ (Bulk 3), E-B Aufbau von „Ich“ (Bulk 4), E-C = D-08 Archetyp-Namen, E-D Lektorat, E-E Bilder für Icon und Sigillen (Bulk 8).
 
@@ -260,10 +260,10 @@ Seit D-83 (Eigentümer, 29.11.2026) schlank: nur das Wichtige, minimale Tests. B
   - [ ] D-08 Archetyp-Namen (Eigentümer)
   - [ ] Lektorat E18 (Eigentümer: selbst oder extern)
 - [ ] Bulk 9 · Echtes Gerät (Eigentümer): TalkBack mit Gesten, Kaltstart, B-11, B-13, Favicon
-- [ ] Bulk 10 · Abschluss QG-0.7.1, schlank nach D-83
+- [x] Bulk 10 · Abschluss QG-0.7.1, schlank nach D-83 (3/3), erledigt 29.11.2026
   - [x] `npm run check` grün (402 Unit-Tests), E2E 73/0, Kontrast DE 360 × 800 und EN 412 × 915 je 0 Texte unter dem Mindestwert
   - [x] Leistung gegen §6 und Android: NOT RUN nach D-83 (keine Änderung an Bildern, Laden oder nativer Schicht)
-  - [ ] Pull Request [#14](https://github.com/emfau88/Arcana/pull/14), Freigabe, Merge, Tag `v0.7.1`
+  - [x] Pull Request [#14](https://github.com/emfau88/Arcana/pull/14) mit vier grünen GitHub-Checks freigegeben, gemergt als `baf51fd`, Tag `v0.7.1` (D-84)
 
 ### Veröffentlichung (Google Play, ohne V-Nummer, nur auf Zuruf des Eigentümers, D-74)
 

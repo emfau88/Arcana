@@ -285,7 +285,7 @@ Die Bilder der Nachweise liegen als Auswahl in WebP im Repo, die Ergebnisdateien
 
 Bekannte offene Punkte: siehe `docs/PROJECT_STATUS.md` „Offene Punkte“ und „Bekannte offene Fehler“.
 
-## QG-0.7.1 · Feinschliff (kein Paket-Gate, schlank nach D-83) — PASS, Pull Request [#14](https://github.com/emfau88/Arcana/pull/14) wartet auf Freigabe
+## QG-0.7.1 · Feinschliff (kein Paket-Gate, schlank nach D-83) — PASS, gemergt 29.11.2026 (Pull Request [#14](https://github.com/emfau88/Arcana/pull/14), `baf51fd`, Tag `v0.7.1`, D-84)
 
 Umfang: Bulk 1 (S-81) sowie Bulk 3, 4 und 6 in der schlanken Form (S-82), Bildanfrage A35/A36 aus Bulk 8, Version 0.7.1 (versionCode 9). Der Eigentümer hat mit D-83 nur minimale Tests verlangt; Bulk 2, 5 und 7 sind zurückgestellt.
 
@@ -301,4 +301,4 @@ Umfang: Bulk 1 (S-81) sowie Bulk 3, 4 und 6 in der schlanken Form (S-82), Bildan
 
 ## Nächstes Gate
 
-Kein weiteres Paket-Gate vor 1.0. QG-V07 ist freigegeben und gemergt (D-81, `cd12379`, Tag `v0.7.0`). Danach kommt nur auf Zuruf des Eigentümers der Schritt „Veröffentlichung“ (Name, App-ID, Google-Play-Konto, Store-Eintrag, Edition mit Play Billing; D-73, D-74). Dort wird die Version 1.0.0, mit eigener Prüfung des AAB mit endgültiger ID und Signatur. Jubiläen und der Meilenstein an Tag 50 kommen nach dem Release (D-76), danach 1.1 Mondphasen.
+Kein weiteres Paket-Gate vor 1.0. QG-V07 ist freigegeben und gemergt (D-81, `cd12379`, Tag `v0.7.0`). Der Feinschliff 0.7.1 ist ebenfalls gemergt (D-84, `baf51fd`, Tag `v0.7.1`). Danach kommt nur auf Zuruf des Eigentümers der Schritt „Veröffentlichung“ (Name, App-ID, Google-Play-Konto, Store-Eintrag, Edition mit Play Billing; D-73, D-74). Dort wird die Version 1.0.0, mit eigener Prüfung des AAB mit endgültiger ID und Signatur. Jubiläen und der Meilenstein an Tag 50 kommen nach dem Release (D-76), danach 1.1 Mondphasen.
