@@ -25,7 +25,7 @@
 
 Wird nach **jedem Bulk** abgehakt (AGENTS.md). `[x]` = erledigt und auf dem Arbeitsbranch gepusht, `[ ]` = offen. Details zu jedem Bulk in §3, Belege in `docs/PROJECT_STATUS.md`.
 
-**Aktuell (29.11.2026):** V02 bis V06 sind abgeschlossen und gemergt (0.6.0 auf `main`, Tag `v0.6.0`); QG-V05 und QG-V06 PASS mit der Leistungsausnahme D-67. **V07 ist fertig** auf `feature/v07-release` (Version 0.7.0, QG-V07 PASS, D-80); Pull Request [#12](https://github.com/emfau88/Arcana/pull/12) wartet auf die Freigabe des Eigentümers, danach Tag `v0.7.0`. Name, App-ID und alles zu Google Play kommen ganz am Ende als eigener Schritt „Veröffentlichung“ (D-74). Der Verlauf bis 0.6.0 steht in den Abschnitten der Pakete unten und in `docs/archive/PROJECT_STATUS_HISTORY.md`.
+**Aktuell (29.11.2026):** V02 bis V07 sind abgeschlossen und gemergt (0.7.0 auf `main`, Tag `v0.7.0`, D-81); QG-V05 und QG-V06 PASS mit der Leistungsausnahme D-67, QG-V07 PASS ohne Ausnahme (Pull Request [#12](https://github.com/emfau88/Arcana/pull/12), Merge `cd12379`). Name, App-ID und alles zu Google Play kommen ganz am Ende als eigener Schritt „Veröffentlichung“ (D-74). Der Verlauf bis 0.7.0 steht in den Abschnitten der Pakete unten und in `docs/archive/PROJECT_STATUS_HISTORY.md`.
 
 Beim **laufenden Paket** sind die Unterpunkte jedes Bulks ausgeklappt (aus „Fertig, wenn“ in §3), in Klammern erledigt/gesamt. Spätere Pakete zeigen nur ihre Bulks; ihre Unterpunkte werden beim Start ausgeklappt.
 
@@ -222,7 +222,7 @@ Umsetzungsplan: `docs/V06_PLAN.md` (S-62, 28.11.2026), Branch `feature/v06-zahle
   - [x] Upgrade 0.2 → 0.7 auf dem Emulator mit dem Endstand: 9/9 PASS im zweiten Anlauf (der erste brach direkt nach dem Booten des Emulators ab, weil der erste Start der alten App 5,2 s brauchte); Enthüllung 58,8 fps, Teilen 506–601 ms und Scrollen 59,7–60 fps im Release-Build des Endstands (S-80)
   - [x] Leistungsmessung auf dem Endstand gegen `03abb3c` mit allen Grenzen aus §6: Erststart 1.505–1.518 ms, „Heute“ 1.115–1.208 ms, LCP 987–1.122 ms, alle unter der Grenze; statt Option 2 ein Vorlauf für die Bilder des ersten Screens, dazu die Ursache eines LCP-Rückschritts aus V07.1 behoben (S-80)
   - [x] B-16 und B-18 behoben (S-79): Kontrast bei 320 × 640 px und 130 % in DE und EN 0 Verstöße, jetzt Prüfgröße; Platzhalter der Suche wird ausgeblendet, wenn er nicht passt
-- [x] QG-V07 mit G3: PASS (`docs/GATE_REPORTS.md`), Version 0.7.0, Pull Request [#12](https://github.com/emfau88/Arcana/pull/12); Merge und Tag `v0.7.0` nach Freigabe
+- [x] QG-V07 mit G3: PASS (`docs/GATE_REPORTS.md`), Version 0.7.0, Pull Request [#12](https://github.com/emfau88/Arcana/pull/12); gemergt als `cd12379`, Tag `v0.7.0` (D-81)
 V07.4 Edition und V07.6 Store gehören seit D-74 zum Schritt „Veröffentlichung“; die übrigen Nummern bleiben, damit Verweise stimmen. „Fertigstellung 1.0“ meint den Funktionsumfang von 1.0: V07 endet als Version 0.7.0 (S-72), die Nummer 1.0.0 trägt erst der öffentliche Release im Schritt „Veröffentlichung“.
 
 ### Veröffentlichung (Google Play, ohne V-Nummer, nur auf Zuruf des Eigentümers, D-74)
@@ -510,10 +510,10 @@ Regeln:
 
 ## 10 · Nächste Schritte
 
-Stand 29.11.2026. V02 bis V06 sind abgeschlossen und gemergt (0.6.0 auf `main`, Tag `v0.6.0`). V07 ist fertig auf `feature/v07-release` (0.7.0, QG-V07 PASS).
+Stand 29.11.2026. V02 bis V07 sind abgeschlossen und gemergt (0.7.0 auf `main`, Tag `v0.7.0`, D-81).
 
 1. **V07.0 Vorlauf** aus dem Audit (D-75, D-76): erledigt 29.11.2026 (S-74), siehe §0.1; B-08 ist damit behoben.
-2. **V07.3 Sicherung und Wiederherstellung** (mit F-01, F-07, F-17): erledigt 29.11.2026 (D-77, S-75). Danach die Punkte aus V07.5, die nicht von V07.1 und V07.2 abhängen (Release-Build und Kaltstart, F-08, F-23, Lizenzliste, F-13, F-15, F-16, F-18, F-19, B-04): erledigt 29.11.2026 (D-77, S-76). Danach auf Zuruf (D-80): V07.1 Teilen J1, J3, J5 (S-77), V07.2 Erinnerung (S-78), der Rest von V07.5 mit Datenschutz und Lizenzen, B-16, B-18, Upgrade 0.2 → 0.7 und der Leistung auf dem Endstand (S-79, S-80): erledigt 29.11.2026. QG-V07 PASS, Pull Request [#12](https://github.com/emfau88/Arcana/pull/12); **als Nächstes** die Freigabe des Eigentümers, dann Merge-Commit und Tag `v0.7.0`.
+2. **V07.3 Sicherung und Wiederherstellung** (mit F-01, F-07, F-17): erledigt 29.11.2026 (D-77, S-75). Danach die Punkte aus V07.5, die nicht von V07.1 und V07.2 abhängen (Release-Build und Kaltstart, F-08, F-23, Lizenzliste, F-13, F-15, F-16, F-18, F-19, B-04): erledigt 29.11.2026 (D-77, S-76). Danach auf Zuruf (D-80): V07.1 Teilen J1, J3, J5 (S-77), V07.2 Erinnerung (S-78), der Rest von V07.5 mit Datenschutz und Lizenzen, B-16, B-18, Upgrade 0.2 → 0.7 und der Leistung auf dem Endstand (S-79, S-80): erledigt 29.11.2026. QG-V07 PASS, Pull Request [#12](https://github.com/emfau88/Arcana/pull/12); gemergt als `cd12379`, Tag `v0.7.0` (D-81).
 3. **Ganz am Ende, nur auf Zuruf:** Schritt „Veröffentlichung“ (D-74): Name und App-ID (E11), Play-Konto (E15), geschlossener Test falls nötig (E17), Store-Eintrag (G4), Edition mit Play Billing (E14), Release 1.0.0.
 4. **Eigentümer, ein anderes Mal:** Prüfungen auf einem echten Gerät (TalkBack mit Gesten, Kaltstart, B-11, B-13); der Agent nutzt nur den Emulator (D-76).
 5. **Nach dem Release:** Jubiläen und der Meilenstein an Tag 50 (D-76), dann 1.1 Mondphasen.

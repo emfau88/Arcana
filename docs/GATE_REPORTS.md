@@ -223,9 +223,9 @@ Version 0.6.0 (versionCode 7) · Pull Request [#10](https://github.com/emfau88/A
 
 Nachweise: `docs/visual/evidence/v06-qg-android.webp` (Systemschrift, Flugmodus, Entdecken, Säule und Tagesenergie bei 200 %), `docs/visual/PERFORMANCE.md` „QG-V06“, `docs/visual/perf/v06-qg-ab.json`.
 
-## QG-V07 · Fertigstellung 1.0 (mit G3) — PASS, 29.11.2026
+## QG-V07 · Fertigstellung 1.0 (mit G3) — PASS, gemergt 29.11.2026 (D-81)
 
-Version 0.7.0 (versionCode 8) · Branch `feature/v07-release` · Pull Request [#12](https://github.com/emfau88/Arcana/pull/12) · Merge und Tag `v0.7.0` erst nach Freigabe des Eigentümers (D-80)
+Version 0.7.0 (versionCode 8) · Pull Request [#12](https://github.com/emfau88/Arcana/pull/12) · Merge `cd12379` · Tag `v0.7.0`
 
 Umfang: V07.0 Vorlauf aus dem Audit (S-74), V07.1 Teilen J1, J3, J5 (S-77), V07.2 Erinnerung nur Android (S-78), V07.3 Sicherung und Wiederherstellung (S-75), V07.5 Härtung mit den unabhängigen Punkten (S-76), den sichtbaren Punkten Datenschutz, Lizenzen, B-16, B-18 (S-79) und der Leistung auf dem Endstand (S-80). V07.4 Edition und alles zu Google Play gehören zum Schritt „Veröffentlichung“ (D-74).
 
@@ -287,4 +287,4 @@ Bekannte offene Punkte: siehe `docs/PROJECT_STATUS.md` „Offene Punkte“ und �
 
 ## Nächstes Gate
 
-Kein weiteres Paket-Gate vor 1.0. Nach der Freigabe von QG-V07 folgen Merge-Commit und Tag `v0.7.0`. Danach kommt nur auf Zuruf des Eigentümers der Schritt „Veröffentlichung“ (Name, App-ID, Google-Play-Konto, Store-Eintrag, Edition mit Play Billing; D-73, D-74). Dort wird die Version 1.0.0, mit eigener Prüfung des AAB mit endgültiger ID und Signatur. Jubiläen und der Meilenstein an Tag 50 kommen nach dem Release (D-76), danach 1.1 Mondphasen.
+Kein weiteres Paket-Gate vor 1.0. QG-V07 ist freigegeben und gemergt (D-81, `cd12379`, Tag `v0.7.0`). Danach kommt nur auf Zuruf des Eigentümers der Schritt „Veröffentlichung“ (Name, App-ID, Google-Play-Konto, Store-Eintrag, Edition mit Play Billing; D-73, D-74). Dort wird die Version 1.0.0, mit eigener Prüfung des AAB mit endgültiger ID und Signatur. Jubiläen und der Meilenstein an Tag 50 kommen nach dem Release (D-76), danach 1.1 Mondphasen.

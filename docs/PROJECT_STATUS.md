@@ -1,9 +1,9 @@
 # PROJECT_STATUS — Personal Oracle (Arbeitstitel ARCANA)
 
-**Stand:** 29.11.2026 · **Version:** 0.7.0 auf `feature/v07-release` (`main` steht auf 0.6.0, Tag `v0.6.0`) · **Paket:** V07 „Fertigstellung 1.0“ ist fertig, **QG-V07 PASS**; Pull Request [#12](https://github.com/emfau88/Arcana/pull/12) nach `main` wartet auf die Freigabe des Eigentümers, danach Merge-Commit und Tag `v0.7.0` (D-80)
+**Stand:** 29.11.2026 · **Version:** 0.7.0 auf `main` (Tag `v0.7.0`, Merge `cd12379`) · **Paket:** V07 „Fertigstellung 1.0“ ist fertig und gemergt, **QG-V07 PASS** (D-80, D-81); kein weiteres V-Paket vor 1.0, als Nächstes nur auf Zuruf der Schritt „Veröffentlichung“
 
-- **Fertig und gemergt:** V02 Tagesorakel bis V06 Zahlen und Symbole (Tags `v0.2.1` bis `v0.6.0`); G0 bis G2 PASS; QG-V05 und QG-V06 PASS mit der Leistungsausnahme D-67.
-- **Fertig in V07, noch nicht gemergt:** V07.0 Vorlauf aus dem Audit (S-74), V07.1 Teilen J1, J3, J5 (S-77), V07.2 Erinnerung nur in der Android-App (S-78), V07.3 Sicherung und Wiederherstellung (S-75), V07.5 Härtung mit allen Punkten (S-76, S-79, S-80). Die Leistungsgrenzen halten wieder alle, ohne Ausnahme; B-08, B-16 und B-18 sind behoben. Bericht: `docs/GATE_REPORTS.md` „QG-V07“.
+- **Fertig und gemergt:** V02 Tagesorakel bis V07 Fertigstellung 1.0 (Tags `v0.2.1` bis `v0.7.0`); G0 bis G2 PASS; QG-V05 und QG-V06 PASS mit der Leistungsausnahme D-67, QG-V07 PASS ohne Ausnahme (Pull Request [#12](https://github.com/emfau88/Arcana/pull/12)).
+- **V07 im Einzelnen:** V07.0 Vorlauf aus dem Audit (S-74), V07.1 Teilen J1, J3, J5 (S-77), V07.2 Erinnerung nur in der Android-App (S-78), V07.3 Sicherung und Wiederherstellung (S-75), V07.5 Härtung mit allen Punkten (S-76, S-79, S-80). Die Leistungsgrenzen halten wieder alle, ohne Ausnahme; B-08, B-16 und B-18 sind behoben. Bericht: `docs/GATE_REPORTS.md` „QG-V07“.
 - **Ganz am Ende, ohne V-Nummer, nur auf Zuruf des Eigentümers:** Schritt „Veröffentlichung“ mit Name, App-ID, Google-Play-Konto, Store-Eintrag und Edition mit Play Billing; erst dort wird es 1.0.0 (D-73, D-74).
 - **Arbeitsweise:** Der Agent entscheidet offene Punkte selbst und hält die Alternativen in `docs/SELF_DECISIONS.md` fest (D-56); neue Screens entstehen als Vorschlag zur gesammelten Durchsicht (D-57). Prüfungen auf einem echten Gerät macht der Eigentümer selbst, der Agent nutzt nur den Emulator (AGENTS.md Regel 4, D-76).
 - **Verlauf** (alte Stand-Absätze, Baugeschichte bis V06, die Zwischenstände von V07, erledigte Punkte, behobene Fehler): `docs/archive/PROJECT_STATUS_HISTORY.md`.
@@ -15,7 +15,7 @@ Ein neuer Agent liest zuerst diese Datei, dann `AGENTS.md`, `docs/DECISIONS.md` 
 | Was | Wo |
 |---|---|
 | Projektroot (neu, isoliert) | `%USERPROFILE%\Documents\PersonalOracle-Web` |
-| Git | eigenes Repo, Remote `https://github.com/emfau88/Arcana` (öffentlich). `main` = freigegebener Stand (0.6.0, Tag `v0.6.0`), `feature/v07-release` = V07 (fertig, Version 0.7.0, Pull Request offen). Die Branches der früheren Pakete sind gemergt und bleiben als Referenz (Liste im Archiv). Sicherung je Paket mit Commits, Push, Nachweisen und Tags (D-40, `AGENTS.md`) |
+| Git | eigenes Repo, Remote `https://github.com/emfau88/Arcana` (öffentlich). `main` = freigegebener Stand (0.7.0, Tag `v0.7.0`), `feature/v07-release` = V07 (gemergt als #12, steht auf `main`). Die Branches der früheren Pakete sind gemergt und bleiben als Referenz (Liste im Archiv). Sicherung je Paket mit Commits, Push, Nachweisen und Tags (D-40, `AGENTS.md`) |
 | Preview (Handy) | https://emfau88.github.io/Arcana/ (GitHub Pages aus `main`, Workflow `.github/workflows/pages.yml`) |
 | Prüfung je Pull Request | `.github/workflows/check.yml`: `npm run check` und die E2E-Tests auf GitHub Actions für jeden Pull Request nach `main` und jeden Push auf `feature/**` (Audit F-09, D-76) |
 | Design-Vorschau | https://emfau88.github.io/Arcana/preview/ (Branch `design/visual-overhaul`, eigene Datenbank, D-29) |
@@ -42,7 +42,7 @@ Ein neuer Agent liest zuerst diese Datei, dann `AGENTS.md`, `docs/DECISIONS.md` 
 | 0.4.1 (kein Paket-Gate) | **PASS, gemergt** (D-62, D-63): Textdurchsicht und Design-Plan Punkte 1, 3, 4; Merge `dae2854`, Tag `v0.4.1` | Check 204 Unit-Tests, E2E 32 bestanden, Android 13/13, Kaltstart 1,55 s, APK 12,6 MB; siehe „Korrekturen aus dem Design-Plan“ unten |
 | QG-V05 | **PASS mit Ausnahme, gemergt** (D-67, D-68; `50601a8`, Tag `v0.5.0`): Leistung „Heute“ sichtbar bis 5 % und Erststart bis 6,5 % über der Grenze, Behebung in V07 (B-08); TalkBack-Grundcheck mit Einschränkung (Gesten-Durchgang NOT RUN); geschlossener Test BLOCKED (E11, E15, E17) | Check 253 Unit-Tests, E2E 51 bestanden, Kontrast 0 Verstöße in fünf Läufen, Android 13/13, Kaltstart 1,87 s; `docs/GATE_REPORTS.md` „QG-V05“ |
 | QG-V06 | **PASS mit Ausnahme, gemergt** (D-72; `2c36982`, Tag `v0.6.0`, Pull Request [#10](https://github.com/emfau88/Arcana/pull/10)): Leistung wie v0.5.0 mit der Ausnahme D-67 (Erststart dabei 18–22 % über der Grenze, nicht mehr knapp; Audit F-03, S-73), Schrittgrenze gegen v0.5.0 PASS; B-16 älter als V06 (S-71); TalkBack NOT RUN; geschlossener Test BLOCKED (E11, E15, E17) | Check 330 Unit-Tests, E2E 59 bestanden, Kontrast 0 Verstöße in fünf Läufen und mit allen 22 Karten auf „Heute“, Android 13/13 und 13/13, Kaltstart 1,72 s; `docs/GATE_REPORTS.md` „QG-V06“ |
-| QG-V07 mit G3 | **PASS**, wartet auf die Freigabe zum Merge (D-80): Q01–Q16 PASS, Q11 mit NOT RUN für TalkBack mit Gesten auf einem echten Gerät, Q14 Billing N/A (D-74); Leistung ohne Ausnahme unter allen Grenzen | `docs/evidence/v07-abschluss/`, `docs/visual/perf/v07-qg-ab-*.json`; `docs/GATE_REPORTS.md` „QG-V07“ |
+| QG-V07 mit G3 | **PASS, gemergt** (D-81; `cd12379`, Tag `v0.7.0`, Pull Request [#12](https://github.com/emfau88/Arcana/pull/12)): Q01–Q16 PASS, Q11 mit NOT RUN für TalkBack mit Gesten auf einem echten Gerät, Q14 Billing N/A (D-74); Leistung ohne Ausnahme unter allen Grenzen | `docs/evidence/v07-abschluss/`, `docs/visual/perf/v07-qg-ab-*.json`; `docs/GATE_REPORTS.md` „QG-V07“ |
 | G4, G5 | NOT RUN | G4 gehört zum Schritt „Veröffentlichung“ (D-74) |
 
 ## Was funktioniert (Browser und Android-Emulator)
@@ -79,7 +79,7 @@ Fortschritt je Paket und Bulk als Checkliste: `docs/product/MASTER_ROADMAP_V2.md
   - [x] V07.3 Sicherung und Wiederherstellung mit F-01, F-07, F-17 (S-75).
   - [x] V07.5 Härtung: Release-Build und Kaltstart, F-08, F-13, F-15, F-16, F-18, F-19, F-23, B-04, Lizenzliste (S-76); Datenschutz und Lizenzen in der App mit F-22, B-16, B-18 (S-79); Upgrade 0.2 → 0.7, Enthüllung, Teilen und Scrollen im Release-Build, Leistung auf dem Endstand (S-80).
   - [x] QG-V07 mit G3: PASS (`docs/GATE_REPORTS.md`), Version 0.7.0, Pull Request [#12](https://github.com/emfau88/Arcana/pull/12).
-- [ ] **Eigentümer:** Pull Request [#12](https://github.com/emfau88/Arcana/pull/12) freigeben. Danach Merge-Commit nach `main`, Tag `v0.7.0`, Pages-Vorschau prüfen.
+- [x] **Eigentümer:** Pull Request [#12](https://github.com/emfau88/Arcana/pull/12) freigegeben (D-81): Merge-Commit `cd12379`, Tag `v0.7.0`, Pages-Vorschau geprüft.
 - [ ] **Eigentümer, bei Gelegenheit:** die neuen Screens aus V07 gesammelt durchsehen (Prüfliste „Nachprüfen“ in `docs/SELF_DECISIONS.md`, D-57): Sicherung, Fehler-Screen, Teilen-Bilder, Erinnerung, Datenschutz und Lizenzen, Kontrast auf kleinen Bildschirmen.
 - [ ] **Eigentümer, ein anderes Mal:** Prüfungen auf einem echten Gerät (TalkBack mit Wischgesten, Kaltstart, B-11, B-13, Favicon); bis dahin NOT RUN (D-76). Der TalkBack-Grundcheck auf dem Emulator lief in QG-V05 (S-61).
 - [ ] Schritt „Veröffentlichung“ (nur auf Zuruf, D-74): Name „ARCANA“ und App-ID (E11), Kontotyp und Erstellungsdatum des Play-Kontos (E15, E17; die alte App hat laut Eigentümer keine Nutzer), geschlossener Test nur falls nötig, Store-Eintrag, Edition mit Play Billing (E14).
@@ -93,20 +93,16 @@ Fortschritt je Paket und Bulk als Checkliste: `docs/product/MASTER_ROADMAP_V2.md
 
 ## Bekannte offene Fehler und Grenzfälle (Stand 29.11.2026)
 
-Behobene Fehler bis 0.6.0 (B-01 bis B-03, B-05 bis B-07, B-09, B-10, B-12 bis B-15, B-17) stehen im Archiv. B-04, B-08, B-16 und B-18 sind in V07 behoben und kommen nach dem Merge ins Archiv.
+Behobene Fehler bis 0.7.0 (B-01 bis B-10, B-12 bis B-18) stehen im Archiv.
 
 | # | Befund | Status | Wo |
 |---|---|---|---|
-| B-04 | Capacitor-Bridge loggt im Debug-Build `[object Object]` in Logcat | **geklärt in V07.5:** im Release-Build 0 Treffer in 6.035 Logzeilen, nur Debug-Ausgabe von Capacitor; kommt nach dem Merge ins Archiv | `docs/evidence/v07-haertung/release-apk.json` |
-| B-08 | Leistung gegen die Referenz `03abb3c`: „Heute“ sichtbar über 1.250 ms und Erststart über 1.600 ms (normiert), seit V03 durch das größere Start-JS; Ausnahme des Eigentümers bis V07.5 (D-67) | **behoben** (V07.0, S-74; Endmessung QG-V07, S-80). Endstand, drei Läufe: Erststart 1.505–1.518 ms (≤ 1.600), „Heute“ sichtbar 1.115–1.208 ms (≤ 1.250), FCP 387–554 ms, LCP 987–1.122 ms (≤ 1.400); v0.6.0 im selben Lauf Erststart 1.925–1.969 ms, „Heute“ 1.119–1.417 ms. Dafür in QG-V07 zwei Ursachen behoben: die Ziffernschrift der Teilen-Bilder im vorgeladenen Stylesheet (LCP +300 ms) und das späte Anfragen der Bilder des ersten Screens (Vorlauf `src/app/head-start.ts`). Start-JS 147,0 kB | `docs/visual/PERFORMANCE.md` „QG-V07“, `docs/visual/perf/v07-qg-ab-*.json` |
 | B-11 | Android-Emulator: In den ersten 1–2 s nach dem Start zeigt der Bildschirm Zwischenzustände beim Zeichnen (Lichtschein als graue Fläche, Rahmen halb gezeichnet). Tritt mit 0.2.0 genauso auf, Endbild nach wenigen Sekunden korrekt | Beobachtung, kein Rückschritt; auf echtem Gerät in V07.5 prüfen | `visual/evidence/v03-android-migration.webp` |
-| B-16 | Bei 320 px und 130 % Schrift lagen Lesetexte über hellen, festen Teilen der Welt unter dem Mindestkontrast (Willkommen, Archetyp-Essenz, Kernsatz auf „Heute“, Untertitel und Überschrift im Orakel), älter als V06 | **behoben in V07.5** (D-80, S-79): weicher dunkler Hof und engerer Halo, auf den dunklen Teilen der Welt unsichtbar. 320 × 640 bei 130 % in DE und EN 0 Verstöße, „Heute“ mit allen 22 Karten in beiden Sprachen; jetzt Prüfgröße (Q11). Steht in der Prüfliste | `docs/evidence/v07-abschluss/`, `docs/QA_MATRIX.md` |
-| B-18 | Android-Emulator bei 200 % Systemschrift (EN): Der Platzhalter im Suchfeld von „Entdecken“ wurde abgeschnitten | **behoben in V07.5** (D-80, S-79): Passt der Platzhalter nicht ins Feld, wird er ausgeblendet statt abgeschnitten; gemessen mit der Schrift des Feldes, auf dem Emulator bei 100, 130 und 200 % geprüft. Beschriftung und Beispielzeile bleiben | `docs/evidence/v07-abschluss/b18-entdecken-en-*.webp` |
 | B-19 | E2E: Im ersten vollen Lauf auf dem Endstand von V07 schlug „language switch and deleting all local data from every store“ (412 px) einmal fehl. Die Fehlermeldung ging verloren, weil nur das Ende der Ausgabe gesichert wurde | **Beobachtung:** einzeln, im zweiten vollen Lauf (71/71) und zwölfmal parallel wiederholt bestanden. Bei einem erneuten Auftreten die volle Ausgabe und den Playwright-Trace sichern | `tests/e2e/flow.spec.ts`, `docs/GATE_REPORTS.md` „QG-V07“ |
 
 ## Nächstes Arbeitspaket
 
-**V07 ist fertig** (29.11.2026). Prüfungen auf dem Endstand, Einzelheiten im Bericht „QG-V07“ in `docs/GATE_REPORTS.md`:
+**V07 ist fertig und gemergt** (29.11.2026, Pull Request [#12](https://github.com/emfau88/Arcana/pull/12), `cd12379`, Tag `v0.7.0`, D-81). Prüfungen auf dem Endstand, Einzelheiten im Bericht „QG-V07“ in `docs/GATE_REPORTS.md`:
 
 - `npm run check` PASS: 399 Unit-Tests in 47 Dateien, Inhalts-Gate 0 Fehler und 0 Warnungen, Start-JS 147,0 kB (≤ 160).
 - E2E: 71 bestanden, 77 bewusst übersprungen, 0 fehlgeschlagen (zweiter voller Lauf auf dem Endstand). Im ersten vollen Lauf schlug ein Test einmal fehl (Sprachwechsel und „Alle Daten löschen“ bei 412 px); einzeln, im zweiten vollen Lauf und zwölfmal parallel wiederholt bestand er. Die Ursache wurde nicht erfasst (B-19, Beobachtung).
@@ -117,7 +113,7 @@ Behobene Fehler bis 0.6.0 (B-01 bis B-03, B-05 bis B-07, B-09, B-10, B-12 bis B-
 - Release-APK: 13,9 MB (13.898.314 Bytes, SHA-256 `c7f5128266f4962928e6671b3b9ea780e6edea43ff7fc4f94b5e186ee02c33f4`), versionName 0.7.0, versionCode 8, nicht debuggbar, nur die Berechtigungen `RECEIVE_BOOT_COMPLETED`, `WAKE_LOCK`, `POST_NOTIFICATIONS`.
 - Nicht geprüft: echtes Gerät (D-76). Bekannte offene Fehler: B-11 (Beobachtung, echtes Gerät), B-19 (einmal fehlgeschlagener E2E-Test, Beobachtung).
 
-**Als Nächstes:** Freigabe des Pull Requests durch den Eigentümer, dann Merge-Commit, Tag `v0.7.0` und Pages-Vorschau. Danach nur auf Zuruf: Schritt „Veröffentlichung“ (D-74). Jubiläen und der Meilenstein an Tag 50 kommen nach dem Release (D-76).
+**Als Nächstes:** nur auf Zuruf der Schritt „Veröffentlichung“ (D-74). Die Pages-Vorschau zeigt 0.7.0 (gleiches Start-Bundle wie der geprüfte Build, D-81). Jubiläen und der Meilenstein an Tag 50 kommen nach dem Release (D-76).
 
 ## Schnellprüfung
 

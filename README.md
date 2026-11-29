@@ -4,7 +4,7 @@
 
 Link auf dem Handy öffnen (Chrome oder Safari). Die App läuft komplett im Browser. Alle Eingaben bleiben lokal auf deinem Gerät, es gibt kein Konto, keinen Server und kein Tracking.
 
-> **Stand: Version 0.6.0 (28.11.2026).** Fünf von sechs Paketen bis zum Release 1.0 sind fertig: Tagesorakel (V02), Fundament (V03), Identität und Reise (V04), Karten, Legungen und Grimoire (V05) sowie Zahlen und Symbole (V06).
+> **Stand: Version 0.7.0 (29.11.2026).** Alle sechs Pakete bis zum Release 1.0 sind fertig: Tagesorakel (V02), Fundament (V03), Identität und Reise (V04), Karten, Legungen und Grimoire (V05), Zahlen und Symbole (V06) sowie die Fertigstellung mit Teilen, Erinnerung, Sicherung und Härtung (V07). Es fehlt nur noch der eigene Schritt „Veröffentlichung“ mit Name, App-ID und Google Play.
 > Enthalten sind 22 gemalte Karten (Deck v2, siehe [docs/ASSET_LICENSES.md](docs/ASSET_LICENSES.md)), 6 Themen, 8 Archetypen mit Fragebogen und die Narrenreise, alles in Deutsch und Englisch. Dazu kommen Kartenvertiefung mit Kartenstudium, Legungen mit Rollen, das Grimoire als Buch mit Tagebuch und Kartenrücken, dazu der Tab „Entdecken“ mit Zahlen aus dem freiwilligen Geburtsdatum, Engelszahlen und einem Symbol-Lexikon. Als Nächstes kommt V07 (Fertigstellung 1.0: Sicherung, weitere Teilen-Vorlagen, Erinnerung, Härtung). Die Seite wird bei jedem Push auf `main` automatisch neu gebaut.
 
 ---
@@ -63,7 +63,7 @@ adb -s emulator-5554 install -r android\app\build\outputs\apk\debug\app-debug.ap
 | `scripts/assets/` | Export des gemalten Kartendecks aus den PNG-Mastern (Python + Pillow) |
 | `android/` | Capacitor-Android-Projekt |
 | `tests/` | Unit- und E2E-Tests |
-| `docs/` | Status, Entscheidungen, Gate-Berichte, Audit, Produktplan, Screenshots; Verlauf bis 0.6.0 in `docs/archive/` |
+| `docs/` | Status, Entscheidungen, Gate-Berichte, Audit, Produktplan, Screenshots; Verlauf bis 0.7.0 in `docs/archive/` |
 | `.github/workflows/` | Pages-Vorschau und die Prüfung je Pull Request (`check.yml`) |
 
 Der aktuelle Stand steht in [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md), die Gate-Berichte (G0–G2, danach je Paket) in [docs/GATE_REPORTS.md](docs/GATE_REPORTS.md), die Entscheidungen in [docs/DECISIONS.md](docs/DECISIONS.md) und [docs/SELF_DECISIONS.md](docs/SELF_DECISIONS.md).
