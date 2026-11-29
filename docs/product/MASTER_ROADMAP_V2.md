@@ -1,6 +1,6 @@
 # MASTER_ROADMAP_V2 · Pakete, Bulks, Aufwand, Release-Umfang
 
-**Stand:** 28.11.2026 (Plan vom 26.11.2026; Fortschritt bis in V05 in §0.1) · **Status:** verbindliche Planungsgrundlage. Umgesetzt wird **nur ein vom Eigentümer freigegebenes Paket**. Jedes Paket endet mit einem Bericht und wartet auf Freigabe. Grundlage: `PRODUCT_VISION_V2.md`, `PRODUCT_SYSTEMS.md`, `PROGRESSION_DESIGN.md`, `CONTENT_MASTERPLAN.md`, `INFORMATION_ARCHITECTURE.md`, `MONETIZATION_CONCEPT.md`. Bilder: `docs/visual/ASSET_REQUESTS.md`.
+**Stand:** 29.11.2026 (Plan vom 26.11.2026; Fortschritt bis 0.7.0 und das laufende 0.7.1 in §0.1) · **Status:** verbindliche Planungsgrundlage. Umgesetzt wird **nur ein vom Eigentümer freigegebenes Paket**. Jedes Paket endet mit einem Bericht und wartet auf Freigabe. Grundlage: `PRODUCT_VISION_V2.md`, `PRODUCT_SYSTEMS.md`, `PROGRESSION_DESIGN.md`, `CONTENT_MASTERPLAN.md`, `INFORMATION_ARCHITECTURE.md`, `MONETIZATION_CONCEPT.md`. Bilder: `docs/visual/ASSET_REQUESTS.md`.
 
 **Aufwand** in Agenten-Sitzungen (eine Sitzung ≈ ein zusammenhängender Arbeitslauf mit Tests und Bericht). Kalenderzeit hängt zusätzlich an Freigaben, Bildproduktion und Textprüfung durch den Eigentümer.
 
@@ -14,6 +14,7 @@
 | **V05** Karten, Legungen, Grimoire | 0.5 | Kartenvertiefung, Rollen-Legungen, Grimoire als Buch, Tagebuch | 7–8 | B3 | QG-V05 (geschlossener Test seit D-73 am Ende) |
 | **V06** Zahlen und Symbole | 0.6 | Entdecken-Tab, Numerologie als **zweite Säule der Identität**, Engelszahlen, Symbol-Lexikon | 6–7 | B4 | QG-V06 |
 | **V07** Fertigstellung 1.0 | 0.7 | weitere Teilen-Vorlagen, Erinnerung, **Sicherung und Wiederherstellung**, Härtung (G3) | 4–5 | – | QG-V07 mit G3 |
+| **0.7.1** Feinschliff (kein V-Paket, D-82) | 0.7.1 | Befunde der unabhängigen Prüfung vom 29.11.2026: Kontrast, Sprachwechsel, erste Woche, „Ich“, Orakel schmal, Technik, Legungstexte, Lektorat, Icon | 8–11 | neuer Bulk für Icon und Sigillen | QG-0.7.1 |
 | **Veröffentlichung** (ohne V-Nummer, nur auf Zuruf, D-74) | 1.0 | Name und App-ID, Play-Konto, geschlossener Test falls nötig, Store-Eintrag (G4), Edition mit Play Billing (falls freigegeben) | 1–2, mit Edition ≈ 2 mehr | B5 (A18, A31) | G4 → **öffentlicher Release** |
 | 1.1 | 1.1 | Mondphasen und Rituale | 3–4 | B6 | Update |
 | 1.2 | 1.2 | erstes Premium-Deck, visueller PDF-Export, zwei Edition-Legungen, Mondreise, Sanfter Spiegel | 5–7 | B7 | Update |
@@ -25,7 +26,7 @@
 
 Wird nach **jedem Bulk** abgehakt (AGENTS.md). `[x]` = erledigt und auf dem Arbeitsbranch gepusht, `[ ]` = offen. Details zu jedem Bulk in §3, Belege in `docs/PROJECT_STATUS.md`.
 
-**Aktuell (29.11.2026):** V02 bis V07 sind abgeschlossen und gemergt (0.7.0 auf `main`, Tag `v0.7.0`, D-81); QG-V05 und QG-V06 PASS mit der Leistungsausnahme D-67, QG-V07 PASS ohne Ausnahme (Pull Request [#12](https://github.com/emfau88/Arcana/pull/12), Merge `cd12379`). Name, App-ID und alles zu Google Play kommen ganz am Ende als eigener Schritt „Veröffentlichung“ (D-74). Der Verlauf bis 0.7.0 steht in den Abschnitten der Pakete unten und in `docs/archive/PROJECT_STATUS_HISTORY.md`.
+**Aktuell (29.11.2026):** V02 bis V07 sind abgeschlossen und gemergt (0.7.0 auf `main`, Tag `v0.7.0`, D-81); QG-V05 und QG-V06 PASS mit der Leistungsausnahme D-67, QG-V07 PASS ohne Ausnahme (Pull Request [#12](https://github.com/emfau88/Arcana/pull/12), Merge `cd12379`). Seit dem 29.11.2026 läuft der Feinschliff 0.7.1 aus der unabhängigen Prüfung (D-82). Name, App-ID und alles zu Google Play kommen ganz am Ende als eigener Schritt „Veröffentlichung“ (D-74). Der Verlauf bis 0.7.0 steht in den Abschnitten der Pakete unten und in `docs/archive/PROJECT_STATUS_HISTORY.md`.
 
 Beim **laufenden Paket** sind die Unterpunkte jedes Bulks ausgeklappt (aus „Fertig, wenn“ in §3), in Klammern erledigt/gesamt. Spätere Pakete zeigen nur ihre Bulks; ihre Unterpunkte werden beim Start ausgeklappt.
 
@@ -224,6 +225,32 @@ Umsetzungsplan: `docs/V06_PLAN.md` (S-62, 28.11.2026), Branch `feature/v06-zahle
   - [x] B-16 und B-18 behoben (S-79): Kontrast bei 320 × 640 px und 130 % in DE und EN 0 Verstöße, jetzt Prüfgröße; Platzhalter der Suche wird ausgeblendet, wenn er nicht passt
 - [x] QG-V07 mit G3: PASS (`docs/GATE_REPORTS.md`), Version 0.7.0, Pull Request [#12](https://github.com/emfau88/Arcana/pull/12); gemergt als `cd12379`, Tag `v0.7.0` (D-81)
 V07.4 Edition und V07.6 Store gehören seit D-74 zum Schritt „Veröffentlichung“; die übrigen Nummern bleiben, damit Verweise stimmen. „Fertigstellung 1.0“ meint den Funktionsumfang von 1.0: V07 endet als Version 0.7.0 (S-72), die Nummer 1.0.0 trägt erst der öffentliche Release im Schritt „Veröffentlichung“.
+
+### 0.7.1 · Feinschliff (kein V-Paket, wie 0.4.1) · Branch `feature/v071-feinschliff` · läuft
+
+Grundlage: unabhängige Prüfung von 0.7.0 am 29.11.2026 (Bericht lokal, nicht im Repo), freigegeben mit D-82. Bewusst nicht enthalten: 200 % Schriftgröße, alles zu Google Play und Upload, Mindestschrift 12 px. Entscheidungen des Eigentümers: E-A Name für „Reise fortsetzen“ (Bulk 3), E-B Aufbau von „Ich“ (Bulk 4), E-C = D-08 Archetyp-Namen, E-D Lektorat, E-E Bilder für Icon und Sigillen (Bulk 8).
+
+- [x] Bulk 0 · Start (4/4), erledigt 29.11.2026
+  - [x] Branch und Worktree von `71c4785`, Paket hier eingetragen, D-82, Status
+  - [x] Ausgangslage: `npm run check` grün auf `71c4785` (399 Unit-Tests in 47 Dateien, Budgets PASS)
+  - [x] Kopf dieser Datei aktualisiert (war Doku-Fehler aus der Prüfung)
+  - [x] gepusht
+- [ ] Bulk 1 · Schnelle Fehler (0/6)
+  - [ ] Hinweis „Legung wiederhergestellt“ mit dunkler Fläche wie „Gespeichert“, Kontrast ≥ 4,5:1 bei 360 und 412 px, DE und EN
+  - [ ] Kontrastlauf um den Zustand „Legung wiederhergestellt“ erweitert
+  - [ ] Text des Meilensteins an Reisetag 7 auf „Heute“ (gleiche Regel wie die Liste der Reise), Unit-Test
+  - [ ] Sprachnamen im Satz übersetzt („Saved in German“, „Gespeichert auf Englisch“)
+  - [ ] Löschdialog nennt Geburtsdatum und Begegnungen und bietet „Vorher sichern“ an
+  - [ ] Doku-Fehler: `QA_MATRIX.md` Q03, `PROJECT_STATUS.md` Einstellungen, `GATE_REPORTS.md` Q11 (200 % nur für „Heute“ belegt)
+- [ ] Bulk 2 · Sprachwechsel auf „Heute“: gespeicherte Tageskarte ganz in ihrer Sprache, Hinweis oben, Grimoire geprüft, E2E
+- [ ] Bulk 3 · Einstieg und erste Woche: Willkommen mit Zahlen und Reise, Einladung zum Geburtsdatum auf der Enthüllung (G13), „Neu für dich“ statt „Meilenstein“ an Tag 2, 4, 5, 6, Knopf „Reise fortsetzen“ umbenennen (E-A)
+- [ ] Bulk 4 · „Ich“ aufräumen: zwei Muster, Freigabe (E-B), Einstellungen oben, Profil einklappbar, Ziel etwa 3 Bildschirme bei 360 × 800
+- [ ] Bulk 5 · Orakel auf schmalem Bildschirm: Hinweis aufs Weiterwischen der Reihen, Themenbeschreibung nicht hinter dem festen Knopf
+- [ ] Bulk 6 · Technik: F-20 dauerhafter Speicher im Browser, F-21 Actions auf feste Hashes, B-19 mit vollem Protokoll, `Discover.tsx` und `Book.tsx` aufteilen
+- [ ] Bulk 7 · Legungstexte: Positionstexte der klassischen Legung auf zwei Sätze (22 × 3 × DE/EN), einsätzige Rollentexte angleichen
+- [ ] Bulk 8 · Texte und Bilder für 1.0: D-08, Lektorat (E18), Icon und Sigillen im Stil von Deck v2 (neuer Bild-Bulk)
+- [ ] Bulk 9 · Echtes Gerät (Eigentümer): TalkBack mit Gesten, Kaltstart, B-11, B-13, Favicon
+- [ ] Bulk 10 · Abschluss QG-0.7.1: Check, E2E, Kontrast, Layout, Leistung gegen §6, Android, Doku, Pull Request, Freigabe, Tag `v0.7.1`
 
 ### Veröffentlichung (Google Play, ohne V-Nummer, nur auf Zuruf des Eigentümers, D-74)
 
