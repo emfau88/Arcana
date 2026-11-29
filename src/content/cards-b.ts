@@ -23,7 +23,7 @@ export const CARDS_B: readonly CardContent[] = [
       },
       career: {
         de: 'Du musst nicht laut sein, um zu überzeugen. Ruhige Beharrlichkeit trägt oft weiter als ein schneller Auftritt. Vertrau auf das, was du dir erarbeitet hast.',
-        en: 'You do not have to be loud to convince. Calm persistence often carries further than a quick show. Trust in what you have worked for.',
+        en: 'You do not have to be loud to convince. Calm persistence often carries further than a big entrance. Trust in what you have worked for.',
       },
       change: {
         de: 'Veränderung braucht Mut, aber keinen Zwang. Geh in deinem Tempo und erkenne an, was dich Kraft kostet. Mut darf auch zittern und trotzdem weitergehen.',
@@ -35,7 +35,7 @@ export const CARDS_B: readonly CardContent[] = [
       },
       creativity: {
         de: 'Bleib bei einer Idee, auch wenn sie gerade widerspenstig ist. Geduldiges Weiterarbeiten zähmt oft, was anfangs nicht gelingen wollte. Hartnäckigkeit und Freude können zusammengehen.',
-        en: 'Stay with an idea even when it is being stubborn. Patient work often tames what would not succeed at first. Persistence and joy can go together.',
+        en: 'Stay with an idea even when it is being stubborn. Patient effort often tames what resisted at first. Persistence and joy can go together.',
       },
     },
     positions: {
@@ -97,7 +97,7 @@ export const CARDS_B: readonly CardContent[] = [
     positions: {
       situation: {
         de: 'Ein Rückzug ist gerade wichtiger als neuer Trubel.',
-        en: 'Stepping back matters more right now than more bustle.',
+        en: 'Stepping back matters more right now than new bustle.',
       },
       challenge: {
         de: 'Aus Rückzug kann Isolation werden, wenn er kein Ende findet.',
@@ -139,7 +139,7 @@ export const CARDS_B: readonly CardContent[] = [
       },
       change: {
         de: 'Manches lässt sich nicht steuern, nur beantworten. Konzentriere dich auf das, was in deinem Einfluss liegt, und lass den Rest sich drehen. Auch Zufälle lassen Raum für eigene Entscheidungen.',
-        en: 'Some things cannot be steered, only answered. Focus on what lies within your influence and let the rest turn. Chance, too, leaves room for choices of your own.',
+        en: 'Some things cannot be steered, only responded to. Focus on what lies within your influence and let the rest turn. Chance, too, leaves room for choices of your own.',
       },
       balance: {
         de: 'Nichts bleibt, wie es ist – weder das Gute noch das Schwere. Diese Einsicht kann entlasten. Genieße, was trägt, und vertrau darauf, dass Schweres sich verändert.',
@@ -307,7 +307,7 @@ export const CARDS_B: readonly CardContent[] = [
       },
       change: {
         de: 'Veränderung beginnt oft mit einem Ende. Wenn du spürst, dass etwas ausläuft, musst du es nicht künstlich am Leben halten. Gib dir Zeit für den Übergang, er gehört dazu.',
-        en: 'Change often begins with an ending. If you sense that something is running out, you do not have to keep it going artificially. Give yourself time for the transition – it is part of it.',
+        en: 'Change often begins with an ending. If you sense that something is running out, you do not have to keep it going artificially. Give yourself time for the transition – it is part of the process.',
       },
       balance: {
         de: 'Loslassen kann erleichtern. Trenn dich heute bewusst von einer Kleinigkeit, die dich belastet – einer Aufgabe, einem Gegenstand, einem Gedanken. Leere ist auch Raum.',
@@ -351,7 +351,7 @@ export const CARDS_B: readonly CardContent[] = [
     themes: {
       self: {
         de: 'Du musst nicht zwischen Extremen wählen. Oft liegt das Stimmige in einer Mischung, die nur zu dir passt. Probier heute aus, was ein wenig mehr oder ein wenig weniger verändert.',
-        en: 'You do not have to choose between extremes. What fits is often a blend that suits only you. Try out today what a little more or a little less would change.',
+        en: 'You do not have to choose between extremes. What feels right often lies in a blend that suits only you. Try out today what a little more or a little less would change.',
       },
       love: {
         de: 'Nähe braucht Ausgleich zwischen Ich und Wir. Achte darauf, ob beide Seiten genug Raum haben. Geduldige kleine Schritte verbinden oft besser als große Gesten.',

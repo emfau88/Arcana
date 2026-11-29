@@ -11,7 +11,7 @@ export const texts: TextTable = {
   'number.1.keywords': 'Beginning · Courage · Independence',
   'number.1.essence': 'Traditionally, the number one stands for beginnings: the first step, your own will and the courage to start something from nothing.',
   'number.1.life':
-    'One as a life path number describes a road on which you find yourself at new beginnings again and again. You sense early what you want, and you need room to try it your own way. Others often follow you without being asked, because you set out where they still hesitate. The strength of this number lies in resolve: an idea becomes an action. Its lesson lies in togetherness, because a beginning carries further when others are allowed to carry it with you. In tarot, one belongs to the Magician, whose table holds all four tools ready for use. So the question of this number is not whether you can begin, but what is worth beginning.',
+    'One as a life path number describes a road on which you find yourself at new beginnings again and again. You sense early what you want, and you need room to try it your own way. Others may follow you without your asking, because you set out where they still hesitate. The strength of this number lies in resolve: an idea becomes an action. Its lesson lies in togetherness, because a beginning carries further when others are allowed to carry it with you. In tarot, one belongs to the Magician, whose table holds all four tools ready for use. So the question of this number is not whether you can begin, but what is worth beginning.',
   'number.1.birthday': 'As a birthday number, one is seen as the gift of initiative: you find a way to begin where others are still waiting for the right moment.',
   'number.1.strength.1': 'Decisiveness: when something matters, you take the first step without waiting for permission.',
   'number.1.strength.2': 'Independence: you can stand on your own and hold your view, even when the majority sees it differently.',
@@ -44,9 +44,9 @@ export const texts: TextTable = {
     'Three as a life path number is linked with the wish to make visible what lives inside you. Words, images, music or a good conversation are more than pastimes for you: they are your way of touching the world. You bring lightness into a room, often with nothing more than your laugh. Abundance and the joy of play belong to this number. What there is to learn here is patience with your own ideas: not every one has to go out at once, some want to ripen first. In tarot, three belongs to the Empress, whose image shows a heart in ripe wheat, in a landscape where everything thrives. Three invites you to ask which form of expression is truly yours, and which one you want to give time and care.',
   'number.3.birthday': 'As a birthday number, three is seen as the gift of expression: you find words and forms for what others only sense.',
   'number.3.strength.1': 'Expressiveness: you can put what you feel into words, images or gestures.',
-  'number.3.strength.2': 'Lightness: you bring joy into heavy moments without making them smaller.',
+  'number.3.strength.2': 'Lightness: you bring joy into heavy moments without playing them down.',
   'number.3.strength.3': 'Wealth of ideas: from a single spark you quickly build a whole picture.',
-  'number.3.challenge.1': 'Scattering: do you start a lot and let little ripen to the end?',
+  'number.3.challenge.1': 'Scattering: do you start a lot and let little ripen fully?',
   'number.3.challenge.2': 'Surface: where do you cover something with lightness that actually wants to be heard?',
   'number.3.challenge.3': 'Applause: how much does your joy in expressing yourself depend on others clapping?',
   'number.3.reflection.1': 'What wants to be expressed through you that you have held back so far?',
@@ -56,7 +56,7 @@ export const texts: TextTable = {
   'number.4.keywords': 'Structure · Stability · Reliability',
   'number.4.essence': 'Traditionally, the number four stands for structure and stability: for the four corners of a foundation on which something can stand for a long time.',
   'number.4.life':
-    'If four is your life path number, you like to build on solid ground. You value clarity, order and promises that are kept, and others often rely on you, especially when things get unsettled. Your strength shows in staying power: step by step, you build something that holds. It stands for craft, diligence and the dignity of steady work. Its lesson is flexibility, because even a good foundation needs doors and windows. In tarot, four belongs to the Emperor, whose image shows an empty stone throne: order and protection are waiting to be taken up. Four asks you what you want to build, and how much freedom it may hold.',
+    'If four is your life path number, you like to build on solid ground. You value clarity, order and promises that are kept, and others can rely on you, especially when things get unsettled. Your strength shows in staying power: step by step, you build something that holds. Four stands for craft, diligence and the dignity of steady work. Its lesson is flexibility, because even a good foundation needs doors and windows. In tarot, four belongs to the Emperor, whose image shows an empty stone throne: order and protection are waiting to be taken up. Four asks you what you want to build, and how much freedom it may hold.',
   'number.4.birthday': 'As a birthday number, four is seen as the gift of reliability: you bring order into plans and keep going when others give up.',
   'number.4.strength.1': 'Reliability: what you promise, you keep, and that gives others something to hold on to.',
   'number.4.strength.2': 'Endurance: you stay with a task even when quick success does not come.',
@@ -86,11 +86,11 @@ export const texts: TextTable = {
   'number.6.keywords': 'Care · Harmony · Responsibility',
   'number.6.essence': 'Traditionally, the number six stands for care and harmony: for home, community and the responsibility that grows out of love.',
   'number.6.life':
-    'With six as your life path number, your heart beats for the people around you. You create places where others feel welcome, and you take on responsibility, often before anyone asks. Beauty and a sense of fit matter to you, in a room as much as in relationships. Devotion, loyalty and a deep sense of what is fair and good live in it. Its lesson lies in boundaries: care stays alive when it includes you as well. In tarot, six belongs to the Lovers, whose image shows two very different trees leaning towards each other. Six asks you who your love is for, and whether you appear in it yourself.',
+    'With six as your life path number, your heart beats for the people around you. You create places where others feel welcome, and you take on responsibility, often before anyone asks. Beauty and a sense of fit matter to you, in a room as much as in relationships. Devotion, loyalty and a deep sense of what is fair and good live in this number. Its lesson lies in boundaries: care stays alive when it includes you as well. In tarot, six belongs to the Lovers, whose image shows two very different trees leaning towards each other. Six asks you who your love is for, and whether you appear in it yourself.',
   'number.6.birthday': 'As a birthday number, six is seen as the gift of care: you sense what a person or a place needs in order to flourish.',
   'number.6.strength.1': 'Care: you see what others need and give it with warmth.',
   'number.6.strength.2': 'Sense of beauty: you bring rooms and encounters into a harmonious whole.',
-  'number.6.strength.3': 'Loyalty: whoever trusts you can rely on your bond.',
+  'number.6.strength.3': 'Loyalty: whoever trusts you can count on you to stand by them.',
   'number.6.challenge.1': 'Over-responsibility: are you carrying loads that actually belong to others?',
   'number.6.challenge.2': 'Perfectionism: how much imperfection can your wish for harmony bear?',
   'number.6.challenge.3': 'Interfering: where does care turn into advice nobody asked for?',
@@ -107,7 +107,7 @@ export const texts: TextTable = {
   'number.7.strength.2': 'Gift for observation: you notice patterns and details that others overlook.',
   'number.7.strength.3': 'Inner calm: you find clarity in stillness, even when things are loud around you.',
   'number.7.challenge.1': 'Withdrawal: when does your time alone become a wall nobody knocks on any more?',
-  'number.7.challenge.2': 'Scepticism: how much certainty do you need before you let yourself in on something?',
+  'number.7.challenge.2': 'Scepticism: how much certainty do you need before you engage with something?',
   'number.7.challenge.3': 'Aloofness: do the people around you know what is going on inside you?',
   'number.7.reflection.1': 'Which question has stayed with you since you first asked it?',
   'number.7.reflection.2': 'Who could you show a piece of your inner world to?',
@@ -119,7 +119,7 @@ export const texts: TextTable = {
     'Eight as a life path number speaks of the power to shape things. You think in goals and possibilities, you readily take on responsibility, and you have a feel for how things become effective in the world. Some call it the number of abundance, but above all it means the courage to use your own strength. Laid on its side, eight becomes the lemniscate, the sign of balance between giving and taking. Its lesson lies in measure, because power stays healthy when it serves. In tarot, eight belongs to Strength, whose image shows a calm lion beside a delicate flower, with the lemniscate above them. Eight asks you what you want to use your strength for, and whom it benefits.',
   'number.8.birthday': 'As a birthday number, eight is seen as the gift of making things real: you see what is needed for an idea to take shape in the world.',
   'number.8.strength.1': 'Assertiveness: you can make decisions and stand by them.',
-  'number.8.strength.2': 'Long view: you see how many small steps lead to a large goal.',
+  'number.8.strength.2': 'Long view: you see how small steps add up to a large goal.',
   'number.8.strength.3': 'Responsibility: when it counts, you take matters into your own hands.',
   'number.8.challenge.1': 'Pressure to perform: what do you measure your worth by when no success is visible?',
   'number.8.challenge.2': 'Drive for power: where is it about winning rather than shaping?',
@@ -188,7 +188,7 @@ export const texts: TextTable = {
 
   // ---- Personal year (calendar year, 1–9)
   'year.1':
-    'Traditionally, personal year one marks the start of a new nine-year cycle. What came to a close in recent years may now make room for something new. It is a good time to plant ideas, make decisions and begin something that is truly yours. Not everything has to succeed at once: a beginning counts for more than a perfect plan. The question of this year is where you want to set your first step. Pay attention to impulses that keep returning, because they often show where a new start is waiting.',
+    'Traditionally, personal year one marks the start of a new nine-year cycle. What came to a close in recent years may now make room for something new. It is a good time to plant ideas, make decisions and begin something that is truly yours. Not everything has to succeed at once: a beginning counts for more than a perfect plan. The question of this year is where you want to take your first step. Pay attention to impulses that keep returning, because they often show where a new start is waiting.',
   'year.2':
     'Personal year two traditionally stands for patience and connection. After last year’s new start, the focus is on tending relationships, listening and letting things ripen. This year, much may grow quietly, beneath the surface. Cooperation carries further than going it alone, and small gestures carry great weight. If something feels slow, that is not standstill but a time of ripening. Ask yourself who you want to walk with, and where your sensitivity is needed right now.',
   'year.3':
@@ -198,9 +198,9 @@ export const texts: TextTable = {
   'year.5':
     'Traditionally, personal year five brings movement. After the building of the previous year, there is room for change, travel, new experiences and encounters that loosen fixed patterns. Some things that seemed certain may shift. Curiosity is a good companion this year, impatience less so. Freedom unfolds most beautifully when you choose consciously instead of chasing everything that beckons. Which change do you wish for, and which door would you like to open this year?',
   'year.6':
-    'Personal year six traditionally stands under the sign of care and responsibility. Home, family, friendships and community move to the centre, and caring for others can take up more space than usual. It is a year for tending relationships, creating beauty and putting commitments in order. Harmony comes not from giving in but from honest agreements. Make sure your care includes yourself as well. Who would you like to give time and warmth to this year?',
+    'Personal year six is traditionally marked by care and responsibility. Home, family, friendships and community move to the centre, and caring for others can take up more space than usual. It is a year for tending relationships, creating beauty and putting commitments in order. Harmony comes not from giving in but from honest agreements. Make sure your care includes yourself as well. Who would you like to give time and warmth to this year?',
   'year.7':
-    'In personal year seven, tradition invites introspection. After a year of caring for others, the gaze turns inward: to questions that have waited a long time, to knowledge you want to deepen, and to the stillness in which answers grow. Withdrawal is not a sign of weakness this year but nourishment. Not everything can be forced, some things only show themselves when it grows quiet. Books, nature and conversations about what matters can keep you company. Which question would you like to pursue seriously this year?',
+    'In personal year seven, tradition invites introspection. After a year of caring for others, the gaze turns inward: to questions that have waited a long time, to knowledge you want to deepen, and to the stillness in which answers grow. Withdrawal is not a sign of weakness this year but nourishment. Not everything can be forced: some things only show themselves when it grows quiet. Books, nature and conversations about what matters can keep you company. Which question would you like to pursue seriously this year?',
   'year.8':
     'Personal year eight is traditionally seen as a year of shaping. After the introspection of the previous year, the focus is on making a difference, taking responsibility and using your strength visibly, at work, in projects or in questions of possessions and balance. What you have built in recent years can now gain weight. Measure is what matters: strength works best when it stays fair. Keep an eye on the balance between giving and taking, towards yourself as well. What would you like to use your strength for this year?',
   'year.9':
@@ -256,26 +256,26 @@ export const texts: TextTable = {
     'Reducing means adding the digits of a number until a single digit remains (1990 → 19 → 10 → 1). ARCANA uses one of several traditional methods and shows every step so that you can check it yourself. Numbers here are a symbolic interpretation, not a prediction.',
 
   // ---- Second pillar (V06.6): archetype and number (G10), frame sentences (G9, G11–G13, E4)
-  'bond.seeker.amplifying': 'Your life path number is one of your archetype\'s resonance numbers and strengthens what already drives you. Curiosity and setting out carry double weight in you, so pausing along the way is worth it too.',
-  'bond.seeker.complementary': 'Number and archetype complement each other in you: your life path number gives your archetype\'s curiosity a second direction. Some answers show up exactly where you are not looking.',
-  'bond.guardian.amplifying': 'Steadiness sounds a second time in your life path number, one of your archetype\'s resonance numbers. What you hold for others may hold you as well.',
+  'bond.seeker.amplifying': 'Your life path number is one of your archetype’s resonance numbers and strengthens what already drives you. Curiosity and setting out carry double weight in you, so pausing along the way is worth it too.',
+  'bond.seeker.complementary': 'Number and archetype complement each other in you: your life path number gives your archetype’s curiosity a second direction. Some answers show up exactly where you are not looking.',
+  'bond.guardian.amplifying': 'Steadiness sounds a second time in your life path number, one of your archetype’s resonance numbers. The support you give others may carry you as well.',
   'bond.guardian.complementary': 'Your life path number brings a colour your guardian archetype would not choose on its own. It invites you to let in what is new alongside what you keep safe.',
-  'bond.visionary.amplifying': 'Hunches and images are strengthened by your life path number, one of your archetype\'s resonance numbers. Test what you sense against what you see, and both can carry you.',
-  'bond.visionary.complementary': 'Beside your archetype\'s images, your life path number places something tangible. This complement often brings clarity: a hunch gets a first concrete step.',
-  'bond.alchemist.amplifying': 'Transformation runs through your profile twice, because your life path number is one of your archetype\'s resonance numbers. Your strength lies in changing what is heavy, and sometimes in letting it rest.',
+  'bond.visionary.amplifying': 'Hunches and images are strengthened by your life path number, one of your archetype’s resonance numbers. Test what you sense against what you see, and both can carry you.',
+  'bond.visionary.complementary': 'Beside your archetype’s images, your life path number places something tangible. This complement often brings clarity: a hunch gets a first concrete step.',
+  'bond.alchemist.amplifying': 'Transformation runs through your profile twice, because your life path number is one of your archetype’s resonance numbers. Your strength lies in changing what is heavy, and sometimes in letting it rest.',
   'bond.alchemist.complementary': 'Your life path number adds a calmer side to the alchemist in you. Not everything has to change to be of value, and some things ripen by staying.',
   'bond.wanderer.amplifying': 'Movement and open horizons echo in your life path number, a resonance number of your archetype. You learn most on the way, and a fixed place to come back to makes the road lighter.',
   'bond.wanderer.complementary': 'Where your archetype wants to set off, your life path number strikes a different note. This complement shows you that a place where you stay can also be part of your road.',
-  'bond.creator.amplifying': 'Creative power resounds in your life path number, one of your archetype\'s resonance numbers. Ideas take shape easily in your hands, and it helps to carry some of them all the way through.',
+  'bond.creator.amplifying': 'Creative power resounds in your life path number, one of your archetype’s resonance numbers. Ideas take shape easily in your hands, and it helps to carry some of them all the way through.',
   'bond.creator.complementary': 'Your life path number gives the creator in you a complementary direction. Beside making new things, there is room for tending, ordering or sharing what already exists.',
   'bond.sage.amplifying': 'The understanding behind things is mirrored in your life path number, a resonance number of your archetype. Your knowledge grows in calm and unfolds most when you share it.',
-  'bond.sage.complementary': 'With your life path number, the sage in you gains a lively complement. Not every experience has to be fully understood before you let yourself into it.',
-  'bond.renewer.amplifying': 'Letting go and beginning anew sound a second time in your life path number, one of your archetype\'s resonance numbers. You know the space that opens after an ending, and you may give it time.',
+  'bond.sage.complementary': 'With your life path number, the sage in you gains a lively complement. Not every experience has to be fully understood before you engage with it.',
+  'bond.renewer.amplifying': 'Letting go and beginning anew sound a second time in your life path number, one of your archetype’s resonance numbers. You know the space that opens after an ending, and you may give it time.',
   'bond.renewer.complementary': 'Your life path number adds steadiness to the renewer in you. Between an ending and a beginning, something that carries you may also stay.',
   'frame.lifeCard': 'Your life card is the Major Arcana card that belongs to your life path number. Traditionally it stands for a theme that accompanies you for a long time.',
   'frame.yearCard': 'The card of your year belongs to your personal year and changes on the first of January. It gives the year an image to orient yourself by.',
   'frame.invite': 'With your date of birth, your identity gains a second pillar: your numbers. The date is voluntary, stays on this device and can be deleted on its own at any time.',
-  'frame.dayNumber': 'Your day number comes from your personal month and today\'s calendar day. It is a symbolic interpretation, not a prediction.',
-  'frame.resonance': 'Your day number and the number of your daily card match today. Traditionally, being in tune like this is an invitation to give the card\'s theme a little more room.',
+  'frame.dayNumber': 'Your day number comes from your personal month and today’s calendar day. It is a symbolic interpretation, not a prediction.',
+  'frame.resonance': 'Your day number and the number of your daily card match today. Traditionally, being in tune like this is an invitation to give the card’s theme a little more room.',
   'frame.exLibris': 'This first page belongs to you. It gathers what your journey has shown about you so far, and it grows along with it.',
 };

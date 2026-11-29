@@ -68,7 +68,7 @@ export const CARDS_A: readonly CardContent[] = [
     themes: {
       self: {
         de: 'Du hast mehr Werkzeuge zur Hand, als du gerade bemerkst. Schau, welche Fähigkeiten du schon mitbringst, und richte sie auf ein klares Ziel. Aufmerksamkeit ist heute dein stärkstes Mittel.',
-        en: 'You have more tools at hand than you currently notice. Look at the abilities you already bring and point them at one clear aim. Attention is your strongest means today.',
+        en: 'You have more tools at hand than you currently notice. Look at the abilities you already bring and point them at one clear aim. Attention is your strongest resource today.',
       },
       love: {
         de: 'Worte können Brücken bauen. Sag klar, was dir wichtig ist, statt darauf zu hoffen, dass es erraten wird. Du gestaltest mit, wie eine Begegnung verläuft.',
@@ -76,7 +76,7 @@ export const CARDS_A: readonly CardContent[] = [
       },
       career: {
         de: 'Bündle deine Kräfte auf eine Aufgabe. Was du heute konzentriert angehst, kann mehr bewegen als vieles nebeneinander. Zeig, was du kannst, ohne es größer zu machen, als es ist.',
-        en: 'Bundle your energy into one task. What you approach with focus today can move more than many things at once. Show what you can do without making it bigger than it is.',
+        en: 'Channel your energy into one task. What you approach with focus today can move more than many things at once. Show what you can do without making it bigger than it is.',
       },
       change: {
         de: 'Du bist der Veränderung nicht nur ausgesetzt, du kannst sie auch gestalten. Überlege, welcher konkrete Schritt in deiner Hand liegt. Kleine, bewusste Handlungen verschieben oft mehr als große Pläne.',
@@ -84,7 +84,7 @@ export const CARDS_A: readonly CardContent[] = [
       },
       balance: {
         de: 'Kraft entsteht dort, wo Absicht und Handlung zusammenfinden. Wähle heute eine Sache, die du ganz tust, statt vieles halb. Das hilft dir, dich zu sammeln.',
-        en: 'Strength arises where intention and action meet. Choose one thing today that you do fully rather than many things by halves. That gathers you.',
+        en: 'Strength arises where intention and action meet. Choose one thing today that you do fully rather than many things by halves. That helps you collect yourself.',
       },
       creativity: {
         de: 'Deine Idee wartet auf die erste Handbewegung. Leg dir die Mittel zurecht, die du schon hast, und beginne damit. Gestalten heißt, aus dem Vorhandenen etwas Neues zu machen.',
@@ -124,7 +124,7 @@ export const CARDS_A: readonly CardContent[] = [
     themes: {
       self: {
         de: 'Behandle dich heute so freundlich, wie du einen guten Garten behandeln würdest. Wachstum braucht Zeit, Wärme und Geduld. Was du pflegst, darf in seinem eigenen Tempo gedeihen.',
-        en: 'Treat yourself today as kindly as you would a good garden. Growth needs time, warmth and patience. What you tend is allowed to come at its own pace.',
+        en: 'Treat yourself today as kindly as you would a good garden. Growth needs time, warmth and patience. What you tend may thrive at its own pace.',
       },
       love: {
         de: 'Fürsorge zeigt sich in kleinen Gesten. Achte darauf, wie du Nähe schenkst – und ob du dir selbst dabei auch etwas gönnst. Geben und Empfangen dürfen im Fluss sein.',
@@ -192,7 +192,7 @@ export const CARDS_A: readonly CardContent[] = [
       },
       change: {
         de: 'In Zeiten des Wandels gibt ein fester Plan Orientierung. Ordne deine Optionen, bevor du wählst, und setze dir einen klaren Zeitpunkt für die Entscheidung. Ein Rahmen nimmt dem Ungewissen etwas von seiner Schwere.',
-        en: 'In times of change, a firm plan offers orientation. Arrange your options before you choose, and set yourself a clear point for the decision. A framework takes some of the weight out of uncertainty.',
+        en: 'In times of change, a firm plan offers orientation. Arrange your options before you choose, and set yourself a clear deadline for the decision. A framework takes some of the weight out of uncertainty.',
       },
       balance: {
         de: 'Ein gleichmäßiger Rhythmus kann dich tragen. Achte heute auf feste Pausen und ein klares Ende für deine Aufgaben. Grenzen schützen deine Kraft.',
@@ -248,7 +248,7 @@ export const CARDS_A: readonly CardContent[] = [
       },
       change: {
         de: 'Vor einer Entscheidung lohnt der Blick auf deine Werte. Welche Möglichkeit passt zu dem, was dir grundsätzlich wichtig ist? Rat von außen kann helfen, doch die Entscheidung bleibt deine.',
-        en: 'Before a decision, it is worth looking at your values. Which option fits what matters to you at heart? Outside advice can help; the decision stays yours.',
+        en: 'Before a decision, it is worth looking at your values. Which option fits what matters to you at heart? Outside advice can help, but the decision stays yours.',
       },
       balance: {
         de: 'Kleine Rituale können Halt geben. Wiederhole heute bewusst etwas, das dir guttut, und gib ihm einen festen Platz. Vertrautes kann beruhigen.',
@@ -256,7 +256,7 @@ export const CARDS_A: readonly CardContent[] = [
       },
       creativity: {
         de: 'Jede Kunst hat ihre Lehrjahre. Studier ein Vorbild, eine Technik oder eine alte Form und lerne daraus. Wer die Regeln kennt, kann sie später bewusst brechen.',
-        en: 'Every craft has its years of learning. Study a role model, a technique or an old form and learn from it. Knowing the rules lets you break them on purpose later.',
+        en: 'Every craft has its apprenticeship. Study a role model, a technique or an old form and learn from it. Knowing the rules lets you break them on purpose later.',
       },
     },
     positions: {
@@ -266,7 +266,7 @@ export const CARDS_A: readonly CardContent[] = [
       },
       challenge: {
         de: 'Was alle so machen, muss nicht zu dir passen.',
-        en: 'What everyone does need not fit you.',
+        en: 'What works for everyone else may not fit you.',
       },
       impulse: {
         de: 'Hol dir Rat, und prüfe ihn an deinen eigenen Werten.',
@@ -312,7 +312,7 @@ export const CARDS_A: readonly CardContent[] = [
       },
       creativity: {
         de: 'Ideen werden lebendig, wenn zwei Dinge zusammenkommen, die vorher getrennt waren. Kombiniere heute etwas, das sonst nicht zusammengehört. Aus der Begegnung entsteht Neues.',
-        en: 'Ideas come alive when two things meet that were separate before. Combine something unusual today. Something new is born of the meeting.',
+        en: 'Ideas come alive when two things meet that were separate before. Today, combine things that do not usually belong together. Something new is born of the meeting.',
       },
     },
     positions: {
@@ -348,11 +348,11 @@ export const CARDS_A: readonly CardContent[] = [
     themes: {
       self: {
         de: 'Du kommst voran, wenn du weißt, wohin du willst. Unterschiedliche Wünsche in dir dürfen da sein, solange du die Zügel hältst. Ein klares Ziel bündelt deine Kraft.',
-        en: 'You move forward when you know where you want to go. Different wishes within you may exist as long as you hold the reins. A clear goal gathers your strength.',
+        en: 'You move forward when you know where you want to go. Different wishes within you may exist as long as you hold the reins. A clear goal focuses your strength.',
       },
       love: {
         de: 'Auch Verbindungen brauchen manchmal eine gemeinsame Richtung. Sprich darüber, wohin ihr wollt, statt euch treiben zu lassen. Unterschiede lassen sich lenken, wenn beide mitsteuern.',
-        en: 'Connections sometimes need a shared direction, too. Talk about where you want to go instead of drifting. Differences can be steered when both of you take a hand.',
+        en: 'Connections sometimes need a shared direction, too. Talk about where you want to go instead of drifting. Differences can be steered when you both help to steer.',
       },
       career: {
         de: 'Vielleicht ist jetzt ein guter Moment, ein Vorhaben entschlossen voranzubringen. Setz dir ein konkretes Etappenziel und bleib dran. Hindernisse sind leichter zu nehmen, wenn das Ziel klar ist.',
@@ -364,7 +364,7 @@ export const CARDS_A: readonly CardContent[] = [
       },
       balance: {
         de: 'Zwei Kräfte ziehen an dir – vielleicht Pflicht und Erholung. Keine davon muss verlieren. Lenke bewusst, wann welche ihren Raum bekommt.',
-        en: 'Two forces are pulling at you – perhaps duty and rest. Neither has to lose. Steer consciously when each gets its room.',
+        en: 'Two forces are pulling at you – perhaps duty and rest. Neither has to lose. Decide consciously when each one gets its turn.',
       },
       creativity: {
         de: 'Eine Idee braucht Schwung, um anzukommen. Nimm dir ein Projekt vor und bring es ein deutliches Stück voran. Fertig ist oft wichtiger als perfekt.',

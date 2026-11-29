@@ -54,7 +54,7 @@ export const CARDS: readonly CardContent[] = [
       },
       impulse: {
         de: 'Halte inne und höre zu – auch dem, was zwischen den Worten liegt.',
-        en: 'Pause and listen – including to what lies between the words.',
+        en: 'Pause and listen, even to what lies between the words.',
       },
     },
     reflection: {

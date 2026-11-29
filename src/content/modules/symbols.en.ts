@@ -27,7 +27,7 @@ export const texts: TextTable = symbolsTable({
   star: {
     name: 'Star',
     meaning:
-      'The star is traditionally a sign of hope, orientation and trust. Long ago, sailors already found their way by the stars. A star is far away and still gives direction without prescribing a goal. In this deck it glows in the glass of the Hermit’s lantern, forms a wreath of twelve stars above the Empress and shines large with eight rays on the Star. It stands for a light that only becomes visible at night.',
+      'The star is traditionally a sign of hope, orientation and trust. Since ancient times, sailors have found their way by the stars. A star is far away and still gives direction without prescribing a goal. In this deck it glows in the glass of the Hermit’s lantern, forms a wreath of twelve stars above the Empress and shines large with eight rays on the Star. It stands for a light that only becomes visible at night.',
     light: 'The star reminds you that a distant light is enough to keep your direction.',
     shadow: 'Are you hoping for a sign from above instead of following the light you can already see?',
     reflection: 'What gives you orientation right now, even if the goal is still far away?',
@@ -59,7 +59,7 @@ export const texts: TextTable = symbolsTable({
   phoenix: {
     name: 'Phoenix',
     meaning:
-      'The phoenix is traditionally a sign of renewal and of the strength to begin again after an ending. According to legend, the bird burns in flames at the end of its long life and rises again from its own ashes. Even in antiquity it was told of as an image of return. It stands for change that glosses over nothing: something really passes. And yet something remains from which the new can arise.',
+      'The phoenix is traditionally a sign of renewal and of the strength to begin again after an ending. According to legend, the bird burns in flames at the end of its long life and rises again from its own ashes. Its story has been told since antiquity as an image of return. It stands for change that glosses over nothing: something really passes. And yet something remains from which the new can arise.',
     light: 'The phoenix shows you that after an ending, something new can rise in you.',
     shadow: 'Are you holding on to the ashes, although you already sense that something new wants to begin?',
     reflection: 'What in your life has come to an end and left room for something new?',
@@ -93,7 +93,7 @@ export const texts: TextTable = symbolsTable({
     meaning:
       'The crown is traditionally a sign of dignity, responsibility and completion. It is worn on the head, the highest point of the body, and in many images it links the earthly with the higher. Whoever wears it stands up for something beyond their own person. In this deck the small golden crown on the Tower has come loose a little from the masonry. So it also shows that dignity stays movable and is not walled in.',
     light: 'The crown reminds you of your own dignity and of what you are willing to take responsibility for.',
-    shadow: 'Is there a rank or reputation you cling to, even though it has long become too heavy?',
+    shadow: 'Is there a rank or reputation you cling to, even though it has long since become too heavy?',
     reflection: 'Which responsibility do you carry gladly?',
   },
   chalice: {
@@ -101,7 +101,7 @@ export const texts: TextTable = symbolsTable({
     meaning:
       'The chalice is traditionally a sign of feeling, receiving and connection. In tarot it belongs to the element of water and to everything that moves the heart. A chalice is open and can only hold what flows into it. In this deck it stands on the Magician’s table, and on Temperance an arc of water links two golden chalices. It tells of abundance that begins with receiving.',
     light: 'The chalice invites you to openly receive the care that comes your way.',
-    shadow: 'How often do you pour out so much from your chalice that nothing is left for yourself?',
+    shadow: 'Do you ever pour out so much from your chalice that nothing is left for yourself?',
     reflection: 'What is filling your inner chalice right now?',
   },
   sword: {
@@ -115,7 +115,7 @@ export const texts: TextTable = symbolsTable({
   staff: {
     name: 'Staff',
     meaning:
-      'The staff is traditionally a sign of willpower, drive and growth. In tarot it belongs to the element of fire and to everything that gets moving. A walking staff gives hold when the ground is uneven. In this deck it leans against a rock on the Fool, carries the Hermit’s lantern and stands as a golden staff with three rings in the hall of the Hierophant. It stands for the strength to set out and keep going.',
+      'The staff is traditionally a sign of willpower, drive and growth. In tarot it belongs to the element of fire and to everything that gets moving. A walking staff gives support when the ground gets uneven. In this deck it leans against a rock on the Fool, carries the Hermit’s lantern and stands as a golden staff with three rings in the hall of the Hierophant. It stands for the strength to set out and keep going.',
     light: 'The staff reminds you of the momentum that turns an idea into action.',
     shadow: 'Does your fire sometimes consume you more than it warms you?',
     reflection: 'Where would you like to set out for right now?',
@@ -123,7 +123,7 @@ export const texts: TextTable = symbolsTable({
   rose: {
     name: 'Rose',
     meaning:
-      'The rose is traditionally a sign of love, beauty and mystery. The red rose stands for passion, the white for purity and new beginnings, and its thorns are a reminder that beauty is vulnerable. In antiquity it was also an image of discretion. In this deck a white rose grows beside the rocky edge of the Fool and blooms in the foreground of Death. On the Magician’s table, roses stand beside lilies.',
+      'The rose is traditionally a sign of love, beauty and mystery. The red rose stands for passion, the white for purity and new beginnings, and its thorns are a reminder that beauty is vulnerable. In antiquity it was also an image of discretion. In this deck a white rose grows beside the rocky edge of the Fool and blooms in the foreground of the Death card. On the Magician’s table, roses stand beside lilies.',
     light: 'The rose invites you to consciously notice beauty and love in your everyday life.',
     shadow: 'Do you guard your heart with thorns, although you actually long for closeness?',
     reflection: 'What is blooming in your life that you would like to honour more?',
@@ -155,7 +155,7 @@ export const texts: TextTable = symbolsTable({
   wheel: {
     name: 'Wheel',
     meaning:
-      'The wheel is traditionally a sign of cycles, change and movement. It turns, and what was just at the top travels down and up again. Meanwhile its centre stays calm while the rim moves. Many cultures know the wheel as an image of the course of time and the seasons. In this deck a golden wheel with eight spokes floats in the violet sky of the Wheel of Fortune, and the empty Chariot stands ready on its wheels.',
+      'The wheel is traditionally a sign of cycles, change and movement. It turns, and what was just at the top travels down and up again. Yet its centre stays calm while the rim moves. Many cultures know the wheel as an image of the course of time and the seasons. In this deck a golden wheel with eight spokes floats in the violet sky of the Wheel of Fortune, and the empty Chariot stands ready on its wheels.',
     light: 'The wheel reminds you that difficult times keep turning too.',
     shadow: 'Do you feel at the mercy of how things go, although you could stand in the calm centre?',
     reflection: 'Which cycle is repeating itself in your life right now?',
@@ -171,7 +171,7 @@ export const texts: TextTable = symbolsTable({
   scales: {
     name: 'Scales',
     meaning:
-      'The scales are traditionally a sign of justice, weighing and balance. They do not show what is right but make visible how the weights are distributed. In ancient Egypt and Greece they were already an image of a fair judgement. In this deck an upright sword forms the axis of the golden scales, and both pans hang at the same height. So they link clarity with balance.',
+      'The scales are traditionally a sign of justice, weighing and balance. They do not show what is right but make visible how the weights are distributed. Even in ancient Egypt and Greece they were an image of fair judgement. In this deck an upright sword forms the axis of the golden scales, and both pans hang at the same height. So they link clarity with balance.',
     light: 'The scales invite you to weigh things calmly before you decide.',
     shadow: 'Where do you weigh things up for so long that the decision never comes?',
     reflection: 'Where in your life has something fallen out of balance right now?',

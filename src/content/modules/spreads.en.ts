@@ -49,7 +49,7 @@ export const texts: TextTable = {
 
   // ---- Looking back (from journey day 7 or 30, from your own cards)
   'spread.review-week.name': 'Looking back on the week',
-  'spread.review-week.tagline': 'Your cards of the last seven journey days and one new card for what matters now.',
+  'spread.review-week.tagline': 'Your cards from the last seven journey days and one new card for what matters now.',
   'spread.review-week.intro':
     'This spread starts with your own cards from the last seven journey days. The card you met most often among them shows what lingers, and one new card looks at what matters now.',
   'pos.review-week.1.label': 'What lingers',
@@ -58,7 +58,7 @@ export const texts: TextTable = {
   'pos.review-week.2.question': 'What next step is possible?',
   'review.week.past': 'Your week in cards',
   'spread.review-month.name': 'Looking back on the month',
-  'spread.review-month.tagline': 'Your cards of the last thirty journey days and one new card for what matters now.',
+  'spread.review-month.tagline': 'Your cards from the last thirty journey days and one new card for what matters now.',
   'spread.review-month.intro':
     'A month leaves more traces than everyday life lets you notice. From your own cards, the one that came with you most often steps forward, and a new card asks what you want to take from it.',
   'pos.review-month.1.label': 'What came with you',
@@ -87,7 +87,7 @@ export const texts: TextTable = {
   'spread.connection-5.name': 'Connection',
   'spread.connection-5.tagline': 'For a relationship, from your side: what you give, what you need and what connects you.',
   'spread.connection-5.intro':
-    "This spread looks only at your side of a connection. It says nothing about the other person's thoughts or feelings. It helps you see your own part more clearly.",
+    'This spread looks only at your side of a connection. It says nothing about the other person’s thoughts or feelings. It helps you see your own part more clearly.',
   'pos.connection-5.1.label': 'Me',
   'pos.connection-5.1.question': 'Where do you stand in this connection right now?',
   'pos.connection-5.2.label': 'The connection',

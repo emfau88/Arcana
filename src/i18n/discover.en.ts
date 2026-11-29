@@ -139,7 +139,7 @@ export const discoverEn: DiscoverMessages = {
     current: 'Saved: {date}',
     delete: 'Delete date of birth',
     deleteTitle: 'Delete date of birth?',
-    deleteBody: 'Your life path number, personal year and day number will then disappear from the app. Noted angel numbers and everything else stay.',
+    deleteBody: 'Your life path number, birthday number, personal year and day number will then disappear from the app. Noted angel numbers and everything else stay.',
     deleteConfirm: 'Delete',
     deleted: 'Date of birth deleted.',
     toNumbers: 'To your numbers',

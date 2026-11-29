@@ -8,11 +8,11 @@ export const THEMES: readonly ThemeContent[] = [
     label: { de: 'Selbstentdeckung', en: 'Self-discovery' },
     description: {
       de: 'Wer du bist und wer du werden möchtest.',
-      en: 'Who you are and who you are becoming.',
+      en: 'Who you are and who you would like to become.',
     },
     readingIntro: {
       de: 'Diese Legung schaut auf dich selbst: wo du stehst, was dich bremst und was dich weiterführt.',
-      en: 'This spread looks at yourself: where you stand, what holds you back and what carries you on.',
+      en: 'This spread looks at you: where you stand, what holds you back and what carries you on.',
     },
   },
   {
@@ -36,7 +36,7 @@ export const THEMES: readonly ThemeContent[] = [
     },
     readingIntro: {
       de: 'Diese Legung schaut auf deinen Weg: was dich gerade beschäftigt, was dich aufhält und welcher Schritt dir offensteht.',
-      en: 'This spread looks at your path: what occupies you now, what holds you up and which step is open to you.',
+      en: 'This spread looks at your path: what occupies you now, what slows you down and which step is open to you.',
     },
   },
   {
@@ -48,7 +48,7 @@ export const THEMES: readonly ThemeContent[] = [
     },
     readingIntro: {
       de: 'Diese Legung trifft keine Entscheidung für dich. Sie bietet drei Blickwinkel, mit denen du deine eigene Abwägung prüfen kannst.',
-      en: 'This spread does not decide for you. It offers three angles from which to test your own weighing-up.',
+      en: 'This spread does not decide for you. It offers three angles for testing your own reasoning.',
     },
   },
   {
