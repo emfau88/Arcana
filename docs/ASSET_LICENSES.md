@@ -17,7 +17,7 @@
 
 Es gibt keine fremden Bildvorlagen, Stock-Grafiken, Assets aus dem Altprojekt oder CDN-Ressourcen.
 
-Für die npm-Abhängigkeiten gelten deren Lizenzen (überwiegend MIT/Apache-2.0). Eine vollständige Lizenzliste für Release-Builds gehört zu G3/S13.
+Für die Abhängigkeiten gelten deren Lizenzen. Die vollständige Liste für Release-Builds mit den Lizenztexten der Web-Pakete steht in `docs/THIRD_PARTY_LICENSES.md` (erzeugt mit `scripts/licenses.mjs`, V07.5).
 
 ## Karten später austauschen
 
