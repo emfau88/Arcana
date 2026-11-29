@@ -286,24 +286,20 @@ export function AppProvider({ children, repo: repoProp, clock = systemClock, rng
         const snap = await repo.loadAll();
         const settings = snap.settings ?? defaultSettings();
         const pending = settings.locale === guess ? early : loadModules(STARTUP_MODULES, settings.locale);
-        // B-08: returning people start on "Heute", which needs no module text. They see it at once
-        // and the texts arrive in the background. A first start (questionnaire) waits for them.
-        let modules: LoadedModules = {};
-        if (snap.profile) {
-          pending.then(
-            (m) => {
-              if (!cancelled) dispatch({ type: 'modules', modules: m, locale: settings.locale });
-            },
-            () => undefined, // loaded again on demand (ensureModules)
-          );
-        } else {
-          modules = await pending;
-        }
+        // B-08: neither "Heute" nor the welcome needs module text, so nobody waits for it. The
+        // texts arrive in the background; the questions show them once they are there and load
+        // them again on demand if this load failed (audit F-03: the first start waited for them).
+        pending.then(
+          (m) => {
+            if (!cancelled) dispatch({ type: 'modules', modules: m, locale: settings.locale });
+          },
+          () => undefined, // loaded again on demand (ensureModules)
+        );
         if (cancelled) return;
         dispatch({
           type: 'loaded',
           state: {
-            modules,
+            modules: {},
             settings,
             profile: snap.profile,
             dailies: snap.dailies,

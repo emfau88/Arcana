@@ -14,7 +14,7 @@ import { ConfirmDialog, useToast } from '../../ui/feedback.tsx';
 import { Flank } from '../../ui/Ornaments.tsx';
 import { backSrc, CardBackContext } from '../../ui/OracleCard.tsx';
 import { Sigil } from '../../ui/Sigil.tsx';
-import { DetailHeader } from '../grimoire/Grimoire.tsx';
+import { DetailHeader } from '../grimoire/DetailShell.tsx';
 import { ArchetypePortrait } from '../../ui/Portrait.tsx';
 import { ArchetypeProfile } from '../identity/Identity.tsx';
 import { NumbersPillar } from '../pillar/Pillar.tsx';

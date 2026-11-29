@@ -27,7 +27,7 @@ import { MoonPhase } from '../../ui/MoonPhase.tsx';
 import { Flank } from '../../ui/Ornaments.tsx';
 import { OracleCard } from '../../ui/OracleCard.tsx';
 import { PillarCard } from '../pillar/Pillar.tsx';
-import { DetailHeader } from './Grimoire.tsx';
+import { DetailHeader } from './DetailShell.tsx';
 import './book.css';
 
 const base = import.meta.env.BASE_URL;

@@ -16,7 +16,7 @@ import { fmt } from '../../i18n/index.ts';
 import { archetypeShareModel, isComplete, lifeNumberShareModel, SHARE_SIZE, type ShareFormat, type ShareModel } from '../../share/model.ts';
 import { useToast } from '../../ui/feedback.tsx';
 import { Flank } from '../../ui/Ornaments.tsx';
-import { DetailHeader, NotFound } from '../grimoire/Grimoire.tsx';
+import { DetailHeader, NotFound } from '../grimoire/DetailShell.tsx';
 import './share.css';
 
 interface Rendered {

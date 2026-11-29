@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { goBack, navigate, type ParsedRoute } from '../../app/router.ts';
+import { navigate, type ParsedRoute } from '../../app/router.ts';
 import { factsOf, useApp } from '../../app/store.tsx';
 import { findCard } from '../../content/index.ts';
 import { dateFromKey } from '../../domain/clock.ts';
@@ -10,41 +10,12 @@ import { cardEncounters, cardLevel } from '../../domain/progress.ts';
 import { fmt, formatDate, toRoman } from '../../i18n/index.ts';
 import { Divider, useToast } from '../../ui/feedback.tsx';
 import { Flank } from '../../ui/Ornaments.tsx';
-import { IconBack, IconCandle, IconEye, IconQuill, IconSparkle } from '../../ui/Icons.tsx';
+import { IconCandle, IconEye, IconQuill, IconSparkle } from '../../ui/Icons.tsx';
 import { OracleCard } from '../../ui/OracleCard.tsx';
 import { Interpretation, savedSpread, Spread } from '../oracle/Oracle.tsx';
+import { DetailHeader, NotFound } from './DetailShell.tsx';
 
 const toDate = (iso: string) => new Date(iso);
-
-/* ------------------------------------------------------------ Detail shell */
-
-export function DetailHeader({ parsed }: { parsed: ParsedRoute }) {
-  const { t } = useApp();
-  return (
-    <div className="detail__top">
-      <button type="button" className="back-link" onClick={() => goBack(parsed)}>
-        <IconBack size={20} /> {t.common.back}
-      </button>
-    </div>
-  );
-}
-
-export function NotFound({ parsed }: { parsed: ParsedRoute }) {
-  const { t } = useApp();
-  return (
-    <div className="screen detail">
-      <DetailHeader parsed={parsed} />
-      <div className="empty">
-        <h1 className="display h2" tabIndex={-1}>
-          {t.detail.notFound}
-        </h1>
-        <button type="button" className="btn btn--ghost" onClick={() => navigate('/grimoire', { replace: true })}>
-          {t.detail.toGrimoire}
-        </button>
-      </div>
-    </div>
-  );
-}
 
 /* ------------------------------------------------------------- Card detail */
 

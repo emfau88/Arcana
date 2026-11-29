@@ -23,7 +23,7 @@ import { OracleCard } from '../../ui/OracleCard.tsx';
 import { Flank, StarGlyph } from '../../ui/Ornaments.tsx';
 import { Medallion } from '../../ui/Medallion.tsx';
 import { Prose } from '../../ui/Prose.tsx';
-import { DetailHeader } from '../grimoire/Grimoire.tsx';
+import { DetailHeader } from '../grimoire/DetailShell.tsx';
 import './discover.css';
 
 const base = import.meta.env.BASE_URL;

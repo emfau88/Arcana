@@ -19,7 +19,7 @@ import { OracleCard } from '../../ui/OracleCard.tsx';
 import { Flank, StarGlyph } from '../../ui/Ornaments.tsx';
 import { ArchetypePortrait } from '../../ui/Portrait.tsx';
 import { Sigil } from '../../ui/Sigil.tsx';
-import { DetailHeader, NotFound } from '../grimoire/Grimoire.tsx';
+import { DetailHeader, NotFound } from '../grimoire/DetailShell.tsx';
 import './identity.css';
 
 /* ------------------------------------------------------- Full profile */

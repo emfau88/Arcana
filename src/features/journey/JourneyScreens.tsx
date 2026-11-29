@@ -21,7 +21,7 @@ import { useScreenText, type ScreenMessages } from '../../i18n/screens.ts';
 import { fmt, formatDate, toRoman } from '../../i18n/index.ts';
 import { OracleCard } from '../../ui/OracleCard.tsx';
 import { Flank, StarGlyph } from '../../ui/Ornaments.tsx';
-import { DetailHeader, NotFound } from '../grimoire/Grimoire.tsx';
+import { DetailHeader, NotFound } from '../grimoire/DetailShell.tsx';
 import { rewardLabel } from './MilestoneMoment.tsx';
 import './journey-screens.css';
 

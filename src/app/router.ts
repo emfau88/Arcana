@@ -239,6 +239,11 @@ export function useRoute(): ParsedRoute {
   return parseRoute(hash);
 }
 
+/** The route of the address right now, outside of rendering (for effects that must not act on a stale render). */
+export function currentRoute(): ParsedRoute {
+  return parseRoute(currentHash());
+}
+
 let cache: { hash: string; parsed: ParsedRoute } | null = null;
 function parseRoute(hash: string): ParsedRoute {
   if (cache?.hash === hash) return cache.parsed;
