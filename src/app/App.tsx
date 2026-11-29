@@ -1,5 +1,5 @@
 import { World, type WorldScene } from '../ui/World.tsx';
-import { Component, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { activeBack } from '../domain/cardbacks.ts';
 import { journeyDays } from '../domain/progress.ts';
 import { Welcome } from '../features/onboarding/Welcome.tsx';
@@ -9,6 +9,7 @@ import { Sigil } from '../ui/Sigil.tsx';
 import { CardBackContext } from '../ui/OracleCard.tsx';
 import { TabBar } from '../ui/TabBar.tsx';
 import { chunk } from './chunk.tsx';
+import { ScreenBoundary } from './ScreenBoundary.tsx';
 import { useMotionClass } from './motion.ts';
 import { currentRoute, goBack, navigate, useRoute, type ParsedRoute, type Route } from './router.ts';
 import { factsOf, useApp } from './store.tsx';
@@ -105,30 +106,6 @@ function FocusHeading({ enabled }: { enabled: boolean }) {
     if (enabled) document.querySelector<HTMLElement>('#main h1[tabindex="-1"]')?.focus({ preventScroll: true });
   }, [enabled]);
   return null;
-}
-
-/** A screen chunk that cannot be loaded (offline before the prefetch) shows the content error. */
-class ScreenBoundary extends Component<{ title: string; body: string; action: string; children: ReactNode }, { failed: boolean }> {
-  override state = { failed: false };
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-  override render() {
-    if (!this.state.failed) return this.props.children;
-    return (
-      <div className="screen screen--center">
-        <div className="empty">
-          <h1 className="display h2" tabIndex={-1}>
-            {this.props.title}
-          </h1>
-          <p className="muted">{this.props.body}</p>
-          <button type="button" className="btn btn--primary" onClick={() => window.location.reload()}>
-            {this.props.action}
-          </button>
-        </div>
-      </div>
-    );
-  }
 }
 
 /** Painted world behind each screen (V04.6: A06 welcome, A05 reveal and "Ich", A19 star map). */
@@ -384,7 +361,13 @@ export function App() {
       <div className={`stage stage--scene-${scene} ${showNav ? '' : 'stage--no-nav'}`}>
         <World scene={scene} />
         <main ref={mainRef} className="stage__main" id="main">
-          <ScreenBoundary key={route.name} title={t.errors.contentTitle} body={t.errors.contentBody} action={t.common.reload}>
+          <ScreenBoundary
+            key={route.name}
+            load={{ title: t.errors.contentTitle, body: t.errors.contentBody, action: t.common.reload }}
+            other={{ title: t.errors.screenTitle, body: t.errors.screenBody, action: t.errors.screenAction }}
+            atHome={route.name === 'today'}
+            onHome={() => navigate('/today')}
+          >
             <CardBackContext.Provider value={back}>
               <Suspense fallback={<div className="screen" aria-busy="true" />}>
                 {screen}

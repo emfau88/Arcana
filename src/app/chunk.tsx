@@ -1,5 +1,13 @@
 import { use, type ComponentType } from 'react';
 
+/** A screen chunk that could not be fetched (web, offline before the prefetch). Audit F-18. */
+export class ChunkLoadError extends Error {
+  constructor(cause: unknown) {
+    super('Screen chunk could not be loaded', { cause });
+    this.name = 'ChunkLoadError';
+  }
+}
+
 /**
  * Screens in their own chunk (V07.0, B-08). Unlike `React.lazy`, a screen renders at once when its
  * chunk has already arrived, for example through the idle prefetch. `lazy` suspends on its first
@@ -11,7 +19,13 @@ export function chunk<M>(load: () => Promise<M>) {
   let mod: M | undefined;
   let rendering: Promise<M> | undefined;
   // The browser fetches and runs a module once; a second import() of it only waits for the first.
-  const fetch = () => load().then((m) => (mod = m));
+  const fetch = () =>
+    load().then(
+      (m) => (mod = m),
+      (e: unknown) => {
+        throw new ChunkLoadError(e);
+      },
+    );
   return {
     /** For the prefetch: starts a load. A failed one (web, offline) may be tried again later. */
     load: fetch,
