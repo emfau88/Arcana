@@ -26,10 +26,11 @@ Offene Einzelpunkte. Umfang und Reihenfolge kommen seit 26.11.2026 aus der Produ
 ## Audit 28.11.2026 (D-75, S-73, Bericht `docs/audits/AUDIT_FABLE_2026-11-28.md`)
 
 - [x] V07.0 Vorlauf: F-02, F-05, F-03 (B-08), F-12, F-14, F-09 Prüfung je Pull Request (erledigt 29.11.2026, S-74).
-- [ ] V07.3 Sicherung: F-01 strenge Prüfer und Sicherheitskopie vor dem Ersetzen, F-07 Lücken im Ablauf, F-17 mit 1.000 Einträgen messen.
+- [x] V07.3 Sicherung: F-01 strenge Prüfer und Sicherheitskopie vor dem Ersetzen, F-07 Lücken im Ablauf, F-17 mit 1.000 Einträgen gemessen; das Tagebuch zeichnet seitdem in Schritten (erledigt 29.11.2026, S-75).
 - [ ] V07.1 Teilen: F-06 Vorlagen als Tabelle, Whitelist und Test je Vorlage, Ex-Libris-Bild nach Entscheidung.
 - [ ] Vor V07.2: F-08 Zeitzonen-Tests (drei Zonen, Zeitumstellung, alte Legungen ohne `dateKey`); V07.2 nach F-04.
 - [ ] V07.5 Härtung: F-13, F-15, F-16, F-18, F-19, F-22, F-23; F-10 echtes Gerät nach Entscheidung; F-20 und F-21 bei Gelegenheit.
+- [ ] F-17, Rest: Die Fakten-Ableitungen laufen weiter bei jedem Zeichnen über alle Daten. Mit 1.000 Einträgen je Speicher blieben alle Screens außer dem Tagebuch (behoben) unter 0,4 s, darum kein zentraler Zwischenspeicher. Neu messen, falls ein Screen mit großem Bestand träge wirkt (`scripts/android-large-data.mjs`).
 - [x] Eigentümer (D-76): F-11 Auslegung bestätigt; Jubiläen und Tag 50 nach dem Release; E13 ja; Ex-Libris-Bild nur mit Lebenszahl; Prüfung je Pull Request ja; echtes Gerät prüft der Eigentümer ein anderes Mal.
 
 ## Später (Produktvision V2, nach Marktdaten)

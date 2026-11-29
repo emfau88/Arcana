@@ -1,10 +1,10 @@
 # PROJECT_STATUS — Personal Oracle (Arbeitstitel ARCANA)
 
-**Stand:** 29.11.2026 · **Version:** 0.6.0 (`main`, Tag `v0.6.0`) · **Paket:** V07 „Fertigstellung 1.0“ auf `feature/v07-release`; der Vorlauf V07.0 aus dem Audit ist erledigt (D-75, D-76, S-74), der nächste Schritt kommt auf Zuruf
+**Stand:** 29.11.2026 · **Version:** 0.6.0 (`main`, Tag `v0.6.0`) · **Paket:** V07 „Fertigstellung 1.0“ auf `feature/v07-release`; erledigt sind der Vorlauf V07.0 (D-76, S-74) und V07.3 Sicherung und Wiederherstellung (D-77, S-75), jetzt folgen die Punkte aus V07.5, die nicht von V07.1 und V07.2 abhängen (D-77)
 
 - **Fertig und gemergt:** V02 Tagesorakel bis V06 Zahlen und Symbole (Tags `v0.2.1` bis `v0.6.0`); G0 bis G2 PASS; QG-V05 und QG-V06 PASS mit der Leistungsausnahme D-67.
-- **Erledigt in V07:** V07.0, der Vorlauf aus dem Audit (siehe „Offene Punkte“ und „Nächstes Arbeitspaket“). Damit ist auch B-08 behoben: Erststart und „Heute“ halten die Leistungsgrenzen wieder, der Erststart knapp.
-- **Danach in V07:** V07.3 Sicherung und Wiederherstellung → V07.1 weitere Teilen-Vorlagen → V07.2 Erinnerung → V07.5 Härtung (G3). V07 endet als Version 0.7.0 (S-72).
+- **Erledigt in V07:** V07.0, der Vorlauf aus dem Audit; damit ist auch B-08 behoben (Erststart und „Heute“ halten die Leistungsgrenzen wieder, der Erststart knapp). V07.3 Sicherung und Wiederherstellung mit den Audit-Punkten F-01, F-07 und F-17 (siehe „Offene Punkte“ und „Nächstes Arbeitspaket“).
+- **Danach in V07:** die unabhängigen Punkte aus V07.5 (D-77) → V07.1 weitere Teilen-Vorlagen → V07.2 Erinnerung → Rest von V07.5 mit Leistungsmessung auf dem Endstand und QG-V07. V07 endet als Version 0.7.0 (S-72).
 - **Ganz am Ende, ohne V-Nummer, nur auf Zuruf des Eigentümers:** Schritt „Veröffentlichung“ mit Name, App-ID, Google-Play-Konto, Store-Eintrag und Edition mit Play Billing; erst dort wird es 1.0.0 (D-73, D-74).
 - **Arbeitsweise:** Der Agent entscheidet offene Punkte selbst und hält die Alternativen in `docs/SELF_DECISIONS.md` fest (D-56); neue Screens entstehen als Vorschlag zur gesammelten Durchsicht (D-57). Prüfungen auf einem echten Gerät macht der Eigentümer selbst, der Agent nutzt nur den Emulator (AGENTS.md Regel 4, D-76).
 - **Verlauf bis 0.6.0** (alte Stand-Absätze, Baugeschichte von V04 bis V06, erledigte Punkte, behobene Fehler): `docs/archive/PROJECT_STATUS_HISTORY.md`.
@@ -26,7 +26,7 @@ Ein neuer Agent liest zuerst diese Datei, dann `AGENTS.md`, `docs/DECISIONS.md` 
 | Lokale Preview | `npm run build && npm run preview` → http://127.0.0.1:5181/ |
 | Debug-APK | `android\app\build\outputs\apk\debug\app-debug.apk` (nicht versioniert) |
 | Testpaket (Release-APK) | `android\app\build\outputs\apk\release\app-release.apk` (nicht versioniert), Testanleitung `docs/TESTPAKET.md`; Testschlüssel nur lokal in `android/keystore/`, Zugang in `android/keystore.properties` (beide per `.gitignore` ausgeschlossen, S-59) |
-| Nachweise | `docs/evidence/browser`, `docs/evidence/android`, `docs/assets/deck-overview-v2.webp` |
+| Nachweise | `docs/evidence/browser`, `docs/evidence/android`, `docs/evidence/v07-sicherung` (V07.3), `docs/assets/deck-overview-v2.webp` |
 | Kartenkunst | Deck v2 (gemalt, OpenAI ImageGen, D-26) in `public/cards/`, Export `scripts/assets/export-cards.py`. PNG-Master außerhalb des Repos. Austauschregel in `docs/ASSET_LICENSES.md` |
 | Starterpaket | `docs/briefing/` liegt nur lokal (per `.gitignore` nicht im öffentlichen Repo) |
 | Altprojekt Mirror/Heartvia | unberührt, nicht gelesen, nicht durchsucht |
@@ -47,7 +47,7 @@ Ein neuer Agent liest zuerst diese Datei, dann `AGENTS.md`, `docs/DECISIONS.md` 
 
 ## Was funktioniert (Browser und Android-Emulator)
 
-Stand 0.6.0 (28.11.2026).
+Stand 0.6.0 (28.11.2026), dazu V07.0 und V07.3 auf `feature/v07-release` (29.11.2026).
 
 - **Erste Sitzung:** Willkommen, 7 freiwillige Fragen (Fragebogen v2), Wahl aus 6 Themen und Archetyp-Enthüllung mit Porträt (4,3 s, überspringbar, bei reduzierter Bewegung statisch). Überspringen führt zum offenen Profil. Die Hauptaktion bleibt auf jedem Schritt im ersten Bildschirm (0.4.1).
 - **Identität („Ich“):** Hauptarchetyp und zweite Stimme (bei höchstens 1 Punkt Abstand ab 4 Antworten), ausführliches Profil in Absätzen, „Warum?“ als Rechnung aus den eigenen Antworten, Bibliothek der acht Archetypen, Archetyp selbst wählen oder offen lassen, Fragen erneut beantworten. Bestehende Profile aus dem kürzeren Fragebogen bleiben gültig und sehen das Angebot „Drei neue Fragen“ (E9, D-53).
@@ -61,10 +61,11 @@ Stand 0.6.0 (28.11.2026).
 - **Zweite Säule** (V06.2, V06.6): Zahlen-Säule auf „Ich“ mit Lebenskarte, Archetyp und Zahl und Karte des Jahres, Tagesenergie mit Tageszahl auf „Heute“, Lebenskarte auf ihrer Kartenseite, Ex Libris und die Kapitel Symbole und Zahlen im Grimoire (sieben Kapitel), Lebenszahl als Teilen-Bild ohne Datum; ohne Geburtsdatum überall eine Einladung statt einer Lücke.
 - **Teilen:** Archetypkarte als Story (1080 × 1920) und Beitrag (1080 × 1350) über das Teilen-Blatt des Systems, ohne private Felder, auch offline.
 - **Einstellungen** (eigene Seite unter „Ich“): Thema, Sprache (DE/EN), Bewegung, „Alle Daten löschen“.
-- **Daten:** Schema 2 mit additiver Migration aus 0.2, Sicherungsformat als Typ mit Prüfer (die Oberfläche dazu kommt in V07.3), Rechteabfrage ohne Billing.
+- **Sicherung und Wiederherstellung** (V07.3): eigene Seite unter Ich › Einstellungen › Sicherung, auch vor dem Onboarding erreichbar. Erstellen zeigt Reisetage, Legungen und Einträge, das Geburtsdatum nur mit Haken, den Hinweis „nicht verschlüsselt“; Web als Download, Android über den Speichern-Dialog des Systems. Wiederherstellen prüft die Datei streng, zeigt vorher, was ersetzt wird, bietet „Jetzigen Stand vorher sichern“ an und ersetzt nach einer Rückfrage alles in einer Transaktion. Nach je 30 Reisetagen ohne Sicherung ein ruhiger Hinweis auf „Heute“, abschaltbar.
+- **Daten:** Schema 2 mit additiver Migration aus 0.2, Sicherungsformat `arcana-backup` v1 mit strengen Prüfern beim Einlesen, Rechteabfrage ohne Billing.
 - **Android:** gebündelter Build ohne Remote-URL, offline lauffähig. Zurück-Regeln, Insets, Schriftgrößen 130 %/200 % und reduzierte Bewegung sind geprüft; das Update von 0.3.0 auf 0.4.1 behält die Daten.
 
-**Noch nicht gebaut (Plan bis 1.0):** weitere Teilen-Vorlagen, Erinnerung, Sicherung und Wiederherstellung, Härtung (V07); danach als eigener Schritt ganz am Ende (Schritt „Veröffentlichung“, D-74): finaler Name und App-ID, Google-Play-Konto, geschlossener Test falls nötig, Store-Eintrag und die Edition mit Play Billing (das Testpaket steht, `docs/TESTPAKET.md`).
+**Noch nicht gebaut (Plan bis 1.0):** weitere Teilen-Vorlagen, Erinnerung, Härtung (V07); danach als eigener Schritt ganz am Ende (Schritt „Veröffentlichung“, D-74): finaler Name und App-ID, Google-Play-Konto, geschlossener Test falls nötig, Store-Eintrag und die Edition mit Play Billing (das Testpaket steht, `docs/TESTPAKET.md`).
 
 ## Offene Punkte
 
@@ -77,8 +78,15 @@ Fortschritt je Paket und Bulk als Checkliste: `docs/product/MASTER_ROADMAP_V2.md
   - [x] F-14: Das Inhalts-Gate prüft auch alle 1.096 Oberflächentexte gegen die Verbotslisten.
   - [x] F-09: automatische Prüfung bei jedem Pull Request nach `main` und jedem Push auf `feature/**` (GitHub Actions: `npm run check` und E2E).
   - [x] F-12: Doku aufgeräumt; diese Datei enthält nur noch den aktuellen Stand, der Verlauf bis 0.6.0 steht im Archiv.
+- [x] **V07.3 Sicherung und Wiederherstellung** (D-77, S-75), erledigt 29.11.2026 auf `feature/v07-release`:
+  - [x] Seite, Erstellen, Vorschau, Ersetzen in einer Transaktion; Web und Android.
+  - [x] F-01: strenge Prüfer beim Einlesen (Pflichtfelder, Karten, Deck und Legungen gegen den Inhalt, Verweise, Grenze 20 MB) und der Knopf „Jetzigen Stand vorher sichern“.
+  - [x] F-07: alle sechs Lücken gelöst (übersprungene Einträge genannt, fehlende Einstellungen ergänzt, Neuladen im Store, Geburtsdatum und Entwurf in der Vorschau, Fakt `backup.created`, Kriterium umformuliert).
+  - [x] Hinweis nach je 30 Reisetagen ohne Sicherung, abschaltbar.
+  - [x] F-17: mit 1.000 Einträgen je Speicher gemessen; das Tagebuch im Grimoire blockierte 2,5–3 s und zeichnet jetzt in Schritten.
+- [ ] **Als Nächstes (D-77):** die Punkte aus V07.5, die nicht von V07.1 und V07.2 abhängen: Release-Build und Kaltstart, Zeitzonen-Tests (F-08), Q01–Q16-Matrix als versionierte Datei (F-23), Lizenzliste, F-13, F-15, F-16, F-18, F-19, B-04 im Release-Build. Sichtbares (B-16, B-18, F-22, Lizenzansicht) nur nach Rückfrage.
 - [ ] Leistungsmessung auf dem Endstand von V07 gegen die Referenz (V07.5). Nach B-08 hat der Erststart nur 1–2,5 % Abstand zur Grenze; reicht es dann nicht, folgt Option 2 (nur die aktive Sprache im Start-JS, unsichtbar).
-- [ ] **Eigentümer:** nach dem Bericht zu V07.0 den nächsten Schritt nennen (Vorschlag: V07.3 Sicherung und Wiederherstellung).
+- [x] **Eigentümer:** nach dem Bericht zu V07.0 den nächsten Schritt nennen: V07.3, danach die unabhängigen Punkte aus V07.5 und ein Bericht zum Mondkalender (D-77).
 - [ ] **Eigentümer, ein anderes Mal:** Prüfungen auf einem echten Gerät (TalkBack mit Wischgesten, Kaltstart, B-11, B-13, Favicon); bis dahin NOT RUN (D-76). Der TalkBack-Grundcheck auf dem Emulator lief in QG-V05 (S-61).
 - [ ] Kaltstart im Release-Build auf dem Emulator messen (V07.5). Zuletzt Debug-Build 1,72 s (QG-V06, Grenze 3,0 s).
 - [ ] B-16 (Kontrast bei 320 px und 130 %, älter als V06) und B-18 (Platzhalter der Suche bei 200 % Systemschrift) in V07.5 beheben, sichtbare Änderungen mit Rückfrage (S-71).
@@ -116,7 +124,16 @@ Behobene Fehler (B-01 bis B-03, B-05 bis B-07, B-09, B-10, B-12 bis B-15, B-17) 
 - Automatische Prüfung auf GitHub (F-09): Der erste Lauf beim Push von `de1744b` war grün, Check in 34 s und E2E in 2 min 39 s ([Lauf](https://github.com/emfau88/Arcana/actions/runs/46204653725)). GitHub weist darauf hin, dass `actions/checkout@v4` und `actions/setup-node@v4` noch auf das veraltete Node 20 zielen; sie laufen trotzdem (siehe Backlog).
 - Nicht geprüft: echtes Gerät (macht der Eigentümer ein anderes Mal, D-76).
 
-Danach, in dieser Reihenfolge und erst auf Zuruf: V07.3 Sicherung und Wiederherstellung, V07.1 weitere Teilen-Vorlagen (J1, J3, J5; Ex Libris nur mit Lebenszahl, D-76), V07.2 Erinnerung (nur Android, im Web ausgeblendet, E13), V07.5 Härtung (G3) mit B-16, B-18 und der Leistungsmessung auf dem Endstand. Jubiläen und der Meilenstein an Tag 50 kommen nach dem Release (D-76).
+**V07.3 erledigt (29.11.2026, D-77, S-75).** Prüfungen auf dem Endstand:
+
+- `npm run check` PASS: 353 Unit-Tests in 40 Dateien (neu: strenge Prüfer, eingefrorene Sicherungsdatei, Hinweis, Wiederherstellen über Geräte und Sprachen), Inhalts-Gate mit 1.202 Oberflächentexten, Start-JS 144,6 kB (≤ 160; +0,9 kB für die Zeile in den Einstellungen und den Hinweis).
+- E2E: 65 bestanden, 75 übersprungen, 0 fehlgeschlagen. Neu: Roundtrip sichern → alles löschen → wiederherstellen mit tiefem Vergleich aller Speicher und ohne Netzwerkanfrage (drei Geräte), defekte, fremde, neuere und ungültige Dateien je Sprache, langes Tagebuch in Schritten.
+- Browser: Kontrast 0 Verstöße in DE 412 px (1.086 Texte) und EN 360 px, 320 px bei 130 % ohne Fehler; Bilder des Ablaufs in DE 412, EN 360 und DE 320 (`docs/evidence/v07-sicherung/browser-*`).
+- Android-Emulator (`scripts/android-backup.mjs`, Debug-Build): Erstellen öffnet den Speichern-Dialog, die Datei liegt in „Download“; nach dem Löschen der App-Daten über die Datei-Auswahl eingelesen, alle Speicher identisch. 1.000 Einträge je Speicher (3,6 MB): Erstellen 93–95 ms (≤ 2 s), Prüfen bis zur Vorschau 86–114 ms, Wiederherstellen bis „Heute“ 792–1.105 ms (≤ 3 s), die große Datei vollständig geschrieben. Auch wenn Android den Screen der App beendet, während der Dialog offen ist, wird die Datei geschrieben, ohne Absturz. Bilder: `docs/evidence/v07-sicherung/android-*`.
+- **Gefunden und behoben:** (1) Mit 1.000 Einträgen stürzte die App beim Öffnen des Speichern-Dialogs ab (`TransactionTooLargeException`: Capacitor legt die Optionen des Aufrufs im gespeicherten Zustand ab). Der Text wartet jetzt im privaten App-Cache. (2) Mit großem Bestand blockierte das Tagebuch im Grimoire 2,5–3 s (3.001 Zeilen, 8.000 Kartenbilder). Es zeichnet jetzt zuerst 50 Zeilen und lädt beim Scrollen nach: Öffnen 60–75 ms, jeder Schritt bis zum Ende ≤ 0,3 s, optisch gleich. Die übrigen Screens blieben mit 1.000 Einträgen unter 0,4 s (`scripts/android-large-data.mjs`, `docs/visual/PERFORMANCE.md` „V07.3“).
+- Nicht geprüft: echtes Gerät (D-76). Die neuen Screens sind ein Vorschlag zur gesammelten Durchsicht (D-57, Prüfliste in `docs/SELF_DECISIONS.md`).
+
+Danach, in dieser Reihenfolge (D-77): die unabhängigen Punkte aus V07.5; dann auf Zuruf V07.1 weitere Teilen-Vorlagen (J1, J3, J5; Ex Libris nur mit Lebenszahl, D-76), V07.2 Erinnerung (nur Android, im Web ausgeblendet, E13), V07.5 Härtung (G3) mit B-16, B-18 und der Leistungsmessung auf dem Endstand. Jubiläen und der Meilenstein an Tag 50 kommen nach dem Release (D-76).
 
 ## Schnellprüfung
 

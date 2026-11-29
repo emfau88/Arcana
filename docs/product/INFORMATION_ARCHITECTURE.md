@@ -226,17 +226,17 @@ interface BackupFile {                // Datei `arcana-sicherung-YYYY-MM-DD.json
 
 | Regel | Umsetzung | Test |
 |---|---|---|
-| Erstellen | Einstellungen › Sicherung: Vorschau (Anzahl Tage, Legungen, Einträge), Haken „Geburtsdatum einschließen“ (aus), dann Datei. Web: Download. Android: System-Teilen bzw. Speichern-Dialog | E2E Web, Emulator |
-| Wiederherstellen | Datei wählen → Prüfung → Vorschau (was ersetzt wird) → Bestätigung → **ersetzen** aller Stores in einer Transaktion. Kein Zusammenführen in 1.0 | E2E |
-| Ältere Sicherung | läuft durch dieselbe additive Migration wie die Datenbank | Fixture aus 0.2.0 und 0.4 |
+| Erstellen | Einstellungen › Sicherung (`#/me/backup`): Vorschau (Anzahl Tage, Legungen, Einträge), Haken „Geburtsdatum einschließen“ (aus), dann Datei. Web: Download. Android: Speichern-Dialog des Systems (S-75) | E2E Web, Emulator |
+| Wiederherstellen | Datei wählen → Prüfung → Vorschau (was ersetzt wird, auch Geburtsdatum und offener Entwurf; Knopf „Jetzigen Stand vorher sichern“) → Bestätigung → **ersetzen** aller Stores in einer Transaktion. Kein Zusammenführen in 1.0. Auch vor dem Onboarding erreichbar (neues Gerät) | E2E |
+| Ältere Sicherung | läuft durch dieselbe additive Migration wie die Datenbank. Vor 0.3.0 gab es keine Sicherung; das erste Format ist Format 1 mit Schema 2 (Audit F-07) | eingefrorene Datei `tests/fixtures/backup-f1-s2.json` bleibt in jeder späteren Version lesbar (Unit) |
 | Neuere Sicherung als die App | abgelehnt mit Hinweis „App zuerst aktualisieren“, nichts verändert | Unit |
-| Defekte Datei oder Einträge | Datei ungültig → nichts verändert. Einzelne defekte Einträge → übersprungen und genannt (D-05) | Unit |
+| Defekte Datei oder Einträge | Datei ungültig oder zu groß (über 20 MB) → nichts verändert. Einzelne defekte Einträge, auch solche mit Karten, Deck oder Legungen, die die App nicht kennt → übersprungen und in der Vorschau genannt (D-05). Die Prüfer beim Einlesen sind strenger als die der Datenbank (Audit F-01, S-75) | Unit, E2E |
 | Käufe | nicht in der Datei; Edition kommt über „Käufe wiederherstellen“ | Unit |
 | Roundtrip | sichern → alles löschen → wiederherstellen ergibt identische Daten (tiefer Vergleich) | E2E |
 | Datenschutz | Datei ist unverschlüsselt; Hinweis beim Erstellen. Keine Netzwerkanfrage | Netzwerk-Log im E2E |
-| Erinnerung | höchstens ein Hinweis (A6) nach je 30 Reisetagen ohne Sicherung, abschaltbar, ohne Druckwörter | Unit |
+| Erinnerung | höchstens ein Hinweis (A6) nach je 30 Reisetagen ohne Sicherung, abschaltbar auf der Sicherungsseite, ohne Druckwörter; „zuletzt gesichert“ ist der Fakt `backup.created` (kein Reisetag) | Unit, E2E |
 
-Technik: Web über Blob-Download und Datei-Eingabe. Android über System-Teilen bzw. Datei-Auswahl; das offizielle Capacitor-Dateisystem-Plugin kommt nur dazu, wenn das nicht reicht (E19 entschieden, D-43). Format, Serialisierer und Prüfer: `src/platform/storage/backup.ts` (V03.1, D-44).
+Technik: Web über Blob-Download und Datei-Eingabe. Android: Speichern über den Dialog des Systems (Storage Access Framework) mit dem kleinen eigenen Plugin `BackupFile` ohne Speicherrecht und ohne neue Abhängigkeit; Einlesen über die Datei-Auswahl des Systems (E19, D-43, S-75). Format, Serialisierer und Prüfer: `src/platform/storage/backup.ts` (V03.1, D-44, strenge Prüfer in V07.3); Ablauf im Store: `src/app/backup.ts`, `restoreBackup` in `src/app/store.tsx`.
 
 ## 6 · Entitlements (Vorbereitung für die Edition)
 

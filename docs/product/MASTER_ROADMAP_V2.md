@@ -191,7 +191,14 @@ Umsetzungsplan: `docs/V06_PLAN.md` (S-62, 28.11.2026), Branch `feature/v06-zahle
   - [x] F-09 Prüfung je Pull Request und je Push auf `feature/**` (GitHub Actions)
 - [ ] V07.1 Teilen (weitere Vorlagen)
 - [ ] V07.2 Erinnerung (E13)
-- [ ] V07.3 Sicherung und Wiederherstellung
+- [x] V07.3 Sicherung und Wiederherstellung (D-77, S-75), erledigt 29.11.2026
+  - [x] Seite unter Ich › Einstellungen › Sicherung: Erstellen mit Zählern und Haken fürs Geburtsdatum, Vorschau beim Wiederherstellen, Ersetzen in einer Transaktion, auch vor dem Onboarding erreichbar
+  - [x] F-01 strenge Prüfer gegen das Deck, Grenze 20 MB, Knopf „Jetzigen Stand vorher sichern“ in der Vorschau
+  - [x] F-07 Lücken im Ablauf: übersprungene Einträge genannt, fehlende Einstellungen ergänzt, Neuladen ohne Seitenwechsel, Geburtsdatum und Entwurf in der Vorschau, Fakt `backup.created`, Kriterium für ältere Sicherungen umformuliert
+  - [x] Hinweis auf „Heute“ nach je 30 Reisetagen ohne Sicherung, abschaltbar
+  - [x] Roundtrip identisch (E2E, tiefer Vergleich aller Speicher); defekte, fremde, neuere und ungültige Dateien ändern nichts
+  - [x] Emulator: Speichern über den Dialog des Systems und Einlesen über die Auswahl, identische Daten; dabei einen Absturz bei großen Sicherungen gefunden und behoben
+  - [x] F-17 mit 1.000 Einträgen je Speicher: Erstellen 93–95 ms (≤ 2 s), Wiederherstellen 792–1.105 ms (≤ 3 s); das Tagebuch blockierte 2,5–3 s und zeichnet jetzt in Schritten (60–75 ms)
 - [ ] V07.5 Härtung (G3)
   - [x] B-08 beheben (D-67): in V07.0 vorgezogen und mit Option 1 behoben (S-74)
   - [ ] Leistungsmessung auf dem Endstand gegen `03abb3c` mit allen Grenzen aus §6; der Erststart hat nach B-08 nur 1–2,5 % Abstand, reicht es nicht, folgt Option 2 (nur die aktive Sprache im Start-JS)
@@ -234,7 +241,7 @@ Vorschlag aus dem Auftrag: V02 Tagesorakel · V03 Global Visual · V04 Spiritual
 | **„Spiritual Core“ wird geteilt** in V04 (Identität, Reise) und V05 (Karten, Legungen, Grimoire) | ein Paket mit allem wäre zu groß für eine überprüfbare Freigabe (> 12 Sitzungen) |
 | **„Esoteric Expansion“ wird V06 ohne Mond** | Mond ist ein natürlicher monatlicher Inhaltsstrom und das stärkste Argument für ein Update kurz nach dem Release (1.1) |
 | **Geschlossener Test schon ab 0.5** | früher Marktkontakt. Bei neuen privaten Google-Play-Konten kann ein geschlossener Test mit Mindestanzahl an Testern über mehrere Wochen Pflicht vor dem Produktionszugang sein (prüfen, E17). Ab 0.5 lohnt sich der Test inhaltlich. **Seit D-73:** Name, App-ID und alles zu Google Play kommen ganz am Ende als eigener Schritt („Veröffentlichung“, D-74); ob und wie lange getestet wird, entscheidet sich dort (Pflicht je nach Konto, E17) |
-| **Monetarisierung ist kein eigenes Paket am Ende**, sondern ein Teil von V07, der den Release nie blockiert | Billing braucht Freigabe (E14, E15). Ohne Freigabe erscheint 1.0 kostenlos, die Edition folgt als 1.0.x |
+| **Monetarisierung ist kein eigenes Paket am Ende**, sondern ein Teil des Schritts „Veröffentlichung“ (seit D-74, vorher V07), der den Release nie blockiert | Billing braucht Freigabe (E14, E15). Ohne Freigabe erscheint 1.0 kostenlos, die Edition folgt als 1.0.x |
 
 ## 2 · Release-Umfang 1.0 (erster öffentlicher Release)
 
@@ -473,12 +480,12 @@ Regeln:
 | E11 | Finaler App-Name und App-ID (lässt sich nach dem ersten Play-Upload nicht mehr ändern). Eigentümer 27.11.2026: Es gibt eine alte Live-App ohne Nutzer, die ARCANA ersetzen soll; ob ihr Eintrag überschrieben wird oder ein neuer entsteht, hängt am Kontotyp und am Erstellungsdatum des Play-Kontos (noch offen) | vor dem ersten Upload festlegen | Schritt „Veröffentlichung“ (D-74) |
 | E12 | Namenszahlen erst ab 1.3 | ja | – |
 | E13 | Lokale Benachrichtigungen über das offizielle Capacitor-Plugin (Projektabhängigkeit, kostenlos, ohne Dienst) | **entschieden 28.11.2026 (D-76):** ja, nur in der Android-App, im Web ausgeblendet | V07.2 |
-| E14 | Billing für 1.0 und Technik Option A (eigenes Plugin mit Play Billing) | Entscheidung bis V06 | V07 |
+| E14 | Billing für 1.0 und Technik Option A (eigenes Plugin mit Play Billing) | offen, wird im Schritt „Veröffentlichung“ entschieden (D-74); ohne Freigabe erscheint 1.0 kostenlos | Schritt „Veröffentlichung“ (D-74) |
 | E15 | Play-Konto, Händlerprofil, öffentliche Adresse, Datenschutzerklärung, steuerliche Klärung | im Schluss-Schritt klären | Schritt „Veröffentlichung“ (D-74) |
 | E16 | Abo erst nach 1.1, nur mit Inhaltsstrom | ja | nach 1.1 |
 | E17 | Geschlossener Test: Kanal, Testergruppe (ggf. Mindestanzahl und Dauer für neue Konten prüfen) | nur falls das Konto ihn verlangt oder gewünscht | Schritt „Veröffentlichung“ (D-74) |
 | E18 | Menschliches Lektorat vor 1.0 (Kosten) oder Prüfung durch den Eigentümer | mindestens Schaufenster-Texte durch Lektorat | V07 |
-| E19 | Sicherung auf Android: Datei über System-Teilen und Datei-Auswahl, oder zusätzlich das offizielle Capacitor-Dateisystem-Plugin (Projektabhängigkeit, kostenlos, ohne Dienst). Visueller PDF-Export später Free oder Edition | **entschieden 26.11.2026 (D-43):** Teilen/Auswahl zuerst, Plugin nur wenn nötig; PDF-Export Free. Stand 28.11.2026: `@capacitor/filesystem` ist seit V04.7 für das Teilen eingebunden; die Sicherung kann es mitnutzen, ohne neue Abhängigkeit | V03.1 |
+| E19 | Sicherung auf Android: Datei über System-Teilen und Datei-Auswahl, oder zusätzlich das offizielle Capacitor-Dateisystem-Plugin (Projektabhängigkeit, kostenlos, ohne Dienst). Visueller PDF-Export später Free oder Edition | **entschieden 26.11.2026 (D-43):** Teilen/Auswahl zuerst, Plugin nur wenn nötig; PDF-Export Free. Stand 28.11.2026: `@capacitor/filesystem` ist seit V04.7 für das Teilen eingebunden; die Sicherung kann es mitnutzen, ohne neue Abhängigkeit Umsetzung in V07.3: Speichern-Dialog des Systems über das kleine eigene Plugin `BackupFile`, keine neue Abhängigkeit (S-75) | V03.1, V07.3 |
 | E20 | Teilen auf Android über das offizielle Capacitor-Share-Plugin (Projektabhängigkeit, kostenlos, ohne Dienst) | **entschieden 26.11.2026 (D-47):** ja | V04 |
 
 ## 10 · Nächste Schritte
@@ -486,7 +493,7 @@ Regeln:
 Stand 29.11.2026. V02 bis V06 sind abgeschlossen und gemergt (0.6.0 auf `main`, Tag `v0.6.0`). V07 läuft auf `feature/v07-release`.
 
 1. **V07.0 Vorlauf** aus dem Audit (D-75, D-76): erledigt 29.11.2026 (S-74), siehe §0.1; B-08 ist damit behoben.
-2. **Danach, auf Zuruf des Eigentümers:** V07.3 Sicherung und Wiederherstellung (mit F-01, F-07, F-17), V07.1 weitere Teilen-Vorlagen (F-06; Ex Libris nur mit Lebenszahl, D-76), V07.2 Erinnerung (nur Android, E13, D-76; vorher die Zeitzonen-Tests F-08), V07.5 Härtung (G3) mit B-16, B-18 und der Leistungsmessung auf dem Endstand. Danach QG-V07, Pull Request, Tag `v0.7.0`.
+2. **V07.3 Sicherung und Wiederherstellung** (mit F-01, F-07, F-17): erledigt 29.11.2026 (D-77, S-75). Als Nächstes laut D-77 die Punkte aus V07.5, die nicht von V07.1 und V07.2 abhängen (Release-Build und Kaltstart, F-08, F-23, Lizenzliste, F-13, F-15, F-16, F-18, F-19, B-04). Danach, auf Zuruf des Eigentümers: V07.1 weitere Teilen-Vorlagen (F-06; Ex Libris nur mit Lebenszahl, D-76), V07.2 Erinnerung (nur Android, E13, D-76; vorher die Zeitzonen-Tests F-08), V07.5 Härtung (G3) mit B-16, B-18 und der Leistungsmessung auf dem Endstand. Danach QG-V07, Pull Request, Tag `v0.7.0`.
 3. **Ganz am Ende, nur auf Zuruf:** Schritt „Veröffentlichung“ (D-74): Name und App-ID (E11), Play-Konto (E15), geschlossener Test falls nötig (E17), Store-Eintrag (G4), Edition mit Play Billing (E14), Release 1.0.0.
 4. **Eigentümer, ein anderes Mal:** Prüfungen auf einem echten Gerät (TalkBack mit Gesten, Kaltstart, B-11, B-13); der Agent nutzt nur den Emulator (D-76).
 5. **Nach dem Release:** Jubiläen und der Meilenstein an Tag 50 (D-76), dann 1.1 Mondphasen.

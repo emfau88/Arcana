@@ -242,3 +242,28 @@ node scripts/perf-ab.mjs --runs 10 --out docs/visual/perf/<name>.json ref=http:/
 Zwei Läufe davor, auf dem Stand vor den beiden Korrekturen: Erststart 1.567 und 1.586 ms, „Heute“ 1.159 und 1.222 ms; v0.6.0 im selben Lauf 1.953 und 1.936 ms beziehungsweise 1.278 und 1.307 ms (`docs/visual/perf/v07-b08-ab-1.json` nur „sichtbar“, `docs/visual/perf/v07-b08-ab.json` mit FCP und LCP). Über alle drei Läufe liegt V07.0 unter beiden Grenzen: Erststart 1.561–1.586 ms, „Heute“ 1.159–1.222 ms. Gegenüber v0.6.0 ist der Erststart roh 18–20 % schneller, „Heute“ 3–9 %. „Heute“ schwankt zwischen den Läufen stärker: v0.6.0 lag im letzten Lauf mit 1.202 ms ebenfalls unter der Grenze, in den beiden anderen darüber.
 
 **Einordnung:** B-08 ist mit Option 1 behoben, ohne die Optik zu ändern. Sichtbar ist nur, dass zwei kurze Zwischenbilder wegfallen: das Aufblitzen von „Heute“ beim ersten Start und die leere Fläche beim ersten Öffnen eines ausgelagerten Screens. Der Erststart hat 14–39 ms Abstand zur Grenze (1–2,5 %). Die Leistungsmessung auf dem Endstand in V07.5 prüft das erneut; reicht es dann nicht, folgt Option 2 (nur die aktive Sprache im Start-JS, unsichtbar). Nicht neu gemessen, weil die Änderung sie nicht berührt: Übertragung und Bilder, Enthüllung, Leerlauf, APK. Android-Emulator (Debug-Build, nach den Korrekturen): `scripts/android-evidence.mjs` 13/13 PASS, Kaltstart bis zum ersten Screen Median 1,38 s (Grenze 3,0 s).
+
+## V07.3 · Sicherung mit 1.000 Einträgen und großer Bestand (Audit F-17, S-75), 29.11.2026
+
+Gemessen auf dem Emulator (`emulator-5554`, Pixel-7-AVD, Debug-Build) mit einer synthetischen Sicherung aus `scripts/make-backup-sample.ts`: 1.000 Tageskarten, 1.000 Legungen und 1.000 Einträge (3,6 MB). Ablauf und Zeiten: `scripts/android-backup.mjs`, Screenwechsel: `scripts/android-large-data.mjs`. Rohdaten: `docs/evidence/v07-sicherung/android-backup.json` und `android-large-data.json`.
+
+| Messung | Grenze | Ergebnis |
+|---|---|---|
+| Erstellen: Tippen bis zur fertigen Datei für den Speichern-Dialog | ≤ 2 s | 93–95 ms (drei Läufe), PASS |
+| Datei lesen und prüfen bis zur Vorschau | – | 86–114 ms |
+| Wiederherstellen: „Ersetzen“ bis „Heute“ | ≤ 3 s | 792–1.105 ms, PASS |
+| Schreiben der 3,6-MB-Datei über den Dialog (Host-Uhr, mit Abfrage) | – | ≈ 0,5–0,9 s |
+| Kaltstart mit dem großen Bestand, FCP im WebView | – | 780–968 ms (Grenze für den Erststart gilt dem Browser-Lauf, §6) |
+
+**Screenwechsel mit dem großen Bestand** (Zeit bis zur letzten Änderung der Seite, längste Aufgabe über 50 ms):
+
+| Screen | vorher | nachher |
+|---|---|---|
+| Grimoire › Tagebuch | 2.538–2.784 ms, längste Aufgabe 3.002–3.047 ms | 63–72 ms, längste Aufgabe 65–79 ms |
+| Tagebuch bis zur letzten von 3.001 Zeilen scrollen | – | alle Zeilen erreicht, längster Schritt 211–275 ms |
+| Grimoire, Reise, Karten, Kartenseite, Ich, Entdecken, Orakel, Heute | ≤ 554 ms beim ersten Öffnen | ≤ 254 ms |
+| Tageskarte enthüllen bis zum Titel | 762 ms (frische App: 730 ms, die Zeit ist die Animation) | 751 ms |
+
+Ursache im Tagebuch: Es zeichnete alle 3.001 Zeilen auf einmal, mit rund 8.000 Kartenbildern und 71.000 Elementen (Skript 1,4 s, Layout 0,9 s, Stil 0,6 s, insgesamt 5,5 s Hauptthread). Unsichtbar behoben: zuerst 50 Zeilen, weitere 50, sobald das Ende der Liste näher als 1.200 px kommt; jede neue Suche beginnt oben; gezeichnete Zeilen werden nicht neu gezeichnet; die Tageskarten und Legungen der Zeilen kommen aus einer Zuordnung statt aus einer Suche je Zeile. Die übrigen Ableitungen über alle Daten (F-17) bleiben ohne zentralen Zwischenspeicher, weil kein anderer Screen auffiel (`docs/BACKLOG.md`).
+
+Dabei gefunden und behoben: Mit der 3,6-MB-Datei stürzte die App beim Öffnen des Speichern-Dialogs ab (`TransactionTooLargeException`), weil Capacitor die Optionen des Aufrufs im gespeicherten Zustand der App ablegt. Der Text wartet jetzt im privaten App-Cache (S-75).
