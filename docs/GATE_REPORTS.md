@@ -285,7 +285,7 @@ Die Bilder der Nachweise liegen als Auswahl in WebP im Repo, die Ergebnisdateien
 
 Bekannte offene Punkte: siehe `docs/PROJECT_STATUS.md` „Offene Punkte“ und „Bekannte offene Fehler“.
 
-## QG-0.7.1 · Feinschliff (kein Paket-Gate, schlank nach D-83) — PASS, Pull Request wartet auf Freigabe
+## QG-0.7.1 · Feinschliff (kein Paket-Gate, schlank nach D-83) — PASS, Pull Request [#14](https://github.com/emfau88/Arcana/pull/14) wartet auf Freigabe
 
 Umfang: Bulk 1 (S-81) sowie Bulk 3, 4 und 6 in der schlanken Form (S-82), Bildanfrage A35/A36 aus Bulk 8, Version 0.7.1 (versionCode 9). Der Eigentümer hat mit D-83 nur minimale Tests verlangt; Bulk 2, 5 und 7 sind zurückgestellt.
 

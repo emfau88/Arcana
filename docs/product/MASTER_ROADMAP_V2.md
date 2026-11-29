@@ -263,7 +263,7 @@ Seit D-83 (Eigentümer, 29.11.2026) schlank: nur das Wichtige, minimale Tests. B
 - [ ] Bulk 10 · Abschluss QG-0.7.1, schlank nach D-83
   - [x] `npm run check` grün (402 Unit-Tests), E2E 73/0, Kontrast DE 360 × 800 und EN 412 × 915 je 0 Texte unter dem Mindestwert
   - [x] Leistung gegen §6 und Android: NOT RUN nach D-83 (keine Änderung an Bildern, Laden oder nativer Schicht)
-  - [ ] Pull Request, Freigabe, Merge, Tag `v0.7.1`
+  - [ ] Pull Request [#14](https://github.com/emfau88/Arcana/pull/14), Freigabe, Merge, Tag `v0.7.1`
 
 ### Veröffentlichung (Google Play, ohne V-Nummer, nur auf Zuruf des Eigentümers, D-74)
 

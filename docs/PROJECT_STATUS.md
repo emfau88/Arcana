@@ -85,7 +85,7 @@ Fortschritt je Paket und Bulk als Checkliste: `docs/product/MASTER_ROADMAP_V2.md
   - [x] Bulk 0 Start; Bulk 1 Schnelle Fehler (S-81): Kontrast des Hinweises „wiederhergestellt“ 1,35 → 8,4 : 1, Text an Reisetag 7, „Saved in German“, Löschdialog mit Geburtsdatum und „Vorher sichern“, vier Doku-Fehler. Check 400 Unit-Tests, E2E 73/0, Kontrast 360/412 DE/EN 0 Verstöße (`docs/evidence/v071-feinschliff/bulk1/`)
   - [x] Schlank nach D-83 (S-82): Bulk 3 Einstieg und erste Woche (Willkommen mit Lebenszahl, Einladung zum Geburtsdatum, „Neu auf deiner Reise“ an Tag 2, 4, 5, 6, „Botschaft lesen“), Bulk 4 nur das Zahnrad oben auf „Ich“, Bulk 6 nur F-20 und F-21, Bildanfrage A35/A36 (`docs/evidence/v071-feinschliff/bulk3-6/`)
   - [x] QG-0.7.1, schlank: Version 0.7.1 (versionCode 9), Check 402 Unit-Tests, E2E 73/0 im zweiten Lauf (B-20), Kontrast DE 360 und EN 412 je 0 unter dem Mindestwert; Leistung und Android NOT RUN nach D-83 (`docs/GATE_REPORTS.md` „QG-0.7.1“)
-  - [ ] Pull Request nach `main`, Freigabe, Merge, Tag `v0.7.1` (Eigentümer)
+  - [ ] Pull Request [#14](https://github.com/emfau88/Arcana/pull/14) nach `main`: Freigabe, Merge, Tag `v0.7.1` (Eigentümer)
   - [ ] Zurückgestellt (D-83, `BACKLOG.md`): Bulk 2 Sprachwechsel, Bulk 5 Orakel schmal, Bulk 7 Legungstexte, Profil einklappen, B-19, große Dateien aufteilen
   - [ ] Eigentümer: D-08 Archetyp-Namen, Lektorat (E18), Bilder A35 App-Icon und A36 Sigillen (`docs/visual/ASSET_REQUESTS.md`), Bulk 9 echtes Gerät
 - [ ] **Eigentümer, bei Gelegenheit:** die neuen Screens aus V07 gesammelt durchsehen (Prüfliste „Nachprüfen“ in `docs/SELF_DECISIONS.md`, D-57): Sicherung, Fehler-Screen, Teilen-Bilder, Erinnerung, Datenschutz und Lizenzen, Kontrast auf kleinen Bildschirmen.
