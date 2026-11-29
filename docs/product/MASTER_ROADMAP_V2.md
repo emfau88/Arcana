@@ -201,6 +201,19 @@ Umsetzungsplan: `docs/V06_PLAN.md` (S-62, 28.11.2026), Branch `feature/v06-zahle
   - [x] F-17 mit 1.000 Einträgen je Speicher: Erstellen 93–95 ms (≤ 2 s), Wiederherstellen 792–1.105 ms (≤ 3 s); das Tagebuch blockierte 2,5–3 s und zeichnet jetzt in Schritten (60–75 ms)
 - [ ] V07.5 Härtung (G3)
   - [x] B-08 beheben (D-67): in V07.0 vorgezogen und mit Option 1 behoben (S-74)
+  - [x] Unabhängige Punkte (D-77, S-76), erledigt 29.11.2026:
+    - [x] Release-Build auf dem Emulator: ganzer Ablauf PASS, Kaltstart Median 836–873 ms (Debug 1.314–1.413 ms), 13,8 MB, ohne Source-Maps und ohne `server.url`
+    - [x] B-04 im Release-Build: 0-mal `[object Object]` im Log
+    - [x] F-08 Zeitzonen-Tests: drei Zonen, beide Umstellungstage, Zonenwechsel bei laufender App, alte Legungen
+    - [x] F-13 Tageskarte wartet auf ihre Texte, Datum einmal bestimmt
+    - [x] F-15 Fehlermeldungen als `alert`, Pfeiltasten in allen Auswahlgruppen
+    - [x] F-16 keine Internet-Berechtigung, FileProvider nur `cache/share`, höchstens ein Bild im Cache (D-79)
+    - [x] F-18 Ladefehler und Programmfehler getrennt, Weg zu „Heute“
+    - [x] F-19 und alte Legungen aus 0.2 als bekannte Grenzen (D-78)
+    - [x] F-23 Matrix Q01–Q16 als versionierte Datei `docs/QA_MATRIX.md`
+    - [x] Lizenzliste `docs/THIRD_PARTY_LICENSES.md` (`scripts/licenses.mjs`)
+  - [ ] Sichtbares nur nach Rückfrage: Lizenz- und Datenschutzansicht in der App, Datenschutztext mit Geburtsdatum (F-22)
+  - [ ] Upgrade 0.2 → 0.7 auf dem Emulator mit dem Endstand; Reveal und Scroll im Release-Build
   - [ ] Leistungsmessung auf dem Endstand gegen `03abb3c` mit allen Grenzen aus §6; der Erststart hat nach B-08 nur 1–2,5 % Abstand, reicht es nicht, folgt Option 2 (nur die aktive Sprache im Start-JS)
   - [ ] B-16 und B-18 beheben (S-71): Kontrast bei 320 px und 130 % (älter als V06, 8 Stellen auf Willkommen, Archetyp und Orakel) und der Platzhalter der Suche bei 200 % Systemschrift; 320 px bei 130 % wird Prüfgröße; sichtbare Änderungen nur mit Rückfrage
 V07.4 Edition und V07.6 Store gehören seit D-74 zum Schritt „Veröffentlichung“; die übrigen Nummern bleiben, damit Verweise stimmen. „Fertigstellung 1.0“ meint den Funktionsumfang von 1.0: V07 endet als Version 0.7.0 (S-72), die Nummer 1.0.0 trägt erst der öffentliche Release im Schritt „Veröffentlichung“.
@@ -493,7 +506,7 @@ Regeln:
 Stand 29.11.2026. V02 bis V06 sind abgeschlossen und gemergt (0.6.0 auf `main`, Tag `v0.6.0`). V07 läuft auf `feature/v07-release`.
 
 1. **V07.0 Vorlauf** aus dem Audit (D-75, D-76): erledigt 29.11.2026 (S-74), siehe §0.1; B-08 ist damit behoben.
-2. **V07.3 Sicherung und Wiederherstellung** (mit F-01, F-07, F-17): erledigt 29.11.2026 (D-77, S-75). Als Nächstes laut D-77 die Punkte aus V07.5, die nicht von V07.1 und V07.2 abhängen (Release-Build und Kaltstart, F-08, F-23, Lizenzliste, F-13, F-15, F-16, F-18, F-19, B-04). Danach, auf Zuruf des Eigentümers: V07.1 weitere Teilen-Vorlagen (F-06; Ex Libris nur mit Lebenszahl, D-76), V07.2 Erinnerung (nur Android, E13, D-76; vorher die Zeitzonen-Tests F-08), V07.5 Härtung (G3) mit B-16, B-18 und der Leistungsmessung auf dem Endstand. Danach QG-V07, Pull Request, Tag `v0.7.0`.
+2. **V07.3 Sicherung und Wiederherstellung** (mit F-01, F-07, F-17): erledigt 29.11.2026 (D-77, S-75). Danach die Punkte aus V07.5, die nicht von V07.1 und V07.2 abhängen (Release-Build und Kaltstart, F-08, F-23, Lizenzliste, F-13, F-15, F-16, F-18, F-19, B-04): erledigt 29.11.2026 (D-77, S-76). Als Nächstes, auf Zuruf des Eigentümers: V07.1 weitere Teilen-Vorlagen (F-06; Ex Libris nur mit Lebenszahl, D-76), V07.2 Erinnerung (nur Android, E13, D-76; vorher die Zeitzonen-Tests F-08), V07.5 Härtung (G3) mit B-16, B-18 und der Leistungsmessung auf dem Endstand. Danach QG-V07, Pull Request, Tag `v0.7.0`.
 3. **Ganz am Ende, nur auf Zuruf:** Schritt „Veröffentlichung“ (D-74): Name und App-ID (E11), Play-Konto (E15), geschlossener Test falls nötig (E17), Store-Eintrag (G4), Edition mit Play Billing (E14), Release 1.0.0.
 4. **Eigentümer, ein anderes Mal:** Prüfungen auf einem echten Gerät (TalkBack mit Gesten, Kaltstart, B-11, B-13); der Agent nutzt nur den Emulator (D-76).
 5. **Nach dem Release:** Jubiläen und der Meilenstein an Tag 50 (D-76), dann 1.1 Mondphasen.

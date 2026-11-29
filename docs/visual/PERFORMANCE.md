@@ -267,3 +267,16 @@ Gemessen auf dem Emulator (`emulator-5554`, Pixel-7-AVD, Debug-Build) mit einer 
 Ursache im Tagebuch: Es zeichnete alle 3.001 Zeilen auf einmal, mit rund 8.000 Kartenbildern und 71.000 Elementen (Skript 1,4 s, Layout 0,9 s, Stil 0,6 s, insgesamt 5,5 s Hauptthread). Unsichtbar behoben: zuerst 50 Zeilen, weitere 50, sobald das Ende der Liste näher als 1.200 px kommt; jede neue Suche beginnt oben; gezeichnete Zeilen werden nicht neu gezeichnet; die Tageskarten und Legungen der Zeilen kommen aus einer Zuordnung statt aus einer Suche je Zeile. Die übrigen Ableitungen über alle Daten (F-17) bleiben ohne zentralen Zwischenspeicher, weil kein anderer Screen auffiel (`docs/BACKLOG.md`).
 
 Dabei gefunden und behoben: Mit der 3,6-MB-Datei stürzte die App beim Öffnen des Speichern-Dialogs ab (`TransactionTooLargeException`), weil Capacitor die Optionen des Aufrufs im gespeicherten Zustand der App ablegt. Der Text wartet jetzt im privaten App-Cache (S-75).
+
+## V07.5 · Release-Build und Kaltstart (D-77, S-76), 29.11.2026
+
+Emulator `Pixel_7` (2 GB), vor den Messungen kalt gestartet. Kaltstart bis zum ersten Screen nach `scripts/android-evidence.mjs --startup-only` (Logcat: Prozessstart bis zur ersten Kartenbild-Anfrage), je fünf Läufe mit `force-stop` dazwischen, Median. Der Release-Build schreibt die Log-Zeilen von Capacitor nicht, die die Messung liest. Gemessen wurde darum mit einer Variante, die nur `loggingBehavior: "production"` in die erzeugte `capacitor.config.json` schreibt; Web-Dateien und Signatur sind dieselben.
+
+| Build | Reihe 1 | Reihe 2 | Grenze | Ergebnis |
+|---|---|---|---|---|
+| Release (Testschlüssel, nicht debuggbar) | 873 ms (3.375 / 1.355 / 873 / 832 / 755) | 836 ms (906 / 881 / 832 / 836 / 767) | ≤ 3,0 s (Ziel ≤ 2,5 s) | PASS |
+| Debug | 1.314 ms (2.332 / 1.415 / 1.314 / 1.291 / 1.275) | 1.413 ms (3.536 / 1.345 / 1.413 / 1.404 / 1.414) | ≤ 3,0 s | PASS |
+
+Der erste Lauf nach einer Installation ist jeweils der bekannte Ausreißer. Der Release-Build startet rund 40 % schneller als der Debug-Build. Die Web-Dateien sind in beiden gleich; der Unterschied kommt aus dem Android-Teil (eine debuggbare App läuft langsamer, und das Baseline-Profil in der APK wird nur für Release angewendet). APK: Release 13,8 MB (≤ 25 MB). Rohdaten: `docs/evidence/v07-haertung/startup-*.json`, `release-apk.json`.
+
+Enthüllung (Debug, `scripts/android-v04.mjs`): 59 fps, ein Ruckler von 100 ms im zweiten Lauf nach dem Neustart des Emulators (PASS). Der erste Lauf direkt nach dem Booten lag bei 34 fps, drei Läufe auf dem Emulator, der vorher Stunden mit 1.000 Einträgen je Speicher gelaufen war, bei 43 fps. Das bestätigt die Regel, vor Messungen kalt zu starten und den ersten Lauf nicht zu werten. Maßgeblich ist die Endmessung bei QG-V07.

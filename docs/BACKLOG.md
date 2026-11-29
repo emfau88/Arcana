@@ -14,12 +14,14 @@ Offene Einzelpunkte. Umfang und Reihenfolge kommen seit 26.11.2026 aus der Produ
 
 ## Härtung (G3)
 
-- [ ] Release-Modus-Testbuild mit zulässiger Testsignatur, SHA-256, Größe, Startup, Reveal und Scroll. Kaltstart auf ruhigem Rechner nachmessen (zuletzt 3,8 s unter Last). Testbuild, Signatur, SHA-256 und Größe erledigt (V05.6, S-59, `docs/TESTPAKET.md`); Startup, Reveal und Scroll im Release-Build folgen in V07.5 auf dem Emulator (die Browser-Messung läuft je Gate, `docs/visual/PERFORMANCE.md`).
+- [ ] Release-Modus-Testbuild mit zulässiger Testsignatur, SHA-256, Größe, Startup, Reveal und Scroll. Testbuild, Signatur, SHA-256 und Größe erledigt (V05.6, S-59, `docs/TESTPAKET.md`). Startup im Release-Build erledigt (V07.5, S-76): Median 836–873 ms auf dem Emulator, Debug 1.314–1.413 ms. Offen: Reveal und Scroll im Release-Build, mit der Endmessung von V07.
 - [ ] TalkBack von Hand mit echten Wischgesten und Doppeltipp, auf einem echten Gerät (prüft der Eigentümer selbst, D-76; der Agent nutzt kein physisches Handy). Der Grundcheck in QG-V05 (Namen, Lesereihenfolge, Fokus nach dem Wechsel, S-61) lief auf dem Emulator; Gesten lassen sich dort per adb nicht einspielen, und die Tastaturnavigation von TalkBack erreichte nur die Tab-Leiste. Auf dem Gerät prüfen, ob der Inhalt per Wischen in der richtigen Reihenfolge erreichbar ist.
 - [x] Upgrade-Pfad der IndexedDB (Schema-Version 2) testen: Unit-Tests mit drei Fixtures (V03.1) und Android 0.2.0 → 0.3.0 mit echtem Datenbestand, 9/9 PASS (QG-V03, `scripts/android-migration.mjs`).
-- [ ] Zeitzonenwechsel bei laufender App und Tageswechsel im Hintergrund (Android) gezielt testen.
+- [ ] Zeitzonenwechsel bei laufender App und Tageswechsel im Hintergrund (Android) gezielt testen. Zonenwechsel und Tageswechsel beim Zurückkehren sind als Unit-Test abgedeckt (F-08, `tests/unit/timezones.test.tsx`); offen ist der Tageswechsel im Hintergrund auf Android, zusammen mit der Erinnerung (V07.2).
 - [ ] Optionaler PWA-Cache (Service Worker) prüfen: Offline auch im Browser.
-- [ ] Vollständige Q01–Q16-Matrix, Lizenzliste der Abhängigkeiten.
+- [x] Lizenzliste der Abhängigkeiten: `docs/THIRD_PARTY_LICENSES.md`, erzeugt mit `scripts/licenses.mjs` (V07.5, S-76).
+- [x] Q01–Q16-Matrix als versionierte Datei mit Zuordnung zu Tests und Skripten: `docs/QA_MATRIX.md` (F-23, S-76).
+- [ ] Q01–Q16-Matrix vollständig PASS oder begründet NOT RUN: Ergebnis im Bericht zu QG-V07.
 - [ ] B-16 (S-71): bei 320 px und 130 % Schrift (DE) liegen 8 Lesetexte unter dem Mindestkontrast, älter als V06 (Willkommen 4,46, Archetyp-Essenz 3,11, Untertitel im Orakel 4,38, Überschrift im Orakel 2,58); kaum sichtbar beheben wie B-17 (D-70), danach 320 px bei 130 % als Prüfgröße in `scripts/evidence.mjs`.
 - [ ] B-18 (S-71): Platzhalter im Suchfeld von „Entdecken“ bei 200 % Systemschrift abgeschnitten; kürzerer Platzhalter oder Umbruch, sichtbar, nur mit Rückfrage.
 
@@ -29,7 +31,7 @@ Offene Einzelpunkte. Umfang und Reihenfolge kommen seit 26.11.2026 aus der Produ
 - [x] V07.3 Sicherung: F-01 strenge Prüfer und Sicherheitskopie vor dem Ersetzen, F-07 Lücken im Ablauf, F-17 mit 1.000 Einträgen gemessen; das Tagebuch zeichnet seitdem in Schritten (erledigt 29.11.2026, S-75).
 - [ ] V07.1 Teilen: F-06 Vorlagen als Tabelle, Whitelist und Test je Vorlage, Ex-Libris-Bild nach Entscheidung.
 - [ ] Vor V07.2: F-08 Zeitzonen-Tests (drei Zonen, Zeitumstellung, alte Legungen ohne `dateKey`); V07.2 nach F-04.
-- [ ] V07.5 Härtung: F-13, F-15, F-16, F-18, F-19, F-22, F-23; F-10 echtes Gerät nach Entscheidung; F-20 und F-21 bei Gelegenheit.
+- [ ] V07.5 Härtung: F-13, F-15, F-16, F-18, F-19 und F-23 erledigt (29.11.2026, S-76); offen F-22 (sichtbar, mit Rückfrage), F-10 echtes Gerät nach Entscheidung, F-20 und F-21 bei Gelegenheit.
 - [ ] F-17, Rest: Die Fakten-Ableitungen laufen weiter bei jedem Zeichnen über alle Daten. Mit 1.000 Einträgen je Speicher blieben alle Screens außer dem Tagebuch (behoben) unter 0,4 s, darum kein zentraler Zwischenspeicher. Neu messen, falls ein Screen mit großem Bestand träge wirkt (`scripts/android-large-data.mjs`).
 - [x] Eigentümer (D-76): F-11 Auslegung bestätigt; Jubiläen und Tag 50 nach dem Release; E13 ja; Ex-Libris-Bild nur mit Lebenszahl; Prüfung je Pull Request ja; echtes Gerät prüft der Eigentümer ein anderes Mal.
 
