@@ -23,6 +23,8 @@ import { NumbersPillar } from '../pillar/Pillar.tsx';
 
 import { APP_VERSION } from '../../app/version.ts';
 import { onRadioGroupKey } from '../../ui/radiogroup.ts';
+import { reminderSupported } from '../../platform/native.ts';
+import { DailyReminder } from './DailyReminder.tsx';
 
 export { APP_VERSION };
 /** Gesehen-Markierung: the offer of questionnaire v2 was dismissed (E9, D-47). */
@@ -350,6 +352,8 @@ export function Settings({ parsed }: { parsed: ParsedRoute }) {
           <span aria-hidden="true">›</span>
         </button>
       </div>
+
+      {reminderSupported() ? <DailyReminder /> : null}
 
       <section className="profile__group" aria-labelledby="prof-privacy">
         <h2 id="prof-privacy" className="panel__label">

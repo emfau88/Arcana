@@ -321,6 +321,25 @@ export const screensDe = {
     hintOpen: 'Zur Sicherung',
     hintOff: 'Diesen Hinweis kannst du unter Ich › Einstellungen › Sicherung abschalten.',
   },
+  reminder: {
+    offerTitle: 'Eine stille Erinnerung?',
+    offerBody: 'Wenn du magst, erinnert dich ARCANA einmal am Tag an deine Karte. Die Erinnerung bleibt auf diesem Gerät und braucht kein Konto.',
+    offerLater: 'Uhrzeit ändern oder abschalten kannst du jederzeit unter Ich › Einstellungen.',
+    time: 'Uhrzeit',
+    yes: 'Ja, erinnere mich',
+    no: 'Nein, danke',
+    set: 'Erinnerung um {time} Uhr.',
+    deniedShort: 'Ohne Erlaubnis für Mitteilungen bleibt die Erinnerung aus. Unter Ich › Einstellungen kannst du sie später einschalten.',
+    title: 'Tägliche Erinnerung',
+    body: 'Eine Mitteilung am Tag, etwa zu deiner Uhrzeit. Hast du die Karte des Tages schon gezogen, bleibt die Erinnerung an diesem Tag aus. Öffnest du ARCANA zwei Wochen lang nicht, endet sie von selbst.',
+    on: 'An',
+    off: 'Aus',
+    denied: 'Mitteilungen sind für ARCANA nicht erlaubt. Du kannst sie in den Android-Einstellungen erlauben: Apps › ARCANA › Benachrichtigungen.',
+    notificationTitle: 'Deine Karte des Tages',
+    notificationBody: 'Sie liegt bereit, wenn du magst.',
+    channel: 'Tägliche Erinnerung',
+    channelDescription: 'Eine stille Erinnerung an die Karte des Tages.',
+  },
 } as const;
 
 export type ScreenMessages = Widen<typeof screensDe>;

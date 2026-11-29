@@ -3,6 +3,8 @@ import { Capacitor } from '@capacitor/core';
 
 export const isNative = (): boolean => Capacitor.isNativePlatform();
 export const platformName = (): string => Capacitor.getPlatform();
+/** The daily reminder (V07.2) exists only in the Android app. */
+export const reminderSupported = (): boolean => isNative() && platformName() === 'android';
 
 /**
  * Android hardware/gesture back. The app decides what "back" means (detail -> list,

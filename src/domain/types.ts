@@ -83,6 +83,18 @@ export interface Settings {
   cardBack?: string;
   /** Quiet hint on "Heute" after every 30 journey days without a backup (V07.3). Missing = on. */
   backupReminder?: boolean;
+  /**
+   * Daily reminder (V07.2, Android app only): a local notification at `time`. Missing = never set
+   * up (the offer on "Heute" may still come once); `on: false` = switched off, the time is kept.
+   */
+  reminder?: ReminderSetting;
+}
+
+/** The person's choice for the daily reminder (V07.2). */
+export interface ReminderSetting {
+  on: boolean;
+  /** Local wall-clock time, "HH:MM" (24 h). */
+  time: string;
 }
 
 /** Fully rendered, immutable daily content. Stored as-is so history never changes. */

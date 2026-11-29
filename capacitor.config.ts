@@ -22,6 +22,11 @@ const config: CapacitorConfig = {
       insetsHandling: 'css',
       initialViewportFitValueHint: 'cover',
     },
+    // Daily reminder (V07.2): the star as small status bar icon, tinted in the app's gold.
+    LocalNotifications: {
+      smallIcon: 'ic_stat_arcana',
+      iconColor: '#D9B56E',
+    },
   },
 };
 

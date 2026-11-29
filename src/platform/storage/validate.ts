@@ -1,3 +1,4 @@
+import { isReminderTime } from '../../domain/reminder.ts';
 import { isValidDateKey } from '../../domain/clock.ts';
 import {
   ACTIVITY_TYPES,
@@ -35,18 +36,23 @@ export function isSettings(v: unknown): v is Settings {
   return isObj(v) && isLocale(v.locale) && ['system', 'reduced', 'full'].includes(v.motion as string) && typeof v.onboardingDone === 'boolean';
 }
 
+const isReminderSetting = (v: unknown) => isObj(v) && typeof v.on === 'boolean' && isReminderTime(v.time) && Object.keys(v).every((k) => k === 'on' || k === 'time');
+
 /**
  * Settings with the optional fields checked one by one: a broken card back is dropped (standard
- * back), a broken reminder choice too (reminder on).
+ * back), a broken backup reminder choice too (reminder on), a broken daily reminder (V07.2) as well
+ * (never set up: nothing is planned, the offer stays answered if it was).
  */
 export function normalizeSettings(v: unknown): Settings | null {
   if (!isSettings(v)) return null;
   const backOk = v.cardBack === undefined || isStr(v.cardBack);
   const reminderOk = v.backupReminder === undefined || typeof v.backupReminder === 'boolean';
-  if (backOk && reminderOk) return v;
+  const dailyOk = v.reminder === undefined || isReminderSetting(v.reminder);
+  if (backOk && reminderOk && dailyOk) return v;
   const s: Record<string, unknown> = { ...v };
   if (!backOk) delete s.cardBack;
   if (!reminderOk) delete s.backupReminder;
+  if (!dailyOk) delete s.reminder;
   return s as unknown as Settings;
 }
 

@@ -15,6 +15,7 @@ import {
 } from '../domain/oracle.ts';
 import type { CardBackId } from '../domain/cardbacks.ts';
 import { isPlausibleBirthDate } from '../domain/numerology.ts';
+import { isReminderTime } from '../domain/reminder.ts';
 import { editedEntry, erasedEntry, newJournalEntry, type JournalItem, type WritableKind } from '../domain/journal.ts';
 import { lensKey } from '../domain/lens.ts';
 import { cardEncounters, journeyDayToday, type Facts } from '../domain/progress.ts';
@@ -37,6 +38,7 @@ import type {
   Profile,
   Reading,
   ReadingDraft,
+  ReminderSetting,
   SeenFlag,
   Settings,
   ThemeId,
@@ -223,6 +225,8 @@ export interface AppActions {
   restoreBackup(data: StoreData): Promise<void>;
   /** Switches the quiet backup hint on "Heute" on or off (V07.3). */
   setBackupReminder(on: boolean): Promise<void>;
+  /** Saves the daily reminder choice (V07.2); the planning follows it (`useReminderSync`). */
+  setReminder(reminder: ReminderSetting): Promise<void>;
 }
 
 interface AppContextValue {
@@ -687,6 +691,11 @@ export function AppProvider({ children, repo: repoProp, clock = systemClock, rng
       },
 
       setBackupReminder: (on) => persistSettings({ ...stateRef.current.settings, backupReminder: on }),
+
+      async setReminder(reminder) {
+        if (!isReminderTime(reminder.time)) throw new Error('invalid reminder time');
+        await persistSettings({ ...stateRef.current.settings, reminder: { on: reminder.on, time: reminder.time } });
+      },
     }),
     [repo, clock, rng, pack, persistSettings, loadSpreadTexts],
   );

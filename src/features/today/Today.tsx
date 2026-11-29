@@ -10,6 +10,8 @@ import { lensArchetypeOf } from '../../domain/lens.ts';
 import { BACKUP_HINT_EVERY, backupHintKey, journeyDaysSinceBackup } from '../../domain/backup-reminder.ts';
 import { BUILD_FEATURES, hintForToday, levelUpsToday } from '../../domain/hints.ts';
 import { journeyDayToday } from '../../domain/progress.ts';
+import { reminderOfferDue } from '../../domain/reminder.ts';
+import { reminderSupported } from '../../platform/native.ts';
 import { milestoneMoment } from '../../domain/unlocks.ts';
 import { MilestoneMoment } from '../journey/MilestoneMoment.tsx';
 import { fmt, formatLongDate, toRoman } from '../../i18n/index.ts';
@@ -26,6 +28,7 @@ import { useReducedMotion } from '../../app/motion.ts';
 const DayEnergy = lazy(() => import('../pillar/Pillar.tsx').then((m) => ({ default: m.DayEnergy })));
 /** The backup hint (V07.3): its own chunk, it shows at most once per 30 journey days. */
 const BackupHint = lazy(() => import('./BackupHint.tsx').then((m) => ({ default: m.BackupHint })));
+const ReminderOffer = lazy(() => import('./ReminderOffer.tsx').then((m) => ({ default: m.ReminderOffer })));
 
 type Phase = 'hidden' | 'drawing' | 'flipping' | 'shown';
 
@@ -154,24 +157,28 @@ export function Today() {
   // A6: the milestone of the day reached today, once, when it opened something in this build.
   const moment = milestoneMoment(factsOf(state), today !== null, state.seen);
   // A6, at most one hint per day: milestone, card level and world first, then the backup hint
-  // (V07.3), the resonance of the day energy last.
+  // (V07.3), the reminder offer (V07.2), the resonance of the day energy last.
   const { dailies, readings, journal, events, seen, todayKey } = state;
   const backupReminder = state.settings.backupReminder;
+  const reminder = state.settings.reminder;
   const revealed = today !== null;
   const withBirthDate = state.personal?.birthDate !== undefined;
   const hints = useMemo(() => {
     const facts = factsOf({ dailies, readings, journal, events });
     // The other hints are only asked when something below them could speak: the backup hint after
-    // 30 journey days without a backup, the resonance with a birth date.
+    // 30 journey days without a backup, the reminder offer in the Android app until it is answered,
+    // the resonance with a birth date.
     const due = revealed && backupReminder !== false && journeyDaysSinceBackup(facts) >= BACKUP_HINT_EVERY;
-    if (!due && !(revealed && withBirthDate)) return { other: false, backup: null };
+    const offerOpen = revealed && reminder === undefined && reminderSupported();
+    if (!due && !offerOpen && !(revealed && withBirthDate)) return { other: false, backup: null, offer: false };
     const journeyDay = journeyDayToday(facts, todayKey);
     // The backup hint yields to what "Heute" shows of the day: the milestone moment (incl. worlds).
     const milestone = hintForToday({ journeyDay, features: BUILD_FEATURES }) !== null;
     const backup = due ? backupHintKey({ facts, settings: { backupReminder }, seen, otherHint: milestone, todayKey }) : null;
+    const offer = offerOpen && reminderOfferDue({ supported: true, revealed, journeyDay, reminder, seen, todayKey, otherHint: milestone || backup !== null });
     const other = milestone || (withBirthDate && hintForToday({ journeyDay, features: BUILD_FEATURES, levelUps: levelUpsToday(facts, todayKey) }) !== null);
-    return { other, backup };
-  }, [revealed, withBirthDate, dailies, readings, journal, events, seen, todayKey, backupReminder]);
+    return { other, backup, offer };
+  }, [revealed, withBirthDate, dailies, readings, journal, events, seen, todayKey, backupReminder, reminder]);
 
   /** "Continue your journey": the next content is the full message of the day. */
   const continueJourney = () => {
@@ -277,6 +284,11 @@ export function Today() {
               <BackupHint hintKey={hints.backup} />
             </Suspense>
           ) : null}
+          {!moment && !hints.backup && hints.offer ? (
+            <Suspense fallback={null}>
+              <ReminderOffer />
+            </Suspense>
+          ) : null}
           {deepReady ? (
             <>
               <div className="panel-stack today__deep">
@@ -299,7 +311,7 @@ export function Today() {
                 ) : null}
                 {state.personal?.birthDate ? (
                   <Suspense fallback={null}>
-                    <DayEnergy cardOrder={today.content.cardOrder} otherHint={hints.other || hints.backup !== null} />
+                    <DayEnergy cardOrder={today.content.cardOrder} otherHint={hints.other || hints.backup !== null || hints.offer} />
                   </Suspense>
                 ) : null}
                 <div className="today__pair">
