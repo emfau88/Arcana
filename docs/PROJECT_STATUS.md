@@ -1,8 +1,9 @@
 # PROJECT_STATUS — Personal Oracle (Arbeitstitel ARCANA)
 
-**Stand:** 29.11.2026 · **Version:** 0.7.1 auf `main` (Tag `v0.7.1`, Merge `baf51fd`) · Feinschliff 0.7.1 gemergt (D-82, D-83, D-84); V07 „Fertigstellung 1.0“ fertig und gemergt, **QG-V07 PASS** (D-80, D-81) · **Kein Paket läuft**
+**Stand:** 29.11.2026 · **Version:** 0.7.1 auf `main` (Tag `v0.7.1`, Merge `baf51fd`) · **0.7.2 Lektorat** auf `feature/v072-lektorat`, wartet auf Freigabe (D-85) · Feinschliff 0.7.1 gemergt (D-82, D-83, D-84); V07 „Fertigstellung 1.0“ fertig und gemergt, **QG-V07 PASS** (D-80, D-81)
 
 - **Fertig und gemergt:** 0.7.1 Feinschliff aus der unabhängigen Prüfung vom 29.11.2026 (Bulks in `docs/product/MASTER_ROADMAP_V2.md` §0.1). Ohne 200 % Schrift und ohne Google Play (D-82); seit D-83 schlank mit minimalen Tests, Bulk 2, 5 und 7 zurückgestellt. Pull Request [#14](https://github.com/emfau88/Arcana/pull/14), Merge `baf51fd`, Tag `v0.7.1` (D-84).
+- **Wartet auf Freigabe:** 0.7.2 Lektorat. E18 ist entschieden: Claude liest und korrigiert alle Texte in DE und EN (D-85). 204 Textzeilen geändert, keine neuen Inhalte (S-83); QG-0.7.2 PASS, schlank nach D-83.
 - **Davor gemergt:** V02 Tagesorakel bis V07 Fertigstellung 1.0 (Tags `v0.2.1` bis `v0.7.0`); G0 bis G2 PASS; QG-V05 und QG-V06 PASS mit der Leistungsausnahme D-67, QG-V07 PASS ohne Ausnahme (Pull Request [#12](https://github.com/emfau88/Arcana/pull/12)).
 - **V07 im Einzelnen:** V07.0 Vorlauf aus dem Audit (S-74), V07.1 Teilen J1, J3, J5 (S-77), V07.2 Erinnerung nur in der Android-App (S-78), V07.3 Sicherung und Wiederherstellung (S-75), V07.5 Härtung mit allen Punkten (S-76, S-79, S-80). Die Leistungsgrenzen halten wieder alle, ohne Ausnahme; B-08, B-16 und B-18 sind behoben. Bericht: `docs/GATE_REPORTS.md` „QG-V07“.
 - **Ganz am Ende, ohne V-Nummer, nur auf Zuruf des Eigentümers:** Schritt „Veröffentlichung“ mit Name, App-ID, Google-Play-Konto, Store-Eintrag und Edition mit Play Billing; erst dort wird es 1.0.0 (D-73, D-74).
@@ -16,7 +17,7 @@ Ein neuer Agent liest zuerst diese Datei, dann `AGENTS.md`, `docs/DECISIONS.md` 
 | Was | Wo |
 |---|---|
 | Projektroot (neu, isoliert) | `%USERPROFILE%\Documents\PersonalOracle-Web` |
-| Git | eigenes Repo, Remote `https://github.com/emfau88/Arcana` (öffentlich). `main` = freigegebener Stand (0.7.1, Tag `v0.7.1`), `feature/v07-release` = V07 (gemergt als #12, steht auf `main`), `feature/v071-feinschliff` = Feinschliff 0.7.1 (gemergt als #14, steht auf `main`, D-84). Die Branches der früheren Pakete sind gemergt und bleiben als Referenz (Liste im Archiv). Sicherung je Paket mit Commits, Push, Nachweisen und Tags (D-40, `AGENTS.md`) |
+| Git | eigenes Repo, Remote `https://github.com/emfau88/Arcana` (öffentlich). `main` = freigegebener Stand (0.7.1, Tag `v0.7.1`), `feature/v07-release` = V07 (gemergt als #12, steht auf `main`), `feature/v071-feinschliff` = Feinschliff 0.7.1 (gemergt als #14, steht auf `main`, D-84), `feature/v072-lektorat` = Lektorat 0.7.2 (D-85, wartet auf Freigabe). Die Branches der früheren Pakete sind gemergt und bleiben als Referenz (Liste im Archiv). Sicherung je Paket mit Commits, Push, Nachweisen und Tags (D-40, `AGENTS.md`) |
 | Preview (Handy) | https://emfau88.github.io/Arcana/ (GitHub Pages aus `main`, Workflow `.github/workflows/pages.yml`) |
 | Prüfung je Pull Request | `.github/workflows/check.yml`: `npm run check` und die E2E-Tests auf GitHub Actions für jeden Pull Request nach `main` und jeden Push auf `feature/**` (Audit F-09, D-76) |
 | Design-Vorschau | https://emfau88.github.io/Arcana/preview/ (Branch `design/visual-overhaul`, eigene Datenbank, D-29) |
@@ -87,15 +88,15 @@ Fortschritt je Paket und Bulk als Checkliste: `docs/product/MASTER_ROADMAP_V2.md
   - [x] QG-0.7.1, schlank: Version 0.7.1 (versionCode 9), Check 402 Unit-Tests, E2E 73/0 im zweiten Lauf (B-20), Kontrast DE 360 und EN 412 je 0 unter dem Mindestwert; Leistung und Android NOT RUN nach D-83 (`docs/GATE_REPORTS.md` „QG-0.7.1“)
   - [x] Pull Request [#14](https://github.com/emfau88/Arcana/pull/14) mit vier grünen GitHub-Checks freigegeben, Merge `baf51fd`, Tag `v0.7.1` (D-84); #13 (Doku nach V07) kam damit mit
   - [ ] Zurückgestellt (D-83, `BACKLOG.md`): Bulk 2 Sprachwechsel, Bulk 5 Orakel schmal, Bulk 7 Legungstexte, Profil einklappen, B-19, große Dateien aufteilen
-  - [ ] Eigentümer: D-08 Archetyp-Namen, Lektorat (E18), Bilder A35 App-Icon und A36 Sigillen (`docs/visual/ASSET_REQUESTS.md`), Bulk 9 echtes Gerät
+  - [ ] Eigentümer: D-08 Archetyp-Namen, Bilder A35 App-Icon und A36 Sigillen (`docs/visual/ASSET_REQUESTS.md`), Bulk 9 echtes Gerät
 - [ ] **Eigentümer, bei Gelegenheit:** die neuen Screens aus V07 gesammelt durchsehen (Prüfliste „Nachprüfen“ in `docs/SELF_DECISIONS.md`, D-57): Sicherung, Fehler-Screen, Teilen-Bilder, Erinnerung, Datenschutz und Lizenzen, Kontrast auf kleinen Bildschirmen.
 - [ ] **Eigentümer, ein anderes Mal:** Prüfungen auf einem echten Gerät (TalkBack mit Wischgesten, Kaltstart, B-11, B-13, Favicon); bis dahin NOT RUN (D-76). Der TalkBack-Grundcheck auf dem Emulator lief in QG-V05 (S-61).
 - [ ] Schritt „Veröffentlichung“ (nur auf Zuruf, D-74): Name „ARCANA“ und App-ID (E11), Kontotyp und Erstellungsdatum des Play-Kontos (E15, E17; die alte App hat laut Eigentümer keine Nutzer), geschlossener Test nur falls nötig, Store-Eintrag, Edition mit Play Billing (E14).
-- [ ] Menschliches Lektorat der Texte vor dem Release (E18).
+- [x] **Lektorat (E18)** durch Claude als 0.7.2 (D-85, S-83, QG-0.7.2 PASS), Branch `feature/v072-lektorat`. Der Pull Request wartet auf die Freigabe; die Geschmacksfragen stehen in der Prüfliste „Nachprüfen“ in `docs/SELF_DECISIONS.md`.
 - [ ] Design-Plan Punkt 8 (Mindestschrift 12 px) und die Prüfbreite 375 px aus Punkt 9: noch nicht beauftragt.
 - [ ] Archetyp-Sigillen und App-Icon an Deck v2 angleichen (noch Vektorstil, `BACKLOG.md`); die Bildanfrage steht seit 0.7.1 als A35 und A36 in `docs/visual/ASSET_REQUESTS.md`.
 - [ ] D-08 (geschlechtsinklusive DE-Archetypnamen) wartet noch auf ein Eigentümerurteil.
-- [ ] Offene Produktentscheidungen: `MASTER_ROADMAP_V2.md` §9 (entschieden sind E8, E9, E10, E13, E19, E20).
+- [ ] Offene Produktentscheidungen: `MASTER_ROADMAP_V2.md` §9 (entschieden sind E8, E9, E10, E13, E18, E19, E20).
 - [ ] Bei Gelegenheit: selbst entschiedene Punkte durchsehen (`docs/SELF_DECISIONS.md`, Prüfliste „Nachprüfen“, D-56); dazu das Angebots-Panel „Drei neue Fragen“ im Profil (`visual/evidence/v04-angebot-profil-360.webp`) und die Rückmeldung zum G2-Bericht.
 - [ ] Nach dem Release: Jubiläen und der Meilenstein an Tag 50 (D-76), dann 1.1 Mondphasen.
 
@@ -124,7 +125,9 @@ Behobene Fehler bis 0.7.0 (B-01 bis B-10, B-12 bis B-18) stehen im Archiv.
 
 **0.7.1 Feinschliff** ist fertig und gemergt (schlank nach D-83, Bericht „QG-0.7.1“ in `docs/GATE_REPORTS.md`; Pull Request #14, `baf51fd`, Tag `v0.7.1`, D-84).
 
-**Als Nächstes:** die Punkte des Eigentümers (D-08, Lektorat, Bilder A35/A36, echtes Gerät); danach nur auf Zuruf der Schritt „Veröffentlichung“ (D-74). Die Pages-Vorschau zeigt 0.7.1 (D-84). Jubiläen und der Meilenstein an Tag 50 kommen nach dem Release (D-76).
+**0.7.2 Lektorat** ist fertig und geprüft (schlank nach D-83, Bericht „QG-0.7.2“): `npm run check` PASS mit 402 Unit-Tests, Inhalts-Gate 0 Fehler und 0 Warnungen; E2E, Kontrast, Leistung und Android NOT RUN mit Begründung im Bericht (nur Texte, kein Test prüft einen geänderten Text).
+
+**Als Nächstes:** Freigabe des Pull Requests für 0.7.2 (Lektorat, D-85); die Punkte des Eigentümers (D-08, Bilder A35/A36, echtes Gerät); danach nur auf Zuruf der Schritt „Veröffentlichung“ (D-74). Die Pages-Vorschau zeigt 0.7.1 (D-84). Jubiläen und der Meilenstein an Tag 50 kommen nach dem Release (D-76).
 
 ## Schnellprüfung
 

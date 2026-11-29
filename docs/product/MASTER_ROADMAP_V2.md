@@ -15,6 +15,7 @@
 | **V06** Zahlen und Symbole | 0.6 | Entdecken-Tab, Numerologie als **zweite Säule der Identität**, Engelszahlen, Symbol-Lexikon | 6–7 | B4 | QG-V06 |
 | **V07** Fertigstellung 1.0 | 0.7 | weitere Teilen-Vorlagen, Erinnerung, **Sicherung und Wiederherstellung**, Härtung (G3) | 4–5 | – | QG-V07 mit G3 |
 | **0.7.1** Feinschliff (kein V-Paket, D-82) | 0.7.1 | Befunde der unabhängigen Prüfung vom 29.11.2026: Kontrast, Sprachwechsel, erste Woche, „Ich“, Orakel schmal, Technik, Legungstexte, Lektorat, Icon | 8–11 | neuer Bulk für Icon und Sigillen | QG-0.7.1 |
+| **0.7.2** Lektorat (kein V-Paket, D-85) | 0.7.2 | alle Texte DE und EN vollständig gelesen und korrigiert (E18, S-83), keine neuen Inhalte | 1 | – | QG-0.7.2, schlank nach D-83 |
 | **Veröffentlichung** (ohne V-Nummer, nur auf Zuruf, D-74) | 1.0 | Name und App-ID, Play-Konto, geschlossener Test falls nötig, Store-Eintrag (G4), Edition mit Play Billing (falls freigegeben) | 1–2, mit Edition ≈ 2 mehr | B5 (A18, A31) | G4 → **öffentlicher Release** |
 | 1.1 | 1.1 | Mondphasen und Rituale | 3–4 | B6 | Update |
 | 1.2 | 1.2 | erstes Premium-Deck, visueller PDF-Export, zwei Edition-Legungen, Mondreise, Sanfter Spiegel | 5–7 | B7 | Update |
@@ -254,11 +255,11 @@ Seit D-83 (Eigentümer, 29.11.2026) schlank: nur das Wichtige, minimale Tests. B
 - [ ] Bulk 5 · Orakel auf schmalem Bildschirm: zurückgestellt (D-83)
 - [x] Bulk 6 · Technik, schlank (2/2), erledigt 29.11.2026 (S-82): F-20 `storage.persist()` nur im Web, F-21 Actions auf feste Hashes; B-19 und das Aufteilen großer Dateien zurückgestellt (D-83)
 - [ ] Bulk 7 · Legungstexte: zurückgestellt (D-83)
-- [ ] Bulk 8 · Texte und Bilder für 1.0 (1/4)
+- [ ] Bulk 8 · Texte und Bilder für 1.0 (2/4)
   - [x] Bildanfrage A35 App-Icon und A36 Sigillen in `docs/visual/ASSET_REQUESTS.md`
   - [ ] Bilder A35/A36 erzeugen (Eigentümer)
   - [ ] D-08 Archetyp-Namen (Eigentümer)
-  - [ ] Lektorat E18 (Eigentümer: selbst oder extern)
+  - [x] Lektorat E18: Eigentümer hat es Claude übertragen (D-85); alle Texte DE und EN gelesen und korrigiert, 204 Textzeilen, als 0.7.2 auf `feature/v072-lektorat` (S-83, QG-0.7.2)
 - [ ] Bulk 9 · Echtes Gerät (Eigentümer): TalkBack mit Gesten, Kaltstart, B-11, B-13, Favicon
 - [x] Bulk 10 · Abschluss QG-0.7.1, schlank nach D-83 (3/3), erledigt 29.11.2026
   - [x] `npm run check` grün (402 Unit-Tests), E2E 73/0, Kontrast DE 360 × 800 und EN 412 × 915 je 0 Texte unter dem Mindestwert
@@ -544,7 +545,7 @@ Regeln:
 | E15 | Play-Konto, Händlerprofil, öffentliche Adresse, Datenschutzerklärung, steuerliche Klärung | im Schluss-Schritt klären | Schritt „Veröffentlichung“ (D-74) |
 | E16 | Abo erst nach 1.1, nur mit Inhaltsstrom | ja | nach 1.1 |
 | E17 | Geschlossener Test: Kanal, Testergruppe (ggf. Mindestanzahl und Dauer für neue Konten prüfen) | nur falls das Konto ihn verlangt oder gewünscht | Schritt „Veröffentlichung“ (D-74) |
-| E18 | Menschliches Lektorat vor 1.0 (Kosten) oder Prüfung durch den Eigentümer | mindestens Schaufenster-Texte durch Lektorat | V07 |
+| E18 | Menschliches Lektorat vor 1.0 (Kosten) oder Prüfung durch den Eigentümer | **entschieden 29.11.2026 (D-85):** Lektorat aller Texte DE und EN durch Claude als 0.7.2 (S-83); Store-Texte entstehen erst mit der Veröffentlichung (G4) | V07 |
 | E19 | Sicherung auf Android: Datei über System-Teilen und Datei-Auswahl, oder zusätzlich das offizielle Capacitor-Dateisystem-Plugin (Projektabhängigkeit, kostenlos, ohne Dienst). Visueller PDF-Export später Free oder Edition | **entschieden 26.11.2026 (D-43):** Teilen/Auswahl zuerst, Plugin nur wenn nötig; PDF-Export Free. Stand 28.11.2026: `@capacitor/filesystem` ist seit V04.7 für das Teilen eingebunden; die Sicherung kann es mitnutzen, ohne neue Abhängigkeit Umsetzung in V07.3: Speichern-Dialog des Systems über das kleine eigene Plugin `BackupFile`, keine neue Abhängigkeit (S-75) | V03.1, V07.3 |
 | E20 | Teilen auf Android über das offizielle Capacitor-Share-Plugin (Projektabhängigkeit, kostenlos, ohne Dienst) | **entschieden 26.11.2026 (D-47):** ja | V04 |
 
