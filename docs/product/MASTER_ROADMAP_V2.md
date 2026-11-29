@@ -235,13 +235,13 @@ Grundlage: unabhängige Prüfung von 0.7.0 am 29.11.2026 (Bericht lokal, nicht i
   - [x] Ausgangslage: `npm run check` grün auf `71c4785` (399 Unit-Tests in 47 Dateien, Budgets PASS)
   - [x] Kopf dieser Datei aktualisiert (war Doku-Fehler aus der Prüfung)
   - [x] gepusht
-- [ ] Bulk 1 · Schnelle Fehler (0/6)
-  - [ ] Hinweis „Legung wiederhergestellt“ mit dunkler Fläche wie „Gespeichert“, Kontrast ≥ 4,5:1 bei 360 und 412 px, DE und EN
-  - [ ] Kontrastlauf um den Zustand „Legung wiederhergestellt“ erweitert
-  - [ ] Text des Meilensteins an Reisetag 7 auf „Heute“ (gleiche Regel wie die Liste der Reise), Unit-Test
-  - [ ] Sprachnamen im Satz übersetzt („Saved in German“, „Gespeichert auf Englisch“)
-  - [ ] Löschdialog nennt Geburtsdatum und Begegnungen und bietet „Vorher sichern“ an
-  - [ ] Doku-Fehler: `QA_MATRIX.md` Q03, `PROJECT_STATUS.md` Einstellungen, `GATE_REPORTS.md` Q11 (200 % nur für „Heute“ belegt)
+- [x] Bulk 1 · Schnelle Fehler (6/6), erledigt 29.11.2026 (S-81)
+  - [x] Hinweis „Legung wiederhergestellt“ mit dunkler Fläche wie „Gespeichert“: 1,35 → 8,38 : 1 (DE 360), 8,16 : 1 (EN 360); alle vier Läufe 360/412 DE/EN 0 Texte unter dem Mindestwert
+  - [x] Kontrastlauf um den Zustand „Legung wiederhergestellt“ erweitert (`scripts/evidence.mjs`)
+  - [x] Text des Meilensteins an Reisetag 7 auf „Heute“ (gemeinsame Regel `milestoneTextShown`), Unit-Test Tage 1–400, im Browser geprüft
+  - [x] Sprachnamen im Satz übersetzt („Saved in German“, „Gespeichert auf Englisch“), E2E
+  - [x] Löschdialog nennt Geburtsdatum und Begegnungen und bietet „Vorher sichern“ an, E2E (nichts wird gelöscht)
+  - [x] Doku-Fehler: `QA_MATRIX.md` Q03, `PROJECT_STATUS.md` Einstellungen und 200 %, `GATE_REPORTS.md` Q11 (Nachtrag: 200 % nur für „Heute“ belegt)
 - [ ] Bulk 2 · Sprachwechsel auf „Heute“: gespeicherte Tageskarte ganz in ihrer Sprache, Hinweis oben, Grimoire geprüft, E2E
 - [ ] Bulk 3 · Einstieg und erste Woche: Willkommen mit Zahlen und Reise, Einladung zum Geburtsdatum auf der Enthüllung (G13), „Neu für dich“ statt „Meilenstein“ an Tag 2, 4, 5, 6, Knopf „Reise fortsetzen“ umbenennen (E-A)
 - [ ] Bulk 4 · „Ich“ aufräumen: zwei Muster, Freigabe (E-B), Einstellungen oben, Profil einklappbar, Ziel etwa 3 Bildschirme bei 360 × 800
