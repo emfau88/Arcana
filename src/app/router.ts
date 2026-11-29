@@ -38,13 +38,16 @@ export type Route =
   | { name: 'journey' }
   | { name: 'review'; kind: 'week' | 'month'; index: number }
   | { name: 'chapter'; id: string }
-  /** Archetype card (id '' = the person's own main archetype) or the life path number (J4, id ''). */
+  /** A share card: archetype (id '' = the own one), life path number, daily card, angel number, symbol, journey day or Ex Libris. */
   | { name: 'share'; template: ShareTemplate; id: string }
   | { name: 'notfound'; path: string };
 
 /** Chapters with their own page in the book; archetypes and journey have theirs since V04. */
 export type BookPage = 'cards' | 'symbols' | 'journal' | 'rituals' | 'numbers';
-export type ShareTemplate = 'archetype' | 'number';
+/** Share templates in `#/share/<template>/<id>` (V04.7 J2, V06.6 J4, V07.1 J1 J3 J5; table in share/templates.ts). */
+export const SHARE_TEMPLATES = ['archetype', 'number', 'day', 'angel', 'symbol', 'journey', 'ex-libris'] as const;
+export type ShareTemplate = (typeof SHARE_TEMPLATES)[number];
+const isShareTemplate = (v: string | undefined): v is ShareTemplate => (SHARE_TEMPLATES as readonly (string | undefined)[]).includes(v);
 
 export interface ParsedRoute {
   route: Route;
@@ -112,8 +115,8 @@ export function parsePath(rawPath: string): ParsedRoute {
             return { name: 'notfound', path };
         }
       case 'share':
-        if (seg[1] === 'archetype' && seg.length <= 3) return { name: 'share', template: 'archetype', id: seg[2] ?? '' };
-        if (seg[1] === 'number' && seg.length === 2) return { name: 'share', template: 'number', id: '' };
+        // The template decides whether its id is valid (share/templates.ts); unknown names are not found.
+        if (isShareTemplate(seg[1]) && seg.length <= 3) return { name: 'share', template: seg[1], id: seg[2] ?? '' };
         return { name: 'notfound', path };
       default:
         return { name: 'notfound', path };

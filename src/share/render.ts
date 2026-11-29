@@ -1,18 +1,41 @@
 /**
- * Canvas renderer for share cards (V04.7, J4 since V06.6). Local only: the fonts are the app's own
- * bundled files (loaded through document.fonts before drawing), the portrait is a local asset. No network.
+ * Canvas renderer for share cards (V04.7; J4 since V06.6; J1, J3 and J5 since V07.1). Local only:
+ * the fonts are the app's own bundled files (loaded through document.fonts before drawing), the
+ * portrait, card art and symbol pictures are local assets. No network.
  */
-import { portraitSrc } from '../content/assets.ts';
-import { CARD_COLORS, layoutArchetypeCard, layoutLifeNumberCard, type Box, type CardLayout, type NumberCardLayout, type TextBlock } from './layout.ts';
-import { SHARE_SIZE, type ArchetypeShareModel, type LifeNumberShareModel, type ShareFormat } from './model.ts';
+import { cardArtSrc, portraitSrc, symbolPictureSrc } from '../content/assets.ts';
+import type { LexiconSymbolId } from '../content/symbols.ts';
+import {
+  CARD_COLORS,
+  layoutArchetypeCard,
+  layoutDayCard,
+  layoutLifeNumberCard,
+  layoutRecordCard,
+  layoutSignCard,
+  recordView,
+  type Box,
+  type CardFaceText,
+  type CardLayout,
+  type DayCardLayout,
+  type NumberCardLayout,
+  type RecordCardLayout,
+  type SignCardLayout,
+  type TextBlock,
+} from './layout.ts';
+import { SHARE_SIZE, type ArchetypeShareModel, type DayCardShareModel, type ExLibrisShareModel, type JourneyShareModel, type LifeNumberShareModel, type ShareFormat, type SignShareModel } from './model.ts';
 
 /** Waits for the card fonts; on failure the system fallback is used rather than blocking. */
 export async function loadCardFonts(): Promise<void> {
   if (typeof document === 'undefined' || !('fonts' in document)) return;
   await Promise.all(
-    ['600 92px "Cormorant Garamond Variable"', 'italic 500 46px "Cormorant Garamond Variable"', '400 33px "Manrope Variable"', '600 28px "Manrope Variable"'].map((f) =>
-      document.fonts.load(f).catch(() => []),
-    ),
+    [
+      ['600 92px "Cormorant Garamond Variable"'],
+      ['italic 500 46px "Cormorant Garamond Variable"'],
+      ['400 33px "Manrope Variable"'],
+      ['600 28px "Manrope Variable"'],
+      // Loaded only for the digits it covers (unicode-range), so the sample text must hold some.
+      ['600 92px "Arcana Lining Digits"', '0123456789'],
+    ].map(([f, text]) => document.fonts.load(f!, text).catch(() => [])),
   );
 }
 
@@ -31,11 +54,15 @@ function roundRect(ctx: CanvasRenderingContext2D, b: Box, r: number): void {
   ctx.roundRect(b.x, b.y, b.width, b.height, r);
 }
 
+type Ctx2D = CanvasRenderingContext2D & { fontVariantNumeric?: string; fontVariantCaps?: string; letterSpacing?: string };
+
 function drawText(ctx: CanvasRenderingContext2D, t: TextBlock): void {
   ctx.font = t.font;
   ctx.fillStyle = t.color;
   ctx.textAlign = t.align;
   ctx.textBaseline = 'alphabetic';
+  // Lining figures ("Reisetag 12"): the display face has old-style figures by default.
+  if ('fontVariantNumeric' in ctx) (ctx as Ctx2D).fontVariantNumeric = 'lining-nums';
   for (const l of t.lines) ctx.fillText(l.text, l.x, l.y);
 }
 
@@ -107,7 +134,7 @@ export function drawArchetypeCard(ctx: CanvasRenderingContext2D, l: CardLayout, 
  * The medallion of the app (ui/Medallion.tsx) drawn on canvas: outer ring, dotted inner ring and
  * eight small diamonds, on a dark disc so the numeral never depends on the gradient.
  */
-function drawMedallion(ctx: CanvasRenderingContext2D, m: NumberCardLayout['medallion']): void {
+function drawMedallion(ctx: CanvasRenderingContext2D, m: { cx: number; cy: number; r: number }): void {
   const k = m.r / 50;
   const at = (x: number, y: number, deg: number): [number, number] => {
     const a = (deg * Math.PI) / 180;
@@ -163,6 +190,95 @@ export function drawLifeNumberCard(ctx: CanvasRenderingContext2D, l: NumberCardL
   drawBrand(ctx, l.brand);
 }
 
+/** Digits on the medallion in lining figures where the canvas supports them. */
+function drawNumeral(ctx: CanvasRenderingContext2D, n: { text: string; font: string; x: number; y: number }): void {
+  ctx.font = n.font;
+  ctx.fillStyle = CARD_COLORS.name;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  if ('fontVariantNumeric' in ctx) (ctx as CanvasRenderingContext2D & { fontVariantNumeric: string }).fontVariantNumeric = 'lining-nums';
+  ctx.fillText(n.text, n.x, n.y);
+}
+
+/** Numeral and title in the card frame, in the colour and glow of the app's card (ui/card.css). */
+function drawFaceText(ctx: CanvasRenderingContext2D, f: CardFaceText, smallCaps: boolean): void {
+  const c = ctx as Ctx2D;
+  ctx.save();
+  ctx.font = f.font;
+  ctx.fillStyle = '#efd9a4';
+  ctx.shadowColor = 'rgba(239, 217, 164, 0.35)';
+  ctx.shadowBlur = 6;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  if ('letterSpacing' in c) c.letterSpacing = `${f.spacing}em`;
+  if (smallCaps && 'fontVariantCaps' in c) c.fontVariantCaps = 'all-small-caps';
+  if ('fontVariantNumeric' in c) c.fontVariantNumeric = 'lining-nums';
+  ctx.fillText(f.text, f.x, f.y, f.maxWidth);
+  ctx.restore();
+}
+
+export function drawDayCard(ctx: CanvasRenderingContext2D, l: DayCardLayout, art: CanvasImageSource | null): void {
+  drawGround(ctx, l.width, l.height);
+  if (art) {
+    ctx.save();
+    roundRect(ctx, l.art, 18);
+    ctx.clip();
+    ctx.drawImage(art, l.art.x, l.art.y, l.art.width, l.art.height);
+    ctx.restore();
+    // The art carries no text: numeral and title come from the content, as on the screens.
+    drawFaceText(ctx, l.face.numeral, false);
+    drawFaceText(ctx, l.face.title, true);
+  }
+  ctx.strokeStyle = CARD_COLORS.accent;
+  ctx.lineWidth = 2;
+  roundRect(ctx, l.art, 18);
+  ctx.stroke();
+  ctx.fillStyle = CARD_COLORS.panel;
+  roundRect(ctx, l.panel, 20);
+  ctx.fill();
+  drawText(ctx, l.label);
+  drawText(ctx, l.name);
+  drawText(ctx, l.keywords);
+  drawText(ctx, l.essence);
+  drawBrand(ctx, l.brand);
+}
+
+export function drawSignCard(ctx: CanvasRenderingContext2D, l: SignCardLayout, picture: CanvasImageSource | null): void {
+  drawGround(ctx, l.width, l.height);
+  drawMedallion(ctx, l.medallion);
+  if (l.numeral) drawNumeral(ctx, l.numeral);
+  if (l.picture && picture) ctx.drawImage(picture, l.picture.x, l.picture.y, l.picture.width, l.picture.height);
+  ctx.fillStyle = CARD_COLORS.panel;
+  roundRect(ctx, l.panel, 20);
+  ctx.fill();
+  drawText(ctx, l.label);
+  drawText(ctx, l.name);
+  drawText(ctx, l.meaning);
+  drawText(ctx, l.question);
+  drawBrand(ctx, l.brand);
+}
+
+export function drawRecordCard(ctx: CanvasRenderingContext2D, l: RecordCardLayout, picture: CanvasImageSource | null): void {
+  drawGround(ctx, l.width, l.height);
+  drawMedallion(ctx, l.medallion);
+  if (l.picture && picture) ctx.drawImage(picture, l.picture.x, l.picture.y, l.picture.width, l.picture.height);
+  else {
+    // Without the personal symbol (before journey day 10) the emblem of the app stands in the ring.
+    ctx.fillStyle = CARD_COLORS.accent;
+    emblem(ctx, l.medallion.cx, l.medallion.cy, l.medallion.r * 0.42);
+  }
+  ctx.fillStyle = CARD_COLORS.panel;
+  roundRect(ctx, l.panel, 20);
+  ctx.fill();
+  drawText(ctx, l.eyebrow);
+  drawText(ctx, l.title);
+  for (const r of l.rows) {
+    drawText(ctx, r.label);
+    drawText(ctx, r.value);
+  }
+  drawBrand(ctx, l.brand);
+}
+
 export interface RenderResult<L = CardLayout> {
   blob: Blob;
   layout: L;
@@ -205,6 +321,47 @@ export async function renderLifeNumberCard(model: LifeNumberShareModel, format: 
   drawLifeNumberCard(ctx, layout);
   const blob = await encodePng(canvas);
   return { blob, layout, ms: Math.round(performance.now() - t0) };
+}
+
+/** Canvas, fonts and pictures for one card; `draw` gets the context and the loaded pictures. */
+async function renderCard<L>(
+  format: ShareFormat,
+  canvas: HTMLCanvasElement,
+  picture: string | null,
+  layout: (measure: (text: string, font: string) => number) => L,
+  draw: (ctx: CanvasRenderingContext2D, layout: L, img: HTMLImageElement | null) => void,
+): Promise<RenderResult<L>> {
+  const t0 = performance.now();
+  const [img] = await Promise.all([picture ? loadImage(picture).catch(() => null) : Promise.resolve(null), loadCardFonts()]);
+  const { width, height } = SHARE_SIZE[format];
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('Canvas 2D is not available');
+  const l = layout((text, font) => {
+    ctx.font = font;
+    return ctx.measureText(text).width;
+  });
+  draw(ctx, l, img);
+  const blob = await encodePng(canvas);
+  return { blob, layout: l, ms: Math.round(performance.now() - t0) };
+}
+
+/** J1 daily card: the card art (720 px master, never upscaled) and the texts of the card. */
+export function renderDayCard(model: DayCardShareModel, format: ShareFormat, canvas: HTMLCanvasElement = document.createElement('canvas')): Promise<RenderResult<DayCardLayout>> {
+  return renderCard(format, canvas, cardArtSrc(model.assetId), (m) => layoutDayCard(model, format, m), drawDayCard);
+}
+
+/** J3 angel number (digits in the medallion) or symbol (its picture in the medallion). */
+export function renderSignCard(model: SignShareModel, format: ShareFormat, canvas: HTMLCanvasElement = document.createElement('canvas')): Promise<RenderResult<SignCardLayout>> {
+  const picture = model.template === 'symbol' ? symbolPictureSrc(model.signId as LexiconSymbolId) : null;
+  return renderCard(format, canvas, picture, (m) => layoutSignCard(model, format, m), drawSignCard);
+}
+
+/** J5 journey day or Ex Libris: the personal symbol in the medallion from journey day 10. */
+export function renderRecordCard(model: JourneyShareModel | ExLibrisShareModel, format: ShareFormat, canvas: HTMLCanvasElement = document.createElement('canvas')): Promise<RenderResult<RecordCardLayout>> {
+  const picture = model.symbolId ? symbolPictureSrc(model.symbolId) : null;
+  return renderCard(format, canvas, picture, (m) => layoutRecordCard(recordView(model), format, m), drawRecordCard);
 }
 
 let encoder: Worker | null = null;

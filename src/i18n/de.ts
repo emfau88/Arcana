@@ -60,6 +60,8 @@ export const de = {
     howItWorks: 'So entsteht dein Archetyp: Jede Antwort gewichtet zwei der acht Archetypen. Der stärkste ergibt dein Profil; bei Gleichstand entscheidet eine feste, dokumentierte Regel.',
   },
   today: {
+    /* V07.1 J1 */
+    share: 'Karte teilen',
     eyebrow: 'Deine Tageskarte',
     journeyDay: 'Tag {n} deiner Reise',
     oracleToday: 'Dein Orakel heute',

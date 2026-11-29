@@ -177,6 +177,9 @@ function ExLibris() {
           {s.exBirthdate}
         </button>
       )}
+      <button type="button" className="text-link book__exlibris-share" onClick={() => navigate('/share/ex-libris?from=/grimoire')}>
+        {s.exShare}
+      </button>
     </section>
   );
 }

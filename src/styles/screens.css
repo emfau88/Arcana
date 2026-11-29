@@ -544,7 +544,8 @@ h1[tabindex='-1']:focus {
 .today__open {
   grid-column: 1 / -1;
 }
-.today__note {
+.today__note,
+.today__share {
   justify-self: center;
   /* Free-standing over the misty valley of A01: the design's halo (130 % font: 4.48 → ≥ 4.5:1). */
   text-shadow: 0 1px 10px rgba(6, 8, 18, 0.95);

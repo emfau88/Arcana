@@ -34,8 +34,10 @@ function activeTab(route: Route): Tab | null {
     case 'settings':
     case 'birthdate':
     case 'why':
-    case 'share':
       return 'profile';
+    case 'share':
+      // The tab the card belongs to (V07.1): the daily card to "Heute", signs to Discover, journey and Ex Libris to the grimoire.
+      return route.template === 'day' ? 'today' : route.template === 'angel' || route.template === 'symbol' ? 'discover' : route.template === 'journey' || route.template === 'ex-libris' ? 'grimoire' : 'profile';
     default:
       return null;
   }

@@ -231,6 +231,9 @@ export function JourneyPage({ parsed }: { parsed: ParsedRoute }) {
               <p className="italic-serif journey-page__path">{tx('journey', station.roundCloseKey)}</p>
             </>
           ) : null}
+          <button type="button" className="btn btn--ghost journey-page__share" onClick={() => navigate(`/share/journey?from=${originOf(parsed)}`)}>
+            {s.journeyMap.share}
+          </button>
         </section>
       ) : null}
 

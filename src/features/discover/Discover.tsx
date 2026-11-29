@@ -665,6 +665,11 @@ function AngelBody({ l, parsed }: { l: AngelLookup; parsed: ParsedRoute }) {
           </button>
         )}
         <FavoriteButton kind="angel" id={l.sequence} />
+        {l.curated ? (
+          <button type="button" className="btn btn--ghost discover__share" onClick={() => navigate(`/share/angel/${l.display}?from=${originOf(parsed)}`)}>
+            {d.angel.share}
+          </button>
+        ) : null}
       </div>
       <p className="small discover__symbolic">{t.common.symbolic}</p>
     </div>
@@ -748,6 +753,9 @@ function SymbolBody({ id, parsed }: { id: LexiconSymbolId; parsed: ParsedRoute }
       ) : null}
       <div className="discover__actions">
         <FavoriteButton kind="symbol" id={id} />
+        <button type="button" className="btn btn--ghost discover__share" onClick={() => navigate(`/share/symbol/${id}?from=${originOf(parsed)}`)}>
+          {d.symbol.share}
+        </button>
       </div>
       <p className="small discover__symbolic">{t.common.symbolic}</p>
     </div>

@@ -335,6 +335,9 @@ export function Today() {
                 >
                   <IconQuill size={18} /> {today.note ? t.detail.note : t.today.addNote}
                 </button>
+                <button type="button" className="btn btn--quiet today__share" onClick={() => navigate('/share/day?from=/today')}>
+                  {t.today.share}
+                </button>
               </div>
               <CrescentDivider />
               <div className="today__footer-panel">

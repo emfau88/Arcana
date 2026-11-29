@@ -27,3 +27,33 @@
   margin-top: var(--s-3);
   text-align: center;
 }
+/* J1: the day without the year, a choice of the person (V07.1); like the checkbox of the backup page. */
+.share-page__option {
+  display: flex;
+  gap: var(--s-3);
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin: 0 auto var(--s-3);
+  cursor: pointer;
+}
+.share-page__option input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--brass-400);
+}
+/*
+ * Lining digits for the share cards (V07.1): the ten digits of Cormorant Garamond with its lining
+ * figures as default (scripts/lining-digits.py, SIL OFL 1.1). A canvas cannot switch figures with
+ * font-variant-numeric; listed first, this face supplies 0-9 and Cormorant Garamond the rest.
+ */
+@font-face {
+  font-family: 'Arcana Lining Digits';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url('../../share/arcana-lining-digits.woff2') format('woff2-variations');
+  unicode-range: U+0030-0039;
+}

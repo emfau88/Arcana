@@ -62,6 +62,7 @@ export const en: Messages = {
     howItWorks: 'How your archetype is found: each answer weights two of the eight archetypes. The strongest becomes your profile; ties are settled by a fixed, documented rule.',
   },
   today: {
+    share: 'Share card',
     eyebrow: 'Your card of the day',
     journeyDay: 'Day {n} of your journey',
     oracleToday: 'Today’s oracle',

@@ -438,10 +438,17 @@
   width: 28px;
   height: 28px;
 }
-.book-page .book__exlibris-invite {
+.book-page .book__exlibris-invite,
+.book-page .book__exlibris-share {
   margin-top: var(--s-3);
   color: var(--book-ink);
   text-align: center;
+}
+/* Share the Ex Libris (V07.1, J5): a link in the ink of the page, centred, tap target ≥ 48 px. */
+.book-page .book__exlibris-share {
+  display: block;
+  min-height: 48px;
+  margin-inline: auto;
 }
 
 /* --------------------------------------------------------------- Symbols */

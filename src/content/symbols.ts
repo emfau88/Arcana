@@ -41,6 +41,9 @@ export const LEXICON_SYMBOL_IDS = [
 ] as const satisfies readonly string[];
 export type LexiconSymbolId = (typeof LEXICON_SYMBOL_IDS)[number];
 
+/** Whether a route id names a lexicon symbol. */
+export const isLexiconSymbolId = (id: string): id is LexiconSymbolId => (LEXICON_SYMBOL_IDS as readonly string[]).includes(id);
+
 // Every resonance symbol of V04 is part of the lexicon (compile-time check).
 const resonanceInLexicon: readonly LexiconSymbolId[] = SYMBOL_IDS;
 void resonanceInLexicon;

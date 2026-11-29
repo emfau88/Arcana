@@ -4,9 +4,16 @@
  * 1024 × 1536 master used only for share images (loaded lazily, never upscaled: S-08).
  */
 import type { ArchetypeId } from '../domain/types.ts';
+import type { LexiconSymbolId } from './symbols.ts';
 
 const base = import.meta.env.BASE_URL;
 
 export type PortraitSize = 240 | 720 | 1024;
 
 export const portraitSrc = (id: ArchetypeId, size: PortraitSize = 720) => `${base}archetypes/archetype-${id}${size === 720 ? '' : `-${size}`}.webp`;
+
+/** Card art, 720 × 1080 (B1, deck v2); the same file the screens use. */
+export const cardArtSrc = (assetId: string) => `${base}cards/${assetId}.webp`;
+
+/** Symbol picture of the lexicon, 256 × 256 (A33). */
+export const symbolPictureSrc = (id: LexiconSymbolId) => `${base}symbols/${id}.webp`;
