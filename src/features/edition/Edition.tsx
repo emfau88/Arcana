@@ -10,6 +10,7 @@
  * - Edition text is rendered only with its right (`has`). Buying happens on the Edition page only.
  */
 import { useEffect, useState, type ReactNode } from 'react';
+import { pulse } from '../../platform/haptics.ts';
 import { navigate, type ParsedRoute } from '../../app/router.ts';
 import { useApp } from '../../app/store.tsx';
 import { useModules } from '../../app/useModules.ts';
@@ -44,6 +45,7 @@ function useBuy(onBought?: () => void) {
     try {
       const result = await edition.buy();
       if (result === 'purchased') {
+        pulse('success');
         toast(s.edition.thanks);
         onBought?.();
       } else if (result === 'pending') toast(s.edition.pending);

@@ -4,7 +4,7 @@
  * main action at the bottom. After drawing, the cards turn over where they lie. Spreads come
  * from the engine of V05.2; edition spreads stay invisible without their right (no placeholders).
  */
-import { useState, type CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { navigate } from '../../app/router.ts';
 import { factsOf, useApp } from '../../app/store.tsx';
 import { useModules } from '../../app/useModules.ts';
@@ -19,6 +19,8 @@ import { Flank } from '../../ui/Ornaments.tsx';
 import { IconCheck, IconEye, IconSparkle } from '../../ui/Icons.tsx';
 import { OracleCard } from '../../ui/OracleCard.tsx';
 import './oracle-stage.css';
+import { useReducedMotion } from '../../app/motion.ts';
+import { pulse, pulseSeries } from '../../platform/haptics.ts';
 import { onRadioGroupKey } from '../../ui/radiogroup.ts';
 import { EditionLine, EditionSpreads } from '../edition/Edition.tsx';
 
@@ -175,6 +177,12 @@ function DraftReading({ draft, restored, onSaved }: { draft: ReadingDraft; resto
   const [deal] = useState(() => !restored && startHidden > 0);
   const [lastTurned, setLastTurned] = useState<number | null>(null);
   const untouched = draft.revealed.filter((r) => !r).length === startHidden && startHidden > 0;
+  const reduced = useReducedMotion();
+  // One light pulse as each card lands (timed to the deal in oracle-stage.css); a single one without motion.
+  useEffect(() => {
+    if (!deal) return;
+    return pulseSeries(reduced ? 1 : startHidden, reduced ? 0 : 420, 150);
+  }, [deal, reduced, startHidden]);
   const next = draft.revealed.findIndex((r) => !r);
   const allUp = isFullyRevealed(draft);
   const content = allUp ? composeDraft(pack, draft, locale, { spreads: state.modules.spreads, deep: state.modules['cards-deep'] }) : null;
@@ -197,6 +205,7 @@ function DraftReading({ draft, restored, onSaved }: { draft: ReadingDraft; resto
     if (draft.revealed[i]) return;
     setJustRevealed((s) => new Set(s).add(i));
     setLastTurned(i);
+    pulse('medium');
     try {
       await actions.revealReadingCard(i);
     } catch {
@@ -205,6 +214,7 @@ function DraftReading({ draft, restored, onSaved }: { draft: ReadingDraft; resto
   };
   const flipAll = async () => {
     setJustRevealed(new Set(draft.cardIds.map((_, i) => i).filter((i) => !draft.revealed[i])));
+    pulse('medium');
     try {
       await actions.revealAllReading();
     } catch {

@@ -228,6 +228,8 @@ export interface AppActions {
   restoreBackup(data: StoreData): Promise<void>;
   /** Switches the quiet backup hint on "Heute" on or off (V07.3). */
   setBackupReminder(on: boolean): Promise<void>;
+  /** Touch feedback on or off (0.8.1). */
+  setHaptics(on: boolean): Promise<void>;
   /** Saves the daily reminder choice (V07.2); the planning follows it (`useReminderSync`). */
   setReminder(reminder: ReminderSetting): Promise<void>;
 }
@@ -752,6 +754,7 @@ export function AppProvider({ children, repo: repoProp, clock = systemClock, rng
       },
 
       setBackupReminder: (on) => persistSettings({ ...stateRef.current.settings, backupReminder: on }),
+      setHaptics: (on) => persistSettings({ ...stateRef.current.settings, haptics: on }),
 
       async setReminder(reminder) {
         if (!isReminderTime(reminder.time)) throw new Error('invalid reminder time');

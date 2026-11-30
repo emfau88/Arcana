@@ -1,5 +1,6 @@
 import { useEffect, useSyncExternalStore } from 'react';
 import type { MotionPreference } from '../domain/types.ts';
+import { setHapticsEnabled } from '../platform/haptics.ts';
 import { useApp } from './store.tsx';
 
 const QUERY = '(prefers-reduced-motion: reduce)';
@@ -28,4 +29,13 @@ export function useMotionClass(): void {
   useEffect(() => {
     document.documentElement.classList.toggle('motion-reduced', reduced);
   }, [reduced]);
+}
+
+/** Hands the person's choice for touch feedback to the platform layer (0.8.1). Missing = on. */
+export function useHapticsSetting(): void {
+  const { state } = useApp();
+  const on = state.settings.haptics !== false;
+  useEffect(() => {
+    setHapticsEnabled(on);
+  }, [on]);
 }

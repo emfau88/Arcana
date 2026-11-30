@@ -24,6 +24,7 @@ import { NumbersPillar } from '../pillar/Pillar.tsx';
 import { EditionEntry } from '../edition/Edition.tsx';
 
 import { APP_VERSION } from '../../app/version.ts';
+import { hapticsSupported, pulse, setHapticsEnabled } from '../../platform/haptics.ts';
 import { onRadioGroupKey } from '../../ui/radiogroup.ts';
 import { reminderSupported } from '../../platform/native.ts';
 import { DailyReminder } from './DailyReminder.tsx';
@@ -320,6 +321,35 @@ export function Settings({ parsed }: { parsed: ParsedRoute }) {
               ))}
             </div>
           </div>
+          {hapticsSupported() ? (
+            <div className="setting">
+              <span className="setting__label" id="set-haptics">
+                {t.profile.haptics}
+              </span>
+              <div className="segmented" role="radiogroup" onKeyDown={onRadioGroupKey} aria-labelledby="set-haptics">
+                {[true, false].map((on) => (
+                  <button
+                    key={String(on)}
+                    type="button"
+                    role="radio"
+                    aria-checked={(state.settings.haptics !== false) === on}
+                    onClick={() =>
+                      void guard(async () => {
+                        await actions.setHaptics(on);
+                        // The answer to switching it on is the feedback itself.
+                        if (on) {
+                          setHapticsEnabled(true);
+                          pulse('medium');
+                        }
+                      })
+                    }
+                  >
+                    {on ? t.profile.hapticsOn : t.profile.hapticsOff}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : null}
         </div>
       </section>
 

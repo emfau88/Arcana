@@ -1,3 +1,5 @@
+import { useEffect } from 'react';
+import { pulse } from '../../platform/haptics.ts';
 import { navigate } from '../../app/router.ts';
 import { useApp } from '../../app/store.tsx';
 import { useModules } from '../../app/useModules.ts';
@@ -50,6 +52,10 @@ export function onlyNewThings(rewards: ReadonlyArray<Reward>): boolean {
 export function MilestoneMoment({ milestone, rewards }: { milestone: { day: number; key: string }; rewards: Reward[] }) {
   const { t, tx, actions } = useApp();
   useModules(['journey']);
+  // 0.8.1: a milestone is felt once when it appears.
+  useEffect(() => {
+    pulse('success');
+  }, [milestone.key]);
   // The day text may speak of every reward of the day. Until all of them exist, only the built
   // rewards are named (D-54); same rule as the milestone list on the journey page.
   const day = milestoneAt(milestone.day);

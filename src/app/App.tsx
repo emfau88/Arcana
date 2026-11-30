@@ -10,7 +10,7 @@ import { CardBackContext } from '../ui/OracleCard.tsx';
 import { TabBar } from '../ui/TabBar.tsx';
 import { chunk } from './chunk.tsx';
 import { ScreenBoundary } from './ScreenBoundary.tsx';
-import { useMotionClass } from './motion.ts';
+import { useHapticsSetting, useMotionClass } from './motion.ts';
 import { useReminderSync } from './useReminderSync.ts';
 import { currentRoute, goBack, navigate, useRoute, type ParsedRoute, type Route } from './router.ts';
 import { factsOf, useApp } from './store.tsx';
@@ -171,6 +171,7 @@ export function App() {
   const firstRoute = useRef(true);
   const [initialPath] = useState(parsed.path);
   useMotionClass();
+  useHapticsSetting();
   useReminderSync();
   const { dailies, readings, journal, events } = state;
   // V08: the back of the Edition opens with the purchase, not with the journey.
