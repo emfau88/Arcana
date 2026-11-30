@@ -138,3 +138,8 @@
 .stage--scene-oracle .edition-spreads .small {
   color: var(--text-1);
 }
+
+/* "Ich": the same distance to the next panel as the pillars above it. */
+.me > .edition-entry {
+  margin-bottom: var(--s-5);
+}
