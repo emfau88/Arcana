@@ -4,20 +4,26 @@
 
 **Stand:** 30.11.2026 · **Status:** Die englischen Texte stehen seit 30.11.2026 als **Entwurf** im Store-Eintrag der App `com.energycrafted.mirror` (bisher „Heartvia: Love Tarot & Clarity“). Sie sind **nicht veröffentlicht** und nicht zur Prüfung gesendet. Veröffentlicht wird erst zusammen mit dem ersten ARCANA-Release und nur auf Zuruf des Eigentümers. Der Name ist ein Vorschlag (E11), bis der Eigentümer ihn bestätigt.
 
-## Stand des Entwurfs in der Play Console (30.11.2026, spät)
+## Stand des Entwurfs in der Play Console (30.11.2026, nachts)
 
 Auf Zuruf des Eigentümers übernommen, alles nur als **Entwurf** gespeichert, nichts zur Prüfung gesendet:
 
 | Teil | Stand im Entwurf |
 |---|---|
 | Name, Kurzbeschreibung, Beschreibung (en-US) | neue Fassung aus `docs/store/listing.json` |
-| App-Symbol | neues Icon (A35), das alte ist aus dem Platz entfernt |
-| Vorstellungsgrafik | neue Store-Grafik (A18, auf 1024 × 500 skaliert), die alte ist aus dem Platz entfernt |
-| Telefon-Screenshots | **noch die sechs alten.** Die neuen sind erzeugt (`store-out/`), das Entfernen der alten ließ sich über die Fernsteuerung nicht ausführen |
-| Tablet-Screenshots | noch die alten |
+| App-Symbol | neues Icon (A35) |
+| Vorstellungsgrafik | neue Store-Grafik (A18, auf 1024 × 500 skaliert) |
+| Telefon-Screenshots | die sechs neuen in der Reihenfolge 01 bis 06; die sechs alten sind entfernt |
+| Tablet-Screenshots (7 und 10 Zoll) | die neun alten sind entfernt, neue gibt es nicht (freiwillige Felder) |
 | Deutscher Eintrag (de-DE) | noch nicht angelegt, Texte liegen in `listing.json` bereit |
 
-**Nicht per Bildschirmfoto geprüft:** Während der Arbeit ließ sich die Seite nicht mehr abfotografieren. Der Stand oben stammt aus dem Seitentext („Deine Änderungen wurden gespeichert“, Namen der Bilder in den Plätzen). Vor einer Veröffentlichung gehört der Entwurf einmal mit eigenen Augen durchgesehen.
+**Geprüft über den Seitentext**, nicht per Bildschirmfoto (die Seite ließ sich über die Fernsteuerung nicht abfotografieren): „Deine Änderungen wurden gespeichert“, Namen und Reihenfolge der Bilder in den Plätzen. Vor einer Veröffentlichung gehört der Entwurf einmal mit eigenen Augen durchgesehen.
+
+**Nicht eingereicht, mit Absicht (S-92):**
+
+- Der Eigentümer hat am 30.11.2026 erlaubt, den Store-Eintrag und die App zur Prüfung einzureichen. Die App-Datei (14,6 MB) lässt sich über die Fernsteuerung nicht hochladen (Grenze 10 MB je Vorgang). Der Upload muss von Hand geschehen.
+- Ohne die neue App darf der Store-Eintrag nicht allein live gehen: Er würde ARCANA beschreiben, während noch die alte App installiert wird.
+- Vor einem Release in die Produktion fehlen noch: ein Lauf im internen Test auf einem echten Gerät, der echte Kauftest (V08.6), die Durchsicht von Datenschutz-Adresse und Datensicherheit, die Entscheidung über den Versionsnamen.
 
 ## Was in der Play Console gefunden wurde (30.11.2026)
 

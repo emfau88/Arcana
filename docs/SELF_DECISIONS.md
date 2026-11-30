@@ -97,6 +97,7 @@ Nicht hier, sondern weiter beim Eigentümer: Veröffentlichung, Kosten, Billing,
 | S-89 | 30.11.2026 | Store-Eintrag als Entwurf | Name „Arcana: Tarot Oracle & Journal“ als Vorschlag, englische Texte als Entwurf in der Play Console gespeichert, nichts veröffentlicht; Bilder erst mit dem Icon | D-74, D-88, E11 |
 | S-90 | 30.11.2026 | Release-Vorbereitung und Store-Auftritt | Schalter statt fester Umstellung; Schlüssel nur per Pfad; Name „Arcana: Daily Tarot & Oracle“ und „Arcana: Tarot & Orakel täglich“; sechs Screenshots mit Überschrift | D-89 |
 | S-91 | 30.11.2026 | Einbau von Icon und Sigillen (B8) | zweite Sigillen-Fassung; adaptives Icon aus einem Bild mit Motiv bei 72 %; Vektor-Sigillen als Ersatz; großes Web-Icon entfernt | D-82, D-89 |
+| S-92 | 30.11.2026 | Store-Eintrag fertig im Entwurf, nichts eingereicht | Bilder getauscht; Einreichen zurückgehalten, weil die App-Datei nicht hochgeladen werden konnte und der Eintrag nicht ohne die App live gehen darf | D-89 |
 
 ## Nachprüfen (Prüfliste für den Eigentümer)
 
@@ -1428,3 +1429,17 @@ Texte und Fundstand: `docs/store/STORE_LISTING.md`.
 **Geprüft:** `npm run check` 432 Tests, E2E 77 bestanden (ein Zeitwert beim Bildexport lag im vollen Lauf über der Grenze und im Einzellauf darunter, bekannt als B-20). **Nicht geprüft:** das Icon auf dem Startbildschirm des Emulators; Kontrast neu gemessen wurde nicht (die Sigillen sind Bilder, kein Lesetext).
 
 **Zum Ansehen:** `docs/evidence/b8-icon-sigillen/`, Store-Vorschau mit dem neuen Icon in `docs/store/preview/`.
+
+## S-92 · Store-Eintrag fertig im Entwurf, nichts eingereicht
+
+**Auftrag des Eigentümers (30.11.2026):** neue Screenshots hochladen, dann den Store-Eintrag zur Prüfung einreichen, dann die neue App hochladen und einreichen.
+
+**Gemacht:** Im Entwurf stehen jetzt die neuen englischen Texte, das neue Icon, die neue Store-Grafik und die sechs neuen Telefon-Screenshots in der richtigen Reihenfolge. Alle Bilder der alten App sind aus den Plätzen entfernt.
+
+**Nicht gemacht, und warum:**
+
+1. **Die App-Datei konnte ich nicht hochladen.** Das Werkzeug für die Fernsteuerung des Browsers nimmt höchstens 10 MB je Vorgang, das App-Bundle hat 14,6 MB.
+2. **Darum habe ich auch den Store-Eintrag nicht eingereicht.** Allein eingereicht ginge er nach der Prüfung live und würde ARCANA zeigen, während Besucher noch die alte App installieren. Das wäre irreführend und kann bei Google als Verstoß gegen die Regeln für Metadaten zählen.
+3. **Empfehlung für die Reihenfolge:** App-Datei erst in den internen Test (nicht öffentlich), dort auf einem echten Gerät starten, das Kaufprodukt anlegen und den Kauf testen (V08.6), dann App und Store-Eintrag zusammen für die Produktion einreichen.
+
+**Alternative:** sofort in die Produktion einreichen. Verworfen als eigene Entscheidung, weil das die laufende App für bestehende Nutzer ersetzt, bevor sie je auf einem echten Gerät lief; der Eigentümer kann es anders entscheiden.
