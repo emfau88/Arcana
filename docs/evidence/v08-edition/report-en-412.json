@@ -1,0 +1,104 @@
+{
+  "tag": "en-412",
+  "shots": 21,
+  "notes": {
+    "buttons": [
+      {
+        "w": 380,
+        "h": 51
+      },
+      {
+        "w": 380,
+        "h": 51
+      }
+    ],
+    "firstSessionMs": 20691,
+    "k2OnlyOnce": true,
+    "noOffersAfterPurchase": true
+  },
+  "errors": [],
+  "contrast": {
+    "texts": 848,
+    "fails": [],
+    "worst": [
+      {
+        "screen": "03-ich-eintrag",
+        "key": "span.tabbar__label",
+        "text": "Me",
+        "size": 11.5,
+        "large": false,
+        "gradient": false,
+        "median": 9.85,
+        "p95": 4.56,
+        "min": 4.5,
+        "pass": true,
+        "p95Raw": 4.87
+      },
+      {
+        "screen": "04-k3-profil-leseprobe",
+        "key": "span.tabbar__label",
+        "text": "Me",
+        "size": 11.5,
+        "large": false,
+        "gradient": false,
+        "median": 9.85,
+        "p95": 4.56,
+        "min": 4.5,
+        "pass": true,
+        "p95Raw": 4.87
+      },
+      {
+        "screen": "12-profil-voll",
+        "key": "span.tabbar__label",
+        "text": "Me",
+        "size": 11.5,
+        "large": false,
+        "gradient": false,
+        "median": 9.85,
+        "p95": 4.56,
+        "min": 4.5,
+        "pass": true,
+        "p95Raw": 4.87
+      },
+      {
+        "screen": "12-profil-voll-rituale",
+        "key": "span.tabbar__label",
+        "text": "Me",
+        "size": 11.5,
+        "large": false,
+        "gradient": false,
+        "median": 9.85,
+        "p95": 4.56,
+        "min": 4.5,
+        "pass": true,
+        "p95Raw": 4.87
+      },
+      {
+        "screen": "03-ich-eintrag",
+        "key": "span.choice__sub",
+        "text": "Who you are and who you would like to become.",
+        "size": 13.6,
+        "large": false,
+        "gradient": false,
+        "median": 7.5,
+        "p95": 4.9,
+        "min": 4.5,
+        "pass": true,
+        "p95Raw": 4.9
+      },
+      {
+        "screen": "04-k3-profil-leseprobe",
+        "key": "span.choice__sub",
+        "text": "Who you are and who you would like to become.",
+        "size": 13.6,
+        "large": false,
+        "gradient": false,
+        "median": 7.5,
+        "p95": 4.9,
+        "min": 4.5,
+        "pass": true,
+        "p95Raw": 4.9
+      }
+    ]
+  }
+}

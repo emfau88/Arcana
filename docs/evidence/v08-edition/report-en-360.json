@@ -1,0 +1,20 @@
+{
+  "tag": "en-360",
+  "shots": 21,
+  "notes": {
+    "buttons": [
+      {
+        "w": 328,
+        "h": 51
+      },
+      {
+        "w": 328,
+        "h": 51
+      }
+    ],
+    "firstSessionMs": 8242,
+    "k2OnlyOnce": true,
+    "noOffersAfterPurchase": true
+  },
+  "errors": []
+}

@@ -91,6 +91,7 @@ Nicht hier, sondern weiter beim Eigentümer: Veröffentlichung, Kosten, Billing,
 | S-83 | 29.11.2026 | Lektorat aller Texte DE und EN (0.7.2, E18) | 204 Textzeilen direkt korrigiert; Aussagen über andere entschärft; chalice, „joins“, drei EN-Stichworte; Geschmacksfragen offen | D-85, S-32, S-34, S-35, S-70 |
 | S-84 | 30.11.2026 | Plan für Edition und In-App-Kauf (V08, D-87) | Edition um die Person gebaut, neu „Zusammenspiel“, zwei Legungen vorgezogen; Kaufmomente K1 bis K9 mit Leseproben; Startpreis 4,99 €; seit D-88 Edition-Seite direkt nach der Enthüllung mit „Später“ | D-87, D-88, E21 bis E23 |
 | S-85 | 30.11.2026 | Aufbau der Edition-Texte (V08.1) | eigenes Modul `edition`; Beziehungsmuster in zwei Teilen (Teil 1 ist die Leseprobe); Paare ungeordnet mit fünf Bausteinen; Archetyp-Namen nicht im Fließtext | D-87, S-84 |
+| S-86 | 30.11.2026 | Aufbau der Edition-Flächen und Kaufmomente (V08.2, V08.4) | Shop als eigene Schicht mit Test-Shop nur im Test-Build; „Lebensbogen“ statt „Lebensweg“; K8 an Reisetag 8 und 12; sieben Karten in zwei Reihen; Siegel und Kartenrücken später | D-87, D-88, S-84 |
 
 ## Nachprüfen (Prüfliste für den Eigentümer)
 
@@ -1340,3 +1341,21 @@ Inhaltsversionen: `numbers-2026-11-28.3`, `angels-2026-11-28.2`, `symbols-2026-1
 **Alternativen:** je Blickrichtung ein eigener Text (64 Paare, persönlicher, doppelter Aufwand); Paare mit Punktwert oder „Passung in Prozent“ (verworfen: wäre eine Vorhersage und ein Urteil über Menschen); Edition-Texte in den bestehenden Modulen `archetypes` und `numbers` (verworfen: sie würden auch ohne Edition geladen).
 
 **Kosten einer Änderung:** Texte umschreiben klein; auf zwei Blickrichtungen umstellen mittel (Schlüssel und 180 neue Texte je Sprache).
+
+## S-86 · Aufbau der Edition-Flächen und Kaufmomente (V08.2, V08.4)
+
+**Entschieden:**
+
+1. **Der Shop ist eine eigene Schicht** (`src/domain/shop.ts`): Er beantwortet nur „kann hier gekauft werden, zu welchem Preis“ und „ist die Edition gekauft“. Ohne Shop (Browser, Pages, jeder Build ohne Kauf-Technik) gibt es kein Angebot, keine Leseprobe und keine Edition-Seite; die Adressen antworten mit „nicht gefunden“ (M6). Der Preis steht nie im Code, er kommt vom Shop.
+2. **Test-Shop nur im Test-Build.** Für Screenshots und den Ablauf vor und nach dem Kauf gibt es einen Build mit `VITE_SHOP=test`. Im ausgelieferten Build ist der Test-Shop nicht enthalten (geprüft: kein Treffer im Bundle). Alternative: ein Schalter zur Laufzeit. Verworfen, weil er eine Hintertür zu den Edition-Inhalten wäre.
+3. **„Lebensbogen“ statt „Lebensweg“** für die Legung mit sieben Karten (EN „Life arc“). Grund: Es gibt schon das Thema „Beruf & Lebensweg“ und die „Lebenszahl“; in der Legungswahl standen sonst zwei fast gleiche Wörter untereinander. Die Rollen folgen `PRODUCT_SYSTEMS.md` F.
+4. **Innerer Konflikt und Lebensbogen lesen fest durch das Thema „Selbstentdeckung“**, wie Zwei Wege (Veränderung) und Verbindung (Liebe). So entfällt dort die Themenzeile.
+5. **Sieben Karten liegen in zwei Reihen** (vier und drei, die zweite mittig). In einer Reihe wären die Karten bei 360 px etwa 40 px breit und die Namen zerbrochen.
+6. **K8 an Reisetag 8 und 12 statt 3 und 7.** Die Reisetage 1 bis 7 und 10 tragen je einen Meilenstein, und ein Angebot steht nie neben einem Meilenstein-Moment. Der Hinweis steht am Ende der Tagesseite, nicht zwischen Karte und Botschaft.
+7. **Der Edition-Abschnitt in der Legungswahl steht über dem Hinweis „Die Karten sprechen nicht für andere …“.** Darunter rutschte dieser bestehende Text beim Scrollen über das helle Fenster des Bildes und fiel unter den Kontrast-Mindestwert (3,27 statt 4,5).
+8. **Die Edition-Seite verspricht keine künftigen Inhalte.** Das Konzept sagt „alle Edition-Inhalte künftiger 1.x-Updates“. Auf der Seite steht das noch nicht, weil es eine Zusage an Käufer ist; der Eigentümer entscheidet, ob und wie sie dort steht.
+9. **Siegel im Ex Libris und Kartenrücken A31 sind noch nicht gebaut** und stehen darum auch nicht in der Liste „Das ist enthalten“. Die Liste nennt nur, was es gibt.
+
+**Warum:** Jede Kauffläche soll nur dort stehen, wo wirklich gekauft werden kann, und nichts versprechen, was noch fehlt.
+
+**Zum Ansehen:** `docs/evidence/v08-edition/` (DE und EN, 360 und 412 px).

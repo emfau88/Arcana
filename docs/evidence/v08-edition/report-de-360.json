@@ -1,0 +1,104 @@
+{
+  "tag": "de-360",
+  "shots": 21,
+  "notes": {
+    "buttons": [
+      {
+        "w": 328,
+        "h": 51
+      },
+      {
+        "w": 328,
+        "h": 51
+      }
+    ],
+    "firstSessionMs": 21035,
+    "k2OnlyOnce": true,
+    "noOffersAfterPurchase": true
+  },
+  "errors": [],
+  "contrast": {
+    "texts": 837,
+    "fails": [],
+    "worst": [
+      {
+        "screen": "03-ich-eintrag",
+        "key": "span.tabbar__label",
+        "text": "Ich",
+        "size": 11.5,
+        "large": false,
+        "gradient": false,
+        "median": 10.49,
+        "p95": 4.64,
+        "min": 4.5,
+        "pass": true,
+        "p95Raw": 4.9
+      },
+      {
+        "screen": "04-k3-profil-leseprobe",
+        "key": "span.tabbar__label",
+        "text": "Ich",
+        "size": 11.5,
+        "large": false,
+        "gradient": false,
+        "median": 10.49,
+        "p95": 4.64,
+        "min": 4.5,
+        "pass": true,
+        "p95Raw": 4.9
+      },
+      {
+        "screen": "12-profil-voll",
+        "key": "span.tabbar__label",
+        "text": "Ich",
+        "size": 11.5,
+        "large": false,
+        "gradient": false,
+        "median": 10.49,
+        "p95": 4.64,
+        "min": 4.5,
+        "pass": true,
+        "p95Raw": 4.9
+      },
+      {
+        "screen": "12-profil-voll-rituale",
+        "key": "span.tabbar__label",
+        "text": "Ich",
+        "size": 11.5,
+        "large": false,
+        "gradient": false,
+        "median": 10.49,
+        "p95": 4.64,
+        "min": 4.5,
+        "pass": true,
+        "p95Raw": 4.9
+      },
+      {
+        "screen": "17-lebensbogen-gelegt",
+        "key": "p.lead.interpretation__intro",
+        "text": "Diese Legung nimmt sich Zeit für den großen Boge",
+        "size": 17.6,
+        "large": false,
+        "gradient": false,
+        "median": 12.54,
+        "p95": 4.69,
+        "min": 4.5,
+        "pass": true,
+        "p95Raw": 3.53
+      },
+      {
+        "screen": "03-ich-eintrag",
+        "key": "span.choice__sub",
+        "text": "Arbeit, Fähigkeiten und die Richtung, in die du ",
+        "size": 13.6,
+        "large": false,
+        "gradient": false,
+        "median": 7.41,
+        "p95": 4.89,
+        "min": 4.5,
+        "pass": true,
+        "p95Raw": 4.89
+      }
+    ]
+  }
+}

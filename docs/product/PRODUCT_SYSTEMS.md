@@ -184,7 +184,7 @@ Drei **gemeinsame Systeme** tragen alles: **Identität** (Wer bin ich?), **Reise
 | Zwei Wege (Entscheidung) | 5 | Kern · Weg A: Möglichkeit · Weg B: Möglichkeit · Was wirklich zählt: Licht · Rat: Impuls. Rahmen: „was jeder Weg in dir anspricht“, keine Vorhersage | 1.0 | Edition |
 | Verbindung (Beziehung) | 5 | Ich: Kern · Die Verbindung: Brücke · Was ich gebe: Licht · Was ich brauche: Schatten · Impuls. **Keine Position über Gedanken oder Gefühle der anderen Person** | 1.0 | Edition |
 | Innerer Konflikt | 4 | Seite A: Kern · Seite B: Herausforderung · Was beide wollen: Licht · Brücke | 1.0 (aus 1.2 vorgezogen, D-87) | Edition |
-| Lebensweg | 7 | Wurzel · Kern · Licht · Schatten · Möglichkeit · Herausforderung · Impuls | 1.0 (aus 1.2 vorgezogen, D-87) | Edition |
+| Lebensbogen (im Plan „Lebensweg“, S-86) | 7 | Wurzel · Kern · Licht · Schatten · Möglichkeit · Herausforderung · Impuls | 1.0 (aus 1.2 vorgezogen, D-87) | Edition |
 
 Die 6 Themen bleiben Filter für Rahmentexte und Botschaft (klassisch, Licht und Schatten, Neuanfang). Zwei Wege und Verbindung haben feste Themen.
 

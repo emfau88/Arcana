@@ -275,28 +275,28 @@ Grundlage: `MONETIZATION_CONCEPT.md` §1 (M5 bis M7 neu), §2.2, §2.3 und §8; 
 - [x] V08.0 Regeln und Plan (2/2), erledigt 30.11.2026
   - [x] Regelwerk geändert (M5, M6, M7, Kaufmomente K1 bis K9), Plan in Bulks, Entscheidungen E21 bis E23 (D-87, S-84)
   - [x] Mittelweg für die erste Sitzung eingetragen: Edition-Seite (K2) direkt nach der Enthüllung, vor der ersten Karte, mit „Später“; Einbau freigegeben (D-88)
-- [ ] V08.1 Edition-Inhalte DE und EN (2/5)
+- [x] V08.1 Edition-Inhalte DE und EN (5/5), erledigt 30.11.2026
   - [x] Profil: Beziehungsmuster, innere Spannungen, Vertiefung der Ergänzung, Ritualreihe je Archetyp (Modul `edition`, 64 Texte je Sprache, S-85)
   - [x] Zusammenspiel: 36 Paare mit je Titel, Leseprobe, Geschenk, Reibung und Frage (180 Texte je Sprache), ohne Aussagen über Gedanken oder Gefühle der anderen Person (Content-Gate: `FORBIDDEN_OTHERS`, Unit-Test)
-  - [ ] Zahlen: Herausforderungen ausführlich, Jahresverlauf
-  - [ ] Legungen: Rahmen und Beschreibungen für Zwei Wege, Verbindung, Innerer Konflikt, Lebensweg
-  - [ ] Texte der Edition-Seite, der Leseproben und der Kaufmomente; Content-Gate 0 Fehler
-- [ ] V08.2 Edition-Flächen ohne Kauf (0/4)
-  - [ ] Edition-Seite unter „Ich“, Seite „Zusammenspiel“, Edition-Abschnitt in der Legungswahl, Jahresverlauf, Siegel und Kartenrücken A31
-  - [ ] Leseproben (K3, K4, K6): Anfang echt lesbar, Rest nur mit dem Recht `edition.*`
-  - [ ] Ohne Billing unsichtbar (Web, Pages); E2E in beiden Zuständen mit dem `TestProvider`
-  - [ ] Screenshots DE und EN als Vorschlag zur Durchsicht (E23, D-57); Kontrast als Mindestwert
+  - [x] Zahlen: Herausforderung jeder Lebenszahl ausführlich (12 Texte) und Jahresverlauf (9 Texte: wie das persönliche Jahr seine Monate färbt; die Monatstexte gibt es schon)
+  - [x] Legungen: Rahmen und Beschreibungen für Zwei Wege, Verbindung, Innerer Konflikt (4) und Lebensbogen (7, im Plan „Lebensweg“, umbenannt wegen des Themas „Beruf & Lebensweg“, S-86); beide neuen Legungen mit Definition in `src/domain/spreads.ts`
+  - [x] Texte der Edition-Seite, der Leseproben und der Kaufmomente (`src/i18n/screens.*.ts`, Block `edition`); Content-Gate 0 Fehler
+- [ ] V08.2 Edition-Flächen ohne Kauf (3/4)
+  - [ ] Edition-Seite unter „Ich“, Seite „Zusammenspiel“, Edition-Abschnitt in der Legungswahl, Jahresverlauf: gebaut (`src/features/edition/`). **Offen:** Siegel im Ex Libris und Kartenrücken A31
+  - [x] Leseproben (K3, K4, K6): Anfang echt lesbar, Rest nur mit dem Recht `edition.*`
+  - [x] Ohne Billing unsichtbar (Web, Pages): `tests/e2e/edition.spec.ts`; mit Kaufmöglichkeit in beiden Zuständen (vor und nach dem Kauf) über einen Build mit Test-Shop (`VITE_SHOP=test`, `scripts/edition-showcase.mjs`), der Test-Shop ist im ausgelieferten Build nicht enthalten
+  - [x] Screenshots DE und EN bei 360 und 412 px als Vorschlag zur Durchsicht (E23, D-57): `docs/evidence/v08-edition/`; Kontrast als Mindestwert gemessen (DE 360, EN 412)
 - [ ] V08.3 Kauf-Technik (0/5)
   - [ ] Eigenes kleines Capacitor-Plugin mit der Google Play Billing Library (Option A); prüfen, welche Berechtigungen die Bibliothek mitbringt, und im Manifest und Datenschutztext ehrlich nennen
   - [ ] `PlayBillingProvider`: Produkt abfragen (Preis kommt von Google, nie fest im Code), Kauf, Bestätigung innerhalb der Frist, ausstehender Kauf, Abbruch, Fehler
   - [ ] „Käufe wiederherstellen“, Abgleich beim Start, offline gilt der letzte bekannte Stand, Erstattung nimmt das Recht zurück
   - [ ] Recht lokal in kv `entitlements`; nicht in der Sicherungsdatei (IA §5.7)
   - [ ] Unit-Tests für jeden Zustand; Android-Build im Emulator startet auch ohne Play-Dienste ohne Fehler
-- [ ] V08.4 Kaufmomente (0/4)
-  - [ ] K1 Karte unter der Enthüllung und K2 einmalige Edition-Seite direkt nach der Enthüllung, vor der ersten Karte, mit gleichwertigem „Später“ (D-88); erste Sitzung mit „Später“ bleibt ≤ 90 s bis zur Karte
-  - [ ] K5 Legungswahl, K7 Zeile nach abgeschlossener Legung, K8 Hinweis an Reisetag 3 und 7 in der Hinweis-Logik (höchstens ein automatisches Angebot pro Tag)
-  - [ ] Nach dem Kauf: Dank, Siegel, keine Angebote mehr (Unit und E2E)
-  - [ ] Verbotene Stellen als Test: kein Angebot zwischen Ziehen und Botschaft, in Legung, Ritual, Meilenstein-Moment
+- [ ] V08.4 Kaufmomente (3/4)
+  - [x] K1 Karte unter der Enthüllung und K2 einmalige Edition-Seite direkt nach der Enthüllung, vor der ersten Karte, mit gleichwertigem „Später“ (D-88): beide Knöpfe gleich groß (gemessen), K2 kommt nachweislich nur einmal. Der Weg mit „Später“ kostet einen Tipp; die 90 s bis zur Karte sind mit Menschen noch nicht gemessen
+  - [x] K5 Legungswahl, K7 Zeile nach gespeicherter Legung, K8 Hinweis auf „Heute“ an Reisetag 8 und 12 (statt 3 und 7: dort stehen Meilensteine, S-86), am Ende der Tagesseite, höchstens ein automatisches Angebot pro Tag (Unit-Tests)
+  - [ ] Nach dem Kauf: Dank und keine Angebote mehr sind gebaut und geprüft (Unit, Ablauf im Test-Shop). **Offen:** Siegel
+  - [x] Verbotene Stellen als Test (`tests/unit/edition-places.test.ts`): kein Angebot zwischen Ziehen und Botschaft, in laufender Legung, Ritual, Meilenstein-Moment, Rückblick, Sicherung
 - [ ] V08.5 Abschluss QG-V08 (0/4)
   - [ ] `npm run check` und E2E grün; Kontrast DE und EN
   - [ ] Leistung gegen §6 und Android-Emulator (neue native Schicht, also nicht NOT RUN)

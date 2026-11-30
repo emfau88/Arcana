@@ -40,7 +40,7 @@ Die Edition wird um die eigene Person gebaut, nicht um Legungen: Menschen zahlen
 | 1 | Identität (C) | **Dein vollständiges Profil:** Beziehungsmuster, innere Spannungen, Vertiefung des Ergänzungsarchetyps, Ritualreihe je Archetyp | 1.0 | 8 + 16 + 8 + 8 Reihen |
 | 2 | Identität (C11, neu) | **Zusammenspiel:** der eigene Archetyp und der eines anderen Menschen. Beschrieben wird, was die beiden Muster miteinander machen, **nie** was die andere Person denkt oder fühlt | 1.0 | 36 Paare |
 | 3 | Zahlen (G) | Jahresverlauf mit den Monaten des persönlichen Jahres, Herausforderungen ausführlich | 1.0 | vorhandene Bausteine plus Herausforderungen |
-| 4 | Legungen (F) | Zwei Wege (5), Verbindung (5), **vorgezogen aus 1.2:** Innerer Konflikt (4), Lebensweg (7) | 1.0 | Definitionen und Rahmen; die Rollen-Texte gibt es schon |
+| 4 | Legungen (F) | Zwei Wege (5), Verbindung (5), **vorgezogen aus 1.2:** Innerer Konflikt (4), Lebensbogen (7, im Plan „Lebensweg“) | 1.0 | Definitionen und Rahmen; die Rollen-Texte gibt es schon |
 | 5 | Gestaltung | Edition-Siegel im Ex Libris, Kartenrücken der Edition (A31, geliefert) | 1.0 | – |
 | später | Rituale (I) | Ritualreihe mit 6 weiteren Ritualen | 1.1 | |
 | später | Mond (I) | Mondreise über 29 Tage | 1.2 | (oder Abo, E16) |
@@ -63,7 +63,7 @@ Jeder Kaufmoment steht **nach** einem erlebten Wert, nie davor. Alle Flächen f�
 | K5 | Orakel › Legungswahl | Edition-Legungen als eigener, ruhig markierter Abschnitt unter den Free-Legungen, mit Beschreibung | erste Sitzung |
 | K6 | Zahlen › persönliches Jahr | der laufende Monat ist frei, die übrigen Monate in der Edition | sobald ein Geburtsdatum eingetragen ist |
 | K7 | nach einer **abgeschlossenen** Free-Legung | eine Zeile unter dem Ergebnis: „Mehr Legungen in der Edition“ | erste Legung |
-| K8 | Hinweis (A6) | je einmal an Reisetag 3 und 7, nur wenn kein Meilenstein und keine Kartenstufe ansteht | Reisetag 3 |
+| K8 | Hinweis auf „Heute“ (A6) | je einmal an Reisetag 8 und 12, am Ende der Tagesseite, nur wenn kein anderer Hinweis spricht. Die Tage 1 bis 7 tragen je einen Meilenstein, darum nicht 3 und 7 (S-86) | Reisetag 8 |
 | K9 | Ich › „ARCANA Edition“ | die Edition-Seite, dazu „Käufe wiederherstellen“ | immer |
 | Nie | zwischen Kartenziehen und Botschaft, in einer laufenden Legung, im Ritual, im Meilenstein-Moment, im Rückblick, in der Sicherung | – | – |
 
