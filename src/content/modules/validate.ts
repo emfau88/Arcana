@@ -237,7 +237,8 @@ export const MODULE_RULES: Partial<Record<ModuleId, ModuleRules>> = {
   },
   chapters: {
     required: () => chapterKeys(),
-    rules: [{ pattern: /^chapter\.[a-z]+\.(?:[1-4]|second-voice)$/, maxLen: 1900, words: [150, 250], sentences: [7, 22], group: 'chapter' }],
+    // 0.8.1 (D-94): the lower bound went from 150 to 140 words; the chapters lost their hedging words.
+    rules: [{ pattern: /^chapter\.[a-z]+\.(?:[1-4]|second-voice)$/, maxLen: 1900, words: [140, 250], sentences: [7, 22], group: 'chapter' }],
     forbidden: [...FORBIDDEN_PRESSURE, ...FORBIDDEN_RITUAL, ...FORBIDDEN_ADDRESS],
   },
   // V05.1 card depth (CONTENT_MASTERPLAN §3): lengths and sentence counts from the table there.
