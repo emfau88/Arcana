@@ -27,6 +27,10 @@ export type Route =
   | { name: 'licenses' }
   /** Voluntary birth date (V06, G1). */
   | { name: 'birthdate' }
+  /** The ARCANA Edition (V08): the page under "Ich" (K9) and the one-time page after the reveal (K2). */
+  | { name: 'edition'; first: boolean }
+  /** Pairing of two archetypes (C11); `other` '' = the choice. */
+  | { name: 'pairing'; other: string }
   /** The Discover tab (V06.1): hub, numbers, angel numbers, symbols. */
   | { name: 'discover' }
   | { name: 'numbers' }
@@ -77,6 +81,8 @@ export function parsePath(rawPath: string): ParsedRoute {
       case 'reveal':
         if (seg[1] === 'why') return { name: 'why' };
         return seg[1] === undefined ? { name: 'archetype' } : { name: 'notfound', path };
+      case 'edition':
+        return seg[1] === 'welcome' && seg[2] === undefined ? { name: 'edition', first: true } : { name: 'notfound', path };
       case 'today':
         return { name: 'today' };
       case 'oracle':
@@ -101,6 +107,8 @@ export function parsePath(rawPath: string): ParsedRoute {
       case 'profile': // V04: "Profil" became "Ich" (#/me); the old path stays valid.
         if (seg[1] === undefined) return { name: 'profile' };
         if (seg[1] === 'birthdate' && seg[2] === undefined) return { name: 'birthdate' };
+        if (seg[1] === 'edition' && seg[2] === undefined) return { name: 'edition', first: false };
+        if (seg[1] === 'pairing' && seg[3] === undefined) return { name: 'pairing', other: seg[2] ?? '' };
         if (seg[1] === 'backup' && seg[2] === undefined) return { name: 'backup' };
         if (seg[1] === 'privacy' && seg[2] === undefined) return { name: 'privacy' };
         if (seg[1] === 'licenses' && seg[2] === undefined) return { name: 'licenses' };
@@ -141,6 +149,8 @@ const ALLOWED_FROM = new Set([
   '/grimoire/symbols',
   '/grimoire/numbers',
   '/me',
+  '/me/edition',
+  '/me/pairing',
   '/profile',
   '/archetype',
   '/grimoire/archetypes',
@@ -205,6 +215,10 @@ export function backTarget(parsed: ParsedRoute): string | 'exit' {
       return safeFrom ?? '/me/settings';
     case 'birthdate':
       return safeFrom ?? '/me';
+    case 'edition':
+      return route.first ? '/today' : (safeFrom ?? '/me');
+    case 'pairing':
+      return route.other ? '/me/pairing' : (safeFrom ?? '/me');
     case 'discover':
       return '/today';
     case 'numbers':

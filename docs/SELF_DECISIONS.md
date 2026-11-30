@@ -89,6 +89,11 @@ Nicht hier, sondern weiter beim Eigentümer: Veröffentlichung, Kosten, Billing,
 | S-81 | 29.11.2026 | Schnelle Fehler aus der Prüfung (0.7.1 Bulk 1, D-82) | Hinweis „wiederhergestellt“ mit derselben dunklen Fläche wie „Gespeichert“; eine Textregel für Meilenstein-Moment und Reise-Liste; eigene Sprachnamen im Satz; Löschdialog nennt alles und bietet „Vorher sichern“ als dritten Knopf | D-82, Prüfung 29.11.2026 |
 | S-82 | 29.11.2026 | Schlanker Rest von 0.7.1 (D-83) | Willkommen mit Lebenszahl; Einladung zum Geburtsdatum unter der Enthüllung; „Neu auf deiner Reise“ an Tag 2, 4, 5, 6; „Botschaft lesen“; Zahnrad oben auf „Ich“; `storage.persist()` nur im Web; Actions auf Hashes der bisherigen Versionen; Bildanfrage A35, A36 | D-82, D-83, Audit F-20, F-21, G13 |
 | S-83 | 29.11.2026 | Lektorat aller Texte DE und EN (0.7.2, E18) | 204 Textzeilen direkt korrigiert; Aussagen über andere entschärft; chalice, „joins“, drei EN-Stichworte; Geschmacksfragen offen | D-85, S-32, S-34, S-35, S-70 |
+| S-84 | 30.11.2026 | Plan für Edition und In-App-Kauf (V08, D-87) | Edition um die Person gebaut, neu „Zusammenspiel“, zwei Legungen vorgezogen; Kaufmomente K1 bis K9 mit Leseproben; Startpreis 4,99 €; seit D-88 Edition-Seite direkt nach der Enthüllung mit „Später“ | D-87, D-88, E21 bis E23 |
+| S-85 | 30.11.2026 | Aufbau der Edition-Texte (V08.1) | eigenes Modul `edition`; Beziehungsmuster in zwei Teilen (Teil 1 ist die Leseprobe); Paare ungeordnet mit fünf Bausteinen; Archetyp-Namen nicht im Fließtext | D-87, S-84 |
+| S-86 | 30.11.2026 | Aufbau der Edition-Flächen und Kaufmomente (V08.2, V08.4) | Shop als eigene Schicht mit Test-Shop nur im Test-Build; „Lebensbogen“ statt „Lebensweg“; K8 an Reisetag 8 und 12; sieben Karten in zwei Reihen; Siegel und Kartenrücken später | D-87, D-88, S-84 |
+| S-87 | 30.11.2026 | Kauf-Technik (V08.3) | Play Billing 8.3.0 als eigenes Plugin; Produkt-ID `arcana_edition`; Internet-Berechtigung der Bibliothek entfernt; letzter bestätigter Stand gilt offline | D-87, E14 |
+| S-88 | 30.11.2026 | Gate QG-V08 | Leistung im Wechsel gegen Referenz und v0.7.2; Android-Kaltstart im Wechsel gegen 0.7.0, weil der Emulator langsamer war; Lizenzliste: Web-Teil übernommen, Android-Teil neu | D-83, D-87 |
 
 ## Nachprüfen (Prüfliste für den Eigentümer)
 
@@ -109,6 +114,7 @@ Was nach dem Alleingang auf jeden Fall angesehen werden sollte. Abgehakt wird er
 - [x] Textpunkte dieser Liste (Reisetexte, Linsen, Schaufenster-Texte, Kapitel, Rückblick-Bausteine): vollständig in DE und EN gelesen und korrigiert vom Agenten im Auftrag des Eigentümers (27.11.2026, D-62, S-32 bis S-36). Beim Eigentümer bleibt nur der Geschmack
 - [x] **B-07 wählen:** Eigentümer hat B gewählt (27.11.2026, D-59), eingebaut
 - [ ] Meilenstein-Moment auf „Heute“ (Gestaltung und Zeitpunkt, S-20)
+- [ ] Lektorat 0.7.2, Abschwächung prüfen (D-86): Wurden Aussagen darüber, wie andere Menschen dich sehen, zu stark abgeschwächt? Liste mit 14 Stellen, davon 8 unsicher und mit stärkerer Variante: `docs/LEKTORAT_ABSCHWAECHUNG.md`.
 - [ ] Lektorat 0.7.2, Geschmacksfragen (S-83): neue EN-Stichworte Farewell, Hunches, Review; „wie ein Kind im Sonnenlicht“; „Innenlicht“; Gestalten in den Reisestationen
 - [ ] Eigene Notizen als Zitat im Rückblick-Text (S-26)
 - [ ] **Kartentiefe** (V05.1, S-43): alle 22 Karten in drei Gruppen (0–VII, VIII–XIV, XV–XXI), je 15 Texte in DE und EN (`src/content/modules/cards-deep.de.ts`, `cards-deep.en.ts`); besonders Ton von Schatten und Rollen und die Symbolik gegen die Bilder
@@ -1293,3 +1299,89 @@ Inhaltsversionen: `numbers-2026-11-28.3`, `angels-2026-11-28.2`, `symbols-2026-1
 **Wechsel kostet:** Die Texte stehen in zwei Commits (`1afc852` DE, `f8422d9` EN) und lassen sich einzeln oder ganz zurücknehmen; keine Logik betroffen.
 
 **Nachweise:** `npm run check` PASS (402 Unit-Tests, Inhalts-Gate 0 Fehler, 0 Warnungen); kein E2E-Test prüft einen geänderten Text (Suche über `tests/`), daher E2E NOT RUN. Bericht „QG-0.7.2“ in `docs/GATE_REPORTS.md`.
+
+## S-84 · Plan für Edition und In-App-Kauf (V08, D-87)
+
+**Entschieden:**
+
+1. **Schwerpunkt Person.** Die Edition führt mit „Dein vollständiges Profil“ (Beziehungsmuster, innere Spannungen, Ergänzung, Ritualreihe) und dem neuen „Zusammenspiel“ zweier Archetypen (36 Paare). Legungen und Zahlen sind die Zugabe.
+2. **Mehr Umfang zum Start.** „Innerer Konflikt“ und „Lebensweg“ kommen aus 1.2 nach 1.0. Die Rollen-Texte gibt es schon, es fehlen nur Rahmen und Beschreibungen.
+3. **Kaufmomente K1 bis K9** (`MONETIZATION_CONCEPT.md` §2.3). In der ersten Sitzung: eine ruhige Karte unter der Enthüllung (K1) und einmalig eine eigene Edition-Seite nach der Botschaft der ersten Karte (K2). Sonst Leseproben am Ende echter Inhalte.
+4. **Grenzen, die bleiben.** Kein Angebot vor der ersten Karte, keines zwischen Ziehen und Botschaft, in Legung, Ritual oder Meilenstein-Moment; kein Countdown, kein erfundener Rabatt; höchstens ein automatisches Angebot pro Tag; nichts aus 0.7.2 wird gesperrt.
+5. **Startpreis 4,99 €**, später 7,99 € mit mehr Inhalt. Ohne Hinweis „nur kurz“.
+6. **Technik Option A** (eigenes Plugin mit der Play Billing Library), wie im Konzept empfohlen. Der Preis kommt zur Laufzeit von Google.
+7. **Web bleibt ohne Kaufflächen** (M6).
+
+**Warum:** Der Eigentümer will die beste Monetarisierung und hat die erste Sitzung dafür geöffnet. Üblich ist, dass Menschen in solchen Apps für Persönliches und für das Thema Beziehung zahlen und direkt nach einem erlebten Wert kaufen; für ARCANA selbst gibt es keine Messwerte, das ist eine Einschätzung. Der Eigentümer hat nur die Regel zur ersten Sitzung geöffnet, nicht AGENTS.md Regel 5 (keine Dark Patterns). Darum steht jedes Angebot nach einem Wert, ist mit einem Tipp schließbar und zeigt echten Text. Eine Sperre vor der ersten Karte würde die 90 Sekunden bis zur Karte brechen und in diesem Publikum eher Bewertungen kosten als Käufe bringen. Der niedrige Startpreis soll bei wenig Reichweite früh Käufe und Bewertungen bringen.
+
+**Alternativen:**
+
+- **Bezahlschranke direkt nach dem Fragebogen** (vor der Enthüllung oder vor der ersten Karte): in vielen Apps die höchste Kaufquote je Installation, aber ein Druckmuster, mehr Abbrüche und Erstattungen. Verworfen wegen Regel 5.
+- **Kostenlose Probezeit mit Abo:** bringt in diesem Markt auf Dauer am meisten, braucht aber laufend neuen Inhalt (E16 bleibt: frühestens nach 1.1).
+- **Nur K3 bis K9, nichts in der ersten Sitzung:** der alte Stand; der Eigentümer hat ihn ausdrücklich geöffnet.
+- **K2 weglassen** (nur die Karte K1): sanfter, vermutlich weniger Käufe. Leicht umzustellen, K2 ist ein Schalter in der Hinweis-Logik.
+- **Zusammenspiel kostenlos** als Mittel für Reichweite, Edition nur das Profil: mehr geteilte Bilder, weniger Kaufgrund. Mittelweg gewählt: Leseprobe frei und teilbar.
+- **7,99 € von Anfang an:** mehr je Kauf, vermutlich weniger Käufe; in der Play Console jederzeit änderbar.
+
+**Kosten einer Änderung:** Preis: keine (Play Console). K2 oder K8 abschalten: klein. Umfang kleiner: Texte fallen weg, keine Technik. Abo später: neues Produkt, die Edition bleibt gültig (Bestandsschutz).
+
+**Nachtrag 30.11.2026 (D-88):** Der Eigentümer hat den Mittelweg gewählt. Punkt 3 und 4 oben ändern sich so: Die Edition-Seite (K2) kommt einmalig direkt nach der Enthüllung und **vor** der ersten Karte, mit gleichwertigem „Später“; „kein Angebot vor der ersten Karte“ gilt nicht mehr. Alles andere bleibt: kein kleinerer kostenloser Umfang, keine gehäuften Angebote, keine Täuschung. Die Alternative „Abo mit Probezeit“ ist auf später gelegt (E16), nicht verworfen.
+
+## S-85 · Aufbau der Edition-Texte (V08.1)
+
+**Entschieden:**
+
+1. **Eigenes Textmodul `edition`** (DE und EN), das erst geladen wird, wo die Edition gezeigt wird. Das Start-Bundle wächst nicht (147,7 kB).
+2. **Beziehungsmuster in zwei Teilen.** Teil 1 (zwei Sätze) ist die freie Leseprobe am Ende des Profils (K3), Teil 2 gehört zur Edition. Die Leseprobe ist damit immer echter Text und kein eigens geschriebener Werbetext.
+3. **Zusammenspiel als 36 ungeordnete Paare** (auch ein Archetyp mit sich selbst), je Titel, Leseprobe (K4), „Was es schenkt“, „Wo es reibt“ und eine Frage. Ein Paar hat einen Text für beide Blickrichtungen.
+4. **Die Texte beschreiben Muster**, nie die andere Person: „die eine Seite“, „das eine Muster“. Das Content-Gate lehnt Sätze über Gedanken und Gefühle anderer ab (`FORBIDDEN_OTHERS`), dazu Vorhersagen, Rituale mit Kauf oder Flamme und die Anrede „als <Name>“.
+5. **Archetyp-Namen stehen nicht im Fließtext der Paare.** Die Seite zeigt beide Namen als Überschrift, der Text spricht von Neugier, Halt, Gespür und so weiter.
+6. **Ritualreihe = drei Schritte, die aufeinander aufbauen**, nur mit Papier, Stift, Raum und Weg.
+
+**Warum:** Ein Text je Paar hält die Menge bei 180 statt 320 Texten je Sprache und vermeidet Widersprüche zwischen zwei Blickrichtungen. Ohne Namen im Fließtext bleibt D-08 gewahrt (Namen sind Titel ohne Artikel).
+
+**Alternativen:** je Blickrichtung ein eigener Text (64 Paare, persönlicher, doppelter Aufwand); Paare mit Punktwert oder „Passung in Prozent“ (verworfen: wäre eine Vorhersage und ein Urteil über Menschen); Edition-Texte in den bestehenden Modulen `archetypes` und `numbers` (verworfen: sie würden auch ohne Edition geladen).
+
+**Kosten einer Änderung:** Texte umschreiben klein; auf zwei Blickrichtungen umstellen mittel (Schlüssel und 180 neue Texte je Sprache).
+
+## S-86 · Aufbau der Edition-Flächen und Kaufmomente (V08.2, V08.4)
+
+**Entschieden:**
+
+1. **Der Shop ist eine eigene Schicht** (`src/domain/shop.ts`): Er beantwortet nur „kann hier gekauft werden, zu welchem Preis“ und „ist die Edition gekauft“. Ohne Shop (Browser, Pages, jeder Build ohne Kauf-Technik) gibt es kein Angebot, keine Leseprobe und keine Edition-Seite; die Adressen antworten mit „nicht gefunden“ (M6). Der Preis steht nie im Code, er kommt vom Shop.
+2. **Test-Shop nur im Test-Build.** Für Screenshots und den Ablauf vor und nach dem Kauf gibt es einen Build mit `VITE_SHOP=test`. Im ausgelieferten Build ist der Test-Shop nicht enthalten (geprüft: kein Treffer im Bundle). Alternative: ein Schalter zur Laufzeit. Verworfen, weil er eine Hintertür zu den Edition-Inhalten wäre.
+3. **„Lebensbogen“ statt „Lebensweg“** für die Legung mit sieben Karten (EN „Life arc“). Grund: Es gibt schon das Thema „Beruf & Lebensweg“ und die „Lebenszahl“; in der Legungswahl standen sonst zwei fast gleiche Wörter untereinander. Die Rollen folgen `PRODUCT_SYSTEMS.md` F.
+4. **Innerer Konflikt und Lebensbogen lesen fest durch das Thema „Selbstentdeckung“**, wie Zwei Wege (Veränderung) und Verbindung (Liebe). So entfällt dort die Themenzeile.
+5. **Sieben Karten liegen in zwei Reihen** (vier und drei, die zweite mittig). In einer Reihe wären die Karten bei 360 px etwa 40 px breit und die Namen zerbrochen.
+6. **K8 an Reisetag 8 und 12 statt 3 und 7.** Die Reisetage 1 bis 7 und 10 tragen je einen Meilenstein, und ein Angebot steht nie neben einem Meilenstein-Moment. Der Hinweis steht am Ende der Tagesseite, nicht zwischen Karte und Botschaft.
+7. **Der Edition-Abschnitt in der Legungswahl steht über dem Hinweis „Die Karten sprechen nicht für andere …“.** Darunter rutschte dieser bestehende Text beim Scrollen über das helle Fenster des Bildes und fiel unter den Kontrast-Mindestwert (3,27 statt 4,5).
+8. **Die Edition-Seite verspricht keine künftigen Inhalte.** Das Konzept sagt „alle Edition-Inhalte künftiger 1.x-Updates“. Auf der Seite steht das noch nicht, weil es eine Zusage an Käufer ist; der Eigentümer entscheidet, ob und wie sie dort steht.
+9. **Siegel im Ex Libris und Kartenrücken A31** kamen als Letztes dazu und stehen seitdem in der Liste „Das ist enthalten“. Das Siegel ist im Code gezeichnet (Ring mit Stern), der Kartenrücken öffnet sich mit dem Kauf und nie über die Reise.
+
+**Warum:** Jede Kauffläche soll nur dort stehen, wo wirklich gekauft werden kann, und nichts versprechen, was noch fehlt.
+
+**Zum Ansehen:** `docs/evidence/v08-edition/` (DE und EN, 360 und 412 px).
+
+## S-87 · Kauf-Technik (V08.3)
+
+**Entschieden:**
+
+1. **Google Play Billing Library 8.3.0** in einem eigenen kleinen Plugin (`BillingPlugin.java`), ohne Drittanbieter. Die Linie 9.x ist neuer (9.1.0 vom 18.06.2026); 8.3.0 ist gewählt, weil ihre Schnittstelle sicher belegt ist. Ein Wechsel auf 9.x ist eine Zeile in `android/variables.gradle` und gehört vor den Upload geprüft (Google verlangt für neue Uploads eine Mindestversion).
+2. **Produkt-ID `arcana_edition`** (einmaliges Produkt). Unter dieser ID muss das Produkt in der Play Console angelegt werden; der Preis wird nur dort gesetzt.
+3. **Die Internet-Berechtigung der Bibliothek ist entfernt.** Die Bibliothek bringt `INTERNET` und `ACCESS_NETWORK_STATE` für ihre eigenen Nutzungsberichte mit. Der Kauf selbst läuft über die Play-Store-App. `INTERNET` ist im Manifest wieder entfernt, damit die Zusage „die App hat keine Berechtigung für das Internet“ bleibt; `ACCESS_NETWORK_STATE` bleibt, weil damit nichts gesendet werden kann. **Risiko:** Ob Kauf und Bestätigung ohne `INTERNET` in jeder Lage sauber laufen, zeigt erst der echte Kauftest (V08.6). Im Emulator startet die App damit ohne Absturz. Fällt der Test durch, ist die Alternative, `INTERNET` zu behalten und den Datenschutztext zu ändern; das entscheidet der Eigentümer.
+4. **Offline gilt der letzte Stand, den Google bestätigt hat** (kv `entitlements`). Antwortet Google wieder und listet den Kauf nicht mehr (Erstattung), ist das Recht weg. Ein gespeicherter Stand allein öffnet nichts, wenn der Shop nicht Google Play ist.
+5. **Bestätigung sofort**, sobald Google den Kauf als bezahlt meldet, und erneut bei jedem Start, falls sie nicht ankam. Sonst erstattet Google nach drei Tagen.
+6. **Ein ausstehender Kauf** (zum Beispiel Barzahlung) öffnet nichts. Wird er später bezahlt, meldet das Plugin es der App von selbst.
+
+**Nicht geprüft:** ein echter Kauf, Wiederherstellen und Erstattung mit Google Play. Das geht erst mit dem Produkt in der Play Console und einem Lizenztester (V08.6).
+
+## S-88 · Gate QG-V08
+
+**Entschieden:**
+
+1. **Voll geprüft, nicht schlank.** D-83 erlaubt schlanke Gates, aber V08 bringt eine neue native Schicht und neue Flächen. Darum liefen die volle E2E-Suite, die Leistung gegen die feste Referenz und der Android-Ablauf.
+2. **Leistung im Wechsel** gegen `03abb3c` und gegen v0.7.2 (10 Läufe je Build), auf die Referenz normiert. Ergebnis: alle Obergrenzen eingehalten, „Heute“ sichtbar mit 1.226 ms knapp unter 1.250 ms, genau wie v0.7.2 (1.223 ms).
+3. **Android-Kaltstart im Wechsel gegen 0.7.0.** Der Emulator war an diesem Tag langsamer als am 29.11. (0.7.0 jetzt 2,33 bis 2,39 s statt 1,41 s). 0.8.0 lag im Wechsel bei 2,45 und 2,87 s, in den Läufen davor bei 2,95 und 3,06 s, direkt nach dem Kaltstart des Emulators bei 3,86 s (Ausreißer, nicht gewertet). Gewertet als eingehalten mit Hinweis: Die App ist mit der Kaufbibliothek etwas größer (16,0 statt 15,1 MB) und startet 0,1 bis 0,5 s langsamer. Vor dem Upload gehört das im Release-Build auf ruhigem Rechner nachgemessen.
+4. **Lizenzliste:** In einer Arbeitskopie mit geteiltem `node_modules` kann `npm ls` Produktions- und Entwicklungspakete nicht trennen. Der Web-Teil ist darum aus dem letzten Stand übernommen (`--web-from`; die Abhängigkeiten in `package.json` sind unverändert), der Android-Teil ist neu erzeugt. Für die Google-Bibliotheken liegt keine POM im Cache; eingetragen ist die Lizenz, unter der Google sie veröffentlicht (SDK-Lizenz für Play-Bibliotheken, Apache 2.0 für die offenen Teile).
+
+**Nicht gelaufen:** echter Kauf (V08.6), TalkBack mit Gesten, Leistung im Release-Build, große Schrift 130 % auf den neuen Flächen.

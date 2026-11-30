@@ -198,6 +198,23 @@
   margin-inline: -4px;
   max-width: calc(100% + 8px);
 }
+/* Seven cards (V08, Lebensbogen): two rows, four and three, the second one centred. Each card
+   takes two of eight half columns, so the row of three can start half a card further in. */
+:is(.stage-spread, .spread)[data-n='7'] {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  column-gap: 0;
+  row-gap: var(--s-4);
+}
+:is(.stage-spread, .oracle-stage--laid .spread)[data-n='7'] {
+  grid-template-columns: repeat(8, calc((var(--card-w) + var(--row-gap)) / 2));
+}
+:is(.stage-spread, .spread)[data-n='7'] > li {
+  grid-column: span 2;
+  padding-inline: calc(var(--row-gap) / 2);
+}
+:is(.stage-spread, .spread)[data-n='7'] > li:nth-child(5) {
+  grid-column: 2 / span 2;
+}
 .stage-spread__num {
   display: block;
   font-family: var(--font-display);

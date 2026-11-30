@@ -20,9 +20,11 @@ import { IconCheck, IconEye, IconSparkle } from '../../ui/Icons.tsx';
 import { OracleCard } from '../../ui/OracleCard.tsx';
 import './oracle-stage.css';
 import { onRadioGroupKey } from '../../ui/radiogroup.ts';
+import { EditionLine, EditionSpreads } from '../edition/Edition.tsx';
 
 /** Number of cards in a row, for the stage layout (cards stand on the painted table). */
-const stageStyle = (n: number) => ({ '--n': n }) as CSSProperties;
+/** Cards per row: up to five share one row; seven (Lebensbogen) lie in two rows of four and three. */
+const stageStyle = (n: number) => ({ '--n': n > 5 ? 4 : n }) as CSSProperties;
 
 export function Oracle() {
   const { state } = useApp();
@@ -59,7 +61,7 @@ function OracleEntry() {
     spread.id === CLASSIC_SPREAD ? POSITIONS.map((p) => pack.positionLabels[p][locale]) : spread.roles.map((_, i) => texts?.[`pos.${spread.id}.${i + 1}.label`] ?? '');
   // A review lays the thread card face up; only the new card is drawn.
   const toDraw = spread.review ? 1 : spread.roles.length;
-  const drawLabel = toDraw === 3 ? t.oracle.draw : t.oracle.drawCount[toDraw as 1 | 4 | 5];
+  const drawLabel = toDraw === 3 ? t.oracle.draw : t.oracle.drawCount[toDraw as 1 | 4 | 5 | 7];
 
   const draw = async () => {
     if (busy) return;
@@ -117,6 +119,9 @@ function OracleEntry() {
         </div>
       )}
       <p className="oracle-stage__theme">{getTheme(pack, fixedTheme ?? theme).description[locale]}</p>
+      {/* K5 (V08): the Edition spreads, described; only where the Edition can be bought. Above the
+          note below, so that note stays on the dark floor of the painting when the page scrolls. */}
+      {has('edition.spreads') ? null : <EditionSpreads texts={texts} />}
       <p className="small oracle__ethics">{t.oracle.ethics}</p>
       <div className="sticky-action">
         <button type="button" className="btn btn--primary btn--block oracle__draw" onClick={draw} disabled={busy}>
@@ -265,6 +270,8 @@ function SavedReading({ reading, onNew }: { reading: Reading; onNew(): void }) {
         </button>
       </div>
       <Interpretation content={reading.content} />
+      {/* K7 (V08): one line, after the reading is finished and saved. */}
+      <EditionLine />
       <div className="btn-stack oracle__actions">
         <button type="button" className="btn btn--primary btn--block" onClick={onNew}>
           {t.oracle.newReading}

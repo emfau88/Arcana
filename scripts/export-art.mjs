@@ -170,6 +170,9 @@ if (bulk === 'b2') {
   // Same sizes as the B3 card backs (ASSET_REQUESTS A20–A22).
   JOBS.push(job('cardback-golden-wheel.png', 'backs', 'cardback-golden-wheel.webp', 720, 1080, 140));
   JOBS.push(job('cardback-golden-wheel.png', 'backs/thumbs', 'cardback-golden-wheel.webp', 240, 360, 30));
+  // A31: the back of the Edition (V08), same sizes.
+  JOBS.push(job('cardback-edition.png', 'backs', 'cardback-edition.webp', 720, 1080, 140));
+  JOBS.push(job('cardback-edition.png', 'backs/thumbs', 'cardback-edition.webp', 240, 360, 30));
 } else {
   for (const id of ['bg-oracle', 'bg-grimoire']) {
     JOBS.push(job(`${id}.png`, 'world', `${id}.webp`, 1024, 1536, 320));

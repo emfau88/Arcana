@@ -9,6 +9,8 @@ public class MainActivity extends BridgeActivity {
     public void onCreate(Bundle savedInstanceState) {
         // The app's own plugins register before the bridge starts (V07.3: backup file).
         registerPlugin(BackupFilePlugin.class);
+        // V08.3: the ARCANA Edition through Google Play Billing.
+        registerPlugin(BillingPlugin.class);
         super.onCreate(savedInstanceState);
     }
 }

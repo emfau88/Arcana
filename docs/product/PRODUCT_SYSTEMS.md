@@ -95,6 +95,7 @@ Drei **gemeinsame Systeme** tragen alles: **Identität** (Wer bin ich?), **Reise
 | C8 | **Alle acht entdecken**: Das Grimoire zeigt alle acht Archetypen (Porträt, Essenz). Eigene sind hervorgehoben, die anderen sind lesbar (kein Sammelzwang) | 1.0 | Free |
 | C9 | **Sanfter Spiegel** (ab Reisetag 30): „Deine Karten sprachen zuletzt oft vom Wandernden.“ Angebot, nicht Zwang, den Fragebogen erneut zu machen. Grundlage: Archetyp-Zuordnung der gezogenen Karten (3 Karten je Archetyp) | 1.2 | Free |
 | C10 | **Identität im Profil („Ich“)** mit **zwei Säulen**: links Archetypen, rechts Zahlen (Lebenszahl, Lebenskarte, persönliches Jahr), darunter Symbol und Reisestand, als „Ex Libris“ teilbar (J). Bis V06 nur die Archetyp-Säule; die Zahlen-Säule erscheint erst mit V06 (keine leere Attrappe) | 1.0 | Free |
+| C11 | **Zusammenspiel** (neu, D-87): der eigene Archetyp und der eines anderen Menschen, 36 Paare. Beschrieben wird, was die beiden Muster miteinander machen; keine Aussage über Gedanken oder Gefühle der anderen Person. Teilbar ohne private Daten | 1.0 (V08) | Edition; Überschrift und erster Absatz als Leseprobe frei |
 | C11 | **Teilbare Archetypkarte** schon in V04 (J2): Porträt, Name, Essenz, drei Stärken, im Story- und Feed-Format, direkt aus Enthüllung und „Ich“ | 0.4 (V04) | Free |
 
 **Bewertung Fragebogen:** 4 Fragen reichen für einen Typ, aber nicht für ein überzeugendes Profil mit Ergänzung (zu viele Gleichstände, zu wenig Spreizung). 7 Fragen bleiben unter 90 s und geben genug Signal. Mehr als 8 Fragen senken die Aktivierung.
@@ -182,8 +183,8 @@ Drei **gemeinsame Systeme** tragen alles: **Identität** (Wer bin ich?), **Reise
 | Rückblick (Woche/Monat) | eigene Karten + 1 | die gezogenen Karten des Zeitraums als Rückschau, dazu 1 neue Karte als Impuls. Ab Reisetag 7 | 1.0 | Free |
 | Zwei Wege (Entscheidung) | 5 | Kern · Weg A: Möglichkeit · Weg B: Möglichkeit · Was wirklich zählt: Licht · Rat: Impuls. Rahmen: „was jeder Weg in dir anspricht“, keine Vorhersage | 1.0 | Edition |
 | Verbindung (Beziehung) | 5 | Ich: Kern · Die Verbindung: Brücke · Was ich gebe: Licht · Was ich brauche: Schatten · Impuls. **Keine Position über Gedanken oder Gefühle der anderen Person** | 1.0 | Edition |
-| Innerer Konflikt | 4 | Seite A: Kern · Seite B: Herausforderung · Was beide wollen: Licht · Brücke | 1.2 | Edition |
-| Lebensweg | 7 | Wurzel · Kern · Licht · Schatten · Möglichkeit · Herausforderung · Impuls | 1.2 | Edition |
+| Innerer Konflikt | 4 | Seite A: Kern · Seite B: Herausforderung · Was beide wollen: Licht · Brücke | 1.0 (aus 1.2 vorgezogen, D-87) | Edition |
+| Lebensbogen (im Plan „Lebensweg“, S-86) | 7 | Wurzel · Kern · Licht · Schatten · Möglichkeit · Herausforderung · Impuls | 1.0 (aus 1.2 vorgezogen, D-87) | Edition |
 
 Die 6 Themen bleiben Filter für Rahmentexte und Botschaft (klassisch, Licht und Schatten, Neuanfang). Zwei Wege und Verbindung haben feste Themen.
 

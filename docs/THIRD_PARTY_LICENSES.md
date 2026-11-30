@@ -1,6 +1,6 @@
 # Lizenzen von Drittanbietern
 
-Erzeugt mit `node scripts/licenses.mjs` am 2026-11-29 (V07.5, D-77). Nicht von Hand ändern, sondern neu erzeugen.
+Erzeugt mit `node scripts/licenses.mjs` am 2026-11-30 (V07.5, D-77). Nicht von Hand ändern, sondern neu erzeugen.
 
 Die App enthält nur diese fremden Teile. Bilder, Texte, Icons und Sigillen sind eigene Werke oder stehen mit ihrer Herkunft in `docs/ASSET_LICENSES.md`. Werkzeuge, die nur beim Bauen und Testen laufen (Vite, TypeScript, Vitest, Playwright und andere), landen nicht in der App und stehen hier nicht.
 
@@ -73,8 +73,21 @@ Lizenzangaben aus der POM-Datei jeder Bibliothek im lokalen Gradle-Cache. Fehlt 
 | androidx.versionedparcelable:versionedparcelable | 1.1.1 | Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0.txt) | POM nicht im Cache, Lizenz der Gruppe |
 | androidx.viewpager:viewpager | 1.0.0 | Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0.txt) | POM nicht im Cache, Lizenz der Gruppe |
 | androidx.webkit:webkit | 1.14.0 | The Apache Software License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0.txt) | POM |
+| com.android.billingclient:billing | 8.3.0 | Android Software Development Kit License (https://developer.android.com/studio/terms.html) | POM nicht im Cache, Lizenz der Gruppe |
+| com.google.android.datatransport:transport-api | 3.0.0 | Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0.txt) | POM nicht im Cache, Lizenz der Gruppe |
+| com.google.android.datatransport:transport-backend-cct | 3.1.8 | Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0.txt) | POM nicht im Cache, Lizenz der Gruppe |
+| com.google.android.datatransport:transport-runtime | 3.1.8 | Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0.txt) | POM nicht im Cache, Lizenz der Gruppe |
+| com.google.android.gms:play-services-base | 18.5.0 | Android Software Development Kit License (https://developer.android.com/studio/terms.html) | POM nicht im Cache, Lizenz der Gruppe |
+| com.google.android.gms:play-services-basement | 18.9.0 | Android Software Development Kit License (https://developer.android.com/studio/terms.html) | POM nicht im Cache, Lizenz der Gruppe |
+| com.google.android.gms:play-services-location | 19.0.0 | Android Software Development Kit License (https://developer.android.com/studio/terms.html) | POM nicht im Cache, Lizenz der Gruppe |
+| com.google.android.gms:play-services-places-placereport | 17.0.0 | Android Software Development Kit License (https://developer.android.com/studio/terms.html) | POM nicht im Cache, Lizenz der Gruppe |
+| com.google.android.gms:play-services-tasks | 18.2.0 | Android Software Development Kit License (https://developer.android.com/studio/terms.html) | POM nicht im Cache, Lizenz der Gruppe |
+| com.google.firebase:firebase-encoders | 17.0.0 | Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0.txt) | POM nicht im Cache, Lizenz der Gruppe |
+| com.google.firebase:firebase-encoders-json | 18.0.0 | Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0.txt) | POM nicht im Cache, Lizenz der Gruppe |
+| com.google.firebase:firebase-encoders-proto | 16.0.0 | Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0.txt) | POM nicht im Cache, Lizenz der Gruppe |
 | com.google.guava:listenablefuture | 1.0 | Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0.txt) | POM nicht im Cache, Lizenz der Gruppe |
 | io.ionic.libs:ionfilesystem-android | 1.1.1 | MIT License, Copyright (c) 2025 Ionic (https://github.com/ionic-team/ion-android-filesystem/blob/main/LICENSE) | Lizenzdatei geprüft |
+| javax.inject:javax.inject | 1 | Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0.txt) | POM nicht im Cache, Lizenz der Gruppe |
 | org.apache.cordova:framework | 14.0.1 | Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0.txt) | POM |
 | org.jetbrains:annotations | 23.0.0 | Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0.txt) | POM nicht im Cache, Lizenz der Gruppe |
 | org.jetbrains.kotlin:kotlin-stdlib | 2.2.20 | Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0.txt) | POM nicht im Cache, Lizenz der Gruppe |

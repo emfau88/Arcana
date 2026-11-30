@@ -85,7 +85,7 @@ Android-Zurück folgt der Routen-Historie, Tabs sind Wurzeln (bestehende Regel).
 
 ## 4 · Erste Sitzung und Wiederkehr
 
-**Erste Sitzung (Ziel ≤ 90 s bis zur Karte):** Willkommen → 7 Fragen (je ≤ 8 s, überspringbar) → Enthüllung (≤ 8 s) → Heute verdeckt → Karte enthüllen → Botschaft. Kein Geburtsdatum, keine Benachrichtigungsfrage, kein Kauf in der ersten Sitzung.
+**Erste Sitzung (Ziel ≤ 90 s bis zur Karte):** Willkommen → 7 Fragen (je ≤ 8 s, überspringbar) → Enthüllung (≤ 8 s) → Heute verdeckt → Karte enthüllen → Botschaft. Kein Geburtsdatum, keine Benachrichtigungsfrage, keine Sperre vor der ersten Karte. Seit D-87 und D-88 wird die Edition in der ersten Sitzung vorgestellt: als ruhige Karte unter der Enthüllung (K1) und einmalig als eigene Seite direkt nach der Enthüllung, vor der ersten Karte (K2), beides mit einem Tipp schließbar (`MONETIZATION_CONCEPT.md` §2.3).
 
 **Tag 2–7:** Heute zeigt nach der Enthüllung höchstens einen Hinweis (Weltvorstellung, Kartenstufe, Meilenstein). Ab Reisetag 3 einmalig die Frage nach einer sanften Erinnerung (ablehnbar, nie wiederholt, später im Profil änderbar).
 

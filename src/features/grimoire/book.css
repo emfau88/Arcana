@@ -444,6 +444,18 @@
   color: var(--book-ink);
   text-align: center;
 }
+/* Seal of the ARCANA Edition (V08): a ring with a star in the ink of the page. */
+.book__seal {
+  display: grid;
+  justify-items: center;
+  gap: var(--s-1);
+  margin: var(--s-4) 0 0;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--book-ink);
+}
 /* Share the Ex Libris (V07.1, J5): a link in the ink of the page, centred, tap target ≥ 48 px. */
 .book-page .book__exlibris-share {
   display: block;

@@ -1,0 +1,104 @@
+{
+  "tag": "de-360",
+  "shots": 23,
+  "notes": {
+    "buttons": [
+      {
+        "w": 328,
+        "h": 51
+      },
+      {
+        "w": 328,
+        "h": 51
+      }
+    ],
+    "firstSessionMs": 19433,
+    "k2OnlyOnce": true,
+    "noOffersAfterPurchase": true
+  },
+  "errors": [],
+  "contrast": {
+    "texts": 924,
+    "fails": [],
+    "worst": [
+      {
+        "screen": "03-ich-eintrag",
+        "key": "span.tabbar__label",
+        "text": "Ich",
+        "size": 11.5,
+        "large": false,
+        "gradient": false,
+        "median": 10.49,
+        "p95": 4.64,
+        "min": 4.5,
+        "pass": true,
+        "p95Raw": 4.9
+      },
+      {
+        "screen": "04-k3-profil-leseprobe",
+        "key": "span.tabbar__label",
+        "text": "Ich",
+        "size": 11.5,
+        "large": false,
+        "gradient": false,
+        "median": 10.49,
+        "p95": 4.64,
+        "min": 4.5,
+        "pass": true,
+        "p95Raw": 4.9
+      },
+      {
+        "screen": "12-profil-voll",
+        "key": "span.tabbar__label",
+        "text": "Ich",
+        "size": 11.5,
+        "large": false,
+        "gradient": false,
+        "median": 10.49,
+        "p95": 4.64,
+        "min": 4.5,
+        "pass": true,
+        "p95Raw": 4.9
+      },
+      {
+        "screen": "12-profil-voll-rituale",
+        "key": "span.tabbar__label",
+        "text": "Ich",
+        "size": 11.5,
+        "large": false,
+        "gradient": false,
+        "median": 10.49,
+        "p95": 4.64,
+        "min": 4.5,
+        "pass": true,
+        "p95Raw": 4.9
+      },
+      {
+        "screen": "15c-kartenruecken-wahl",
+        "key": "span.tabbar__label",
+        "text": "Ich",
+        "size": 11.5,
+        "large": false,
+        "gradient": false,
+        "median": 10.49,
+        "p95": 4.64,
+        "min": 4.5,
+        "pass": true,
+        "p95Raw": 4.9
+      },
+      {
+        "screen": "15b-siegel-ex-libris",
+        "key": "span.book__num",
+        "text": "II",
+        "size": 20.8,
+        "large": false,
+        "gradient": false,
+        "median": 4.8,
+        "p95": 4.85,
+        "min": 4.5,
+        "pass": true,
+        "p95Raw": 4.85
+      }
+    ]
+  }
+}

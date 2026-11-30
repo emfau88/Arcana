@@ -16,6 +16,7 @@ import { ArchetypePortrait } from '../../ui/Portrait.tsx';
 import { warmFont, warmImage, whenIdle } from '../../ui/warm.ts';
 import { warmWorld } from '../../ui/World.tsx';
 import { onRadioGroupKey } from '../../ui/radiogroup.ts';
+import { EDITION_FIRST_KEY, EditionTeaser } from '../edition/Edition.tsx';
 
 /* --------------------------------------------------------------- Questions */
 
@@ -232,7 +233,7 @@ export const REVEAL_TOTAL_MS = 4300;
 const at = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
 
 export function ArchetypeReveal({ parsed }: { parsed: ParsedRoute }) {
-  const { t, pack, state, tx } = useApp();
+  const { t, pack, state, tx, edition } = useApp();
   useModules(['archetypes']);
   const reduced = useReducedMotion();
   const [skipped, setSkipped] = useState(false);
@@ -254,12 +255,14 @@ export function ArchetypeReveal({ parsed }: { parsed: ParsedRoute }) {
     return () => window.clearTimeout(id);
   }, [reduced]);
 
+  // K2 (D-88): where the Edition can be bought, its page comes once between the reveal and the first card.
+  const firstOffer = edition.canBuy && Boolean(archetype) && !state.seen.some((x) => x.key === EDITION_FIRST_KEY);
   const ctaButton = fromProfile ? (
     <button type="button" className="btn btn--primary btn--block archetype__cta" onClick={() => goBack(parsed)}>
       {t.archetype.toProfile}
     </button>
   ) : (
-    <button type="button" className="btn btn--primary btn--block archetype__cta" onClick={() => navigate('/today', { replace: true })}>
+    <button type="button" className="btn btn--primary btn--block archetype__cta" onClick={() => navigate(firstOffer ? '/edition/welcome' : '/today', { replace: true })}>
       {t.archetype.toToday}
     </button>
   );
@@ -356,6 +359,8 @@ export function ArchetypeReveal({ parsed }: { parsed: ParsedRoute }) {
             <p className="italic-serif archetype__question">{archetype.reflection[locale]}</p>
           </section>
         </div>
+        {/* K1 (V08): two real sentences from the own relationship pattern, only where the Edition can be bought. */}
+        <EditionTeaser id={archetype.id} />
         <p className="small archetype__basis">{manual ? t.archetype.basisManual : fmt(t.archetype.basis, { n: answered })}</p>
         {/* G13 (0.7.1): one calm invitation to the second pillar, only on the first reveal and without a date. */}
         {!fromProfile && !state.personal?.birthDate ? (

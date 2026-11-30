@@ -46,6 +46,7 @@ export function PrivacyPage({ parsed }: { parsed: ParsedRoute }) {
     ['privacy-share', p.shareTitle, p.share],
     ['privacy-backup', p.backupTitle, p.backup],
     ['privacy-reminder', p.reminderTitle, p.reminder],
+    ['privacy-buying', p.buyingTitle, p.buying],
     ['privacy-delete', p.deleteTitle, p.delete],
   ];
   return (

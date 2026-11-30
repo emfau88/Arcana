@@ -24,6 +24,7 @@ import { Flank, StarGlyph } from '../../ui/Ornaments.tsx';
 import { Medallion } from '../../ui/Medallion.tsx';
 import { Prose } from '../../ui/Prose.tsx';
 import { DetailHeader } from '../grimoire/DetailShell.tsx';
+import { ChallengeDeep, YearCourse } from '../edition/Edition.tsx';
 import './discover.css';
 
 const base = import.meta.env.BASE_URL;
@@ -334,6 +335,9 @@ export function NumbersPage({ parsed }: { parsed: ParsedRoute }) {
           </Section>
         )}
 
+        {/* K6 (V08): the months of the personal year; all twelve are Edition. */}
+        {birthDate ? <YearCourse birthDate={birthDate} todayKey={state.todayKey} from={self} /> : null}
+
         <Section id="num-all" label={d.numbers.all}>
           <ul className="discover-numbers">
             {LIFE_NUMBERS.map((n) => (
@@ -439,6 +443,7 @@ function NumberBody({ n, parsed }: { n: LifeNumber; parsed: ParsedRoute }) {
                   </li>
                 ))}
               </ul>
+              <ChallengeDeep n={n} />
             </Section>
           ) : null}
           <Section id="nb-reflections" label={d.number.reflections}>

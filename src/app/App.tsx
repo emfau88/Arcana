@@ -38,6 +38,7 @@ const discoverChunk = chunk(() => import('../features/discover/Discover.tsx'));
 const pillarChunk = chunk(() => import('../features/pillar/Pillar.tsx'));
 const backupChunk = chunk(() => import('../features/profile/Backup.tsx'));
 const aboutChunk = chunk(() => import('../features/profile/About.tsx'));
+const editionChunk = chunk(() => import('../features/edition/Edition.tsx'));
 const Questionnaire = onboardingChunk.screen((m) => m.Questionnaire);
 const ArchetypeReveal = onboardingChunk.screen((m) => m.ArchetypeReveal);
 const Oracle = oracleChunk.screen((m) => m.Oracle);
@@ -66,6 +67,8 @@ const BirthdatePage = discoverChunk.screen((m) => m.BirthdatePage);
 const BackupPage = backupChunk.screen((m) => m.BackupPage);
 const PrivacyPage = aboutChunk.screen((m) => m.PrivacyPage);
 const LicensesPage = aboutChunk.screen((m) => m.LicensesPage);
+const EditionPage = editionChunk.screen((m) => m.EditionPage);
+const PairingPage = editionChunk.screen((m) => m.PairingPage);
 
 /**
  * `texts` loads content modules the first path needs later (the reveal after the questions).
@@ -127,6 +130,8 @@ function sceneOf(route: Route): WorldScene {
     case 'why':
     case 'share':
     case 'birthdate':
+    case 'edition':
+    case 'pairing':
       // Sub-pages of "Ich": the same room, dimmed like the calm screens (long text, lists).
       return 'profile-calm';
     case 'journey':
@@ -159,7 +164,7 @@ function sceneOf(route: Route): WorldScene {
 }
 
 export function App() {
-  const { state, t, actions } = useApp();
+  const { state, t, actions, has } = useApp();
   const parsed = useRoute();
   const mainRef = useRef<HTMLElement>(null);
   const parsedRef = useRef<ParsedRoute>(parsed);
@@ -168,9 +173,11 @@ export function App() {
   useMotionClass();
   useReminderSync();
   const { dailies, readings, journal, events } = state;
+  // V08: the back of the Edition opens with the purchase, not with the journey.
+  const editionBack = has('edition.identity');
   const back = useMemo(
-    () => activeBack(state.settings.cardBack, journeyDays(factsOf({ dailies, readings, journal, events }))),
-    [state.settings.cardBack, dailies, readings, journal, events],
+    () => activeBack(state.settings.cardBack, journeyDays(factsOf({ dailies, readings, journal, events })), editionBack),
+    [state.settings.cardBack, dailies, readings, journal, events, editionBack],
   );
 
   // The archetype texts (reveal sentence, second voice) come along, so the reveal is complete offline
@@ -267,7 +274,8 @@ export function App() {
     : state.settings.onboardingDone && parsed.route.name === 'welcome'
       ? { name: 'today' }
       : parsed.route;
-  const showNav = !FLOW_ROUTES.has(route.name) && state.settings.onboardingDone;
+  // K2 (V08): the one-time Edition page after the reveal still belongs to the first path.
+  const showNav = !FLOW_ROUTES.has(route.name) && !(route.name === 'edition' && route.first) && state.settings.onboardingDone;
 
   let screen: ReactNode;
   switch (route.name) {
@@ -306,6 +314,12 @@ export function App() {
       break;
     case 'profile':
       screen = <Profile />;
+      break;
+    case 'edition':
+      screen = <EditionPage key={String(route.first)} parsed={parsed} first={route.first} />;
+      break;
+    case 'pairing':
+      screen = <PairingPage key={route.other} parsed={parsed} other={route.other} />;
       break;
     case 'settings':
       screen = <Settings parsed={parsed} />;

@@ -14,5 +14,21 @@
     "budgetKb": 30,
     "quality": 0.92,
     "ok": true
+  },
+  {
+    "file": "backs/cardback-edition.webp",
+    "size": "720x1080",
+    "kb": 93.9,
+    "budgetKb": 140,
+    "quality": 0.92,
+    "ok": true
+  },
+  {
+    "file": "backs/thumbs/cardback-edition.webp",
+    "size": "240x360",
+    "kb": 14.7,
+    "budgetKb": 30,
+    "quality": 0.92,
+    "ok": true
   }
 ]

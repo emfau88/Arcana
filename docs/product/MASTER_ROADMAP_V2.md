@@ -1,6 +1,6 @@
 # MASTER_ROADMAP_V2 · Pakete, Bulks, Aufwand, Release-Umfang
 
-**Stand:** 29.11.2026 (Plan vom 26.11.2026; Fortschritt bis 0.7.0 und das laufende 0.7.1 in §0.1) · **Status:** verbindliche Planungsgrundlage. Umgesetzt wird **nur ein vom Eigentümer freigegebenes Paket**. Jedes Paket endet mit einem Bericht und wartet auf Freigabe. Grundlage: `PRODUCT_VISION_V2.md`, `PRODUCT_SYSTEMS.md`, `PROGRESSION_DESIGN.md`, `CONTENT_MASTERPLAN.md`, `INFORMATION_ARCHITECTURE.md`, `MONETIZATION_CONCEPT.md`. Bilder: `docs/visual/ASSET_REQUESTS.md`.
+**Stand:** 30.11.2026 (Plan vom 26.11.2026; Fortschritt bis 0.7.2 in §0.1) · **Status:** verbindliche Planungsgrundlage. Umgesetzt wird **nur ein vom Eigentümer freigegebenes Paket**. Jedes Paket endet mit einem Bericht und wartet auf Freigabe. Grundlage: `PRODUCT_VISION_V2.md`, `PRODUCT_SYSTEMS.md`, `PROGRESSION_DESIGN.md`, `CONTENT_MASTERPLAN.md`, `INFORMATION_ARCHITECTURE.md`, `MONETIZATION_CONCEPT.md`. Bilder: `docs/visual/ASSET_REQUESTS.md`.
 
 **Aufwand** in Agenten-Sitzungen (eine Sitzung ≈ ein zusammenhängender Arbeitslauf mit Tests und Bericht). Kalenderzeit hängt zusätzlich an Freigaben, Bildproduktion und Textprüfung durch den Eigentümer.
 
@@ -15,10 +15,11 @@
 | **V06** Zahlen und Symbole | 0.6 | Entdecken-Tab, Numerologie als **zweite Säule der Identität**, Engelszahlen, Symbol-Lexikon | 6–7 | B4 | QG-V06 |
 | **V07** Fertigstellung 1.0 | 0.7 | weitere Teilen-Vorlagen, Erinnerung, **Sicherung und Wiederherstellung**, Härtung (G3) | 4–5 | – | QG-V07 mit G3 |
 | **0.7.1** Feinschliff (kein V-Paket, D-82) | 0.7.1 | Befunde der unabhängigen Prüfung vom 29.11.2026: Kontrast, Sprachwechsel, erste Woche, „Ich“, Orakel schmal, Technik, Legungstexte, Lektorat, Icon | 8–11 | neuer Bulk für Icon und Sigillen | QG-0.7.1 |
-| **0.7.2** Lektorat (kein V-Paket, D-85) | 0.7.2 | alle Texte DE und EN vollständig gelesen und korrigiert (E18, S-83), keine neuen Inhalte | 1 | – | QG-0.7.2, schlank nach D-83 |
+| **0.7.2** Lektorat (kein V-Paket, D-85) | 0.7.2 | alle Texte DE und EN vollständig gelesen und korrigiert (E18, S-83), keine neuen Inhalte | 1 | – | QG-0.7.2, schlank nach D-83; gemergt `c8fd778`, Tag `v0.7.2` (D-86) |
+| **V08** Edition und In-App-Kauf (D-87) | 0.8 | läuft (D-88): Edition-Inhalte, Edition-Seite und Leseproben, Kaufmomente ab der ersten Sitzung, Play Billing als eigenes Plugin | 6–7 | A31 (geliefert) | QG-V08; echter Kauftest im internen Test |
 | **Veröffentlichung** (ohne V-Nummer, nur auf Zuruf, D-74) | 1.0 | Name und App-ID, Play-Konto, geschlossener Test falls nötig, Store-Eintrag (G4), Edition mit Play Billing (falls freigegeben) | 1–2, mit Edition ≈ 2 mehr | B5 (A18, A31) | G4 → **öffentlicher Release** |
 | 1.1 | 1.1 | Mondphasen und Rituale | 3–4 | B6 | Update |
-| 1.2 | 1.2 | erstes Premium-Deck, visueller PDF-Export, zwei Edition-Legungen, Mondreise, Sanfter Spiegel | 5–7 | B7 | Update |
+| 1.2 | 1.2 | erstes Premium-Deck, visueller PDF-Export, Mondreise, Sanfter Spiegel | 5–7 | B7 | Update |
 | 1.3+ | – | spirituelle Themenreisen, weitere Decks, Traumtagebuch, Namenszahlen, Jahreskreis, virtuelle Talismane (Backlog), ggf. Kleine Arkana | offen | offen | nach Marktdaten (G5) |
 
 **Summe bis 1.0: ≈ 31–37 Sitzungen** (nach den Ergänzungen R1–R7, §11). Bei etwa drei Sitzungen pro Woche plus Freigaben und Bildproduktion: **≈ 11–13 Wochen** bis zum öffentlichen Release. Größter Unsicherheitsfaktor: Textproduktion und Prüfung (≈ 1.500 Texte je Sprache).
@@ -255,23 +256,65 @@ Seit D-83 (Eigentümer, 29.11.2026) schlank: nur das Wichtige, minimale Tests. B
 - [ ] Bulk 5 · Orakel auf schmalem Bildschirm: zurückgestellt (D-83)
 - [x] Bulk 6 · Technik, schlank (2/2), erledigt 29.11.2026 (S-82): F-20 `storage.persist()` nur im Web, F-21 Actions auf feste Hashes; B-19 und das Aufteilen großer Dateien zurückgestellt (D-83)
 - [ ] Bulk 7 · Legungstexte: zurückgestellt (D-83)
-- [ ] Bulk 8 · Texte und Bilder für 1.0 (2/4)
+- [ ] Bulk 8 · Texte und Bilder für 1.0 (3/5)
   - [x] Bildanfrage A35 App-Icon und A36 Sigillen in `docs/visual/ASSET_REQUESTS.md`
   - [ ] Bilder A35/A36 erzeugen (Eigentümer)
-  - [ ] D-08 Archetyp-Namen (Eigentümer)
-  - [x] Lektorat E18: Eigentümer hat es Claude übertragen (D-85); alle Texte DE und EN gelesen und korrigiert, 204 Textzeilen, als 0.7.2 auf `feature/v072-lektorat` (S-83, QG-0.7.2, Pull Request [#16](https://github.com/emfau88/Arcana/pull/16))
+  - [x] D-08 Archetyp-Namen: mit dem Merge von #16 freigegeben, die Namen bleiben (D-86)
+  - [x] Lektorat E18: Eigentümer hat es Claude übertragen (D-85); alle Texte DE und EN gelesen und korrigiert, 204 Textzeilen, als 0.7.2 (S-83, QG-0.7.2, Pull Request [#16](https://github.com/emfau88/Arcana/pull/16)), gemergt als `c8fd778`, Tag `v0.7.2` (D-86)
+  - [ ] Abschwächung prüfen (Eigentümer, D-86): 14 Stellen mit Aussagen über andere Menschen, davon 8 unsicher, in `docs/LEKTORAT_ABSCHWAECHUNG.md`; der Eigentümer nennt die Nummern, die wieder stärker werden sollen
 - [ ] Bulk 9 · Echtes Gerät (Eigentümer): TalkBack mit Gesten, Kaltstart, B-11, B-13, Favicon
 - [x] Bulk 10 · Abschluss QG-0.7.1, schlank nach D-83 (3/3), erledigt 29.11.2026
   - [x] `npm run check` grün (402 Unit-Tests), E2E 73/0, Kontrast DE 360 × 800 und EN 412 × 915 je 0 Texte unter dem Mindestwert
   - [x] Leistung gegen §6 und Android: NOT RUN nach D-83 (keine Änderung an Bildern, Laden oder nativer Schicht)
   - [x] Pull Request [#14](https://github.com/emfau88/Arcana/pull/14) mit vier grünen GitHub-Checks freigegeben, gemergt als `baf51fd`, Tag `v0.7.1` (D-84)
 
+### V08 · Edition und In-App-Kauf (0.8.0) · Branch `feature/v08-edition` · läuft seit 30.11.2026 (D-87, D-88)
+
+Grundlage: `MONETIZATION_CONCEPT.md` §1 (M5 bis M7 neu), §2.2, §2.3 und §8; Gründe und Alternativen in S-84. Eine App, kostenlos zu installieren, die Edition als einmaliger In-App-Kauf. Nichts, was in 0.7.2 kostenlos ist, wird gesperrt. Tests schlank nach D-83, dazu die Kauflogik vollständig als Unit-Tests.
+
+- [x] V08.0 Regeln und Plan (2/2), erledigt 30.11.2026
+  - [x] Regelwerk geändert (M5, M6, M7, Kaufmomente K1 bis K9), Plan in Bulks, Entscheidungen E21 bis E23 (D-87, S-84)
+  - [x] Mittelweg für die erste Sitzung eingetragen: Edition-Seite (K2) direkt nach der Enthüllung, vor der ersten Karte, mit „Später“; Einbau freigegeben (D-88)
+- [x] V08.1 Edition-Inhalte DE und EN (5/5), erledigt 30.11.2026
+  - [x] Profil: Beziehungsmuster, innere Spannungen, Vertiefung der Ergänzung, Ritualreihe je Archetyp (Modul `edition`, 64 Texte je Sprache, S-85)
+  - [x] Zusammenspiel: 36 Paare mit je Titel, Leseprobe, Geschenk, Reibung und Frage (180 Texte je Sprache), ohne Aussagen über Gedanken oder Gefühle der anderen Person (Content-Gate: `FORBIDDEN_OTHERS`, Unit-Test)
+  - [x] Zahlen: Herausforderung jeder Lebenszahl ausführlich (12 Texte) und Jahresverlauf (9 Texte: wie das persönliche Jahr seine Monate färbt; die Monatstexte gibt es schon)
+  - [x] Legungen: Rahmen und Beschreibungen für Zwei Wege, Verbindung, Innerer Konflikt (4) und Lebensbogen (7, im Plan „Lebensweg“, umbenannt wegen des Themas „Beruf & Lebensweg“, S-86); beide neuen Legungen mit Definition in `src/domain/spreads.ts`
+  - [x] Texte der Edition-Seite, der Leseproben und der Kaufmomente (`src/i18n/screens.*.ts`, Block `edition`); Content-Gate 0 Fehler
+- [x] V08.2 Edition-Flächen ohne Kauf (4/4), erledigt 30.11.2026
+  - [x] Edition-Seite unter „Ich“, Seite „Zusammenspiel“, Edition-Abschnitt in der Legungswahl, Jahresverlauf (`src/features/edition/`), Siegel im Ex Libris (im Code gezeichnet) und Kartenrücken A31 (wählbar mit dem Kauf, nie über die Reise)
+  - [x] Leseproben (K3, K4, K6): Anfang echt lesbar, Rest nur mit dem Recht `edition.*`
+  - [x] Ohne Billing unsichtbar (Web, Pages): `tests/e2e/edition.spec.ts`; mit Kaufmöglichkeit in beiden Zuständen (vor und nach dem Kauf) über einen Build mit Test-Shop (`VITE_SHOP=test`, `scripts/edition-showcase.mjs`), der Test-Shop ist im ausgelieferten Build nicht enthalten
+  - [x] Screenshots DE und EN bei 360 und 412 px als Vorschlag zur Durchsicht (E23, D-57): `docs/evidence/v08-edition/`; Kontrast als Mindestwert gemessen (DE 360, EN 412)
+- [ ] V08.3 Kauf-Technik (5/5 gebaut, echter Kauf noch ungeprüft: V08.6)
+  - [x] Eigenes kleines Capacitor-Plugin mit der Google Play Billing Library 8.3.0 (`BillingPlugin.java`, Option A). Die Bibliothek bringt `com.android.vending.BILLING`, `ACCESS_NETWORK_STATE` und `INTERNET` mit; `INTERNET` ist im Manifest wieder entfernt (S-87), im gebauten Manifest geprüft. Datenschutztext nennt den Kauf über Google Play
+  - [x] `PlayShop` (`src/platform/play-shop.ts`): Produkt `arcana_edition` abfragen (Preis kommt von Google, nie fest im Code), Kauf, Bestätigung sofort nach Zahlung, ausstehender Kauf, Abbruch, Fehler
+  - [x] „Käufe wiederherstellen“, Abgleich beim Start und bei Rückkehr in die App, offline gilt der letzte von Google bestätigte Stand, Erstattung nimmt das Recht zurück
+  - [x] Recht lokal in kv `entitlements`; nicht in der Sicherungsdatei (IA §5.7); ein gespeicherter Stand allein öffnet nichts ohne den echten Shop
+  - [x] Unit-Tests für jeden Zustand (`tests/unit/play-shop.test.tsx`, `shop.test.tsx`); Android-Debug-Build im Emulator (Pixel_7, Android 16) startet ohne Absturz, Kauf dort nicht möglich („Billing nicht unterstützt“), die App zeigt dann kein Angebot
+- [x] V08.4 Kaufmomente (4/4), erledigt 30.11.2026
+  - [x] K1 Karte unter der Enthüllung und K2 einmalige Edition-Seite direkt nach der Enthüllung, vor der ersten Karte, mit gleichwertigem „Später“ (D-88): beide Knöpfe gleich groß (gemessen), K2 kommt nachweislich nur einmal. Der Weg mit „Später“ kostet einen Tipp; die 90 s bis zur Karte sind mit Menschen noch nicht gemessen
+  - [x] K5 Legungswahl, K7 Zeile nach gespeicherter Legung, K8 Hinweis auf „Heute“ an Reisetag 8 und 12 (statt 3 und 7: dort stehen Meilensteine, S-86), am Ende der Tagesseite, höchstens ein automatisches Angebot pro Tag (Unit-Tests)
+  - [x] Nach dem Kauf: Dank, Siegel, keine Angebote mehr (Unit, Ablauf im Test-Shop)
+  - [x] Verbotene Stellen als Test (`tests/unit/edition-places.test.ts`): kein Angebot zwischen Ziehen und Botschaft, in laufender Legung, Ritual, Meilenstein-Moment, Rückblick, Sicherung
+- [ ] V08.5 Abschluss QG-V08 (3/4), Gate am 30.11.2026: PASS mit Hinweisen (`docs/PROJECT_STATUS.md`)
+  - [x] `npm run check` (432 Tests) und E2E (77 bestanden) grün; Kontrast DE 360 und EN 412 ohne Wert unter dem Minimum
+  - [x] Leistung gegen §6 (alle Obergrenzen eingehalten, Schritt gegen v0.7.2 höchstens +1,3 %) und Android-Emulator (Kernablauf 12/12, Kaltstart ≤ 3,0 s, APK 16,0 MB). Hinweis: Kaltstart 0,1 bis 0,5 s langsamer als 0.7.0
+  - [x] Datenschutztext (Abschnitt „Kauf der Edition“) und Lizenzliste (Kaufbibliothek und was sie mitbringt) angepasst
+  - [ ] Version 0.8.0 und Pull Request #18: erledigt. **Offen:** Merge und Tag `v0.8.0` nur auf Zuruf
+- [ ] V08.6 Echter Kauftest (im Schritt „Veröffentlichung“, 0/3)
+  - [ ] Produkt in der Play Console angelegt (Eigentümer), App-Bundle im internen Test
+  - [ ] Kauf, Wiederherstellen, Erstattung und Offline-Start mit Lizenztestern geprüft (Eigentümer; nie echtes Geld durch den Agenten)
+  - [ ] Erst danach öffentlicher Release
+
+**Beim Eigentümer vor oder während V08:** E21 Preis, E22 Umfang zum Start, E23 Durchsicht der Kaufflächen, E15 Zahlungsprofil, öffentliche Kontaktadresse und Steuer.
+
 ### Veröffentlichung (Google Play, ohne V-Nummer, nur auf Zuruf des Eigentümers, D-74)
 
 - [ ] Name und App-ID (E11), Play-Konto mit Händlerprofil (E15), geschlossener Test nur falls nötig (E17)
 - [ ] Upload-Schlüssel und App-Bundle mit der finalen ID
 - [ ] Store-Eintrag (G4, E18): Name, Icon, Store-Texte DE/EN, Screenshots, Store-Grafik A18, Datenschutzerklärung, Inhaltsbewertung, Data-Safety-Angaben
-- [ ] Edition mit Play Billing (früher V07.4, nur mit Freigabe E14/E15)
+- [ ] Echter Kauftest der Edition im internen Test (V08.6, D-87); die Edition selbst entsteht vorher im Paket V08
 - [ ] Öffentlicher Release, Version und Tag `v1.0.0`
 
 ### Nach dem Release
@@ -423,7 +466,7 @@ Schritte in der Checkliste §0.1. **Fertig, wenn** der Eigentümer den Tagesorak
 | Version | Inhalt | Abhängigkeit | Aufwand | Bilder |
 |---|---|---|---|---|
 | **1.1 Mond** | Mondphase (Meeus), Kalender, Deutung, Neumond-Intention, Vollmond-Reflexion, 12 Rituale (6 Edition), Mond in Heute, Teilen J6 | 1.0 | 3–4 | B6: A34 Mondwelt |
-| **1.2** | erstes Premium-Deck (Einzelkauf), visueller PDF-Export (E6), Innerer Konflikt und Lebensweg (Edition), Mondreise (E16), Sanfter Spiegel | 1.1, Billing | 5–7 | B7: Deck (23 Bilder), Anfrage erst nach Entscheidung |
+| **1.2** | erstes Premium-Deck (Einzelkauf), visueller PDF-Export (E6), Mondreise (E16), Sanfter Spiegel | 1.1, Billing | 5–7 | B7: Deck (23 Bilder), Anfrage erst nach Entscheidung |
 | **1.3+** | spirituelle Themenreisen (Einzelkauf, Edition-Erweiterung oder Abo), weitere Premium-Decks als Serie, Traumtagebuch mit Symbolen, Namenszahlen (E12), Jahreskreis (8 Feste), virtuelle Talismane und Sammelobjekte als **kostenlose** Entdeckung (Backlog: keine Zufallsziehung, keine Lootbox, keine virtuelle Währung). Kleine Arkana nur bei klarer Nachfrage | Marktdaten (G5) | offen | offen |
 
 **G5 · Marktvalidierung** (Eigentümer): 90 Tage nach 1.0. Grundlage: Play-Console-Zahlen (`MONETIZATION_CONCEPT.md` §6). Entscheidet über Abo, Decks, Kleine Arkana.
@@ -541,13 +584,16 @@ Regeln:
 | E11 | Finaler App-Name und App-ID (lässt sich nach dem ersten Play-Upload nicht mehr ändern). Eigentümer 27.11.2026: Es gibt eine alte Live-App ohne Nutzer, die ARCANA ersetzen soll; ob ihr Eintrag überschrieben wird oder ein neuer entsteht, hängt am Kontotyp und am Erstellungsdatum des Play-Kontos (noch offen) | vor dem ersten Upload festlegen | Schritt „Veröffentlichung“ (D-74) |
 | E12 | Namenszahlen erst ab 1.3 | ja | – |
 | E13 | Lokale Benachrichtigungen über das offizielle Capacitor-Plugin (Projektabhängigkeit, kostenlos, ohne Dienst) | **entschieden 28.11.2026 (D-76):** ja, nur in der Android-App, im Web ausgeblendet | V07.2 |
-| E14 | Billing für 1.0 und Technik Option A (eigenes Plugin mit Play Billing) | offen, wird im Schritt „Veröffentlichung“ entschieden (D-74); ohne Freigabe erscheint 1.0 kostenlos | Schritt „Veröffentlichung“ (D-74) |
+| E14 | Billing für 1.0 und Technik Option A (eigenes Plugin mit Play Billing) | **entschieden 30.11.2026 (D-87):** ja. In-App-Käufe gehören in den ersten Release; Einbau als Paket V08 vor dem Upload, Start auf Zuruf | V08 |
 | E15 | Play-Konto, Händlerprofil, öffentliche Adresse, Datenschutzerklärung, steuerliche Klärung | im Schluss-Schritt klären | Schritt „Veröffentlichung“ (D-74) |
 | E16 | Abo erst nach 1.1, nur mit Inhaltsstrom | ja | nach 1.1 |
 | E17 | Geschlossener Test: Kanal, Testergruppe (ggf. Mindestanzahl und Dauer für neue Konten prüfen) | nur falls das Konto ihn verlangt oder gewünscht | Schritt „Veröffentlichung“ (D-74) |
 | E18 | Menschliches Lektorat vor 1.0 (Kosten) oder Prüfung durch den Eigentümer | **entschieden 29.11.2026 (D-85):** Lektorat aller Texte DE und EN durch Claude als 0.7.2 (S-83); Store-Texte entstehen erst mit der Veröffentlichung (G4) | V07 |
 | E19 | Sicherung auf Android: Datei über System-Teilen und Datei-Auswahl, oder zusätzlich das offizielle Capacitor-Dateisystem-Plugin (Projektabhängigkeit, kostenlos, ohne Dienst). Visueller PDF-Export später Free oder Edition | **entschieden 26.11.2026 (D-43):** Teilen/Auswahl zuerst, Plugin nur wenn nötig; PDF-Export Free. Stand 28.11.2026: `@capacitor/filesystem` ist seit V04.7 für das Teilen eingebunden; die Sicherung kann es mitnutzen, ohne neue Abhängigkeit Umsetzung in V07.3: Speichern-Dialog des Systems über das kleine eigene Plugin `BackupFile`, keine neue Abhängigkeit (S-75) | V03.1, V07.3 |
 | E20 | Teilen auf Android über das offizielle Capacitor-Share-Plugin (Projektabhängigkeit, kostenlos, ohne Dienst) | **entschieden 26.11.2026 (D-47):** ja | V04 |
+| E21 | Preis der Edition zum Start | 4,99 € zum Start, später 7,99 € mit mehr Inhalt (S-84); der Preis wird in der Play Console gesetzt, nicht im Code | vor V08.6 |
+| E22 | Umfang der Edition zum Start: Profil-Vertiefung, Zusammenspiel zweier Archetypen (neu, C11), Jahresverlauf, vier Legungen (zwei aus 1.2 vorgezogen) | wie geplant (S-84) | vor V08.1 |
+| E23 | Durchsicht der neuen Kaufflächen (K1, K2, Edition-Seite, Leseproben) an Screenshots | Vorschlag kommt mit V08.2 und V08.4 (D-57) | V08.2, V08.4 |
 
 ## 10 · Nächste Schritte
 

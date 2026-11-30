@@ -12,6 +12,7 @@ import { chapterKeys } from './chapter-keys.ts';
 import { numbersKeys } from './numbers-keys.ts';
 import { angelsKeys } from './angels-keys.ts';
 import { symbolsKeys } from './symbols-keys.ts';
+import { editionKeys } from './edition-keys.ts';
 import { LEXICON_SYMBOL_IDS, SYMBOL_CARDS, symbolSources } from '../symbols.ts';
 import { ARCHETYPE_ORDER, LOCALES, type Locale } from '../../domain/types.ts';
 import { FORBIDDEN, PLACEHOLDER, sentences } from '../validate.ts';
@@ -99,6 +100,19 @@ export const FORBIDDEN_RITUAL: readonly RegExp[] = [
  * address the reader as feminine singular, so the texts never use that form (S-32).
  */
 export const FORBIDDEN_ADDRESS: readonly RegExp[] = [/\b[Aa]ls (?:Suchende|Hütende|Sehende|Verwandelnde|Wandernde|Schaffende|Weise|Erneuernde)\b/];
+
+/**
+ * Pairings and relationship texts describe patterns, never the inner life of another person
+ * (AGENTS.md: no statements about other people's thoughts; MONETIZATION_CONCEPT §2.2).
+ */
+export const FORBIDDEN_OTHERS: readonly RegExp[] = [
+  /\b(?:er|sie|dein Gegenüber|die andere Person|der andere Mensch) (?:denkt|fühlt|empfindet|will|liebt|meint|glaubt)\b/i,
+  /\binsgeheim\b/i,
+  /\bin Wahrheit (?:denkt|fühlt|will)\b/i,
+  /\b(?:he|she|they|the other person|your partner) (?:thinks?|feels?|wants?|loves?|believes?|secretly)\b/i,
+  /\bsecretly\b/i,
+  /\bdeep down\b/i,
+];
 
 /** A lens is one or two plain sentences, not two clauses held together by a semicolon (S-33). */
 export const FORBIDDEN_SEMICOLON: readonly RegExp[] = [/;/];
@@ -309,6 +323,25 @@ export const MODULE_RULES: Partial<Record<ModuleId, ModuleRules>> = {
       { pattern: /^symbol\.[a-z]+\.reflection$/, maxLen: 120, sentences: [1, 1], question: true, group: 'reflection' },
     ],
     forbidden: [...FORBIDDEN_SYMBOL, ...FORBIDDEN_ADDRESS, ...FORBIDDEN_SEMICOLON, ...FORBIDDEN_FUTURE],
+  },
+  // V08.1: Edition texts (profile depth, pairings). Part 1 of a relation and the lead of a pair are the free reading samples.
+  edition: {
+    required: () => editionKeys(),
+    rules: [
+      { pattern: /^relation.[a-z]+.1$/, maxLen: 260, sentences: [2, 3], group: 'relation' },
+      { pattern: /^relation.[a-z]+.2$/, maxLen: 520, sentences: [3, 5] },
+      { pattern: /^tension.[a-z]+.[12]$/, maxLen: 320, sentences: [2, 4] },
+      { pattern: /^complementDeep.[a-z]+$/, maxLen: 420, sentences: [3, 5] },
+      { pattern: /^ritual.[a-z]+.[1-3]$/, maxLen: 220, sentences: [1, 3] },
+      { pattern: /^pair.[a-z]+.[a-z]+.title$/, maxLen: 40 },
+      { pattern: /^pair.[a-z]+.[a-z]+.lead$/, maxLen: 240, sentences: [2, 2], group: 'pair-lead' },
+      { pattern: /^pair.[a-z]+.[a-z]+.gift$/, maxLen: 190, sentences: [1, 2], group: 'pair-gift' },
+      { pattern: /^pair.[a-z]+.[a-z]+.friction$/, maxLen: 200, sentences: [1, 2], group: 'pair-friction' },
+      { pattern: /^challengeDeep\.(?:[1-9]|11|22|33)$/, maxLen: 420, sentences: [3, 5] },
+      { pattern: /^yearArc\.[1-9]$/, maxLen: 360, sentences: [2, 4] },
+      { pattern: /^pair.[a-z]+.[a-z]+.question$/, maxLen: 140, sentences: [1, 1], question: true, group: 'pair-question' },
+    ],
+    forbidden: [...FORBIDDEN_RITUAL, ...FORBIDDEN_ADDRESS, ...FORBIDDEN_SEMICOLON, ...FORBIDDEN_FUTURE, ...FORBIDDEN_OTHERS],
   },
 };
 
