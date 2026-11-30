@@ -309,6 +309,15 @@ Grundlage: `MONETIZATION_CONCEPT.md` §1 (M5 bis M7 neu), §2.2, §2.3 und §8; 
 
 **Beim Eigentümer vor oder während V08:** E21 Preis, E22 Umfang zum Start, E23 Durchsicht der Kaufflächen, E15 Zahlungsprofil, öffentliche Kontaktadresse und Steuer.
 
+### 0.8.1 · Hinweise, Willkommen, Orakel in Schritten (kein V-Paket) · Branch `feature/v081-orakel` (D-92)
+
+Aus dem ersten Blick des Eigentümers in die Live-App (30.11.2026). Vorher-Nachher-Bilder: `docs/evidence/v081-orakel/`.
+
+- [x] Bulk 1 · Willkommen und Hinweise: Kasten entfernt, neue Überschrift, eine Zeile, Knopf „Meinen Archetyp entdecken“; Hinweis nur noch unter „Über diese Version“; „Fragen überspringen“ steht bei 360 × 804 mit Navigationsleiste frei
+- [x] Bulk 2 · Orakel wählen: leere Plätze mit Nummer und Name, Legungen als Liste mit Kartenzahl, Themen als Raster 2 × 3, Zeile mit Legung und Thema über dem Knopf „Karten legen“; kein seitliches Schieben mehr
+- [x] Bulk 3 · Legen und aufdecken: Karten werden nacheinander hingelegt, die nächste Karte leuchtet (drei Atemzüge, dann ruhig), die aufgedeckte Karte steht mit Name und Essenz unter der Legung, „Auswahl ändern“ bis zur ersten aufgedeckten Karte
+- [ ] Bulk 4 · Prüfen und ausliefern (2/5): [x] `npm run check` · [x] E2E · [ ] Android-Emulator · [ ] Version 0.8.1 und neues App Bundle · [ ] Freigabe des Eigentümers, Merge, Tag
+
 ### Veröffentlichung (Google Play, ohne V-Nummer, nur auf Zuruf des Eigentümers, D-74)
 
 - [ ] Name und App-ID (E11), Play-Konto mit Händlerprofil (E15), geschlossener Test nur falls nötig (E17)
