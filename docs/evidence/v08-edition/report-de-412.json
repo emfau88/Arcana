@@ -1,6 +1,6 @@
 {
   "tag": "de-412",
-  "shots": 21,
+  "shots": 23,
   "notes": {
     "buttons": [
       {
@@ -12,7 +12,7 @@
         "h": 51
       }
     ],
-    "firstSessionMs": 8317,
+    "firstSessionMs": 8731,
     "k2OnlyOnce": true,
     "noOffersAfterPurchase": true
   },

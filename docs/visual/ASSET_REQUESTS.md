@@ -31,7 +31,7 @@ Dieses Manifest legt fest, welche Bilder extern (z. B. mit ChatGPT) erzeugt werd
 | A33 | `symbols-sheet-1.png`, `symbols-sheet-2.png` | B4 / V06 | 24 Symbole des Lexikons | 2 Sheets, transparent | Liste mit den Kartenbildern abgeglichen (S-64), geprüft und exportiert (`art/b4/symbols/`, 256 px und 96 px, S-63), **eingebaut** im Symbol-Lexikon (`public/symbols/`, V06.4, S-68) |
 | A18 | `store-feature.png` | B5 / V07 | Store-Grafik 1024 × 500 | einzeln | geliefert (Lieferordner), Einbau im Schritt „Veröffentlichung“ nach E11 (Name, D-74) |
 | A22 | `cardback-golden-wheel.png` | B5 / V05 | Kartenrücken „Goldenes Rad“ (Reisetag 10, D-66) | einzeln | eingebaut (`public/cards/backs/`, V05.5, S-52) |
-| A31 | `cardback-edition.png` | B5 / V07 | Kartenrücken der Edition | einzeln | geliefert (Lieferordner), Einbau nur mit Billing-Freigabe (E14) |
+| A31 | `cardback-edition.png` | B5 / V08 | Kartenrücken der Edition | einzeln | eingebaut 30.11.2026 (V08.2): exportiert nach `public/cards/backs/` (93,9 kB und 14,7 kB, im Budget), wählbar nur mit der Edition |
 | A34 | `bg-moon.png` | B6 / 1.1 | Mondwelt | einzeln | geliefert (Lieferordner), Einbau in 1.1 |
 | A35 | `app-icon.png` | B8 / 0.7.1 | App-Icon (Android, Favicon, Store-Icon) im Stil von Deck v2 | einzeln | **angefragt** 29.11.2026 (D-82) |
 | A36 | `sigils-sheet.png` | B8 / 0.7.1, optional | acht Archetyp-Sigillen im Stil von Deck v2 | ein Sheet, transparent | angefragt, optional; ohne Lieferung bleiben die Vektor-Sigillen |

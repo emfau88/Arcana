@@ -92,6 +92,7 @@ Nicht hier, sondern weiter beim Eigentümer: Veröffentlichung, Kosten, Billing,
 | S-84 | 30.11.2026 | Plan für Edition und In-App-Kauf (V08, D-87) | Edition um die Person gebaut, neu „Zusammenspiel“, zwei Legungen vorgezogen; Kaufmomente K1 bis K9 mit Leseproben; Startpreis 4,99 €; seit D-88 Edition-Seite direkt nach der Enthüllung mit „Später“ | D-87, D-88, E21 bis E23 |
 | S-85 | 30.11.2026 | Aufbau der Edition-Texte (V08.1) | eigenes Modul `edition`; Beziehungsmuster in zwei Teilen (Teil 1 ist die Leseprobe); Paare ungeordnet mit fünf Bausteinen; Archetyp-Namen nicht im Fließtext | D-87, S-84 |
 | S-86 | 30.11.2026 | Aufbau der Edition-Flächen und Kaufmomente (V08.2, V08.4) | Shop als eigene Schicht mit Test-Shop nur im Test-Build; „Lebensbogen“ statt „Lebensweg“; K8 an Reisetag 8 und 12; sieben Karten in zwei Reihen; Siegel und Kartenrücken später | D-87, D-88, S-84 |
+| S-87 | 30.11.2026 | Kauf-Technik (V08.3) | Play Billing 8.3.0 als eigenes Plugin; Produkt-ID `arcana_edition`; Internet-Berechtigung der Bibliothek entfernt; letzter bestätigter Stand gilt offline | D-87, E14 |
 
 ## Nachprüfen (Prüfliste für den Eigentümer)
 
@@ -1354,8 +1355,21 @@ Inhaltsversionen: `numbers-2026-11-28.3`, `angels-2026-11-28.2`, `symbols-2026-1
 6. **K8 an Reisetag 8 und 12 statt 3 und 7.** Die Reisetage 1 bis 7 und 10 tragen je einen Meilenstein, und ein Angebot steht nie neben einem Meilenstein-Moment. Der Hinweis steht am Ende der Tagesseite, nicht zwischen Karte und Botschaft.
 7. **Der Edition-Abschnitt in der Legungswahl steht über dem Hinweis „Die Karten sprechen nicht für andere …“.** Darunter rutschte dieser bestehende Text beim Scrollen über das helle Fenster des Bildes und fiel unter den Kontrast-Mindestwert (3,27 statt 4,5).
 8. **Die Edition-Seite verspricht keine künftigen Inhalte.** Das Konzept sagt „alle Edition-Inhalte künftiger 1.x-Updates“. Auf der Seite steht das noch nicht, weil es eine Zusage an Käufer ist; der Eigentümer entscheidet, ob und wie sie dort steht.
-9. **Siegel im Ex Libris und Kartenrücken A31 sind noch nicht gebaut** und stehen darum auch nicht in der Liste „Das ist enthalten“. Die Liste nennt nur, was es gibt.
+9. **Siegel im Ex Libris und Kartenrücken A31** kamen als Letztes dazu und stehen seitdem in der Liste „Das ist enthalten“. Das Siegel ist im Code gezeichnet (Ring mit Stern), der Kartenrücken öffnet sich mit dem Kauf und nie über die Reise.
 
 **Warum:** Jede Kauffläche soll nur dort stehen, wo wirklich gekauft werden kann, und nichts versprechen, was noch fehlt.
 
 **Zum Ansehen:** `docs/evidence/v08-edition/` (DE und EN, 360 und 412 px).
+
+## S-87 · Kauf-Technik (V08.3)
+
+**Entschieden:**
+
+1. **Google Play Billing Library 8.3.0** in einem eigenen kleinen Plugin (`BillingPlugin.java`), ohne Drittanbieter. Die Linie 9.x ist neuer (9.1.0 vom 18.06.2026); 8.3.0 ist gewählt, weil ihre Schnittstelle sicher belegt ist. Ein Wechsel auf 9.x ist eine Zeile in `android/variables.gradle` und gehört vor den Upload geprüft (Google verlangt für neue Uploads eine Mindestversion).
+2. **Produkt-ID `arcana_edition`** (einmaliges Produkt). Unter dieser ID muss das Produkt in der Play Console angelegt werden; der Preis wird nur dort gesetzt.
+3. **Die Internet-Berechtigung der Bibliothek ist entfernt.** Die Bibliothek bringt `INTERNET` und `ACCESS_NETWORK_STATE` für ihre eigenen Nutzungsberichte mit. Der Kauf selbst läuft über die Play-Store-App. `INTERNET` ist im Manifest wieder entfernt, damit die Zusage „die App hat keine Berechtigung für das Internet“ bleibt; `ACCESS_NETWORK_STATE` bleibt, weil damit nichts gesendet werden kann. **Risiko:** Ob Kauf und Bestätigung ohne `INTERNET` in jeder Lage sauber laufen, zeigt erst der echte Kauftest (V08.6). Im Emulator startet die App damit ohne Absturz. Fällt der Test durch, ist die Alternative, `INTERNET` zu behalten und den Datenschutztext zu ändern; das entscheidet der Eigentümer.
+4. **Offline gilt der letzte Stand, den Google bestätigt hat** (kv `entitlements`). Antwortet Google wieder und listet den Kauf nicht mehr (Erstattung), ist das Recht weg. Ein gespeicherter Stand allein öffnet nichts, wenn der Shop nicht Google Play ist.
+5. **Bestätigung sofort**, sobald Google den Kauf als bezahlt meldet, und erneut bei jedem Start, falls sie nicht ankam. Sonst erstattet Google nach drei Tagen.
+6. **Ein ausstehender Kauf** (zum Beispiel Barzahlung) öffnet nichts. Wird er später bezahlt, meldet das Plugin es der App von selbst.
+
+**Nicht geprüft:** ein echter Kauf, Wiederherstellen und Erstattung mit Google Play. Das geht erst mit dem Produkt in der Play Console und einem Lizenztester (V08.6).

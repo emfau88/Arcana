@@ -1,6 +1,6 @@
 {
   "tag": "en-412",
-  "shots": 21,
+  "shots": 23,
   "notes": {
     "buttons": [
       {
@@ -12,13 +12,13 @@
         "h": 51
       }
     ],
-    "firstSessionMs": 20691,
+    "firstSessionMs": 22299,
     "k2OnlyOnce": true,
     "noOffersAfterPurchase": true
   },
   "errors": [],
   "contrast": {
-    "texts": 848,
+    "texts": 935,
     "fails": [],
     "worst": [
       {
@@ -74,30 +74,30 @@
         "p95Raw": 4.87
       },
       {
-        "screen": "03-ich-eintrag",
-        "key": "span.choice__sub",
-        "text": "Who you are and who you would like to become.",
-        "size": 13.6,
+        "screen": "15c-kartenruecken-wahl",
+        "key": "span.tabbar__label",
+        "text": "Me",
+        "size": 11.5,
         "large": false,
         "gradient": false,
-        "median": 7.5,
-        "p95": 4.9,
+        "median": 9.85,
+        "p95": 4.56,
         "min": 4.5,
         "pass": true,
-        "p95Raw": 4.9
+        "p95Raw": 4.87
       },
       {
-        "screen": "04-k3-profil-leseprobe",
-        "key": "span.choice__sub",
-        "text": "Who you are and who you would like to become.",
-        "size": 13.6,
+        "screen": "15b-siegel-ex-libris",
+        "key": "span.book__num",
+        "text": "V",
+        "size": 20.8,
         "large": false,
         "gradient": false,
-        "median": 7.5,
-        "p95": 4.9,
+        "median": 4.8,
+        "p95": 4.82,
         "min": 4.5,
         "pass": true,
-        "p95Raw": 4.9
+        "p95Raw": 4.82
       }
     ]
   }

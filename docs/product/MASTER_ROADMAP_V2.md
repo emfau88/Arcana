@@ -281,26 +281,26 @@ Grundlage: `MONETIZATION_CONCEPT.md` §1 (M5 bis M7 neu), §2.2, §2.3 und §8; 
   - [x] Zahlen: Herausforderung jeder Lebenszahl ausführlich (12 Texte) und Jahresverlauf (9 Texte: wie das persönliche Jahr seine Monate färbt; die Monatstexte gibt es schon)
   - [x] Legungen: Rahmen und Beschreibungen für Zwei Wege, Verbindung, Innerer Konflikt (4) und Lebensbogen (7, im Plan „Lebensweg“, umbenannt wegen des Themas „Beruf & Lebensweg“, S-86); beide neuen Legungen mit Definition in `src/domain/spreads.ts`
   - [x] Texte der Edition-Seite, der Leseproben und der Kaufmomente (`src/i18n/screens.*.ts`, Block `edition`); Content-Gate 0 Fehler
-- [ ] V08.2 Edition-Flächen ohne Kauf (3/4)
-  - [ ] Edition-Seite unter „Ich“, Seite „Zusammenspiel“, Edition-Abschnitt in der Legungswahl, Jahresverlauf: gebaut (`src/features/edition/`). **Offen:** Siegel im Ex Libris und Kartenrücken A31
+- [x] V08.2 Edition-Flächen ohne Kauf (4/4), erledigt 30.11.2026
+  - [x] Edition-Seite unter „Ich“, Seite „Zusammenspiel“, Edition-Abschnitt in der Legungswahl, Jahresverlauf (`src/features/edition/`), Siegel im Ex Libris (im Code gezeichnet) und Kartenrücken A31 (wählbar mit dem Kauf, nie über die Reise)
   - [x] Leseproben (K3, K4, K6): Anfang echt lesbar, Rest nur mit dem Recht `edition.*`
   - [x] Ohne Billing unsichtbar (Web, Pages): `tests/e2e/edition.spec.ts`; mit Kaufmöglichkeit in beiden Zuständen (vor und nach dem Kauf) über einen Build mit Test-Shop (`VITE_SHOP=test`, `scripts/edition-showcase.mjs`), der Test-Shop ist im ausgelieferten Build nicht enthalten
   - [x] Screenshots DE und EN bei 360 und 412 px als Vorschlag zur Durchsicht (E23, D-57): `docs/evidence/v08-edition/`; Kontrast als Mindestwert gemessen (DE 360, EN 412)
-- [ ] V08.3 Kauf-Technik (0/5)
-  - [ ] Eigenes kleines Capacitor-Plugin mit der Google Play Billing Library (Option A); prüfen, welche Berechtigungen die Bibliothek mitbringt, und im Manifest und Datenschutztext ehrlich nennen
-  - [ ] `PlayBillingProvider`: Produkt abfragen (Preis kommt von Google, nie fest im Code), Kauf, Bestätigung innerhalb der Frist, ausstehender Kauf, Abbruch, Fehler
-  - [ ] „Käufe wiederherstellen“, Abgleich beim Start, offline gilt der letzte bekannte Stand, Erstattung nimmt das Recht zurück
-  - [ ] Recht lokal in kv `entitlements`; nicht in der Sicherungsdatei (IA §5.7)
-  - [ ] Unit-Tests für jeden Zustand; Android-Build im Emulator startet auch ohne Play-Dienste ohne Fehler
-- [ ] V08.4 Kaufmomente (3/4)
+- [ ] V08.3 Kauf-Technik (5/5 gebaut, echter Kauf noch ungeprüft: V08.6)
+  - [x] Eigenes kleines Capacitor-Plugin mit der Google Play Billing Library 8.3.0 (`BillingPlugin.java`, Option A). Die Bibliothek bringt `com.android.vending.BILLING`, `ACCESS_NETWORK_STATE` und `INTERNET` mit; `INTERNET` ist im Manifest wieder entfernt (S-87), im gebauten Manifest geprüft. Datenschutztext nennt den Kauf über Google Play
+  - [x] `PlayShop` (`src/platform/play-shop.ts`): Produkt `arcana_edition` abfragen (Preis kommt von Google, nie fest im Code), Kauf, Bestätigung sofort nach Zahlung, ausstehender Kauf, Abbruch, Fehler
+  - [x] „Käufe wiederherstellen“, Abgleich beim Start und bei Rückkehr in die App, offline gilt der letzte von Google bestätigte Stand, Erstattung nimmt das Recht zurück
+  - [x] Recht lokal in kv `entitlements`; nicht in der Sicherungsdatei (IA §5.7); ein gespeicherter Stand allein öffnet nichts ohne den echten Shop
+  - [x] Unit-Tests für jeden Zustand (`tests/unit/play-shop.test.tsx`, `shop.test.tsx`); Android-Debug-Build im Emulator (Pixel_7, Android 16) startet ohne Absturz, Kauf dort nicht möglich („Billing nicht unterstützt“), die App zeigt dann kein Angebot
+- [x] V08.4 Kaufmomente (4/4), erledigt 30.11.2026
   - [x] K1 Karte unter der Enthüllung und K2 einmalige Edition-Seite direkt nach der Enthüllung, vor der ersten Karte, mit gleichwertigem „Später“ (D-88): beide Knöpfe gleich groß (gemessen), K2 kommt nachweislich nur einmal. Der Weg mit „Später“ kostet einen Tipp; die 90 s bis zur Karte sind mit Menschen noch nicht gemessen
   - [x] K5 Legungswahl, K7 Zeile nach gespeicherter Legung, K8 Hinweis auf „Heute“ an Reisetag 8 und 12 (statt 3 und 7: dort stehen Meilensteine, S-86), am Ende der Tagesseite, höchstens ein automatisches Angebot pro Tag (Unit-Tests)
-  - [ ] Nach dem Kauf: Dank und keine Angebote mehr sind gebaut und geprüft (Unit, Ablauf im Test-Shop). **Offen:** Siegel
+  - [x] Nach dem Kauf: Dank, Siegel, keine Angebote mehr (Unit, Ablauf im Test-Shop)
   - [x] Verbotene Stellen als Test (`tests/unit/edition-places.test.ts`): kein Angebot zwischen Ziehen und Botschaft, in laufender Legung, Ritual, Meilenstein-Moment, Rückblick, Sicherung
 - [ ] V08.5 Abschluss QG-V08 (0/4)
   - [ ] `npm run check` und E2E grün; Kontrast DE und EN
   - [ ] Leistung gegen §6 und Android-Emulator (neue native Schicht, also nicht NOT RUN)
-  - [ ] Datenschutztext und Lizenzliste angepasst (Kauf läuft über Google Play; die App selbst sendet weiter nichts)
+  - [ ] Datenschutztext angepasst (erledigt: Abschnitt „Kauf der Edition“). **Offen:** Lizenzliste um die Kaufbibliothek ergänzen
   - [ ] Version 0.8.0, Pull Request, Merge und Tag `v0.8.0` nur auf Zuruf
 - [ ] V08.6 Echter Kauftest (im Schritt „Veröffentlichung“, 0/3)
   - [ ] Produkt in der Play Console angelegt (Eigentümer), App-Bundle im internen Test
