@@ -13,7 +13,7 @@ import { LEXICON_SYMBOL_IDS, symbolSources, type LexiconSymbolId } from '../../c
 import { angelTextKeys, CURATED_SEQUENCES, encounterCounts, ENCOUNTER_NOTE_MAX, lookupAngel, parseAngelInput, PLACE_MAX, type AngelLookup } from '../../domain/angel.ts';
 import { dateFromKey } from '../../domain/clock.ts';
 import { searchDiscover } from '../../domain/discover-search.ts';
-import { CYCLE_NUMBERS, isPlausibleBirthDate, LIFE_NUMBERS, MIN_BIRTH_YEAR, NUMBER_CARD, numerology, type LifeNumber, type NumberPath } from '../../domain/numerology.ts';
+import { CYCLE_NUMBERS, isPlausibleBirthDate, LIFE_NUMBERS, NUMBER_CARD, numerology, type LifeNumber, type NumberPath } from '../../domain/numerology.ts';
 import { deriveCollection } from '../../domain/oracle.ts';
 import type { CardId, FavoriteKind } from '../../domain/types.ts';
 import { useDiscoverText, type DiscoverMessages } from '../../i18n/discover.ts';
@@ -820,12 +820,34 @@ function Missing({ parsed, kind }: { parsed: ParsedRoute; kind: 'number' | 'ange
 
 /* -------------------------------------------------------------- Birth date */
 
+type BirthField = 'day' | 'month' | 'year';
+type BirthParts = Record<BirthField, string>;
+const BIRTH_FIELDS: ReadonlyArray<{ id: BirthField; length: number; autoComplete: string }> = [
+  { id: 'day', length: 2, autoComplete: 'bday-day' },
+  { id: 'month', length: 2, autoComplete: 'bday-month' },
+  { id: 'year', length: 4, autoComplete: 'bday-year' },
+];
+/** The three fields of a stored date key (YYYY-MM-DD); empty fields without one. */
+export function birthParts(key: string): BirthParts {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(key);
+  return m ? { day: m[3]!, month: m[2]!, year: m[1]! } : { day: '', month: '', year: '' };
+}
+/** Date key of what was typed ("1" counts as "01"); empty while a field is missing or the year is short. */
+export function birthKey(p: BirthParts): string {
+  if (!p.day || !p.month || p.year.length !== 4) return '';
+  return `${p.year}-${p.month.padStart(2, '0')}-${p.day.padStart(2, '0')}`;
+}
+
 export function BirthdatePage({ parsed }: { parsed: ParsedRoute }) {
   const { t, state, actions } = useApp();
   const d = useDiscoverText();
   const toast = useToast();
   const saved = state.personal?.birthDate ?? '';
-  const [value, setValue] = useState(saved);
+  // 0.8.1 (D-97): typed as day, month and year instead of the system's calendar. The same order in
+  // both languages, each field named, so 01 12 cannot be read the wrong way round.
+  const [parts, setParts] = useState<BirthParts>(() => birthParts(saved));
+  const fields = useRef<Record<BirthField, HTMLInputElement | null>>({ day: null, month: null, year: null });
+  const value = birthKey(parts);
   const [invalid, setInvalid] = useState(false);
   const [confirm, setConfirm] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -853,7 +875,7 @@ export function BirthdatePage({ parsed }: { parsed: ParsedRoute }) {
     setConfirm(false);
     try {
       await actions.deleteBirthDate();
-      setValue('');
+      setParts(birthParts(''));
       toast(d.birthdate.deleted);
     } catch {
       toast(t.errors.writeFailed, 'error');
@@ -867,23 +889,41 @@ export function BirthdatePage({ parsed }: { parsed: ParsedRoute }) {
       <div className="panel-stack">
         <p className="muted discover__intro">{d.birthdate.why}</p>
         <form className="panel panel--brass birthdate__form" onSubmit={(e) => void save(e)} noValidate>
-          <label className="panel__label" htmlFor="birthdate-input">
-            {d.birthdate.label}
-          </label>
-          <input
-            id="birthdate-input"
-            type="date"
-            className="discover__input"
-            value={value}
-            min={`${MIN_BIRTH_YEAR}-01-01`}
-            max={today}
-            aria-invalid={invalid || undefined}
-            aria-describedby={invalid ? 'birthdate-error' : undefined}
-            onChange={(e) => {
-              setValue(e.target.value);
-              setInvalid(false);
-            }}
-          />
+          <fieldset className="birthdate__fields" aria-describedby={invalid ? 'birthdate-error' : undefined}>
+            <legend className="panel__label">{d.birthdate.label}</legend>
+            {BIRTH_FIELDS.map((f, i) => (
+              <label key={f.id} className={`birthdate__field birthdate__field--${f.id}`}>
+                <span className="small">{d.birthdate[f.id]}</span>
+                <input
+                  ref={(el) => {
+                    fields.current[f.id] = el;
+                  }}
+                  id={`birthdate-${f.id}`}
+                  className="discover__input"
+                  inputMode="numeric"
+                  pattern="[0-9]*"
+                  autoComplete={f.autoComplete}
+                  maxLength={f.length}
+                  placeholder={d.birthdate[`${f.id}Hint`]}
+                  value={parts[f.id]}
+                  aria-invalid={invalid || undefined}
+                  onChange={(e) => {
+                    const digits = e.target.value.replace(/\D/g, '').slice(0, f.length);
+                    setParts((p) => ({ ...p, [f.id]: digits }));
+                    setInvalid(false);
+                    // A full field hands over to the next one.
+                    const next = BIRTH_FIELDS[i + 1];
+                    if (digits.length === f.length && next) fields.current[next.id]?.focus();
+                  }}
+                  onKeyDown={(e) => {
+                    // Backspace in an empty field goes back to the one before.
+                    const prev = BIRTH_FIELDS[i - 1];
+                    if (e.key === 'Backspace' && parts[f.id] === '' && prev) fields.current[prev.id]?.focus();
+                  }}
+                />
+              </label>
+            ))}
+          </fieldset>
           {invalid ? (
             <p id="birthdate-error" className="notice notice--error" role="alert">
               {d.birthdate.invalid}

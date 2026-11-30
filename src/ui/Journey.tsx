@@ -12,19 +12,47 @@ const X0 = 22;
  * stations glow gold, today glows teal, the last station of a path is a crescent.
  * Nothing can be lost: pauses never move the position back (E6).
  */
-export function Journey({ position, plaque, caption, label }: { position: JourneyPosition; plaque: string; caption: string; label: string }) {
+export function Journey({
+  position,
+  plaque,
+  caption,
+  label,
+  onOpen,
+  openLabel,
+}: {
+  position: JourneyPosition;
+  plaque: string;
+  caption: string;
+  label: string;
+  /** 0.8.1 (D-97): a tap on the strip opens the star map; the plaque then ends in a small arrow. */
+  onOpen?: () => void;
+  openLabel?: string;
+}) {
   const g = `jp-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
   const current = position.station - 1;
   const xCur = X0 + current * STEP;
   return (
     <section className="journey" aria-label={label}>
-      <p className="journey__plaque">
-        <Laurel />
-        <span className="journey__plaque-text">
-          <StarGlyph size={10} className="journey__spark" /> {plaque}
-        </span>
-        <Laurel className="laurel--right" />
-      </p>
+      {onOpen ? (
+        <button type="button" className="journey__plaque journey__open" onClick={onOpen} aria-label={`${plaque}. ${openLabel ?? ''}`}>
+          <Laurel />
+          <span className="journey__plaque-text">
+            <StarGlyph size={10} className="journey__spark" /> {plaque}
+            <span className="journey__arrow" aria-hidden="true">
+              ›
+            </span>
+          </span>
+          <Laurel className="laurel--right" />
+        </button>
+      ) : (
+        <p className="journey__plaque">
+          <Laurel />
+          <span className="journey__plaque-text">
+            <StarGlyph size={10} className="journey__spark" /> {plaque}
+          </span>
+          <Laurel className="laurel--right" />
+        </p>
+      )}
       <svg className="journey__path" viewBox="0 0 308 40" aria-hidden="true">
         <defs>
           <linearGradient id={`${g}-gold`} x1="0" y1="0" x2="0" y2="1">

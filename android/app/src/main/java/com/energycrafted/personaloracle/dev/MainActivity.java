@@ -11,6 +11,8 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(BackupFilePlugin.class);
         // V08.3: the ARCANA Edition through Google Play Billing.
         registerPlugin(BillingPlugin.class);
+        // 0.8.1: the ringer mode, so the sounds stay quiet on a silent phone.
+        registerPlugin(RingerPlugin.class);
         super.onCreate(savedInstanceState);
     }
 }

@@ -481,3 +481,29 @@
 :is(.stage--scene-discover, .stage--scene-discover-calm) .flank__text {
   color: var(--gold-200);
 }
+
+/* 0.8.1 (D-97): the birth date is typed as day, month and year. */
+.birthdate__fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.5fr;
+  gap: var(--s-3);
+  margin: 0 0 var(--s-3);
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.birthdate__fields legend {
+  padding: 0;
+  margin-bottom: var(--s-2);
+}
+.birthdate__field {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.birthdate__field .discover__input {
+  text-align: center;
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}

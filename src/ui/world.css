@@ -90,7 +90,8 @@
   position: absolute;
   left: 50%;
   top: 0;
-  width: max(118cqw, 57cqh);
+  /* --world-h: the full screen height, which the keyboard does not shrink (platform/worldHeight.ts). */
+  width: max(118cqw, calc(0.57 * var(--world-h, 100cqh)));
   height: auto;
   max-width: none;
   transform: translateX(-50%);

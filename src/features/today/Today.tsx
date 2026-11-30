@@ -155,6 +155,8 @@ export function Today() {
       label={t.today.journeyLabel}
       plaque={`${fmt(t.today.journeyDayShort, { n: position.day })} · ${pathName}`}
       caption={journeyCaption}
+      onOpen={() => navigate('/grimoire/journey?from=/today')}
+      openLabel={t.today.openStarMap}
     />
   );
   const keywords = card ? cardKeywords(card)?.[locale] : undefined;

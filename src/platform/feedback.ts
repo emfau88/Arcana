@@ -4,6 +4,7 @@
  * Ich › Einstellungen; a missing setting means on.
  */
 import { pulse, type Pulse } from './haptics.ts';
+import { phoneIsSilent } from './ringer.ts';
 import type { SoundId } from './sound-synth.ts';
 
 /** lay: a card is laid · turn: a card turns · reveal: the archetype · milestone: milestone and purchase. */
@@ -19,8 +20,10 @@ export function setSoundsEnabled(on: boolean): void {
 
 function sound(id: SoundId, rate?: number): void {
   if (!sounds || typeof window === 'undefined') return;
-  // The synthesis and Web Audio stay out of the start bundle.
-  void import('./sound.ts').then((m) => m.playSound(id, rate)).catch(() => undefined);
+  // A phone on silent or vibrate stays silent (D-97). The synthesis and Web Audio stay out of the start bundle.
+  void phoneIsSilent()
+    .then((silent) => (silent ? undefined : import('./sound.ts').then((m) => m.playSound(id, rate))))
+    .catch(() => undefined);
 }
 
 export function moment(kind: Moment): void {

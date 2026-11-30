@@ -3,7 +3,7 @@
    Ported from the owner's sample (branch muster/design-plan) and extended to 2–5 cards. */
 .oracle-stage {
   /* Width of the painting (ui/world.css: max(118cqw, 57cqh)) and the front edge of its table top. */
-  --img-w: max(min(118vw, 566px), calc(0.57 * var(--stage-h)));
+  --img-w: max(min(118vw, 566px), calc(0.57 * var(--world-h, var(--stage-h))));
   --table-y: calc(0.8775 * var(--img-w));
   --row-w: calc(min(100vw, var(--stage-max)) - 2 * var(--s-4));
   --row-gap: var(--s-3);

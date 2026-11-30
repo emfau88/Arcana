@@ -5,6 +5,7 @@
  * Everything shown is derived from stored facts. Loaded as its own chunk.
  */
 import { memo, useEffect, useMemo, useRef, useState, type JSX } from 'react';
+import { RING_RADII, STARMAP_VIEW, starMapModel } from '../../domain/starmap.ts';
 import { navigate, type BookPage, type ParsedRoute } from '../../app/router.ts';
 import { factsOf, useApp } from '../../app/store.tsx';
 import { useModules } from '../../app/useModules.ts';
@@ -97,6 +98,8 @@ export function Book() {
         {names.length ? <figcaption className="book__owner">{names.join(' · ')}</figcaption> : null}
       </figure>
 
+      <StarMapTile day={day} />
+
       <ExLibris />
 
       <section className="book-page book__contents" aria-labelledby="book-contents">
@@ -126,6 +129,37 @@ export function Book() {
 
       {state.skippedCorrupt > 0 ? <p className="notice notice--error">{fmt(t.errors.corrupt, { n: state.skippedCorrupt })}</p> : null}
     </div>
+  );
+}
+
+/* --------------------------------------------------------------- Star map */
+
+/**
+ * 0.8.1 (D-97): the star map had only one way in, the last chapter of the book. This tile at the
+ * top shows it in small, as it stands today, and opens it.
+ */
+function StarMapTile({ day }: { day: number }) {
+  const s = useScreenText().book;
+  const map = starMapModel(day);
+  const c = STARMAP_VIEW.width / 2;
+  return (
+    <button type="button" className="book-starmap" onClick={() => navigate('/grimoire/journey?from=/grimoire')}>
+      <svg className="book-starmap__map" viewBox={`0 0 ${STARMAP_VIEW.width} ${STARMAP_VIEW.height}`} aria-hidden="true">
+        {RING_RADII.map((r) => (
+          <circle key={r} cx={c} cy={c} r={r} className="book-starmap__ring" />
+        ))}
+        {map.nodes.map((n) => (
+          <circle key={n.station} cx={n.x} cy={n.y} r={n.state === 'current' ? 13 : 8} className={`book-starmap__star book-starmap__star--${n.state}`} />
+        ))}
+      </svg>
+      <span className="book-starmap__text">
+        <span className="book-starmap__title">{s.starMapTitle}</span>
+        <span className="book__count">{day === 0 ? s.starMapHint : `${fmt(s.journeyCount, { n: day })} · ${s.starMapHint}`}</span>
+      </span>
+      <span className="book__chevron" aria-hidden="true">
+        ›
+      </span>
+    </button>
   );
 }
 
