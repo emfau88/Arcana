@@ -1,0 +1,218 @@
+{
+  "date": "2026-11-30",
+  "device": "Pixel_7 AVD (emulator-5554), Android 16, 2 GB RAM, cold-booted before the runs",
+  "build": "debug",
+  "budgetMs": 3000,
+  "note": "firstScreenMs = time until the first screen is there. The emulator was slower than on 29.11.2026 (0.7.x then: median 1413 ms); 0.7.0 was therefore measured in turns with 0.8.0 under the same conditions. Each series: one discarded warm-up series after the install, then five cold starts.",
+  "afterBoot": {
+    "0.8.0 run 1 (right after boot and install)": {
+      "runs": [
+        {
+          "htmlMs": 2899,
+          "firstScreenMs": 4923
+        },
+        {
+          "htmlMs": 2527,
+          "firstScreenMs": 4241
+        },
+        {
+          "htmlMs": 1684,
+          "firstScreenMs": 2976
+        },
+        {
+          "htmlMs": 2326,
+          "firstScreenMs": 3858
+        },
+        {
+          "htmlMs": 1949,
+          "firstScreenMs": 3402
+        }
+      ],
+      "median": {
+        "htmlMs": 2326,
+        "firstScreenMs": 3858
+      }
+    },
+    "0.8.0 run 2": {
+      "runs": [
+        {
+          "htmlMs": 2010,
+          "firstScreenMs": 3829
+        },
+        {
+          "htmlMs": 1702,
+          "firstScreenMs": 3021
+        },
+        {
+          "htmlMs": 1599,
+          "firstScreenMs": 2827
+        },
+        {
+          "htmlMs": 2525,
+          "firstScreenMs": 4224
+        },
+        {
+          "htmlMs": 1624,
+          "firstScreenMs": 3063
+        }
+      ],
+      "median": {
+        "htmlMs": 1702,
+        "firstScreenMs": 3063
+      }
+    },
+    "0.8.0 run 3": {
+      "runs": [
+        {
+          "htmlMs": 1930,
+          "firstScreenMs": 2986
+        },
+        {
+          "htmlMs": 1584,
+          "firstScreenMs": 3099
+        },
+        {
+          "htmlMs": 1648,
+          "firstScreenMs": 2945
+        },
+        {
+          "htmlMs": 1506,
+          "firstScreenMs": 2911
+        },
+        {
+          "htmlMs": 1762,
+          "firstScreenMs": 2770
+        }
+      ],
+      "median": {
+        "htmlMs": 1648,
+        "firstScreenMs": 2945
+      }
+    }
+  },
+  "inTurns": {
+    "0.7.0 a": {
+      "runs": [
+        {
+          "htmlMs": 1190,
+          "firstScreenMs": 2298
+        },
+        {
+          "htmlMs": 1212,
+          "firstScreenMs": 2640
+        },
+        {
+          "htmlMs": 1223,
+          "firstScreenMs": 2416
+        },
+        {
+          "htmlMs": 1300,
+          "firstScreenMs": 2392
+        },
+        {
+          "htmlMs": 1337,
+          "firstScreenMs": 2217
+        }
+      ],
+      "median": {
+        "htmlMs": 1223,
+        "firstScreenMs": 2392
+      }
+    },
+    "0.8.0 a": {
+      "runs": [
+        {
+          "htmlMs": 1299,
+          "firstScreenMs": 2871
+        },
+        {
+          "htmlMs": 1745,
+          "firstScreenMs": 2777
+        },
+        {
+          "htmlMs": 1399,
+          "firstScreenMs": 2424
+        },
+        {
+          "htmlMs": 1623,
+          "firstScreenMs": 3144
+        },
+        {
+          "htmlMs": 1475,
+          "firstScreenMs": 2896
+        }
+      ],
+      "median": {
+        "htmlMs": 1475,
+        "firstScreenMs": 2871
+      }
+    },
+    "0.7.0 b": {
+      "runs": [
+        {
+          "htmlMs": 1086,
+          "firstScreenMs": 2333
+        },
+        {
+          "htmlMs": 1118,
+          "firstScreenMs": 2314
+        },
+        {
+          "htmlMs": 1127,
+          "firstScreenMs": 2203
+        },
+        {
+          "htmlMs": 1210,
+          "firstScreenMs": 2384
+        },
+        {
+          "htmlMs": 2982,
+          "firstScreenMs": 4726
+        }
+      ],
+      "median": {
+        "htmlMs": 1127,
+        "firstScreenMs": 2333
+      }
+    },
+    "0.8.0 b": {
+      "runs": [
+        {
+          "htmlMs": 1336,
+          "firstScreenMs": 2425
+        },
+        {
+          "htmlMs": 1423,
+          "firstScreenMs": 2720
+        },
+        {
+          "htmlMs": 1195,
+          "firstScreenMs": 2262
+        },
+        {
+          "htmlMs": 1150,
+          "firstScreenMs": 2453
+        },
+        {
+          "htmlMs": 1185,
+          "firstScreenMs": 2454
+        }
+      ],
+      "median": {
+        "htmlMs": 1195,
+        "firstScreenMs": 2453
+      }
+    }
+  },
+  "apkBytes": 15979589,
+  "permissions": [
+    "RECEIVE_BOOT_COMPLETED",
+    "WAKE_LOCK",
+    "POST_NOTIFICATIONS",
+    "com.android.vending.BILLING",
+    "ACCESS_NETWORK_STATE",
+    "DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION (AndroidX, internal)"
+  ],
+  "internetPermission": false,
+  "billingOnEmulator": "BillingClient: \"In-app billing API version 3 is not supported on this device\" -> the app shows no offer; no crash"
+}

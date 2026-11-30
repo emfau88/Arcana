@@ -93,6 +93,7 @@ Nicht hier, sondern weiter beim Eigentümer: Veröffentlichung, Kosten, Billing,
 | S-85 | 30.11.2026 | Aufbau der Edition-Texte (V08.1) | eigenes Modul `edition`; Beziehungsmuster in zwei Teilen (Teil 1 ist die Leseprobe); Paare ungeordnet mit fünf Bausteinen; Archetyp-Namen nicht im Fließtext | D-87, S-84 |
 | S-86 | 30.11.2026 | Aufbau der Edition-Flächen und Kaufmomente (V08.2, V08.4) | Shop als eigene Schicht mit Test-Shop nur im Test-Build; „Lebensbogen“ statt „Lebensweg“; K8 an Reisetag 8 und 12; sieben Karten in zwei Reihen; Siegel und Kartenrücken später | D-87, D-88, S-84 |
 | S-87 | 30.11.2026 | Kauf-Technik (V08.3) | Play Billing 8.3.0 als eigenes Plugin; Produkt-ID `arcana_edition`; Internet-Berechtigung der Bibliothek entfernt; letzter bestätigter Stand gilt offline | D-87, E14 |
+| S-88 | 30.11.2026 | Gate QG-V08 | Leistung im Wechsel gegen Referenz und v0.7.2; Android-Kaltstart im Wechsel gegen 0.7.0, weil der Emulator langsamer war; Lizenzliste: Web-Teil übernommen, Android-Teil neu | D-83, D-87 |
 
 ## Nachprüfen (Prüfliste für den Eigentümer)
 
@@ -1373,3 +1374,14 @@ Inhaltsversionen: `numbers-2026-11-28.3`, `angels-2026-11-28.2`, `symbols-2026-1
 6. **Ein ausstehender Kauf** (zum Beispiel Barzahlung) öffnet nichts. Wird er später bezahlt, meldet das Plugin es der App von selbst.
 
 **Nicht geprüft:** ein echter Kauf, Wiederherstellen und Erstattung mit Google Play. Das geht erst mit dem Produkt in der Play Console und einem Lizenztester (V08.6).
+
+## S-88 · Gate QG-V08
+
+**Entschieden:**
+
+1. **Voll geprüft, nicht schlank.** D-83 erlaubt schlanke Gates, aber V08 bringt eine neue native Schicht und neue Flächen. Darum liefen die volle E2E-Suite, die Leistung gegen die feste Referenz und der Android-Ablauf.
+2. **Leistung im Wechsel** gegen `03abb3c` und gegen v0.7.2 (10 Läufe je Build), auf die Referenz normiert. Ergebnis: alle Obergrenzen eingehalten, „Heute“ sichtbar mit 1.226 ms knapp unter 1.250 ms, genau wie v0.7.2 (1.223 ms).
+3. **Android-Kaltstart im Wechsel gegen 0.7.0.** Der Emulator war an diesem Tag langsamer als am 29.11. (0.7.0 jetzt 2,33 bis 2,39 s statt 1,41 s). 0.8.0 lag im Wechsel bei 2,45 und 2,87 s, in den Läufen davor bei 2,95 und 3,06 s, direkt nach dem Kaltstart des Emulators bei 3,86 s (Ausreißer, nicht gewertet). Gewertet als eingehalten mit Hinweis: Die App ist mit der Kaufbibliothek etwas größer (16,0 statt 15,1 MB) und startet 0,1 bis 0,5 s langsamer. Vor dem Upload gehört das im Release-Build auf ruhigem Rechner nachgemessen.
+4. **Lizenzliste:** In einer Arbeitskopie mit geteiltem `node_modules` kann `npm ls` Produktions- und Entwicklungspakete nicht trennen. Der Web-Teil ist darum aus dem letzten Stand übernommen (`--web-from`; die Abhängigkeiten in `package.json` sind unverändert), der Android-Teil ist neu erzeugt. Für die Google-Bibliotheken liegt keine POM im Cache; eingetragen ist die Lizenz, unter der Google sie veröffentlicht (SDK-Lizenz für Play-Bibliotheken, Apache 2.0 für die offenen Teile).
+
+**Nicht gelaufen:** echter Kauf (V08.6), TalkBack mit Gesten, Leistung im Release-Build, große Schrift 130 % auf den neuen Flächen.
