@@ -303,7 +303,7 @@ Grundlage: `MONETIZATION_CONCEPT.md` §1 (M5 bis M7 neu), §2.2, §2.3 und §8; 
   - [x] Datenschutztext (Abschnitt „Kauf der Edition“) und Lizenzliste (Kaufbibliothek und was sie mitbringt) angepasst
   - [x] Version 0.8.0, Pull Request [#18](https://github.com/emfau88/Arcana/pull/18) auf Zuruf des Eigentümers gemergt als `3494086`, Tag `v0.8.0`; #17 kam mit
 - [ ] V08.6 Echter Kauftest (im Schritt „Veröffentlichung“, 0/3)
-  - [ ] Produkt in der Play Console angelegt (Eigentümer), App-Bundle im internen Test
+  - [x] Produkt `arcana_edition` in der Play Console angelegt und aktiv (4,99 €, D-91); App-Bundle 18 liegt bei Google zur Prüfung für die Produktion (D-90), nicht im internen Test
   - [ ] Kauf, Wiederherstellen, Erstattung und Offline-Start mit Lizenztestern geprüft (Eigentümer; nie echtes Geld durch den Agenten)
   - [ ] Erst danach öffentlicher Release
 
