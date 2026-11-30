@@ -525,7 +525,7 @@ h1[tabindex='-1']:focus {
   gap: var(--s-3);
   align-items: flex-start;
 }
-.today__lens svg {
+.today__lens :is(svg, .sigil-img) {
   flex: none;
 }
 .today__pair {
@@ -883,7 +883,7 @@ h1[tabindex='-1']:focus {
 .choice--sigil {
   gap: var(--s-3);
 }
-.choice--sigil svg {
+.choice--sigil :is(svg, .sigil-img) {
   flex: none;
 }
 .profile__group,

@@ -106,11 +106,15 @@ if (legacyDir) {
 }
 
 await out('public/textures/grain.webp', await raster(grainTile(), 256, 256, 'image/webp', 0.9));
-await writeFile(join(root, 'public', 'favicon.svg'), appIcon('round'));
-await out('public/icons/icon-192.png', await raster(appIcon('full'), 192, 192, 'image/png'));
-await out('public/icons/icon-512.png', await raster(appIcon('full'), 512, 512, 'image/png'));
+// The app icon is the painted one since 0.8.x (A35, `scripts/export-b8.mjs`). The drawn icon is only
+// written again with --drawn-icon, so a run of this script does not replace the painted one.
+const drawnIcon = process.argv.includes('--drawn-icon');
+if (drawnIcon) {
+  await out('public/icons/icon-192.png', await raster(appIcon('full'), 192, 192, 'image/png'));
+  await out('public/icons/icon-512.png', await raster(appIcon('full'), 512, 512, 'image/png'));
+}
 
-if (withAndroid) {
+if (withAndroid && drawnIcon) {
   const res = join(root, 'android', 'app', 'src', 'main', 'res');
   if (!existsSync(res)) throw new Error('android/ project not found – run `npx cap add android` first');
   const densities = { mdpi: 1, hdpi: 1.5, xhdpi: 2, xxhdpi: 3, xxxhdpi: 4 };

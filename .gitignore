@@ -43,3 +43,4 @@ docs/briefing/
 # Owner reference mockup: kept local, not published in the public repo
 docs/visual/reference/
 dist-shop/
+store-out/

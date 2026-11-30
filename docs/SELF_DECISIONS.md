@@ -95,6 +95,9 @@ Nicht hier, sondern weiter beim Eigentümer: Veröffentlichung, Kosten, Billing,
 | S-87 | 30.11.2026 | Kauf-Technik (V08.3) | Play Billing 8.3.0 als eigenes Plugin; Produkt-ID `arcana_edition`; Internet-Berechtigung der Bibliothek entfernt; letzter bestätigter Stand gilt offline | D-87, E14 |
 | S-88 | 30.11.2026 | Gate QG-V08 | Leistung im Wechsel gegen Referenz und v0.7.2; Android-Kaltstart im Wechsel gegen 0.7.0, weil der Emulator langsamer war; Lizenzliste: Web-Teil übernommen, Android-Teil neu | D-83, D-87 |
 | S-89 | 30.11.2026 | Store-Eintrag als Entwurf | Name „Arcana: Tarot Oracle & Journal“ als Vorschlag, englische Texte als Entwurf in der Play Console gespeichert, nichts veröffentlicht; Bilder erst mit dem Icon | D-74, D-88, E11 |
+| S-90 | 30.11.2026 | Release-Vorbereitung und Store-Auftritt | Schalter statt fester Umstellung; Schlüssel nur per Pfad; Name „Arcana: Daily Tarot & Oracle“ und „Arcana: Tarot & Orakel täglich“; sechs Screenshots mit Überschrift | D-89 |
+| S-91 | 30.11.2026 | Einbau von Icon und Sigillen (B8) | zweite Sigillen-Fassung; adaptives Icon aus einem Bild mit Motiv bei 72 %; Vektor-Sigillen als Ersatz; großes Web-Icon entfernt | D-82, D-89 |
+| S-92 | 30.11.2026 | Store-Eintrag fertig im Entwurf, nichts eingereicht | Bilder getauscht; Einreichen zurückgehalten, weil die App-Datei nicht hochgeladen werden konnte und der Eintrag nicht ohne die App live gehen darf | D-89 |
 
 ## Nachprüfen (Prüfliste für den Eigentümer)
 
@@ -1398,3 +1401,45 @@ Inhaltsversionen: `numbers-2026-11-28.3`, `angels-2026-11-28.2`, `symbols-2026-1
 5. **Alter Upload-Schlüssel gefunden**, nur gelesen, nichts verändert. Passwörter wurden weder angezeigt noch kopiert.
 
 Texte und Fundstand: `docs/store/STORE_LISTING.md`.
+
+## S-90 · Release-Vorbereitung und Store-Auftritt
+
+**Entschieden:**
+
+1. **Schalter statt fester Umstellung.** `-PplayRelease` baut unter der Kennung der alten App; ohne den Schalter bleibt alles bei der Entwicklungs-Kennung, damit Emulator-Skripte und Tests unverändert laufen. Nur die Kennung der App wechselt, der interne Java-Namensraum bleibt.
+2. **Schlüsseldaten nur per Pfad.** Der Build liest die Datei mit Schlüsselspeicher, Alias und Passwörtern dort, wo sie liegt. Nichts davon wird kopiert, angezeigt oder ins Repo geschrieben.
+3. **versionCode 18** für alle Builds (die alte App steht bei 17). Der sichtbare Versionsname bleibt 0.8.0; ob der erste öffentliche Release 1.0.0 oder höher heißen soll (die alte App hieß 1.1.1), entscheidet der Eigentümer.
+4. **Name auf Suchbegriffe ausgelegt:** Englisch „Arcana: Daily Tarot & Oracle“, Deutsch „Arcana: Tarot & Orakel täglich“. „Journal“ ist aus dem Namen gewichen, weil „Daily Tarot“ näher an dem liegt, wonach Menschen suchen. Kurzbeschreibung und erster Absatz nennen Tarot-Tageskarte, Numerologie, Engelszahlen und Archetyp. Das ist eine begründete Einschätzung ohne Messdaten; Suchvolumen kann ich nicht nachsehen.
+5. **Sechs Screenshots mit Überschrift**, in der Reihenfolge Tageskarte, Archetyp, Botschaft, Orakel, Zahlen, Grimoire. Die ersten beiden tragen die stärksten Bilder, weil im Store meist nur sie ohne Wischen zu sehen sind.
+6. **Nichts im Store geändert.** Der Entwurf in der Play Console enthält noch die Texte vom Nachmittag (S-89); die neuen Texte kommen erst nach der Durchsicht dorthin.
+
+**Nicht geprüft:** ob der Fingerabdruck des Schlüssels mit dem bei Google hinterlegten übereinstimmt (zeigt sich beim Upload oder in der Play Console unter App-Integrität); das Bundle auf einem Gerät (es ist anders signiert als die Debug-App).
+
+## S-91 · Einbau von Icon und Sigillen (B8)
+
+**Entschieden:**
+
+1. **Sigillen: die zweite, schlichtere Fassung.** Die erste hat vier Zacken am Rand jedes Siegels; bei 30 bis 44 px, wo die Sigillen meist stehen, machen sie den Rand unruhig. Die zweite hat einen glatten Ring und ist klein klarer zu lesen. Beide Vorlagen liegen lokal, der Wechsel ist ein Aufruf des Export-Skripts.
+2. **Ausschneiden statt Nachbearbeiten.** Jedes Siegel wird an seinen eigenen Rändern gefunden und rund ausgeschnitten; das Motiv bleibt unverändert.
+3. **Die gemalten Sigillen ersetzen die gezeichneten überall**, wo ein Archetyp gezeigt wird (Linse auf „Heute“, Porträt-Siegel, „Warum?“, Auswahl, Zusammenspiel). Das war der Zweck der Bildanfrage A36. Die gezeichnete Fassung bleibt für das offene Siegel (kein Archetyp) und als Ersatz, wenn ein Bild nicht geladen werden kann (Browser ohne Netz).
+4. **Adaptives Android-Icon aus dem einen Bild.** Eine Fassung auf transparentem Grund kam nicht. Der Vordergrund zeigt das Bild bei 72 % auf einer weichgezeichneten Kopie seiner selbst, damit der Ring aus Monden bei jeder Launcher-Form ganz bleibt. Bei 85 % waren die Monde oben und unten angeschnitten.
+5. **Das 512-px-Icon liegt nicht mehr im Web-Paket** (446 kB, nirgends verwendet). Das Store-Icon liegt lokal bei den Upload-Dateien.
+6. **Der alte Icon-Generator** (`scripts/render-art.mjs`) schreibt das gezeichnete Icon nur noch mit `--drawn-icon`.
+
+**Geprüft:** `npm run check` 432 Tests, E2E 77 bestanden (ein Zeitwert beim Bildexport lag im vollen Lauf über der Grenze und im Einzellauf darunter, bekannt als B-20). **Nicht geprüft:** das Icon auf dem Startbildschirm des Emulators; Kontrast neu gemessen wurde nicht (die Sigillen sind Bilder, kein Lesetext).
+
+**Zum Ansehen:** `docs/evidence/b8-icon-sigillen/`, Store-Vorschau mit dem neuen Icon in `docs/store/preview/`.
+
+## S-92 · Store-Eintrag fertig im Entwurf, nichts eingereicht
+
+**Auftrag des Eigentümers (30.11.2026):** neue Screenshots hochladen, dann den Store-Eintrag zur Prüfung einreichen, dann die neue App hochladen und einreichen.
+
+**Gemacht:** Im Entwurf stehen jetzt die neuen englischen Texte, das neue Icon, die neue Store-Grafik und die sechs neuen Telefon-Screenshots in der richtigen Reihenfolge. Alle Bilder der alten App sind aus den Plätzen entfernt.
+
+**Nicht gemacht, und warum:**
+
+1. **Die App-Datei konnte ich nicht hochladen.** Das Werkzeug für die Fernsteuerung des Browsers nimmt höchstens 10 MB je Vorgang, das App-Bundle hat 14,6 MB.
+2. **Darum habe ich auch den Store-Eintrag nicht eingereicht.** Allein eingereicht ginge er nach der Prüfung live und würde ARCANA zeigen, während Besucher noch die alte App installieren. Das wäre irreführend und kann bei Google als Verstoß gegen die Regeln für Metadaten zählen.
+3. **Empfehlung für die Reihenfolge:** App-Datei erst in den internen Test (nicht öffentlich), dort auf einem echten Gerät starten, das Kaufprodukt anlegen und den Kauf testen (V08.6), dann App und Store-Eintrag zusammen für die Produktion einreichen.
+
+**Alternative:** sofort in die Produktion einreichen. Verworfen als eigene Entscheidung, weil das die laufende App für bestehende Nutzer ersetzt, bevor sie je auf einem echten Gerät lief; der Eigentümer kann es anders entscheiden.

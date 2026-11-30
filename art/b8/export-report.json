@@ -1,0 +1,194 @@
+{
+  "files": [
+    {
+      "file": "public/icons/icon-192.png",
+      "kb": 72.6
+    },
+    {
+      "file": "public/icons/icon-512.png",
+      "kb": 446.1
+    },
+    {
+      "file": "public/icons/icon-64.png",
+      "kb": 8.7
+    },
+    {
+      "file": "store-out/store-icon-512.png",
+      "kb": 446.1
+    },
+    {
+      "file": "android/app/src/main/res/mipmap-mdpi/ic_launcher.png",
+      "kb": 5.4
+    },
+    {
+      "file": "android/app/src/main/res/mipmap-mdpi/ic_launcher_round.png",
+      "kb": 5.3
+    },
+    {
+      "file": "android/app/src/main/res/mipmap-mdpi/ic_launcher_foreground.png",
+      "kb": 18.9
+    },
+    {
+      "file": "android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+      "kb": 11
+    },
+    {
+      "file": "android/app/src/main/res/mipmap-hdpi/ic_launcher_round.png",
+      "kb": 10.6
+    },
+    {
+      "file": "android/app/src/main/res/mipmap-hdpi/ic_launcher_foreground.png",
+      "kb": 39.1
+    },
+    {
+      "file": "android/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+      "kb": 19.5
+    },
+    {
+      "file": "android/app/src/main/res/mipmap-xhdpi/ic_launcher_round.png",
+      "kb": 18.2
+    },
+    {
+      "file": "android/app/src/main/res/mipmap-xhdpi/ic_launcher_foreground.png",
+      "kb": 64.1
+    },
+    {
+      "file": "android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+      "kb": 39.7
+    },
+    {
+      "file": "android/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png",
+      "kb": 36.8
+    },
+    {
+      "file": "android/app/src/main/res/mipmap-xxhdpi/ic_launcher_foreground.png",
+      "kb": 131.6
+    },
+    {
+      "file": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "kb": 72.6
+    },
+    {
+      "file": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png",
+      "kb": 65.3
+    },
+    {
+      "file": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png",
+      "kb": 211.1
+    },
+    {
+      "file": "public/archetypes/sigils/seeker.webp",
+      "kb": 29.1
+    },
+    {
+      "file": "public/archetypes/sigils/guardian.webp",
+      "kb": 28.3
+    },
+    {
+      "file": "public/archetypes/sigils/visionary.webp",
+      "kb": 27.8
+    },
+    {
+      "file": "public/archetypes/sigils/alchemist.webp",
+      "kb": 31
+    },
+    {
+      "file": "public/archetypes/sigils/wanderer.webp",
+      "kb": 26.8
+    },
+    {
+      "file": "public/archetypes/sigils/creator.webp",
+      "kb": 29.4
+    },
+    {
+      "file": "public/archetypes/sigils/sage.webp",
+      "kb": 28.2
+    },
+    {
+      "file": "public/archetypes/sigils/renewer.webp",
+      "kb": 27.3
+    }
+  ],
+  "seals": [
+    {
+      "id": "seeker",
+      "box": [
+        28,
+        121,
+        353,
+        352
+      ],
+      "roundness": 1.003
+    },
+    {
+      "id": "guardian",
+      "box": [
+        404,
+        122,
+        351,
+        352
+      ],
+      "roundness": 0.997
+    },
+    {
+      "id": "visionary",
+      "box": [
+        776,
+        120,
+        351,
+        353
+      ],
+      "roundness": 0.994
+    },
+    {
+      "id": "alchemist",
+      "box": [
+        1151,
+        120,
+        353,
+        354
+      ],
+      "roundness": 0.997
+    },
+    {
+      "id": "wanderer",
+      "box": [
+        28,
+        517,
+        353,
+        352
+      ],
+      "roundness": 1.003
+    },
+    {
+      "id": "creator",
+      "box": [
+        402,
+        517,
+        351,
+        352
+      ],
+      "roundness": 0.997
+    },
+    {
+      "id": "sage",
+      "box": [
+        774,
+        517,
+        354,
+        354
+      ],
+      "roundness": 1
+    },
+    {
+      "id": "renewer",
+      "box": [
+        1150,
+        516,
+        352,
+        355
+      ],
+      "roundness": 0.992
+    }
+  ]
+}

@@ -3,7 +3,13 @@ apply plugin: 'com.android.application'
 // Test signature for release-mode builds (S-59): read from android/keystore.properties, which,
 // like the key itself, stays out of git (.gitignore). Without the file the release build stays
 // unsigned. The upload key for Google Play is a separate key that comes with E11 and E15.
-def keystorePropsFile = rootProject.file('keystore.properties')
+//
+// Play release (D-89, way A): `-PplayRelease` builds the app under the id of the store entry it
+// replaces (formerly Heartvia) and signs it with that entry's upload key. The key data is read from
+// the properties file named by `-PplayKeyProperties=<path>` (storeFile, storePassword, keyAlias,
+// keyPassword); nothing of it is stored in this repository.
+def playRelease = project.hasProperty('playRelease')
+def keystorePropsFile = playRelease && project.hasProperty('playKeyProperties') ? file(project.property('playKeyProperties')) : rootProject.file('keystore.properties')
 def keystoreProps = new Properties()
 if (keystorePropsFile.exists()) {
     keystorePropsFile.withInputStream { keystoreProps.load(it) }
@@ -13,10 +19,11 @@ android {
     namespace = "com.energycrafted.personaloracle.dev"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.energycrafted.personaloracle.dev"
+        applicationId playRelease ? "com.energycrafted.mirror" : "com.energycrafted.personaloracle.dev"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 11
+        // 18: the store entry this app replaces is at versionCode 17 (D-89).
+        versionCode 18
         versionName "0.8.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
@@ -28,7 +35,8 @@ android {
     signingConfigs {
         release {
             if (keystorePropsFile.exists()) {
-                storeFile rootProject.file(keystoreProps['storeFile'])
+                // Relative paths count from android/ (test key), absolute ones are taken as they are (Play key).
+                storeFile new File(keystoreProps['storeFile']).isAbsolute() ? new File(keystoreProps['storeFile']) : rootProject.file(keystoreProps['storeFile'])
                 storePassword keystoreProps['storePassword']
                 keyAlias keystoreProps['keyAlias']
                 keyPassword keystoreProps['keyPassword']
