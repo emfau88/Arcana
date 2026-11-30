@@ -235,7 +235,6 @@ export function Today() {
             <StarGlyph size={14} /> {t.today.draw} <StarGlyph size={14} />
           </button>
           {journey}
-          <p className="small today__symbolic">{t.common.symbolic}</p>
         </div>
       ) : null}
 
@@ -367,7 +366,6 @@ export function Today() {
               <div className="today__footer-panel">
                 <p className="small today__footer">{t.today.journeyNote}</p>
                 <p className="small today__footer">{t.today.comeBack}</p>
-                <p className="small today__footer">{t.common.symbolic}</p>
                 {today.locale !== locale ? (
                   <p className="small today__footer">{fmt(t.today.storedLocale, { lang: t.languageNames[today.locale] })}</p>
                 ) : null}

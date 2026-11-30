@@ -283,7 +283,7 @@ function PathLine({ path, d }: { path: NumberPath; d: DiscoverMessages }) {
 }
 
 export function NumbersPage({ parsed }: { parsed: ParsedRoute }) {
-  const { t, state, tx } = useApp();
+  const { state, tx } = useApp();
   const d = useDiscoverText();
   const { status, retry } = useModules(['numbers']);
   const ready = status === 'ready';
@@ -361,7 +361,6 @@ export function NumbersPage({ parsed }: { parsed: ParsedRoute }) {
       <button type="button" className="btn btn--ghost btn--block discover__next" onClick={() => navigate(`/discover/angel?from=${self}`)}>
         {d.numbers.toAngels}
       </button>
-      <p className="small discover__symbolic">{t.common.symbolic}</p>
     </div>
   );
 }
@@ -373,7 +372,7 @@ export function NumberPage({ n: raw, parsed }: { n: string; parsed: ParsedRoute 
 }
 
 function NumberBody({ n, parsed }: { n: LifeNumber; parsed: ParsedRoute }) {
-  const { t, pack, state, tx, has } = useApp();
+  const { pack, state, tx, has } = useApp();
   const d = useDiscoverText();
   const { status, retry } = useModules(['numbers']);
   const ready = status === 'ready';
@@ -463,7 +462,6 @@ function NumberBody({ n, parsed }: { n: LifeNumber; parsed: ParsedRoute }) {
           ) : null}
         </div>
       ) : null}
-      <p className="small discover__symbolic">{t.common.symbolic}</p>
     </div>
   );
 }
@@ -471,7 +469,7 @@ function NumberBody({ n, parsed }: { n: LifeNumber; parsed: ParsedRoute }) {
 /* ----------------------------------------------------------- Angel numbers */
 
 export function AngelsPage({ parsed }: { parsed: ParsedRoute }) {
-  const { t, state } = useApp();
+  const { state } = useApp();
   const d = useDiscoverText();
   const [input, setInput] = useState('');
   const [invalid, setInvalid] = useState(false);
@@ -566,7 +564,6 @@ export function AngelsPage({ parsed }: { parsed: ParsedRoute }) {
           </ul>
         </Section>
       </div>
-      <p className="small discover__symbolic">{t.common.symbolic}</p>
     </div>
   );
 }
@@ -712,7 +709,6 @@ function AngelBody({ l, parsed }: { l: AngelLookup; parsed: ParsedRoute }) {
           </button>
         ) : null}
       </div>
-      <p className="small discover__symbolic">{t.common.symbolic}</p>
     </div>
   );
 }
@@ -720,7 +716,7 @@ function AngelBody({ l, parsed }: { l: AngelLookup; parsed: ParsedRoute }) {
 /* ----------------------------------------------------------------- Symbols */
 
 export function SymbolsPage({ parsed }: { parsed: ParsedRoute }) {
-  const { t, state, tx } = useApp();
+  const { state, tx } = useApp();
   const d = useDiscoverText();
   const { status, retry } = useModules(['symbols']);
   const ready = status === 'ready';
@@ -742,7 +738,6 @@ export function SymbolsPage({ parsed }: { parsed: ParsedRoute }) {
           </li>
         ))}
       </ul>
-      <p className="small discover__symbolic">{t.common.symbolic}</p>
     </div>
   );
 }
@@ -753,7 +748,7 @@ export function SymbolPage({ id, parsed }: { id: string; parsed: ParsedRoute }) 
 }
 
 function SymbolBody({ id, parsed }: { id: LexiconSymbolId; parsed: ParsedRoute }) {
-  const { t, pack, state, tx } = useApp();
+  const { pack, state, tx } = useApp();
   const d = useDiscoverText();
   const { status, retry } = useModules(['symbols']);
   const ready = status === 'ready';
@@ -798,7 +793,6 @@ function SymbolBody({ id, parsed }: { id: LexiconSymbolId; parsed: ParsedRoute }
           {d.symbol.share}
         </button>
       </div>
-      <p className="small discover__symbolic">{t.common.symbolic}</p>
     </div>
   );
 }

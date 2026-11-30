@@ -596,7 +596,7 @@ const CHAPTER_PAGES: Readonly<Record<BookPage, () => JSX.Element>> = {
  * as the personal symbol. The rest stay readable in the lexicon at any time, never locked (L4).
  */
 function SymbolsChapter() {
-  const { t, pack, state, tx } = useApp();
+  const { pack, state, tx } = useApp();
   const s = useScreenText().book;
   const { status } = useModules(['symbols']);
   const ready = status === 'ready';
@@ -655,7 +655,6 @@ function SymbolsChapter() {
           </ul>
         </section>
       ) : null}
-      <p className="small book-chapter__symbolic">{t.common.symbolic}</p>
     </>
   );
 }
@@ -668,7 +667,7 @@ function SymbolsChapter() {
  * birth date the year is an invitation; the angel numbers stand on their own.
  */
 function NumbersChapter() {
-  const { t, state, tx } = useApp();
+  const { state, tx } = useApp();
   const s = useScreenText().book;
   const { status } = useModules(['numbers']);
   const ready = status === 'ready';
@@ -760,7 +759,6 @@ function NumbersChapter() {
           {s.toAngels}
         </button>
       </section>
-      <p className="small book-chapter__symbolic">{t.common.symbolic}</p>
     </>
   );
 }

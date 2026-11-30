@@ -27,7 +27,7 @@ export const discoverEn: DiscoverMessages = {
   numbers: {
     eyebrow: 'Discover',
     title: 'Numbers',
-    intro: 'Numerology reads numbers as symbols. Here you find what each number traditionally stands for: a mirror for self-reflection, not a prediction.',
+    intro: 'Numerology reads numbers as symbols. Here you find what each number traditionally stands for.',
     yours: 'Your numbers',
     lifePath: 'Life path number',
     birthday: 'Birthday number',
@@ -65,7 +65,7 @@ export const discoverEn: DiscoverMessages = {
   angels: {
     eyebrow: 'Discover',
     title: 'Angel numbers',
-    intro: 'Angel numbers are sequences of digits you notice, such as 11:11 on the clock. Traditionally they are a prompt for self-reflection, not a message with certainty.',
+    intro: 'Angel numbers are sequences of digits you notice, such as 11:11 on the clock. Traditionally they are a prompt for self-reflection.',
     inputLabel: 'Number or time',
     inputPlaceholder: 'For example 444 or 11:11',
     lookup: 'Look up',

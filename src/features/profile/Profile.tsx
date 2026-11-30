@@ -389,7 +389,7 @@ export function Settings({ parsed }: { parsed: ParsedRoute }) {
           <p className="display h3">{t.common.appName}</p>
           <p className="small">{fmt(t.profile.version, { v: APP_VERSION, c: pack.version })}</p>
           <p className="small">{t.profile.aboutBody}</p>
-          <p className="small">{t.common.symbolic}</p>
+          <p className="small">{t.profile.aboutNote}</p>
         </div>
         <button type="button" className="row-link" onClick={() => navigate('/me/licenses')}>
           <span className="row-link__text">

@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { texts as spreadsDe } from '../../src/content/modules/spreads.de.ts';
 import { texts as spreadsEn } from '../../src/content/modules/spreads.en.ts';
 import type { Reading } from '../../src/domain/types.ts';
+import { fmt } from '../../src/i18n/index.ts';
 import { completeOnboarding, guard, pastDays, putDaily, readProfile, ui } from './helpers.ts';
 
 /**
@@ -38,7 +39,11 @@ test('the oracle offers the core spreads only and reads a four-card spread in fu
 
   // Journey day 1, no edition: three spreads, no review, no edition spread, not even as a placeholder.
   const spreads = page.getByRole('radiogroup', { name: t.oracle.chooseSpread }).getByRole('radio');
-  await expect(spreads).toHaveText([s['spread.classic-3.name']!, s['spread.light-shadow-3.name']!, s['spread.new-beginning-4.name']!]);
+  await expect(spreads.locator('.spread-row__name')).toHaveText([s['spread.classic-3.name']!, s['spread.light-shadow-3.name']!, s['spread.new-beginning-4.name']!]);
+  // 0.8.1: every spread says how many cards it lays, and all six themes are on the page at once.
+  await expect(spreads.locator('.spread-row__count')).toHaveText([3, 3, 4].map((n) => fmt(t.oracle.cards.n, { n })));
+  await expect(page.getByRole('radiogroup', { name: t.oracle.chooseTheme }).getByRole('radio')).toHaveCount(6);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   for (const id of ['two-ways-5', 'connection-5', 'review-week', 'review-month']) {
     await expect(page.getByText(s[`spread.${id}.name`]!, { exact: true })).toHaveCount(0);
   }
@@ -52,6 +57,12 @@ test('the oracle offers the core spreads only and reads a four-card spread in fu
 
   await expect(page.locator('.screen-head .flank__text')).toHaveText(s['spread.new-beginning-4.name']!);
   await expect(page.locator('.spread button.ocard')).toHaveCount(4);
+  // 0.8.1: the first face-down card invites the tap; turning it names the card below the spread.
+  await expect(page.locator('.spread__slot.is-next')).toHaveCount(1);
+  await expect(page.getByRole('button', { name: t.oracle.change })).toBeVisible();
+  await page.locator('.spread button.ocard').first().click();
+  await expect(page.locator('.oracle__turned')).toBeVisible();
+  await expect(page.getByRole('button', { name: t.oracle.change })).toHaveCount(0);
   await page.getByRole('button', { name: t.oracle.revealAll }).click();
   await expect(page.locator('.interpretation__ask')).toHaveText([1, 2, 3, 4].map((i) => s[`pos.new-beginning-4.${i}.question`]!));
   await page.getByRole('button', { name: t.oracle.save }).click();

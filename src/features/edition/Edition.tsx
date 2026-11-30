@@ -419,7 +419,6 @@ export function PairingPage({ parsed, other }: { parsed: ParsedRoute; other: str
           ) : null}
         </div>
       ) : null}
-      <p className="small pairing__symbolic">{t.common.symbolic}</p>
     </div>
   );
 }

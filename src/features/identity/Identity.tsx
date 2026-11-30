@@ -171,7 +171,7 @@ export function ArchetypeProfile({ id, from }: { id: ArchetypeId; from: string }
 /* ------------------------------------------------------------------ Why */
 
 export function WhyScreen({ parsed }: { parsed: ParsedRoute }) {
-  const { t, pack, state, tx, actions } = useApp();
+  const { pack, state, tx, actions } = useApp();
   const s = useScreenText();
   const locale = state.settings.locale;
   const profile = state.profile;
@@ -272,7 +272,6 @@ export function WhyScreen({ parsed }: { parsed: ParsedRoute }) {
           </section>
         </>
       )}
-      <p className="small why__symbolic">{t.common.symbolic}</p>
     </div>
   );
 }
@@ -345,7 +344,6 @@ function ArchetypeDetailBody({ id, parsed }: { id: ArchetypeId; parsed: ParsedRo
       <button type="button" className="btn btn--ghost btn--block arch-detail__share" onClick={() => navigate(`/share/archetype/${id}?from=${self}`)}>
         {s.me.share}
       </button>
-      <p className="small arch-detail__symbolic">{t.common.symbolic}</p>
     </div>
   );
 }

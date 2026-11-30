@@ -69,7 +69,7 @@ export const texts: TextTable = {
 
   // ---- Zwei Wege (Edition, Thema Veränderung & Entscheidungen)
   'spread.two-ways-5.name': 'Zwei Wege',
-  'spread.two-ways-5.tagline': 'Für eine Entscheidung: was jeder Weg in dir anspricht, ohne Vorhersage.',
+  'spread.two-ways-5.tagline': 'Für eine Entscheidung: was jeder Weg in dir anspricht.',
   'spread.two-ways-5.intro':
     'Diese Legung sagt nicht, welcher Weg richtig ist. Sie zeigt, was jeder Weg in dir anspricht, was dir wirklich wichtig ist und welcher Rat dir beim Abwägen helfen kann.',
   'pos.two-ways-5.1.label': 'Die Frage',

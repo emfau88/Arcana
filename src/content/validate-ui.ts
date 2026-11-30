@@ -25,8 +25,6 @@ export interface UiException {
  * fails. An exception that no longer matches is an error too, so the list cannot go stale.
  */
 export const UI_EXCEPTIONS: readonly UiException[] = [
-  { path: 'de.welcome.symbolic', pattern: '\\bZukunft\\b', why: 'Says that the readings predict nothing (Leitplanke L1).' },
-  { path: 'en.welcome.symbolic', pattern: '\\bfuture\\b', why: 'Says that the readings predict nothing (Leitplanke L1).' },
   { path: 'screensEn.why.noAnswers', pattern: '\\bsoon\\b', why: '"as soon as" is a condition, not a promise.' },
 ];
 

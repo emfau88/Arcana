@@ -31,7 +31,7 @@ export const discoverDe = {
   numbers: {
     eyebrow: 'Entdecken',
     title: 'Zahlen',
-    intro: 'Die Numerologie liest Zahlen als Symbole. Hier liest du, wofür jede Zahl traditionell steht: als Spiegel zur Selbstreflexion, nicht als Vorhersage.',
+    intro: 'Die Numerologie liest Zahlen als Symbole. Hier liest du, wofür jede Zahl traditionell steht.',
     yours: 'Deine Zahlen',
     lifePath: 'Lebenszahl',
     birthday: 'Geburtstagszahl',
@@ -69,7 +69,7 @@ export const discoverDe = {
   angels: {
     eyebrow: 'Entdecken',
     title: 'Engelszahlen',
-    intro: 'Engelszahlen sind Ziffernfolgen, die dir auffallen, etwa 11:11 auf der Uhr. Traditionell gelten sie als Impuls zur Selbstreflexion, nicht als Botschaft mit Gewissheit.',
+    intro: 'Engelszahlen sind Ziffernfolgen, die dir auffallen, etwa 11:11 auf der Uhr. Traditionell gelten sie als Impuls zur Selbstreflexion.',
     inputLabel: 'Zahl oder Uhrzeit',
     inputPlaceholder: 'Zum Beispiel 444 oder 11:11',
     lookup: 'Nachschlagen',
