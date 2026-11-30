@@ -59,7 +59,7 @@ function OracleEntry() {
     spread.id === CLASSIC_SPREAD ? POSITIONS.map((p) => pack.positionLabels[p][locale]) : spread.roles.map((_, i) => texts?.[`pos.${spread.id}.${i + 1}.label`] ?? '');
   // A review lays the thread card face up; only the new card is drawn.
   const toDraw = spread.review ? 1 : spread.roles.length;
-  const drawLabel = toDraw === 3 ? t.oracle.draw : t.oracle.drawCount[toDraw as 1 | 4 | 5];
+  const drawLabel = toDraw === 3 ? t.oracle.draw : t.oracle.drawCount[toDraw as 1 | 4 | 5 | 7];
 
   const draw = async () => {
     if (busy) return;

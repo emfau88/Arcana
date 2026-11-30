@@ -14,7 +14,7 @@ import { journeyDayKeys, readingDateKey, REVIEW_SPAN, type Facts, type ReviewKin
 import { drawWithoutReplacement, type Rng } from './random.ts';
 import { POSITIONS, ROLES, type CardId, type Locale, type PositionId, type ReadingContent, type RoleId, type ThemeId } from './types.ts';
 
-export type SpreadId = 'classic-3' | 'light-shadow-3' | 'new-beginning-4' | 'review-week' | 'review-month' | 'two-ways-5' | 'connection-5';
+export type SpreadId = 'classic-3' | 'light-shadow-3' | 'new-beginning-4' | 'review-week' | 'review-month' | 'two-ways-5' | 'connection-5' | 'inner-conflict-4' | 'life-path-7';
 
 export interface SpreadDef {
   id: SpreadId;
@@ -42,6 +42,9 @@ export const SPREADS: readonly SpreadDef[] = [
   { id: 'review-month', roles: ['root', 'impulse'], synthesis: 1, theme: 'chosen', right: 'core.reading', fromJourneyDay: 30, review: 'month' },
   { id: 'two-ways-5', roles: ['situation', 'possibility', 'possibility', 'light', 'impulse'], synthesis: 4, theme: 'change', right: 'edition.spreads', fromJourneyDay: 1 },
   { id: 'connection-5', roles: ['situation', 'bridge', 'light', 'shadow', 'impulse'], synthesis: 4, theme: 'love', right: 'edition.spreads', fromJourneyDay: 1 },
+  // V08.1: brought forward from 1.2 (D-87). Both are read through the theme "self".
+  { id: 'inner-conflict-4', roles: ['situation', 'challenge', 'root', 'bridge'], synthesis: 3, theme: 'self', right: 'edition.spreads', fromJourneyDay: 1 },
+  { id: 'life-path-7', roles: ['root', 'situation', 'light', 'shadow', 'challenge', 'possibility', 'impulse'], synthesis: 6, theme: 'self', right: 'edition.spreads', fromJourneyDay: 1 },
 ];
 
 /** The spread of a draft or reading; a missing id is the classic spread (readings before V05.2). */

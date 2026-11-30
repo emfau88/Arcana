@@ -98,4 +98,38 @@ export const texts: TextTable = {
   'pos.connection-5.4.question': 'What might you be overlooking about your own needs?',
   'pos.connection-5.5.label': 'Next step',
   'pos.connection-5.5.question': 'What next step is yours to take?',
+
+  // ---- Inner conflict (Edition, theme self)
+  'spread.inner-conflict-4.name': 'Inner conflict',
+  'spread.inner-conflict-4.tagline': 'When two sides pull in you: what it is about, where it comes from and what connects them.',
+  'spread.inner-conflict-4.intro':
+    'An inner conflict is rarely a mistake, usually two legitimate sides are speaking. This spread does not decide for you. It shows what lies at the core, what rubs, where it comes from and what can connect both sides.',
+  'pos.inner-conflict-4.1.label': 'The core',
+  'pos.inner-conflict-4.1.question': 'What is this about at its core?',
+  'pos.inner-conflict-4.2.label': 'What rubs',
+  'pos.inner-conflict-4.2.question': 'What stands opposed within you?',
+  'pos.inner-conflict-4.3.label': 'Where it comes from',
+  'pos.inner-conflict-4.3.question': 'Which experience has a say here?',
+  'pos.inner-conflict-4.4.label': 'What connects',
+  'pos.inner-conflict-4.4.question': 'What could bring both sides together?',
+
+  // ---- Life path (Edition, theme self): the largest spread, seven cards
+  'spread.life-path-7.name': 'Life path',
+  'spread.life-path-7.tagline': 'Seven cards for the long arc: where you come from, where you stand and what can open.',
+  'spread.life-path-7.intro':
+    'This spread takes its time for the long arc. It puts in order where you come from, what carries you and what tests you. It ends with a step that is possible from here.',
+  'pos.life-path-7.1.label': 'Where you come from',
+  'pos.life-path-7.1.question': 'What has shaped you up to here?',
+  'pos.life-path-7.2.label': 'Where you stand',
+  'pos.life-path-7.2.question': 'What defines your situation today?',
+  'pos.life-path-7.3.label': 'What carries you',
+  'pos.life-path-7.3.question': 'What can you build on?',
+  'pos.life-path-7.4.label': 'What you overlook',
+  'pos.life-path-7.4.question': 'What easily stays in the shadow?',
+  'pos.life-path-7.5.label': 'What tests you',
+  'pos.life-path-7.5.question': 'Where are you growing right now?',
+  'pos.life-path-7.6.label': 'What can open',
+  'pos.life-path-7.6.question': 'Which possibility is showing?',
+  'pos.life-path-7.7.label': 'Next step',
+  'pos.life-path-7.7.question': 'What can you do next?',
 };

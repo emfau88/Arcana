@@ -101,7 +101,7 @@ export const de = {
     chooseTheme: 'Thema',
     chooseSpread: 'Legung',
     draw: 'Drei Karten ziehen',
-    drawCount: { 1: 'Eine Karte ziehen', 4: 'Vier Karten ziehen', 5: 'Fünf Karten ziehen' },
+    drawCount: { 1: 'Eine Karte ziehen', 4: 'Vier Karten ziehen', 5: 'Fünf Karten ziehen', 7: 'Sieben Karten ziehen' },
     revealAll: 'Alle aufdecken',
     tapToReveal: 'Tippe auf die Karten, um sie aufzudecken.',
     cardHidden: '{position}: verdeckte Karte. Zum Aufdecken tippen.',

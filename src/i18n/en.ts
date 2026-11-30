@@ -102,7 +102,7 @@ export const en: Messages = {
     chooseTheme: 'Theme',
     chooseSpread: 'Spread',
     draw: 'Draw three cards',
-    drawCount: { 1: 'Draw one card', 4: 'Draw four cards', 5: 'Draw five cards' },
+    drawCount: { 1: 'Draw one card', 4: 'Draw four cards', 5: 'Draw five cards', 7: 'Draw seven cards' },
     revealAll: 'Reveal all',
     tapToReveal: 'Tap the cards to turn them over.',
     cardHidden: '{position}: face-down card. Tap to reveal.',

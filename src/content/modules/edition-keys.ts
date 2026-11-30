@@ -7,9 +7,12 @@
  * - Pairing ("Zusammenspiel", PRODUCT_SYSTEMS C11): 36 unordered pairs of archetypes. The texts
  *   describe what the two patterns do with each other, never what the other person thinks or
  *   feels (content gate: FORBIDDEN_OTHERS). The lead is the free reading sample (K4).
+ * - Numbers (PRODUCT_SYSTEMS G): the challenge of each life path number in full, and how a personal
+ *   year colours its months (`yearArc`, shown above the twelve months of the year).
  *
  * The module is loaded on demand and only where a purchase is possible (M6: no dummies).
  */
+import { CYCLE_NUMBERS, LIFE_NUMBERS, type CycleNumber, type LifeNumber } from '../../domain/numerology.ts';
 import { ARCHETYPE_ORDER, type ArchetypeId } from '../../domain/types.ts';
 import type { TextTable } from './registry.ts';
 
@@ -32,6 +35,11 @@ export interface PairTexts {
   question: string;
 }
 
+export interface NumberTexts {
+  challengeDeep: Readonly<Record<LifeNumber, string>>;
+  yearArc: Readonly<Record<CycleNumber, string>>;
+}
+
 export const PAIR_PARTS = ['title', 'lead', 'gift', 'friction', 'question'] as const;
 export type PairPart = (typeof PAIR_PARTS)[number];
 
@@ -48,7 +56,7 @@ export function pairIds(): string[] {
   return ids;
 }
 
-export function editionTable(depth: Readonly<Record<ArchetypeId, DepthTexts>>, pairs: Readonly<Record<string, PairTexts>>): TextTable {
+export function editionTable(depth: Readonly<Record<ArchetypeId, DepthTexts>>, pairs: Readonly<Record<string, PairTexts>>, numbers: NumberTexts): TextTable {
   const out: Record<string, string> = {};
   for (const id of ARCHETYPE_ORDER) {
     const d = depth[id];
@@ -58,6 +66,8 @@ export function editionTable(depth: Readonly<Record<ArchetypeId, DepthTexts>>, p
     d.rituals.forEach((s, i) => (out[`ritual.${id}.${i + 1}`] = s));
   }
   for (const [id, p] of Object.entries(pairs)) for (const part of PAIR_PARTS) out[`pair.${id}.${part}`] = p[part];
+  for (const n of LIFE_NUMBERS) out[`challengeDeep.${n}`] = numbers.challengeDeep[n];
+  for (const n of CYCLE_NUMBERS) out[`yearArc.${n}`] = numbers.yearArc[n];
   return out;
 }
 
@@ -69,5 +79,7 @@ export function editionKeys(): string[] {
     for (const n of [1, 2, 3]) keys.push(`ritual.${id}.${n}`);
   }
   for (const id of pairIds()) for (const part of PAIR_PARTS) keys.push(`pair.${id}.${part}`);
+  for (const n of LIFE_NUMBERS) keys.push(`challengeDeep.${n}`);
+  for (const n of CYCLE_NUMBERS) keys.push(`yearArc.${n}`);
   return keys;
 }

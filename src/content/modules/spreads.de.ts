@@ -98,4 +98,38 @@ export const texts: TextTable = {
   'pos.connection-5.4.question': 'Was übersiehst du vielleicht an deinen eigenen Bedürfnissen?',
   'pos.connection-5.5.label': 'Impuls',
   'pos.connection-5.5.question': 'Welcher nächste Schritt liegt bei dir?',
+
+  // ---- Innerer Konflikt (Edition, Thema Selbst)
+  'spread.inner-conflict-4.name': 'Innerer Konflikt',
+  'spread.inner-conflict-4.tagline': 'Wenn zwei Seiten in dir ziehen: worum es geht, woher es kommt und was beide verbindet.',
+  'spread.inner-conflict-4.intro':
+    'Ein innerer Konflikt ist selten ein Fehler, meist sprechen zwei berechtigte Seiten. Diese Legung entscheidet nicht für dich. Sie zeigt, worum es im Kern geht, was sich reibt, woher es kommt und was beide Seiten verbinden kann.',
+  'pos.inner-conflict-4.1.label': 'Der Kern',
+  'pos.inner-conflict-4.1.question': 'Worum geht es im Kern?',
+  'pos.inner-conflict-4.2.label': 'Was sich reibt',
+  'pos.inner-conflict-4.2.question': 'Was steht sich in dir gegenüber?',
+  'pos.inner-conflict-4.3.label': 'Woher es kommt',
+  'pos.inner-conflict-4.3.question': 'Welche Erfahrung spricht hier mit?',
+  'pos.inner-conflict-4.4.label': 'Was verbindet',
+  'pos.inner-conflict-4.4.question': 'Was könnte beide Seiten zusammenbringen?',
+
+  // ---- Lebensweg (Edition, Thema Selbst): die größte Legung, sieben Karten
+  'spread.life-path-7.name': 'Lebensweg',
+  'spread.life-path-7.tagline': 'Sieben Karten für den großen Bogen: woher du kommst, wo du stehst und was sich öffnen kann.',
+  'spread.life-path-7.intro':
+    'Diese Legung nimmt sich Zeit für den großen Bogen. Sie ordnet, woher du kommst, was dich trägt und was dich prüft. Am Ende steht ein Schritt, der von hier aus möglich ist.',
+  'pos.life-path-7.1.label': 'Woher du kommst',
+  'pos.life-path-7.1.question': 'Was hat dich bis hierher geprägt?',
+  'pos.life-path-7.2.label': 'Wo du stehst',
+  'pos.life-path-7.2.question': 'Was bestimmt deine Lage heute?',
+  'pos.life-path-7.3.label': 'Was dich trägt',
+  'pos.life-path-7.3.question': 'Worauf kannst du bauen?',
+  'pos.life-path-7.4.label': 'Was du übersiehst',
+  'pos.life-path-7.4.question': 'Was bleibt leicht im Schatten?',
+  'pos.life-path-7.5.label': 'Was dich prüft',
+  'pos.life-path-7.5.question': 'Woran wächst du gerade?',
+  'pos.life-path-7.6.label': 'Was sich öffnen kann',
+  'pos.life-path-7.6.question': 'Welche Möglichkeit zeigt sich?',
+  'pos.life-path-7.7.label': 'Nächster Schritt',
+  'pos.life-path-7.7.question': 'Was kannst du als Nächstes tun?',
 };

@@ -337,6 +337,8 @@ export const MODULE_RULES: Partial<Record<ModuleId, ModuleRules>> = {
       { pattern: /^pair.[a-z]+.[a-z]+.lead$/, maxLen: 240, sentences: [2, 2], group: 'pair-lead' },
       { pattern: /^pair.[a-z]+.[a-z]+.gift$/, maxLen: 190, sentences: [1, 2], group: 'pair-gift' },
       { pattern: /^pair.[a-z]+.[a-z]+.friction$/, maxLen: 200, sentences: [1, 2], group: 'pair-friction' },
+      { pattern: /^challengeDeep\.(?:[1-9]|11|22|33)$/, maxLen: 420, sentences: [3, 5] },
+      { pattern: /^yearArc\.[1-9]$/, maxLen: 360, sentences: [2, 4] },
       { pattern: /^pair.[a-z]+.[a-z]+.question$/, maxLen: 140, sentences: [1, 1], question: true, group: 'pair-question' },
     ],
     forbidden: [...FORBIDDEN_RITUAL, ...FORBIDDEN_ADDRESS, ...FORBIDDEN_SEMICOLON, ...FORBIDDEN_FUTURE, ...FORBIDDEN_OTHERS],
