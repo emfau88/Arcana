@@ -98,6 +98,7 @@ Nicht hier, sondern weiter beim Eigentümer: Veröffentlichung, Kosten, Billing,
 | S-90 | 30.11.2026 | Release-Vorbereitung und Store-Auftritt | Schalter statt fester Umstellung; Schlüssel nur per Pfad; Name „Arcana: Daily Tarot & Oracle“ und „Arcana: Tarot & Orakel täglich“; sechs Screenshots mit Überschrift | D-89 |
 | S-91 | 30.11.2026 | Einbau von Icon und Sigillen (B8) | zweite Sigillen-Fassung; adaptives Icon aus einem Bild mit Motiv bei 72 %; Vektor-Sigillen als Ersatz; großes Web-Icon entfernt | D-82, D-89 |
 | S-92 | 30.11.2026 | Store-Eintrag fertig im Entwurf, nichts eingereicht | Bilder getauscht; Einreichen zurückgehalten, weil die App-Datei nicht hochgeladen werden konnte und der Eintrag nicht ohne die App live gehen darf | D-89 |
+| S-93 | 30.11.2026 | Einreichen von 0.8.1 bei Google Play | Bundle in zwei Teilen in die Seite geladen, dort zusammengesetzt und per Prüfsumme verglichen; Versionshinweise nur en-US, selbst formuliert; kein deutscher Store-Eintrag angelegt; Produktname vor dem Live-Gang der App geändert | D-98, D-97 |
 
 ## Nachprüfen (Prüfliste für den Eigentümer)
 
@@ -1443,3 +1444,15 @@ Texte und Fundstand: `docs/store/STORE_LISTING.md`.
 3. **Empfehlung für die Reihenfolge:** App-Datei erst in den internen Test (nicht öffentlich), dort auf einem echten Gerät starten, das Kaufprodukt anlegen und den Kauf testen (V08.6), dann App und Store-Eintrag zusammen für die Produktion einreichen.
 
 **Alternative:** sofort in die Produktion einreichen. Verworfen als eigene Entscheidung, weil das die laufende App für bestehende Nutzer ersetzt, bevor sie je auf einem echten Gerät lief; der Eigentümer kann es anders entscheiden.
+
+## S-93 · Einreichen von 0.8.1 bei Google Play
+
+**Auftrag des Eigentümers (30.11.2026):** das neueste Bundle bauen und bei Google Play einreichen; für die Dateigröße einen Weg finden, ohne dass er die Datei selbst auswählt (D-98).
+
+1. **Upload in zwei Teilen.** Das Browser-Werkzeug nimmt höchstens 10,4 MB je Vorgang, das Bundle hat 14,6 MB. Die Datei wurde lokal in zwei Teile geschnitten, über ein Hilfsfeld in die Seite der Play Console geladen, dort wieder zusammengesetzt und dem Upload-Feld der Console übergeben. Vorher wurde die SHA-256-Prüfsumme der zusammengesetzten Datei mit der des Originals verglichen (gleich). Google hat die Datei als „19 (0.8.1)“ erkannt. Alternativen: der Eigentümer wählt die Datei selbst (von ihm abgelehnt); das Bundle unter 10,4 MB bringen (verworfen: hieße Bilder verkleinern oder Code verschleiern, beides ändert die geprüfte App).
+2. **Versionshinweise nur en-US, selbst formuliert** aus D-92 bis D-97: Orakel in Schritten, neuer Willkommens-Screen, Klänge und Vibration, Geburtsdatum zum Tippen, Wege zur Sternenkarte, klarere Texte, „ARCANA Premium“. Alternative: Hinweise von 0.8.0 kopieren (verworfen, beschreibt das Update nicht).
+3. **Kein deutscher Store-Eintrag.** In der Play Console gibt es nur en-US; „Edition“ war dort nur in der englischen Beschreibung zu ersetzen. Einen deutschen Eintrag anzulegen wäre eine neue öffentliche Seite und braucht den Blick des Eigentümers; der Text liegt bereit in `docs/store/listing.json`.
+4. **Produktname sofort geändert.** „Arcana Premium“ gilt in der Play Console ohne Prüfung. Bis 0.8.1 live ist, zeigt die App noch „Edition“. Alternative: erst nach dem Live-Gang ändern (verworfen: kurze Dauer, kleiner Unterschied, sonst bleibt ein offener Handgriff).
+5. **KI-Kennzeichnung der Store-Bilder** unverändert auf „nicht kennzeichnen“ (D-90).
+
+**Nicht geprüft:** das signierte Bundle auf einem Gerät; ein echter Kauf; das Ergebnis der Prüfung bei Google.
