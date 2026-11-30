@@ -57,7 +57,7 @@ Jeder Kaufmoment steht **nach** einem erlebten Wert, nie davor. Alle Flächen f�
 | # | Ort | Darstellung | frühestens |
 |---|---|---|---|
 | K1 | Enthüllung des Archetyps | unter dem Enthüllungstext und dem Teilen: eine ruhige Karte „Dein Profil geht tiefer“ mit zwei echten Sätzen aus dem eigenen Beziehungsmuster | erste Sitzung |
-| K2 | nach der Botschaft der ersten Tageskarte | **einmalig** eine eigene Seite „ARCANA Edition“: Inhalt, Preis, „Kaufen“ und gleichwertig „Später“. Erscheint nie wieder von selbst | erste Sitzung |
+| K2 | direkt nach der Enthüllung des Archetyps, **vor der ersten Karte** (Mittelweg, D-88) | **einmalig** eine eigene Seite „ARCANA Edition“: was enthalten ist, Preis, „Kaufen“ und klar sichtbar „Später“ (gleich groß, gleich gut lesbar, ein Tipp). Erscheint nie wieder von selbst | erste Sitzung |
 | K3 | Ich › Archetyp, Ende des Profils | Leseprobe: Beziehungsmuster und innere Spannungen beginnen lesbar, danach „weiter in der Edition“ | erste Sitzung |
 | K4 | Ich › Zusammenspiel | Paar wählen; Überschrift und erster Absatz frei, der Rest in der Edition | erste Sitzung |
 | K5 | Orakel › Legungswahl | Edition-Legungen als eigener, ruhig markierter Abschnitt unter den Free-Legungen, mit Beschreibung | erste Sitzung |
@@ -67,7 +67,7 @@ Jeder Kaufmoment steht **nach** einem erlebten Wert, nie davor. Alle Flächen f�
 | K9 | Ich › „ARCANA Edition“ | die Edition-Seite, dazu „Käufe wiederherstellen“ | immer |
 | Nie | zwischen Kartenziehen und Botschaft, in einer laufenden Legung, im Ritual, im Meilenstein-Moment, im Rückblick, in der Sicherung | – | – |
 
-**Regeln für alle Kaufmomente:** ein Tipp schließt sie; kein Schloss-Symbol auf Inhalten, die frei sind; höchstens ein automatisches Angebot pro Tag (K2 und K8 zählen, K1 und K3 bis K7 stehen nur still an ihrem Ort); nach dem Kauf verschwinden alle Angebote. Die erste Sitzung bleibt bei ≤ 90 s bis zur Karte, weil K1 nichts blockiert und K2 erst nach der Botschaft kommt.
+**Regeln für alle Kaufmomente:** ein Tipp schließt sie; kein Schloss-Symbol auf Inhalten, die frei sind; höchstens ein automatisches Angebot pro Tag (K2 und K8 zählen, K1 und K3 bis K7 stehen nur still an ihrem Ort); nach dem Kauf verschwinden alle Angebote. Die erste Sitzung bleibt bei ≤ 90 s bis zur Karte: K1 blockiert nichts, K2 kostet mit „Später“ einen Tipp (gemessen wird der Weg mit „Später“).
 
 **Nach einem Kauf:** ein kurzer Dank, das Edition-Siegel erscheint im Ex Libris, der Kartenrücken der Edition ist wählbar, der Hinweis (A6) zeigt am nächsten Tag die neuen Inhalte.
 
@@ -154,7 +154,7 @@ Es gibt keine In-App-Analyse. Gemessen wird nur über die aggregierten Zahlen de
 
 ## 8 · Einbau vor dem Upload (V08, D-87)
 
-Der Eigentümer hat am 30.11.2026 entschieden: In-App-Käufe gehören in die eine App und in den ersten Release, und die Edition darf schon in der ersten Sitzung angeboten werden. Der Einbau ist das Paket **V08 · Edition und In-App-Kauf (0.8.0)** mit den Bulks V08.1 bis V08.6 in `MASTER_ROADMAP_V2.md` §0.1; die Gründe und Alternativen stehen in `docs/SELF_DECISIONS.md` S-84.
+Der Eigentümer hat am 30.11.2026 entschieden: In-App-Käufe gehören in die eine App und in den ersten Release, und die Edition darf schon in der ersten Sitzung angeboten werden. Mit D-88 hat er den **Mittelweg** gewählt: die Edition-Seite direkt nach der Enthüllung und vor der ersten Karte, mit klar sichtbarem „Später“; kein kleinerer kostenloser Umfang, keine wiederholten Angebote. Ein Abo mit kostenloser Probezeit wird erst geprüft, wenn Mond und Themenreisen laufend Inhalt liefern (E16). Täuschung bleibt ausgeschlossen: kein unechter Countdown, kein erfundener Rabatt, kein versteckter Nein-Knopf, keine Schuldgefühle, keine Angst als Kaufgrund. Der Einbau ist das Paket **V08 · Edition und In-App-Kauf (0.8.0)** mit den Bulks V08.1 bis V08.6 in `MASTER_ROADMAP_V2.md` §0.1; die Gründe und Alternativen stehen in `docs/SELF_DECISIONS.md` S-84.
 
 **Reihenfolge mit dem Upload:** Inhalte, Flächen und Kauf-Technik entstehen vor dem Upload und werden mit einem Test-Provider und im Emulator geprüft. Ein **echter Kauf** lässt sich erst prüfen, wenn das App-Bundle im internen Test von Google Play liegt und das Produkt dort angelegt ist (Lizenztester, kein echtes Geld). Der interne Test ist nicht öffentlich. Öffentlich wird 1.0 erst nach diesem Kauftest.
 

@@ -16,7 +16,7 @@
 | **V07** Fertigstellung 1.0 | 0.7 | weitere Teilen-Vorlagen, Erinnerung, **Sicherung und Wiederherstellung**, Härtung (G3) | 4–5 | – | QG-V07 mit G3 |
 | **0.7.1** Feinschliff (kein V-Paket, D-82) | 0.7.1 | Befunde der unabhängigen Prüfung vom 29.11.2026: Kontrast, Sprachwechsel, erste Woche, „Ich“, Orakel schmal, Technik, Legungstexte, Lektorat, Icon | 8–11 | neuer Bulk für Icon und Sigillen | QG-0.7.1 |
 | **0.7.2** Lektorat (kein V-Paket, D-85) | 0.7.2 | alle Texte DE und EN vollständig gelesen und korrigiert (E18, S-83), keine neuen Inhalte | 1 | – | QG-0.7.2, schlank nach D-83; gemergt `c8fd778`, Tag `v0.7.2` (D-86) |
-| **V08** Edition und In-App-Kauf (D-87) | 0.8 | geplant, Start auf Zuruf: Edition-Inhalte, Edition-Seite und Leseproben, Kaufmomente ab der ersten Sitzung, Play Billing als eigenes Plugin | 6–7 | A31 (geliefert) | QG-V08; echter Kauftest im internen Test |
+| **V08** Edition und In-App-Kauf (D-87) | 0.8 | läuft (D-88): Edition-Inhalte, Edition-Seite und Leseproben, Kaufmomente ab der ersten Sitzung, Play Billing als eigenes Plugin | 6–7 | A31 (geliefert) | QG-V08; echter Kauftest im internen Test |
 | **Veröffentlichung** (ohne V-Nummer, nur auf Zuruf, D-74) | 1.0 | Name und App-ID, Play-Konto, geschlossener Test falls nötig, Store-Eintrag (G4), Edition mit Play Billing (falls freigegeben) | 1–2, mit Edition ≈ 2 mehr | B5 (A18, A31) | G4 → **öffentlicher Release** |
 | 1.1 | 1.1 | Mondphasen und Rituale | 3–4 | B6 | Update |
 | 1.2 | 1.2 | erstes Premium-Deck, visueller PDF-Export, Mondreise, Sanfter Spiegel | 5–7 | B7 | Update |
@@ -268,12 +268,13 @@ Seit D-83 (Eigentümer, 29.11.2026) schlank: nur das Wichtige, minimale Tests. B
   - [x] Leistung gegen §6 und Android: NOT RUN nach D-83 (keine Änderung an Bildern, Laden oder nativer Schicht)
   - [x] Pull Request [#14](https://github.com/emfau88/Arcana/pull/14) mit vier grünen GitHub-Checks freigegeben, gemergt als `baf51fd`, Tag `v0.7.1` (D-84)
 
-### V08 · Edition und In-App-Kauf (0.8.0) · Branch `feature/v08-edition` · geplant, Start auf Zuruf (D-87)
+### V08 · Edition und In-App-Kauf (0.8.0) · Branch `feature/v08-edition` · läuft seit 30.11.2026 (D-87, D-88)
 
 Grundlage: `MONETIZATION_CONCEPT.md` §1 (M5 bis M7 neu), §2.2, §2.3 und §8; Gründe und Alternativen in S-84. Eine App, kostenlos zu installieren, die Edition als einmaliger In-App-Kauf. Nichts, was in 0.7.2 kostenlos ist, wird gesperrt. Tests schlank nach D-83, dazu die Kauflogik vollständig als Unit-Tests.
 
-- [x] V08.0 Regeln und Plan (1/1), erledigt 30.11.2026
+- [x] V08.0 Regeln und Plan (2/2), erledigt 30.11.2026
   - [x] Regelwerk geändert (M5, M6, M7, Kaufmomente K1 bis K9), Plan in Bulks, Entscheidungen E21 bis E23 (D-87, S-84)
+  - [x] Mittelweg für die erste Sitzung eingetragen: Edition-Seite (K2) direkt nach der Enthüllung, vor der ersten Karte, mit „Später“; Einbau freigegeben (D-88)
 - [ ] V08.1 Edition-Inhalte DE und EN (0/5)
   - [ ] Profil: Beziehungsmuster, innere Spannungen, Vertiefung der Ergänzung, Ritualreihe je Archetyp
   - [ ] Zusammenspiel: 36 Paare, ohne Aussagen über Gedanken oder Gefühle der anderen Person (Content-Gate erweitert)
@@ -292,7 +293,7 @@ Grundlage: `MONETIZATION_CONCEPT.md` §1 (M5 bis M7 neu), §2.2, §2.3 und §8; 
   - [ ] Recht lokal in kv `entitlements`; nicht in der Sicherungsdatei (IA §5.7)
   - [ ] Unit-Tests für jeden Zustand; Android-Build im Emulator startet auch ohne Play-Dienste ohne Fehler
 - [ ] V08.4 Kaufmomente (0/4)
-  - [ ] K1 Karte unter der Enthüllung und K2 einmalige Edition-Seite nach der ersten Botschaft; erste Sitzung bleibt ≤ 90 s bis zur Karte
+  - [ ] K1 Karte unter der Enthüllung und K2 einmalige Edition-Seite direkt nach der Enthüllung, vor der ersten Karte, mit gleichwertigem „Später“ (D-88); erste Sitzung mit „Später“ bleibt ≤ 90 s bis zur Karte
   - [ ] K5 Legungswahl, K7 Zeile nach abgeschlossener Legung, K8 Hinweis an Reisetag 3 und 7 in der Hinweis-Logik (höchstens ein automatisches Angebot pro Tag)
   - [ ] Nach dem Kauf: Dank, Siegel, keine Angebote mehr (Unit und E2E)
   - [ ] Verbotene Stellen als Test: kein Angebot zwischen Ziehen und Botschaft, in Legung, Ritual, Meilenstein-Moment
