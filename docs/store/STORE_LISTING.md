@@ -2,7 +2,7 @@
 
 > **Neuer Stand 30.11.2026 abends (S-90):** Die auf Auffindbarkeit überarbeiteten Texte stehen in `docs/store/listing.json` (Name, Kurzbeschreibung, Beschreibung und Screenshot-Überschriften, EN und DE). Vorschau des Auftritts: `docs/store/preview/`. Die Texte weiter unten sind die erste Fassung, die als Entwurf in der Play Console liegt; sie wird nach der Durchsicht durch den Eigentümer ersetzt.
 
-**Stand:** 30.11.2026 · **Status:** Die englischen Texte stehen seit 30.11.2026 als **Entwurf** im Store-Eintrag der App `com.energycrafted.mirror` (bisher „Heartvia: Love Tarot & Clarity“). Sie sind **nicht veröffentlicht** und nicht zur Prüfung gesendet. Veröffentlicht wird erst zusammen mit dem ersten ARCANA-Release und nur auf Zuruf des Eigentümers. Der Name ist ein Vorschlag (E11), bis der Eigentümer ihn bestätigt.
+**Stand:** 30.11.2026 · **Status: bei Google zur Prüfung eingereicht (D-90).** Vorgeschichte: Die englischen Texte standen zuerst als **Entwurf** im Store-Eintrag der App `com.energycrafted.mirror` (bisher „Heartvia: Love Tarot & Clarity“). Sie sind **nicht veröffentlicht** und nicht zur Prüfung gesendet. Veröffentlicht wird erst zusammen mit dem ersten ARCANA-Release und nur auf Zuruf des Eigentümers. Der Name ist ein Vorschlag (E11), bis der Eigentümer ihn bestätigt.
 
 ## Stand des Entwurfs in der Play Console (30.11.2026, nachts)
 
@@ -19,11 +19,7 @@ Auf Zuruf des Eigentümers übernommen, alles nur als **Entwurf** gespeichert, n
 
 **Geprüft über den Seitentext**, nicht per Bildschirmfoto (die Seite ließ sich über die Fernsteuerung nicht abfotografieren): „Deine Änderungen wurden gespeichert“, Namen und Reihenfolge der Bilder in den Plätzen. Vor einer Veröffentlichung gehört der Entwurf einmal mit eigenen Augen durchgesehen.
 
-**Nicht eingereicht, mit Absicht (S-92):**
-
-- Der Eigentümer hat am 30.11.2026 erlaubt, den Store-Eintrag und die App zur Prüfung einzureichen. Die App-Datei (14,6 MB) lässt sich über die Fernsteuerung nicht hochladen (Grenze 10 MB je Vorgang). Der Upload muss von Hand geschehen.
-- Ohne die neue App darf der Store-Eintrag nicht allein live gehen: Er würde ARCANA beschreiben, während noch die alte App installiert wird.
-- Vor einem Release in die Produktion fehlen noch: ein Lauf im internen Test auf einem echten Gerät, der echte Kauftest (V08.6), die Durchsicht von Datenschutz-Adresse und Datensicherheit, die Entscheidung über den Versionsnamen.
+**Eingereicht am 30.11.2026 (D-90):** Der Eigentümer hat entschieden, App und Store-Eintrag zusammen für die Produktion einzureichen. Die App-Datei kam über einen Umweg in die Console (zwei Hälften, in der Seite zusammengesetzt, Prüfsumme gleich dem Original). Eingereicht wurden neun Änderungen: der Produktions-Release 18 (0.8.0) mit vollem Roll-out und acht Änderungen am Store-Eintrag. Erklärung zu KI-Assets: „nicht kennzeichnen“, auf Anweisung des Eigentümers. Status danach: „Änderungen, die überprüft werden“.
 
 ## Was in der Play Console gefunden wurde (30.11.2026)
 
