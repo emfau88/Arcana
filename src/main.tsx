@@ -10,13 +10,16 @@ import { AppProvider } from './app/store.tsx';
 import { ToastProvider } from './ui/feedback.tsx';
 import { applyTextZoom } from './platform/textZoom.ts';
 import { NoShop, TestShop } from './domain/shop.ts';
+import { isNative, platformName } from './platform/native.ts';
+import { PlayShop } from './platform/play-shop.ts';
 
 const container = document.getElementById('root');
 if (!container) throw new Error('#root missing');
 applyTextZoom();
 // V08: nothing is sold in the browser (M6). `VITE_SHOP=test` builds a shop without a store for
 // E2E and screenshots; the constant is replaced at build time, so the test shop is not shipped.
-const shop = import.meta.env.VITE_SHOP === 'test' ? TestShop({ storage: window.sessionStorage }) : NoShop;
+// In the Android app the shop is Google Play Billing (V08.3).
+const shop = import.meta.env.VITE_SHOP === 'test' ? TestShop({ storage: window.sessionStorage }) : isNative() && platformName() === 'android' ? PlayShop() : NoShop;
 
 createRoot(container).render(
   <StrictMode>

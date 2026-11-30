@@ -28,6 +28,7 @@ import type {
   ArchetypeId,
   CardId,
   DailyRecord,
+  EntitlementCache,
   Favorite,
   FavoriteKind,
   JournalEntry,
@@ -47,7 +48,7 @@ import { detectLocale, MESSAGES, type Messages } from '../i18n/index.ts';
 import { onResume } from '../platform/native.ts';
 import { askToKeepStorage } from '../platform/persist.ts';
 import { CoreOnlyProvider, EDITION_RIGHTS, type EntitlementProvider, type Right } from '../domain/entitlements.ts';
-import { canBuy, NO_SHOP_STATE, NoShop, type Offer, type PurchaseResult, type Shop, type ShopState } from '../domain/shop.ts';
+import { cacheFor, canBuy, NO_SHOP_STATE, NoShop, settle, type Offer, type PurchaseResult, type Shop, type ShopState } from '../domain/shop.ts';
 import { IndexedDbRepository } from '../platform/storage/indexeddb.ts';
 import type { Snapshot, StorageRepository, StoreData } from '../platform/storage/repository.ts';
 
@@ -325,16 +326,44 @@ export function AppProvider({ children, repo: repoProp, clock = systemClock, rng
   const [openAttempt, bumpOpen] = useReducer((n: number) => n + 1, 0);
   const [shopState, setShopState] = useState<ShopState>(NO_SHOP_STATE);
 
-  // The shop answers on its own time; until then nothing is offered and nothing is owned.
+  /** Last state a real store confirmed (kv 'entitlements'); counts only while that store cannot answer. */
+  const entitlementCache = useRef<EntitlementCache | null>(null);
+  const ready = state.status === 'ready';
+
+  /** Takes an answer of the shop: shows it, and keeps a verified answer of a real store for offline starts. */
+  const takeShopAnswer = useCallback(
+    (answer: ShopState): ShopState => {
+      const next = settle(shop.kind, answer, entitlementCache.current);
+      setShopState(next);
+      const cache = cacheFor(shop.kind, answer, clock.now().toISOString());
+      if (cache) {
+        entitlementCache.current = cache;
+        void repo.putEntitlements(cache).catch(() => undefined);
+      }
+      return next;
+    },
+    [shop, repo, clock],
+  );
+
+  // The shop answers on its own time; until then nothing is offered and nothing is owned. It is
+  // asked once storage is open (the last known state lives there), again when the app comes back
+  // to the foreground, and when the store reports a change (a pending purchase was paid).
   useEffect(() => {
+    if (!ready) return;
     let cancelled = false;
-    void shop.load().then((s) => {
-      if (!cancelled) setShopState(s);
-    });
+    const ask = () =>
+      void shop.load().then((s) => {
+        if (!cancelled) takeShopAnswer(s);
+      });
+    ask();
+    const offChange = shop.onChange?.(ask);
+    const offResume = shop.kind === 'play-billing' ? onResume(ask) : undefined;
     return () => {
       cancelled = true;
+      offChange?.();
+      offResume?.();
     };
-  }, [shop]);
+  }, [shop, ready, takeShopAnswer]);
 
   // Open storage and load everything once (and on explicit retry).
   useEffect(() => {
@@ -348,6 +377,7 @@ export function AppProvider({ children, repo: repoProp, clock = systemClock, rng
         early.catch(() => undefined);
         await repo.open();
         const snap = await repo.loadAll();
+        entitlementCache.current = snap.entitlements;
         const settings = snap.settings ?? defaultSettings();
         const pending = settings.locale === guess ? early : loadModules(STARTUP_MODULES, settings.locale);
         // B-08: neither "Heute" nor the welcome needs module text, so nobody waits for it. The
@@ -743,16 +773,14 @@ export function AppProvider({ children, repo: repoProp, clock = systemClock, rng
       canBuy: canBuy(shopState),
       async buy() {
         const result = await shop.buy();
-        if (result === 'purchased') setShopState((s) => ({ ...s, owned: true }));
+        if (result === 'purchased') takeShopAnswer({ ...shopState, owned: true, verified: true });
         return result;
       },
       async restore() {
-        const next = await shop.restore();
-        setShopState(next);
-        return next.owned;
+        return takeShopAnswer(await shop.restore()).owned;
       },
     }),
-    [shop, shopState],
+    [shop, shopState, takeShopAnswer],
   );
   const value = useMemo(() => ({ state, actions, pack, t, tx, has, edition, today }), [state, actions, pack, t, tx, has, edition, today]);
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

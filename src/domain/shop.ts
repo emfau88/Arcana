@@ -10,7 +10,7 @@
  */
 import { localDateKey } from './clock.ts';
 import { EDITION_RIGHTS, type Right } from './entitlements.ts';
-import type { SeenFlag } from './types.ts';
+import type { EntitlementCache, SeenFlag } from './types.ts';
 
 export interface Offer {
   /** Formatted price from the store, e.g. "4,99 €". */
@@ -21,6 +21,11 @@ export interface ShopState {
   /** Null: buying is not possible here. */
   offer: Offer | null;
   owned: boolean;
+  /**
+   * False: the store could not say whether the Edition is owned (offline, Play not reachable).
+   * The last known state then counts (`settle`). Missing means true.
+   */
+  verified?: boolean;
 }
 
 /** `pending`: the store has the purchase but has not confirmed payment yet (no right until then). */
@@ -33,6 +38,8 @@ export interface Shop {
   buy(): Promise<PurchaseResult>;
   /** Asks the store again ("restore purchases"). */
   restore(): Promise<ShopState>;
+  /** Tells when the store reports a change by itself (a pending purchase was paid). */
+  onChange?(listener: () => void): () => void;
 }
 
 export const NO_SHOP_STATE: ShopState = Object.freeze({ offer: null, owned: false });
@@ -44,6 +51,23 @@ export const NoShop: Shop = {
   buy: () => Promise.resolve('failed'),
   restore: () => Promise.resolve(NO_SHOP_STATE),
 };
+
+/**
+ * What the app shows for an answer of the store. A verified answer counts as it is. Without one,
+ * the last state a real store confirmed counts (offline: the Edition stays open). A cache is never
+ * read for any other shop, so a stored flag alone grants nothing (D-12, D-48).
+ */
+export function settle(kind: Shop['kind'], answer: ShopState, cache: EntitlementCache | null): ShopState {
+  if (answer.verified !== false) return answer;
+  const cached = kind === 'play-billing' && cache !== null && EDITION_RIGHTS.every((r) => cache.rights.includes(r));
+  return { ...answer, owned: cached };
+}
+
+/** The cache to store after a verified answer of a real store; null: nothing to store. */
+export function cacheFor(kind: Shop['kind'], answer: ShopState, now: string): EntitlementCache | null {
+  if (kind !== 'play-billing' || answer.verified === false) return null;
+  return { rights: answer.owned ? [...EDITION_RIGHTS] : [], checkedAt: now };
+}
 
 /** A purchase surface may be shown: buying is possible and the Edition is not owned yet. */
 export const canBuy = (s: ShopState): boolean => s.offer !== null && !s.owned;

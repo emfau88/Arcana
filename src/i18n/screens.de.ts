@@ -420,6 +420,8 @@ export const screensDe = {
     backup: 'Eine Sicherungsdatei entsteht nur, wenn du sie erstellst, und du bestimmst, wo sie liegt. Sie ist nicht verschlüsselt.',
     reminderTitle: 'Erinnerung',
     reminder: 'In der Android-App kannst du eine tägliche Erinnerung einschalten. Sie wird auf dem Gerät geplant; dafür fragt Android nach der Erlaubnis für Mitteilungen.',
+    buyingTitle: 'Kauf der Edition',
+    buying: 'In der Android-App kannst du die ARCANA Edition kaufen. Der Kauf läuft über Google Play, Zahlung und Kaufbeleg liegen bei Google. ARCANA erfährt nur, ob die Edition gekauft ist, und merkt sich das auf diesem Gerät. Die App selbst sendet dabei nichts.',
     deleteTitle: 'Löschen',
     delete: '„Alle lokalen Daten löschen“ unter Ich › Einstellungen entfernt alles. Auch eine Deinstallation oder das Löschen der Website-Daten entfernt die Daten. Eine Kopie gibt es nur in einer Sicherungsdatei, die du selbst erstellt hast.',
   },

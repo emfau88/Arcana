@@ -47,4 +47,9 @@
          It plans inexact reminders only, so the exact alarm permission of the plugin is removed
          (audit F-04): no "Alarms & reminders" request, no special access. -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" />
+
+    <!-- V08.3: Google Play Billing brings com.android.vending.BILLING (needed to buy the Edition),
+         ACCESS_NETWORK_STATE and INTERNET (for its own usage reports). A purchase runs through the
+         Play Store app, not through this app, so INTERNET is removed: the app stays without it. -->
+    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
 </manifest>

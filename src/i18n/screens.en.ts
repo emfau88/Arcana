@@ -409,6 +409,8 @@ export const screensEn: ScreenMessages = {
     backup: 'A backup file only exists if you create it, and you decide where it is kept. It is not encrypted.',
     reminderTitle: 'Reminder',
     reminder: 'In the Android app you can switch on a daily reminder. It is planned on the device; for this, Android asks for permission to show notifications.',
+    buyingTitle: 'Buying the Edition',
+    buying: 'In the Android app you can buy the ARCANA Edition. The purchase runs through Google Play, payment and receipt stay with Google. ARCANA only learns whether the Edition is bought and remembers that on this device. The app itself sends nothing.',
     deleteTitle: 'Deleting',
     delete: '“Delete all local data” under Me › Settings removes everything. Uninstalling or clearing the site data removes the data too. A copy exists only in a backup file you created yourself.',
   },
