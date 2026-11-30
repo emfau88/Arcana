@@ -12,7 +12,7 @@ export const texts: TextTable = {
   'number.1.keywords': 'Anfang · Mut · Eigenständigkeit',
   'number.1.essence': 'Traditionell steht die Eins für den Anfang: den ersten Schritt, den eigenen Willen und den Mut, etwas aus dem Nichts zu beginnen.',
   'number.1.life':
-    'Die Eins als Lebenszahl beschreibt einen Weg, auf dem du immer wieder an Anfängen stehst. Du spürst früh, was du selbst willst, und brauchst Raum, um es auf deine Weise zu versuchen. Vielleicht folgen dir andere, ohne dass du darum bittest, weil du losgehst, wo sie noch zögern. Die Kraft dieser Zahl liegt im Entschluss: Aus einer Idee wird eine Handlung. Ihre Lernaufgabe liegt im Miteinander, denn ein Anfang trägt weiter, wenn andere ihn mittragen dürfen. Im Tarot gehört die Eins zum Magier, auf dessen Tisch alle vier Werkzeuge bereitliegen. Die Frage dieser Zahl lautet daher nicht, ob du anfangen kannst, sondern wofür sich dein Anfang lohnt.',
+    'Die Eins als Lebenszahl beschreibt einen Weg, auf dem du immer wieder an Anfängen stehst. Du spürst früh, was du selbst willst, und brauchst Raum, um es auf deine Weise zu versuchen. Andere folgen dir oft, ohne dass du darum bittest, weil du losgehst, wo sie noch zögern. Die Kraft dieser Zahl liegt im Entschluss: Aus einer Idee wird eine Handlung. Ihre Lernaufgabe liegt im Miteinander, denn ein Anfang trägt weiter, wenn andere ihn mittragen dürfen. Im Tarot gehört die Eins zum Magier, auf dessen Tisch alle vier Werkzeuge bereitliegen. Die Frage dieser Zahl lautet daher nicht, ob du anfangen kannst, sondern wofür sich dein Anfang lohnt.',
   'number.1.birthday': 'Als Geburtstagszahl gilt die Eins als Gabe der Initiative: Du findest einen Anfang, wo andere noch auf den richtigen Moment warten.',
   'number.1.strength.1': 'Entschlusskraft: Wenn etwas wichtig ist, gehst du den ersten Schritt, ohne auf Erlaubnis zu warten.',
   'number.1.strength.2': 'Eigenständigkeit: Du kannst allein stehen und deine Sicht vertreten, auch wenn die Mehrheit es anders sieht.',
@@ -254,7 +254,7 @@ export const texts: TextTable = {
   'path.month': 'Der persönliche Monat ist dein persönliches Jahr plus der laufende Kalendermonat, reduziert auf 1 bis 9.',
   'path.day': 'Der persönliche Tag ist dein persönlicher Monat plus der heutige Kalendertag, reduziert auf 1 bis 9. Er folgt deinem lokalen Kalendertag, wie die Tageskarte.',
   'path.method':
-    'Reduzieren heißt: Die Ziffern einer Zahl werden addiert, bis eine einzelne Ziffer übrig bleibt (1990 → 19 → 10 → 1). ARCANA nutzt eine von mehreren traditionellen Rechenweisen und zeigt jeden Schritt, damit du ihn nachrechnen kannst. Zahlen sind hier eine symbolische Deutung, keine Vorhersage.',
+    'Reduzieren heißt: Die Ziffern einer Zahl werden addiert, bis eine einzelne Ziffer übrig bleibt (1990 → 19 → 10 → 1). ARCANA nutzt eine von mehreren traditionellen Rechenweisen und zeigt jeden Schritt, damit du ihn nachrechnen kannst.',
 
   // ---- Zweite Säule (V06.6): Archetyp und Zahl (G10), Rahmensätze (G9, G11–G13, E4)
   'bond.seeker.amplifying': 'Deine Lebenszahl gehört zu den Resonanzzahlen deines Archetyps und verstärkt, was dich ohnehin antreibt. Neugier und Aufbruch haben in dir doppeltes Gewicht, darum lohnt es sich, unterwegs auch innezuhalten.',
@@ -276,7 +276,7 @@ export const texts: TextTable = {
   'frame.lifeCard': 'Deine Lebenskarte ist die Karte der Großen Arkana, die zu deiner Lebenszahl gehört. Traditionell steht sie für ein Thema, das dich lange begleitet.',
   'frame.yearCard': 'Die Karte deines Jahres gehört zu deinem persönlichen Jahr und wechselt am ersten Januar. Sie gibt dem Jahr ein Bild, an dem du dich orientieren kannst.',
   'frame.invite': 'Mit deinem Geburtsdatum bekommt deine Identität eine zweite Säule: deine Zahlen. Das Datum ist freiwillig, bleibt auf diesem Gerät und lässt sich jederzeit einzeln löschen.',
-  'frame.dayNumber': 'Deine Tageszahl entsteht aus deinem persönlichen Monat und dem heutigen Kalendertag. Sie ist eine symbolische Deutung, keine Vorhersage.',
+  'frame.dayNumber': 'Deine Tageszahl entsteht aus deinem persönlichen Monat und dem heutigen Kalendertag.',
   'frame.resonance': 'Deine Tageszahl und die Zahl deiner Tageskarte stimmen heute überein. Traditionell gilt so ein Gleichklang als Einladung, dem Thema der Karte etwas mehr Raum zu geben.',
   'frame.exLibris': 'Diese erste Seite gehört dir. Sie sammelt, was deine Reise bisher über dich zeigt, und wächst mit ihr.',
 };

@@ -309,6 +309,17 @@ Grundlage: `MONETIZATION_CONCEPT.md` §1 (M5 bis M7 neu), §2.2, §2.3 und §8; 
 
 **Beim Eigentümer vor oder während V08:** E21 Preis, E22 Umfang zum Start, E23 Durchsicht der Kaufflächen, E15 Zahlungsprofil, öffentliche Kontaktadresse und Steuer.
 
+### 0.8.1 · Hinweise, Willkommen, Orakel in Schritten (kein V-Paket) · Branch `feature/v081-orakel` (D-92)
+
+Aus dem ersten Blick des Eigentümers in die Live-App (30.11.2026). Vorher-Nachher-Bilder: `docs/evidence/v081-orakel/`.
+
+- [x] Bulk 1 · Willkommen und Hinweise: Kasten entfernt, neue Überschrift, eine Zeile, Knopf „Meinen Archetyp entdecken“; Hinweis nur noch unter „Über diese Version“; „Fragen überspringen“ steht bei 360 × 804 mit Navigationsleiste frei
+- [x] Bulk 2 · Orakel wählen: leere Plätze mit Nummer und Name, Legungen als Liste mit Kartenzahl, Themen als Raster 2 × 3, Zeile mit Legung und Thema über dem Knopf „Karten legen“; kein seitliches Schieben mehr
+- [x] Bulk 3 · Legen und aufdecken: Karten werden nacheinander hingelegt, die nächste Karte leuchtet (drei Atemzüge, dann ruhig), die aufgedeckte Karte steht mit Name und Essenz unter der Legung, „Auswahl ändern“ bis zur ersten aufgedeckten Karte
+- [x] Nachträge am 30.11.2026: acht stärkere Stellen aus dem Lektorat (D-93), selbstbewusste Grimoire-Kapitel (D-94), Vibration an den Momenten mit Schalter (D-95), vier berechnete Klänge mit Schalter (D-96)
+- [x] Bulks 5 bis 9 (D-97): Hintergrund bleibt bei offener Tastatur stehen · Geburtsdatum zum Tippen · Sternenkarte von „Heute“ und oben im Grimoire · Lautlos-Abfrage für die Klänge · „Premium“ statt „Edition“
+- [ ] Bulk 4 · Prüfen und ausliefern (5/8): [x] `npm run check` · [x] E2E · [x] Lizenzliste · [x] Android-Emulator mit Lautlos- und Tastatur-Prüfung · [x] Version 0.8.1 (versionCode 19) und Pull Request · [ ] signiertes App Bundle · [ ] Freigabe des Eigentümers, Merge, Tag `v0.8.1` · [ ] Upload und „Premium“ in der Play Console
+
 ### Veröffentlichung (Google Play, ohne V-Nummer, nur auf Zuruf des Eigentümers, D-74)
 
 - [ ] Name und App-ID (E11), Play-Konto mit Händlerprofil (E15), geschlossener Test nur falls nötig (E17)

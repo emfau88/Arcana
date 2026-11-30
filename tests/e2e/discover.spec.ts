@@ -2,7 +2,7 @@ import { expect, test, type TestInfo } from '@playwright/test';
 import { discoverDe, type DiscoverMessages } from '../../src/i18n/discover.de.ts';
 import { discoverEn } from '../../src/i18n/discover.en.ts';
 import { fmt } from '../../src/i18n/index.ts';
-import { completeOnboarding, guard, ui } from './helpers.ts';
+import { completeOnboarding, fillBirthDate, guard, ui } from './helpers.ts';
 
 /*
  * V06 Discover (V06.1, V06.3, V06.4): the fifth tab, the search, numbers with the voluntary birth
@@ -48,7 +48,7 @@ test('V06: birth date, numbers, an angel encounter and the symbol lexicon', asyn
   await expect(page.locator('.discover-numbers__item')).toHaveCount(12);
   await page.getByRole('button', { name: d.numbers.inviteAction }).click();
   await expect(page.getByRole('heading', { level: 1, name: d.birthdate.title })).toBeVisible();
-  await page.getByLabel(d.birthdate.label, { exact: true }).fill('1990-07-14');
+  await fillBirthDate(page, '1990-07-14');
   await page.getByRole('button', { name: d.birthdate.save }).click();
   await expect(page.getByText(d.birthdate.saved, { exact: true })).toBeVisible();
   await page.getByRole('button', { name: d.birthdate.toNumbers }).click();

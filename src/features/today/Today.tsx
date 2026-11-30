@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { moment as feedback } from '../../platform/feedback.ts';
 import { flushSync } from 'react-dom';
 import { navigate } from '../../app/router.ts';
 import { factsOf, useApp } from '../../app/store.tsx';
@@ -70,6 +71,7 @@ export function Today() {
     setPhase('drawing');
     try {
       const record = await actions.revealToday();
+      feedback('turn');
       setAnnounce(fmt(t.today.revealedAnnounce, { title: record.content.cardTitle }));
       if (reduced) {
         setPhase('shown');
@@ -153,6 +155,8 @@ export function Today() {
       label={t.today.journeyLabel}
       plaque={`${fmt(t.today.journeyDayShort, { n: position.day })} · ${pathName}`}
       caption={journeyCaption}
+      onOpen={() => navigate('/grimoire/journey?from=/today')}
+      openLabel={t.today.openStarMap}
     />
   );
   const keywords = card ? cardKeywords(card)?.[locale] : undefined;
@@ -235,7 +239,6 @@ export function Today() {
             <StarGlyph size={14} /> {t.today.draw} <StarGlyph size={14} />
           </button>
           {journey}
-          <p className="small today__symbolic">{t.common.symbolic}</p>
         </div>
       ) : null}
 
@@ -367,7 +370,6 @@ export function Today() {
               <div className="today__footer-panel">
                 <p className="small today__footer">{t.today.journeyNote}</p>
                 <p className="small today__footer">{t.today.comeBack}</p>
-                <p className="small today__footer">{t.common.symbolic}</p>
                 {today.locale !== locale ? (
                   <p className="small today__footer">{fmt(t.today.storedLocale, { lang: t.languageNames[today.locale] })}</p>
                 ) : null}

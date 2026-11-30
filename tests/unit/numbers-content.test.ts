@@ -15,8 +15,9 @@ describe('numbers module: interpretation is marked (CONTENT_MASTERPLAN §2 "Deut
         expect(de[k], k).toMatch(/[Tt]radition/);
         expect(en[k], k).toMatch(/[Tt]radition/);
       }
-    expect(de['path.method']).toContain('symbolische Deutung, keine Vorhersage');
-    expect(en['path.method']).toContain('symbolic interpretation, not a prediction');
+    // 0.8.1 (D-92): the note "no prediction" stands in one place only, under Ich > Einstellungen.
+    expect(de['path.method']).toContain('traditionellen Rechenweisen');
+    expect(en['path.method']).toContain('traditional methods');
   });
 
   it('has no birthday text for 33 (no month has a 33rd day)', () => {

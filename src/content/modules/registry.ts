@@ -61,12 +61,12 @@ export const MODULE_LOADERS: Partial<Record<ModuleId, Record<Locale, Loader>>> =
 /** Module versions, stored nowhere but reported by the content gate and the build. */
 export const MODULE_VERSIONS: Partial<Record<ModuleId, string>> = {
   identity: 'identity-2026-11-27.3',
-  archetypes: 'archetypes-2026-11-27.3',
-  chapters: 'chapters-2026-11-27.3',
+  archetypes: 'archetypes-2026-11-30.1',
+  chapters: 'chapters-2026-11-30.2',
   journey: 'journey-2026-11-27.4',
   'cards-deep': 'cards-deep-2026-11-27.1',
-  spreads: 'spreads-2026-11-30.2',
-  numbers: 'numbers-2026-11-28.3',
+  spreads: 'spreads-2026-11-30.3',
+  numbers: 'numbers-2026-11-30.1',
   angels: 'angels-2026-11-28.2',
   symbols: 'symbols-2026-11-28.2',
   edition: 'edition-2026-11-30.2',

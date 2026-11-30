@@ -246,20 +246,20 @@ try {
   // ------------------------------------------------------------- first run
   sh(`pm clear ${PKG}`); // this app's own dev package only
   const first = await coldStart();
-  const welcome = await waitFor(/^(Begin|Beginnen)$/, { timeout: 30000 });
+  const welcome = await waitFor(/^(Begin|Beginnen|Discover my archetype|Meinen Archetyp entdecken)$/, { timeout: 30000 });
   metrics.firstRunActivityMs = first.total;
   metrics.firstRunInteractiveMs = Date.now() - first.t0;
   metrics.firstRun = startupFromLogcat();
   const L =
-    welcome.text === "Beginnen" || welcome.desc === "Beginnen" ? "de" : "en";
+    /Beginnen|Meinen/.test(`${welcome.text} ${welcome.desc}`) ? "de" : "en";
   const T = {
-    begin: L === "de" ? "Beginnen" : "Begin",
+    begin: L === "de" ? "Meinen Archetyp entdecken" : "Discover my archetype",
     finish: L === "de" ? "Archetyp enthüllen" : "Reveal my archetype",
     toToday: L === "de" ? "Zur Tageskarte" : "Go to today’s card",
     reveal: L === "de" ? "Karte enthüllen" : "Reveal card",
     message: L === "de" ? /^Deine Botschaft$/i : /^Your message$/i,
     oracle: L === "de" ? "Orakel" : "Oracle",
-    draw: L === "de" ? "Drei Karten ziehen" : "Draw three cards",
+    draw: L === "de" ? "Drei Karten legen" : "Lay out three cards",
     revealAll: L === "de" ? "Alle aufdecken" : "Reveal all",
     save: L === "de" ? "Im Grimoire speichern" : "Save to grimoire",
     newReading: L === "de" ? "Neue Legung" : "New reading",

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { navigate } from '../../app/router.ts';
 import { useApp } from '../../app/store.tsx';
-import { IconInfo, IconMoon } from '../../ui/Icons.tsx';
+import { IconMoon } from '../../ui/Icons.tsx';
 import { Flank } from '../../ui/Ornaments.tsx';
 import { cardSrc } from '../../ui/OracleCard.tsx';
 import { useToast } from '../../ui/feedback.tsx';
@@ -38,10 +38,6 @@ export function Welcome() {
         {t.welcome.title}
       </h1>
       <p className="lead welcome__body rise rise-3">{t.welcome.body}</p>
-      <p className="notice welcome__note rise rise-3">
-        <IconInfo size={18} />
-        <span>{t.welcome.symbolic}</span>
-      </p>
       <div className="btn-stack welcome__actions rise rise-4">
         <button type="button" className="btn btn--primary btn--block" onClick={() => navigate('/onboarding/1')}>
           {t.welcome.start}

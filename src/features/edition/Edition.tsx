@@ -10,6 +10,7 @@
  * - Edition text is rendered only with its right (`has`). Buying happens on the Edition page only.
  */
 import { useEffect, useState, type ReactNode } from 'react';
+import { moment } from '../../platform/feedback.ts';
 import { navigate, type ParsedRoute } from '../../app/router.ts';
 import { useApp } from '../../app/store.tsx';
 import { useModules } from '../../app/useModules.ts';
@@ -44,6 +45,7 @@ function useBuy(onBought?: () => void) {
     try {
       const result = await edition.buy();
       if (result === 'purchased') {
+        moment('milestone');
         toast(s.edition.thanks);
         onBought?.();
       } else if (result === 'pending') toast(s.edition.pending);
@@ -419,7 +421,6 @@ export function PairingPage({ parsed, other }: { parsed: ParsedRoute; other: str
           ) : null}
         </div>
       ) : null}
-      <p className="small pairing__symbolic">{t.common.symbolic}</p>
     </div>
   );
 }

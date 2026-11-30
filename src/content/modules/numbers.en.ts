@@ -11,7 +11,7 @@ export const texts: TextTable = {
   'number.1.keywords': 'Beginning · Courage · Independence',
   'number.1.essence': 'Traditionally, the number one stands for beginnings: the first step, your own will and the courage to start something from nothing.',
   'number.1.life':
-    'One as a life path number describes a road on which you find yourself at new beginnings again and again. You sense early what you want, and you need room to try it your own way. Others may follow you without your asking, because you set out where they still hesitate. The strength of this number lies in resolve: an idea becomes an action. Its lesson lies in togetherness, because a beginning carries further when others are allowed to carry it with you. In tarot, one belongs to the Magician, whose table holds all four tools ready for use. So the question of this number is not whether you can begin, but what is worth beginning.',
+    'One as a life path number describes a road on which you find yourself at new beginnings again and again. You sense early what you want, and you need room to try it your own way. Others often follow you without your asking, because you set out where they still hesitate. The strength of this number lies in resolve: an idea becomes an action. Its lesson lies in togetherness, because a beginning carries further when others are allowed to carry it with you. In tarot, one belongs to the Magician, whose table holds all four tools ready for use. So the question of this number is not whether you can begin, but what is worth beginning.',
   'number.1.birthday': 'As a birthday number, one is seen as the gift of initiative: you find a way to begin where others are still waiting for the right moment.',
   'number.1.strength.1': 'Decisiveness: when something matters, you take the first step without waiting for permission.',
   'number.1.strength.2': 'Independence: you can stand on your own and hold your view, even when the majority sees it differently.',
@@ -253,7 +253,7 @@ export const texts: TextTable = {
   'path.month': 'Your personal month is your personal year plus the current calendar month, reduced to 1 to 9.',
   'path.day': 'Your personal day is your personal month plus today’s calendar day, reduced to 1 to 9. It follows your local calendar day, just like the daily card.',
   'path.method':
-    'Reducing means adding the digits of a number until a single digit remains (1990 → 19 → 10 → 1). ARCANA uses one of several traditional methods and shows every step so that you can check it yourself. Numbers here are a symbolic interpretation, not a prediction.',
+    'Reducing means adding the digits of a number until a single digit remains (1990 → 19 → 10 → 1). ARCANA uses one of several traditional methods and shows every step so that you can check it yourself.',
 
   // ---- Second pillar (V06.6): archetype and number (G10), frame sentences (G9, G11–G13, E4)
   'bond.seeker.amplifying': 'Your life path number is one of your archetype’s resonance numbers and strengthens what already drives you. Curiosity and setting out carry double weight in you, so pausing along the way is worth it too.',
@@ -275,7 +275,7 @@ export const texts: TextTable = {
   'frame.lifeCard': 'Your life card is the Major Arcana card that belongs to your life path number. Traditionally it stands for a theme that accompanies you for a long time.',
   'frame.yearCard': 'The card of your year belongs to your personal year and changes on the first of January. It gives the year an image to orient yourself by.',
   'frame.invite': 'With your date of birth, your identity gains a second pillar: your numbers. The date is voluntary, stays on this device and can be deleted on its own at any time.',
-  'frame.dayNumber': 'Your day number comes from your personal month and today’s calendar day. It is a symbolic interpretation, not a prediction.',
+  'frame.dayNumber': 'Your day number comes from your personal month and today’s calendar day.',
   'frame.resonance': 'Your day number and the number of your daily card match today. Traditionally, being in tune like this is an invitation to give the card’s theme a little more room.',
   'frame.exLibris': 'This first page belongs to you. It gathers what your journey has shown about you so far, and it grows along with it.',
 };

@@ -48,11 +48,15 @@ export function normalizeSettings(v: unknown): Settings | null {
   const backOk = v.cardBack === undefined || isStr(v.cardBack);
   const reminderOk = v.backupReminder === undefined || typeof v.backupReminder === 'boolean';
   const dailyOk = v.reminder === undefined || isReminderSetting(v.reminder);
-  if (backOk && reminderOk && dailyOk) return v;
+  const hapticsOk = v.haptics === undefined || typeof v.haptics === 'boolean';
+  const soundsOk = v.sounds === undefined || typeof v.sounds === 'boolean';
+  if (backOk && reminderOk && dailyOk && hapticsOk && soundsOk) return v;
   const s: Record<string, unknown> = { ...v };
   if (!backOk) delete s.cardBack;
   if (!reminderOk) delete s.backupReminder;
   if (!dailyOk) delete s.reminder;
+  if (!hapticsOk) delete s.haptics;
+  if (!soundsOk) delete s.sounds;
   return s as unknown as Settings;
 }
 

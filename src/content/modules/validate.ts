@@ -237,7 +237,8 @@ export const MODULE_RULES: Partial<Record<ModuleId, ModuleRules>> = {
   },
   chapters: {
     required: () => chapterKeys(),
-    rules: [{ pattern: /^chapter\.[a-z]+\.(?:[1-4]|second-voice)$/, maxLen: 1900, words: [150, 250], sentences: [7, 22], group: 'chapter' }],
+    // 0.8.1 (D-94): the lower bound went from 150 to 140 words; the chapters lost their hedging words.
+    rules: [{ pattern: /^chapter\.[a-z]+\.(?:[1-4]|second-voice)$/, maxLen: 1900, words: [140, 250], sentences: [7, 22], group: 'chapter' }],
     forbidden: [...FORBIDDEN_PRESSURE, ...FORBIDDEN_RITUAL, ...FORBIDDEN_ADDRESS],
   },
   // V05.1 card depth (CONTENT_MASTERPLAN §3): lengths and sentence counts from the table there.
@@ -290,7 +291,9 @@ export const MODULE_RULES: Partial<Record<ModuleId, ModuleRules>> = {
       { pattern: /^path\.(?:life|birthday|year|month|day|method)$/, maxLen: 320, sentences: [1, 3] },
       // V06.6 second pillar: one or two sentences each (CONTENT_MASTERPLAN §3).
       { pattern: /^bond\.[a-z]+\.(?:amplifying|complementary)$/, maxLen: 240, sentences: [2, 2], group: 'bond' },
-      { pattern: /^frame\.(?:lifeCard|yearCard|invite|dayNumber|resonance|exLibris)$/, maxLen: 220, sentences: [2, 2] },
+      { pattern: /^frame\.(?:lifeCard|yearCard|invite|resonance|exLibris)$/, maxLen: 220, sentences: [2, 2] },
+      // 0.8.1 (D-92): the day number is explained in one sentence, without the note that followed it.
+      { pattern: /^frame\.dayNumber$/, maxLen: 220, sentences: [1, 1] },
     ],
     forbidden: [...FORBIDDEN_RITUAL, ...FORBIDDEN_ADDRESS, ...FORBIDDEN_SEMICOLON, ...FORBIDDEN_FUTURE],
   },

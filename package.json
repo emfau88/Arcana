@@ -1,7 +1,7 @@
 {
   "name": "personal-oracle-web",
   "private": true,
-  "version": "0.8.0",
+  "version": "0.8.1",
   "description": "ARCANA / Personal Oracle (Arbeitstitel) – Web-first Orakel-App, lokal und offline, Browser + Capacitor Android",
   "type": "module",
   "engines": {
@@ -25,6 +25,7 @@
     "@capacitor/app": "8.1.2",
     "@capacitor/core": "8.6.3",
     "@capacitor/filesystem": "8.1.5",
+    "@capacitor/haptics": "8.0.2",
     "@capacitor/local-notifications": "8.3.1",
     "@capacitor/share": "8.0.3",
     "@fontsource-variable/cormorant-garamond": "5.3.0",

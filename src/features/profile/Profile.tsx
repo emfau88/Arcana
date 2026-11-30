@@ -24,6 +24,8 @@ import { NumbersPillar } from '../pillar/Pillar.tsx';
 import { EditionEntry } from '../edition/Edition.tsx';
 
 import { APP_VERSION } from '../../app/version.ts';
+import { moment, setSoundsEnabled } from '../../platform/feedback.ts';
+import { hapticsSupported, pulse, setHapticsEnabled } from '../../platform/haptics.ts';
 import { onRadioGroupKey } from '../../ui/radiogroup.ts';
 import { reminderSupported } from '../../platform/native.ts';
 import { DailyReminder } from './DailyReminder.tsx';
@@ -320,6 +322,62 @@ export function Settings({ parsed }: { parsed: ParsedRoute }) {
               ))}
             </div>
           </div>
+          <div className="setting">
+            <span className="setting__label" id="set-sounds">
+              {t.profile.sounds}
+            </span>
+            <div className="segmented" role="radiogroup" onKeyDown={onRadioGroupKey} aria-labelledby="set-sounds">
+              {[true, false].map((on) => (
+                <button
+                  key={String(on)}
+                  type="button"
+                  role="radio"
+                  aria-checked={(state.settings.sounds !== false) === on}
+                  onClick={() =>
+                    void guard(async () => {
+                      await actions.setSounds(on);
+                      // The answer to switching them on is a sound.
+                      if (on) {
+                        setSoundsEnabled(true);
+                        moment('turn');
+                      }
+                    })
+                  }
+                >
+                  {on ? t.profile.hapticsOn : t.profile.hapticsOff}
+                </button>
+              ))}
+            </div>
+          </div>
+          {hapticsSupported() ? (
+            <div className="setting">
+              <span className="setting__label" id="set-haptics">
+                {t.profile.haptics}
+              </span>
+              <div className="segmented" role="radiogroup" onKeyDown={onRadioGroupKey} aria-labelledby="set-haptics">
+                {[true, false].map((on) => (
+                  <button
+                    key={String(on)}
+                    type="button"
+                    role="radio"
+                    aria-checked={(state.settings.haptics !== false) === on}
+                    onClick={() =>
+                      void guard(async () => {
+                        await actions.setHaptics(on);
+                        // The answer to switching it on is the feedback itself.
+                        if (on) {
+                          setHapticsEnabled(true);
+                          pulse('medium');
+                        }
+                      })
+                    }
+                  >
+                    {on ? t.profile.hapticsOn : t.profile.hapticsOff}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : null}
         </div>
       </section>
 
@@ -389,7 +447,7 @@ export function Settings({ parsed }: { parsed: ParsedRoute }) {
           <p className="display h3">{t.common.appName}</p>
           <p className="small">{fmt(t.profile.version, { v: APP_VERSION, c: pack.version })}</p>
           <p className="small">{t.profile.aboutBody}</p>
-          <p className="small">{t.common.symbolic}</p>
+          <p className="small">{t.profile.aboutNote}</p>
         </div>
         <button type="button" className="row-link" onClick={() => navigate('/me/licenses')}>
           <span className="row-link__text">

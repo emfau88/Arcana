@@ -69,7 +69,7 @@ export const texts: TextTable = {
 
   // ---- Two paths (edition, theme change & decisions)
   'spread.two-ways-5.name': 'Two paths',
-  'spread.two-ways-5.tagline': 'For a decision: what each path stirs in you, without any prediction.',
+  'spread.two-ways-5.tagline': 'For a decision: what each path stirs in you.',
   'spread.two-ways-5.intro':
     'This spread does not say which path is right. It shows what each path stirs in you, what truly matters to you and which advice can help you weigh them up.',
   'pos.two-ways-5.1.label': 'The question',

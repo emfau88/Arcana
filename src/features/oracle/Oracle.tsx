@@ -4,7 +4,7 @@
  * main action at the bottom. After drawing, the cards turn over where they lie. Spreads come
  * from the engine of V05.2; edition spreads stay invisible without their right (no placeholders).
  */
-import { useState, type CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { navigate } from '../../app/router.ts';
 import { factsOf, useApp } from '../../app/store.tsx';
 import { useModules } from '../../app/useModules.ts';
@@ -19,6 +19,8 @@ import { Flank } from '../../ui/Ornaments.tsx';
 import { IconCheck, IconEye, IconSparkle } from '../../ui/Icons.tsx';
 import { OracleCard } from '../../ui/OracleCard.tsx';
 import './oracle-stage.css';
+import { useReducedMotion } from '../../app/motion.ts';
+import { laySeries, moment } from '../../platform/feedback.ts';
 import { onRadioGroupKey } from '../../ui/radiogroup.ts';
 import { EditionLine, EditionSpreads } from '../edition/Edition.tsx';
 
@@ -62,6 +64,12 @@ function OracleEntry() {
   // A review lays the thread card face up; only the new card is drawn.
   const toDraw = spread.review ? 1 : spread.roles.length;
   const drawLabel = toDraw === 3 ? t.oracle.draw : t.oracle.drawCount[toDraw as 1 | 4 | 5 | 7];
+  // The steps are numbered as they are shown: without the list of spreads the theme is step 1.
+  const spreadStep = offered.length > 1 ? 1 : 0;
+  const themeStep = spreadStep + 1;
+  const themeLabel = getTheme(pack, fixedTheme ?? theme).label[locale];
+  const spreadName = texts?.[`spread.${spread.id}.name`];
+  const cardCount = (n: number) => (n === 1 ? t.oracle.cards[1] : fmt(t.oracle.cards.n, { n }));
 
   const draw = async () => {
     if (busy) return;
@@ -85,45 +93,67 @@ function OracleEntry() {
           </h1>
         </header>
       </div>
-      <ol className="stage-spread" data-n={labels.length}>
+      {/* 0.8.1: before the cards are laid the table shows the empty places of the chosen spread,
+          each with its number and name, so the count and the layout are seen before drawing. */}
+      <ol className="stage-spread stage-spread--empty" data-n={labels.length}>
         {labels.map((label, i) => (
           <li key={`${spread.id}-${i}`} className="stage-spread__slot">
-            <OracleCard card={null} locale={locale} faceUp={false} size="spread" label={label} />
-            <span className="stage-spread__pos">
-              <span className="stage-spread__num">{toRoman(i + 1)}</span> {label}
+            <span className="stage-spread__place">
+              <span className="stage-spread__num">{toRoman(i + 1)}</span>
+              <span className="stage-spread__pos">{label}</span>
             </span>
           </li>
         ))}
       </ol>
 
-      {offered.length > 1 ? (
-        <>
-          <div className="theme-row oracle-stage__spreads" role="radiogroup" onKeyDown={onRadioGroupKey} aria-label={t.oracle.chooseSpread}>
-            {offered.map((s) => (
-              <button key={s.id} type="button" role="radio" aria-checked={spread.id === s.id} className="theme-pill" onClick={() => setChosen(s.id)}>
-                {texts?.[`spread.${s.id}.name`]}
+      {state.readings.length === 0 ? <p className="oracle-stage__intro">{t.oracle.intro}</p> : null}
+
+      {spreadStep ? (
+        <section className="oracle-step">
+          <h2 className="oracle-step__label">
+            <span className="oracle-step__n">{spreadStep}</span> {t.oracle.stepSpread}
+          </h2>
+          <div className="spread-list" role="radiogroup" onKeyDown={onRadioGroupKey} aria-label={t.oracle.chooseSpread}>
+            {offered.map((s) => {
+              const on = spread.id === s.id;
+              return (
+                <button key={s.id} type="button" role="radio" aria-checked={on} className="spread-row" onClick={() => setChosen(s.id)}>
+                  <span className="spread-row__glyph" aria-hidden="true">
+                    {s.roles.map((_, i) => (
+                      <i key={i} />
+                    ))}
+                  </span>
+                  <span className="spread-row__name">{texts?.[`spread.${s.id}.name`]}</span>
+                  <span className="spread-row__count">{cardCount(s.roles.length)}</span>
+                  {on ? <span className="spread-row__tag">{texts?.[`spread.${s.id}.tagline`]}</span> : null}
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      ) : null}
+
+      <section className="oracle-step">
+        <h2 className="oracle-step__label">
+          <span className="oracle-step__n">{themeStep}</span> {t.oracle.stepTheme}
+        </h2>
+        {fixedTheme ? (
+          <p className="oracle-stage__fixed">{themeLabel}</p>
+        ) : (
+          <div className="theme-grid" role="radiogroup" onKeyDown={onRadioGroupKey} aria-label={t.oracle.chooseTheme}>
+            {pack.themes.map((th) => (
+              <button key={th.id} type="button" role="radio" aria-checked={theme === th.id} className="theme-pill" onClick={() => setTheme(th.id)}>
+                {th.label[locale]}
               </button>
             ))}
           </div>
-          <p className="oracle-stage__tagline">{texts?.[`spread.${spread.id}.tagline`]}</p>
-        </>
-      ) : null}
-
-      {fixedTheme ? null : (
-        <div className="theme-row" role="radiogroup" onKeyDown={onRadioGroupKey} aria-label={t.oracle.chooseTheme}>
-          {pack.themes.map((th) => (
-            <button key={th.id} type="button" role="radio" aria-checked={theme === th.id} className="theme-pill" onClick={() => setTheme(th.id)}>
-              {th.label[locale]}
-            </button>
-          ))}
-        </div>
-      )}
-      <p className="oracle-stage__theme">{getTheme(pack, fixedTheme ?? theme).description[locale]}</p>
-      {/* K5 (V08): the Edition spreads, described; only where the Edition can be bought. Above the
-          note below, so that note stays on the dark floor of the painting when the page scrolls. */}
+        )}
+        <p className="oracle-stage__theme">{getTheme(pack, fixedTheme ?? theme).description[locale]}</p>
+      </section>
+      {/* K5 (V08): the Edition spreads, described; only where the Edition can be bought. */}
       {has('edition.spreads') ? null : <EditionSpreads texts={texts} />}
-      <p className="small oracle__ethics">{t.oracle.ethics}</p>
-      <div className="sticky-action">
+      <div className="sticky-action oracle-stage__action">
+        <p className="oracle-stage__summary">{spreadName ? fmt(t.oracle.summary, { spread: spreadName, theme: themeLabel }) : themeLabel}</p>
         <button type="button" className="btn btn--primary btn--block oracle__draw" onClick={draw} disabled={busy}>
           <IconSparkle size={18} /> {drawLabel}
         </button>
@@ -141,6 +171,19 @@ function DraftReading({ draft, restored, onSaved }: { draft: ReadingDraft; resto
   const [confirm, setConfirm] = useState(false);
   const [saving, setSaving] = useState(false);
   const [justRevealed, setJustRevealed] = useState<Set<number>>(new Set());
+  // 0.8.1: cards that lay face down when this view opened. A new draft deals them onto the table;
+  // as long as none of them is turned, the selection can still be changed without a question.
+  const [startHidden] = useState(() => draft.revealed.filter((r) => !r).length);
+  const [deal] = useState(() => !restored && startHidden > 0);
+  const [lastTurned, setLastTurned] = useState<number | null>(null);
+  const untouched = draft.revealed.filter((r) => !r).length === startHidden && startHidden > 0;
+  const reduced = useReducedMotion();
+  // Each card is felt and heard as it lands (timed to the deal in oracle-stage.css); once without motion.
+  useEffect(() => {
+    if (!deal) return;
+    return laySeries(reduced ? 1 : startHidden, reduced ? 0 : 420, 150);
+  }, [deal, reduced, startHidden]);
+  const next = draft.revealed.findIndex((r) => !r);
   const allUp = isFullyRevealed(draft);
   const content = allUp ? composeDraft(pack, draft, locale, { spreads: state.modules.spreads, deep: state.modules['cards-deep'] }) : null;
   // Position names of spreads other than the classic one come from the module (V05.2).
@@ -148,10 +191,21 @@ function DraftReading({ draft, restored, onSaved }: { draft: ReadingDraft; resto
     draft.spreadId && draft.spreadId !== CLASSIC_SPREAD ? draft.cardIds.map((_, i) => state.modules.spreads?.[`pos.${draft.spreadId}.${i + 1}.label`] ?? '') : undefined;
   const themeLabel = getTheme(pack, draft.themeId).label[locale];
   const spreadName = draft.spreadId && draft.spreadId !== CLASSIC_SPREAD ? state.modules.spreads?.[`spread.${draft.spreadId}.name`] : undefined;
+  const turnedCard = lastTurned !== null ? findCard(pack, draft.cardIds[lastTurned] ?? '') : undefined;
+  const turned =
+    turnedCard && lastTurned !== null
+      ? {
+          position: labels?.[lastTurned] ?? pack.positionLabels[POSITIONS[lastTurned] ?? 'situation'][locale],
+          title: turnedCard.title[locale],
+          essence: turnedCard.essence[locale],
+        }
+      : null;
 
   const flip = async (i: number) => {
     if (draft.revealed[i]) return;
     setJustRevealed((s) => new Set(s).add(i));
+    setLastTurned(i);
+    moment('turn');
     try {
       await actions.revealReadingCard(i);
     } catch {
@@ -160,6 +214,7 @@ function DraftReading({ draft, restored, onSaved }: { draft: ReadingDraft; resto
   };
   const flipAll = async () => {
     setJustRevealed(new Set(draft.cardIds.map((_, i) => i).filter((i) => !draft.revealed[i])));
+    moment('turn');
     try {
       await actions.revealAllReading();
     } catch {
@@ -204,17 +259,36 @@ function DraftReading({ draft, restored, onSaved }: { draft: ReadingDraft; resto
         labels={labels}
         animated={justRevealed}
         onFlip={allUp ? undefined : flip}
+        deal={deal}
+        next={allUp ? undefined : next}
       />
 
       {!allUp ? (
         <div className="oracle__controls">
-          <p className="muted">{t.oracle.tapToReveal}</p>
+          {turned ? (
+            // The card turned last, in one line, until the full reading stands below.
+            <p className="oracle__turned" aria-live="polite">
+              <span className="eyebrow">
+                {t.oracle.turned} · {turned.position}
+              </span>
+              <span className="display h3">{turned.title}</span>
+              <span className="italic-serif">{turned.essence}</span>
+            </p>
+          ) : (
+            <p className="muted">{t.oracle.tapToReveal}</p>
+          )}
           <button type="button" className="btn btn--ghost" onClick={flipAll}>
             {t.oracle.revealAll}
           </button>
-          <button type="button" className="btn btn--quiet" onClick={() => setConfirm(true)}>
-            {t.oracle.discard}
-          </button>
+          {untouched ? (
+            <button type="button" className="btn btn--quiet" onClick={discard}>
+              {t.oracle.change}
+            </button>
+          ) : (
+            <button type="button" className="btn btn--quiet" onClick={() => setConfirm(true)}>
+              {t.oracle.discard}
+            </button>
+          )}
         </div>
       ) : null}
 
@@ -229,7 +303,6 @@ function DraftReading({ draft, restored, onSaved }: { draft: ReadingDraft; resto
               {t.oracle.discard}
             </button>
           </div>
-          <p className="small oracle__ethics">{t.oracle.ethics}</p>
         </>
       ) : null}
 
@@ -298,6 +371,8 @@ export function Spread({
   labels,
   animated,
   onFlip,
+  deal,
+  next,
 }: {
   cardIds: readonly string[];
   revealed: readonly boolean[];
@@ -305,18 +380,22 @@ export function Spread({
   labels?: readonly string[];
   animated?: Set<number>;
   onFlip?: (i: number) => void;
+  /** 0.8.1: the face-down cards are dealt onto the table one after another (a new draft only). */
+  deal?: boolean;
+  /** 0.8.1: the face-down card that invites the next tap; it glows. */
+  next?: number;
 }) {
   const { t, pack, state } = useApp();
   const locale = state.settings.locale;
   return (
-    <ol className="spread" data-n={cardIds.length} style={stageStyle(cardIds.length)}>
+    <ol className={`spread${deal ? ' spread--deal' : ''}`} data-n={cardIds.length} style={stageStyle(cardIds.length)}>
       {cardIds.map((cardId, idx) => {
         const card = findCard(pack, cardId) ?? null;
         const up = revealed[idx] === true;
         const posLabel = labels?.[idx] ?? pack.positionLabels[POSITIONS[idx] ?? 'situation'][locale];
         const title = card ? card.title[locale] : '';
         return (
-          <li key={idx} className="spread__slot">
+          <li key={idx} className={`spread__slot${next === idx && !up ? ' is-next' : ''}`} style={{ '--i': idx } as CSSProperties}>
             <span className="spread__pos">{posLabel}</span>
             <OracleCard
               card={card}

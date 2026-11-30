@@ -347,7 +347,7 @@ function shortDate(date: Date, locale: Locale): string {
 }
 
 export function ReviewDetail({ kind, index, parsed }: { kind: ReviewKind; index: number; parsed: ParsedRoute }) {
-  const { t, pack, state, tx } = useApp();
+  const { pack, state, tx } = useApp();
   const s = useScreenText();
   useModules(['journey']);
   const locale = state.settings.locale;
@@ -417,7 +417,6 @@ export function ReviewDetail({ kind, index, parsed }: { kind: ReviewKind; index:
         </section>
       ) : null}
 
-      <p className="small">{t.common.symbolic}</p>
     </div>
   );
 }
@@ -461,7 +460,6 @@ export function ChapterDetail({ id, parsed }: { id: string; parsed: ParsedRoute 
           <Prose className="chapter-page__text" text={text} />
         </article>
       )}
-      <p className="small">{t.common.symbolic}</p>
     </div>
   );
 }

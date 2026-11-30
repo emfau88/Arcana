@@ -58,7 +58,7 @@ const paintMetrics = (page) =>
 async function onboard(ctx, url) {
   const page = await ctx.newPage();
   await page.goto(url);
-  await page.getByRole('button', { name: 'Beginnen' }).click();
+  await page.getByRole('button', { name: /^(Begin|Beginnen|Discover my archetype|Meinen Archetyp entdecken)$/ }).click();
   for (let i = 0; i < 12 && !(await page.locator('#theme-prompt').isVisible()); i++) {
     await page.getByRole('radio').nth(i % 4).click();
     await page.waitForTimeout(450);

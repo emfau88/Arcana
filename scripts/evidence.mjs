@@ -114,7 +114,7 @@ await settle();
 await shot('welcome');
 
 const L = locale === 'de';
-await page.getByRole('button', { name: L ? 'Beginnen' : 'Begin' }).click();
+await page.getByRole('button', { name: /^(Begin|Beginnen|Discover my archetype|Meinen Archetyp entdecken)$/ }).click();
 await settle(500);
 await shot('frage-1');
 // Answer until the theme step shows (four questions up to 0.3, seven from V04.1).
@@ -158,7 +158,7 @@ const dailyTitle = await page.locator('#today-card-title').textContent();
 await page.getByRole('link', { name: L ? 'Orakel' : 'Oracle' }).click();
 await settle(500);
 await shot('orakel-start');
-await page.getByRole('button', { name: L ? 'Drei Karten ziehen' : 'Draw three cards' }).click();
+await page.getByRole('button', { name: /^(Draw three cards|Drei Karten ziehen|Lay out three cards|Drei Karten legen)$/ }).click();
 await settle(500);
 await shot('orakel-verdeckt');
 await page.locator('.spread .ocard').first().click();

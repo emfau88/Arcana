@@ -51,6 +51,14 @@ export async function completeOnboarding(page: Page, t: Messages) {
   await page.getByRole('button', { name: t.archetype.toToday }).click();
 }
 
+/** Types a date key (YYYY-MM-DD) into the three fields of the birth date page (0.8.1). */
+export async function fillBirthDate(page: Page, key: string) {
+  const [year, month, day] = key.split('-');
+  await page.locator('#birthdate-day').fill(day!);
+  await page.locator('#birthdate-month').fill(month!);
+  await page.locator('#birthdate-year').fill(year!);
+}
+
 /** The stored profile, read straight from IndexedDB. */
 export async function readProfile(page: Page): Promise<Profile> {
   return page.evaluate(

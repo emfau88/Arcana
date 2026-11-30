@@ -83,6 +83,10 @@ export interface Settings {
   cardBack?: string;
   /** Quiet hint on "Heute" after every 30 journey days without a backup (V07.3). Missing = on. */
   backupReminder?: boolean;
+  /** Touch feedback at the moments of the app (0.8.1, Android app only). Missing = on. */
+  haptics?: boolean;
+  /** The four sounds at the moments of the app (0.8.1). Missing = on. */
+  sounds?: boolean;
   /**
    * Daily reminder (V07.2, Android app only): a local notification at `time`. Missing = never set
    * up (the offer on "Heute" may still come once); `on: false` = switched off, the time is kept.

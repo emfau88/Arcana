@@ -1,7 +1,7 @@
 import { expect, test, type TestInfo } from '@playwright/test';
 import { discoverDe, type DiscoverMessages } from '../../src/i18n/discover.de.ts';
 import { discoverEn } from '../../src/i18n/discover.en.ts';
-import { completeOnboarding, guard, screens, ui } from './helpers.ts';
+import { completeOnboarding, fillBirthDate, guard, screens, ui } from './helpers.ts';
 
 /*
  * V06.6 second pillar: without a birth date only invitations (G13, no empty frames); with the
@@ -37,7 +37,7 @@ test('V06.6: invitations without a birth date, then the numbers on "Ich", "Heute
 
   // The invitation on "Ich" leads to the birth date and back.
   await page.locator('.pillar--invite').getByRole('button', { name: d.pillar.inviteAction }).click();
-  await page.getByLabel(d.birthdate.label, { exact: true }).fill('1990-07-14');
+  await fillBirthDate(page, '1990-07-14');
   await page.getByRole('button', { name: d.birthdate.save }).click();
   await expect(page.getByText(d.birthdate.saved, { exact: true })).toBeVisible();
   await page.getByRole('button', { name: t.common.back }).click();

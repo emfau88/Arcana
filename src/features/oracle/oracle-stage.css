@@ -3,7 +3,7 @@
    Ported from the owner's sample (branch muster/design-plan) and extended to 2–5 cards. */
 .oracle-stage {
   /* Width of the painting (ui/world.css: max(118cqw, 57cqh)) and the front edge of its table top. */
-  --img-w: max(min(118vw, 566px), calc(0.57 * var(--stage-h)));
+  --img-w: max(min(118vw, 566px), calc(0.57 * var(--world-h, var(--stage-h))));
   --table-y: calc(0.8775 * var(--img-w));
   --row-w: calc(min(100vw, var(--stage-max)) - 2 * var(--s-4));
   --row-gap: var(--s-3);
@@ -43,6 +43,13 @@
   text-shadow:
     0 0 2px rgba(6, 8, 18, 0.95),
     0 0 6px rgba(6, 8, 18, 0.85),
+    0 1px 12px rgba(6, 8, 18, 0.9);
+}
+/* 0.8.1: the lines of the entry stand on the lit floor of the painting as well. */
+.stage--scene-oracle :is(.oracle-stage__intro, .oracle-step__label, .oracle-stage__summary, .oracle-stage__fixed) {
+  text-shadow:
+    0 0 2px rgba(6, 8, 18, 0.95),
+    0 0 6px rgba(6, 8, 18, 0.9),
     0 1px 12px rgba(6, 8, 18, 0.9);
 }
 /* B-16 (V07.5): on short screens (320 x 640 px at 130 % text) the theme title and the line under the
@@ -94,35 +101,134 @@
   background: rgba(14, 12, 32, 0.86);
 }
 
-/* ------------------------------------------------------------- Spread and theme lines */
-.theme-row {
+/* ------------------------------------------------------------- Choosing in steps (0.8.1) */
+/* Spreads as a list and themes as a grid: everything on offer is seen without sliding sideways
+   (owner's review of the live app, 30.11.2026, D-92). */
+.oracle-stage__intro {
+  margin: var(--s-3) 0 0;
+  text-align: center;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: var(--text-1);
+}
+.oracle-step {
+  margin-top: var(--s-4);
+}
+.oracle-step__label {
   display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 var(--s-2);
+  font-family: var(--font-body, inherit);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #f0dcae;
+}
+.oracle-step__n {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--brass-400);
+  background: rgba(14, 12, 32, 0.85);
+  font-size: 0.74rem;
+  letter-spacing: 0;
+  color: #fff4d2;
+}
+.spread-list {
+  display: grid;
   gap: 8px;
-  overflow-x: auto;
-  margin: var(--s-4) calc(-1 * var(--s-4)) 0;
-  padding: 2px var(--s-4);
-  scrollbar-width: none;
-  mask-image: linear-gradient(90deg, #000 88%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent);
 }
-.theme-row::-webkit-scrollbar {
-  display: none;
+.spread-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px var(--s-3);
+  min-height: 52px;
+  padding: 8px 14px;
+  border-radius: var(--r-m);
+  border: 1px solid var(--brass-line);
+  background: rgba(14, 12, 32, 0.82);
+  color: var(--text-1);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
-.oracle-stage__spreads + .oracle-stage__tagline + .theme-row {
-  margin-top: var(--s-3);
+.spread-row[aria-checked='true'] {
+  border-color: var(--brass-400);
+  background:
+    linear-gradient(180deg, rgba(216, 184, 121, 0.26), rgba(216, 184, 121, 0.1)),
+    rgba(14, 12, 32, 0.88);
+}
+.spread-row:focus-visible {
+  outline: 2px solid var(--brass-300);
+  outline-offset: 2px;
+}
+/* The spread in small: one upright mark per card. */
+.spread-row__glyph {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3px;
+}
+.spread-row__glyph i {
+  width: 7px;
+  height: 11px;
+  border-radius: 1.5px;
+  border: 1px solid var(--brass-400);
+  background: rgba(216, 184, 121, 0.18);
+}
+.spread-row[aria-checked='true'] .spread-row__glyph i {
+  background: var(--brass-400);
+}
+.spread-row__name {
+  min-width: 0;
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.25;
+}
+.spread-row[aria-checked='true'] .spread-row__name {
+  color: #fff4d2;
+}
+.spread-row__tag {
+  grid-column: 2 / -1;
+  font-size: 0.84rem;
+  line-height: 1.35;
+  color: var(--text-1);
+}
+.spread-row__count {
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--brass-300);
+}
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.oracle-stage__fixed {
+  margin: 0;
+  font-weight: 700;
+  color: #fff4d2;
 }
 .theme-pill {
-  flex: none;
   min-height: 48px;
-  padding: 8px 16px;
-  border-radius: var(--r-pill);
+  padding: 6px 10px;
+  border-radius: var(--r-m);
   border: 1px solid var(--brass-line);
-  background: rgba(14, 12, 32, 0.78);
+  background: rgba(14, 12, 32, 0.82);
   color: var(--text-1);
   font: inherit;
   font-weight: 600;
   font-size: 0.86rem;
-  white-space: nowrap;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
   cursor: pointer;
 }
 .theme-pill[aria-checked='true'] {
@@ -154,8 +260,101 @@
   line-height: 1.35;
   color: var(--text-1);
 }
-.oracle-stage .oracle__ethics {
+.oracle-step .oracle-stage__theme {
   margin-top: var(--s-3);
+  font-size: 1.05rem;
+}
+/* The main action names what will be laid; nothing above it is cut at rest, the page scrolls on. */
+.oracle-stage__action {
+  padding-top: var(--s-5);
+  background: linear-gradient(180deg, rgba(6, 8, 18, 0) 0, rgba(6, 8, 18, 0.96) 1.1rem, rgb(6, 8, 18) 2.4rem);
+}
+.oracle-stage__summary {
+  margin: 0 0 var(--s-2);
+  text-align: center;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #f0dcae;
+}
+
+/* ------------------------------------------------------------- Empty places (entry, 0.8.1) */
+.stage-spread__place {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  padding: 0;
+  border-radius: 7px;
+  border: 1px dashed var(--brass-line-strong);
+  background: rgba(10, 12, 26, 0.62);
+  box-shadow: inset 0 0 18px rgba(216, 184, 121, 0.08);
+}
+.stage-spread--empty .stage-spread__pos {
+  margin-inline: 0;
+  max-width: 100%;
+  font-size: 0.57rem;
+  letter-spacing: 0;
+}
+.stage-spread--empty .stage-spread__pos::before {
+  content: none;
+}
+
+/* ------------------------------------------------------------- Laying and turning (0.8.1) */
+/* A new draft: the cards come down onto the table one after another (transform and opacity only). */
+.spread--deal .ocard:not(.is-up) {
+  animation: oracle-deal 460ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 150ms + 80ms);
+}
+@keyframes oracle-deal {
+  0% {
+    opacity: 0;
+    transform: translateY(-46px) scale(1.1) rotate(-5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* The next card to turn: a brass ring that breathes three times and then stays lit (no idle animation). */
+.spread__slot.is-next .ocard::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 8cqw;
+  border: 2px solid var(--brass-300);
+  box-shadow:
+    0 0 14px rgba(234, 208, 154, 0.75),
+    inset 0 0 10px rgba(234, 208, 154, 0.35);
+  pointer-events: none;
+  animation: oracle-next 1300ms var(--ease-in-out) 3 both;
+}
+.spread--deal .spread__slot.is-next .ocard::after {
+  animation-delay: 900ms;
+}
+@keyframes oracle-next {
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(1.035);
+  }
+}
+.oracle__turned {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 10px 16px;
+  max-width: 34ch;
+  border-radius: var(--r-m);
+  border: 1px solid var(--brass-line);
+  background: rgba(14, 12, 32, 0.86);
+  text-align: center;
 }
 
 /* ------------------------------------------------------------- Face-down row (entry) */
@@ -273,9 +472,5 @@
   .oracle-stage {
     --row-w: calc(100vw - 2 * var(--s-3));
     --row-gap: var(--s-2);
-  }
-  .theme-row {
-    margin-inline: calc(-1 * var(--s-3));
-    padding-inline: var(--s-3);
   }
 }

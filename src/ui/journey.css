@@ -67,3 +67,31 @@
     animation: none;
   }
 }
+
+/* 0.8.1 (D-97): the plaque is the way to the star map. Same size as before, plus a small arrow. */
+.journey__open {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  /* A finger-sized target without moving anything on the first screen. */
+  position: relative;
+}
+.journey__open::after {
+  content: '';
+  position: absolute;
+  inset: -8px -12px;
+}
+.journey__open:focus-visible {
+  outline: 2px solid var(--brass-300);
+  outline-offset: 4px;
+  border-radius: var(--r-pill);
+}
+.journey__arrow {
+  margin-left: 2px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  color: var(--brass-300);
+}

@@ -37,7 +37,7 @@ for (let i = 0; i < runs; i++) {
   const page = browser.contexts()[0].pages()[0];
   await page.waitForSelector('.welcome__title', { timeout: 30000 });
   await sleep(waitAfter);
-  const box = await page.locator('button', { hasText: /^(Begin|Beginnen)$/ }).boundingBox();
+  const box = await page.locator('button', { hasText: /^(Begin|Beginnen|Discover my archetype|Meinen Archetyp entdecken)$/ }).boundingBox();
   await page.evaluate(() => {
     const m = (window.__tap = {});
     document.addEventListener('pointerdown', () => (m.down ??= performance.now()), { capture: true, once: true });
