@@ -1,0 +1,140 @@
+/* ARCANA Edition (V08): Edition page, pairing, reading samples. Built from the existing panels,
+   buttons and lists; text always sits on a panel, never on the artwork (ART_DIRECTION §2). */
+
+/* ------------------------------------------------------------ Edition page */
+.edition-page__lead {
+  max-width: 34ch;
+  margin-inline: auto;
+}
+.edition-items,
+.edition-spreads__list,
+.edition-year__months,
+.edition-steps {
+  display: grid;
+  gap: var(--s-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.edition-items li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--s-3);
+  align-items: baseline;
+}
+.edition-items__text,
+.edition-spreads__list li,
+.edition-year__text,
+.edition-steps li {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.edition-items__title {
+  font-weight: 700;
+  color: var(--text-1);
+}
+.edition-page__terms {
+  display: grid;
+  gap: var(--s-2);
+  text-align: center;
+}
+.edition-page__actions {
+  margin-top: var(--s-5);
+}
+/* K2 (D-88): two buttons of the same size, "later" as readable as "buy". */
+.edition-page__choice {
+  display: grid;
+  gap: var(--s-2);
+}
+.edition-page__choice .btn--ghost {
+  background: rgba(10, 12, 30, 0.82);
+  color: var(--text-1);
+}
+
+/* ------------------------------------------------ Samples and quiet lines */
+.edition-entry,
+.edition-sample,
+.edition-spreads,
+.edition-year {
+  display: grid;
+  gap: var(--s-3);
+  text-align: left;
+}
+.edition-depth {
+  display: grid;
+  gap: var(--s-3);
+}
+.edition-line {
+  margin: var(--s-4) 0 0;
+  text-align: center;
+}
+.edition-line .text-link {
+  display: inline;
+  min-height: 0;
+  padding: 0;
+}
+.edition-year .edition-line {
+  margin-top: 0;
+  text-align: left;
+}
+.edition-challenge {
+  margin-top: var(--s-4);
+}
+
+/* ------------------------------------------------------------------ Numbers */
+.edition-year__months li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--s-3);
+  align-items: start;
+}
+.edition-year__now {
+  margin-left: var(--s-2);
+  vertical-align: middle;
+}
+
+/* ------------------------------------------------------------------ Pairing */
+.pairing__intro {
+  max-width: 36ch;
+  margin-inline: auto;
+}
+.pairing__list {
+  margin: var(--s-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pairing__list .choice {
+  width: 100%;
+}
+.pairing__two {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: var(--s-3);
+  align-items: center;
+  margin: var(--s-3) 0 var(--s-4);
+}
+.pairing__side {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 0;
+  text-align: center;
+}
+.pairing__name {
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+.pairing__join {
+  color: var(--brass-400);
+}
+.pairing__symbolic {
+  margin-top: var(--s-5);
+  text-align: center;
+}
+
+/* On the painted observatory the panel passes over the lit window while the page scrolls: the
+   descriptions read in the body colour there, as longer texts do on that stage (S-58). */
+.stage--scene-oracle .edition-spreads .small {
+  color: var(--text-1);
+}

@@ -47,7 +47,7 @@ describe('spread definitions (V05.2)', () => {
       expect(s.synthesis, s.id).toBeLessThan(s.roles.length);
       for (const r of s.roles) expect(ROLES).toContain(r);
     }
-    expect(SPREADS.filter((s) => s.right === 'edition.spreads').map((s) => s.id)).toEqual(['two-ways-5', 'connection-5', 'inner-conflict-4', 'life-path-7']);
+    expect(SPREADS.filter((s) => s.right === 'edition.spreads').map((s) => s.id)).toEqual(['two-ways-5', 'connection-5', 'inner-conflict-4', 'life-arc-7']);
     expect(new Set(SPREADS.flatMap((s) => s.roles))).toEqual(new Set(ROLES));
     expect(spreadTextKeys()).toHaveLength(100);
   });
@@ -105,7 +105,7 @@ describe('which spreads are offered', () => {
   it('edition spreads are built but only offered with edition.spreads', () => {
     const facts: Facts = { dailies: [], readings: [] };
     expect(names(availableSpreads(ctx(1, facts)))).not.toContain('two-ways-5');
-    expect(names(availableSpreads(ctx(1, facts, TestProvider())))).toEqual(['classic-3', 'light-shadow-3', 'new-beginning-4', 'two-ways-5', 'connection-5', 'inner-conflict-4', 'life-path-7']);
+    expect(names(availableSpreads(ctx(1, facts, TestProvider())))).toEqual(['classic-3', 'light-shadow-3', 'new-beginning-4', 'two-ways-5', 'connection-5', 'inner-conflict-4', 'life-arc-7']);
   });
 });
 

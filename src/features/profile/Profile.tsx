@@ -21,6 +21,7 @@ import { DetailHeader } from '../grimoire/DetailShell.tsx';
 import { ArchetypePortrait } from '../../ui/Portrait.tsx';
 import { ArchetypeProfile } from '../identity/Identity.tsx';
 import { NumbersPillar } from '../pillar/Pillar.tsx';
+import { EditionEntry } from '../edition/Edition.tsx';
 
 import { APP_VERSION } from '../../app/version.ts';
 import { onRadioGroupKey } from '../../ui/radiogroup.ts';
@@ -161,6 +162,7 @@ export function Profile() {
       </section>
 
       <NumbersPillar />
+      <EditionEntry />
 
       {offerV2 ? (
         <section className="panel profile__offer" aria-labelledby="prof-offer">

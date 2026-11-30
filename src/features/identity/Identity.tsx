@@ -20,6 +20,7 @@ import { Flank, StarGlyph } from '../../ui/Ornaments.tsx';
 import { ArchetypePortrait } from '../../ui/Portrait.tsx';
 import { Sigil } from '../../ui/Sigil.tsx';
 import { DetailHeader, NotFound } from '../grimoire/DetailShell.tsx';
+import { ProfileDepth } from '../edition/Edition.tsx';
 import './identity.css';
 
 /* ------------------------------------------------------- Full profile */
@@ -161,6 +162,8 @@ export function ArchetypeProfile({ id, from }: { id: ArchetypeId; from: string }
           </>
         ) : null}
       </section>
+      {/* V08: relationship pattern, tensions and rituals (Edition); a reading sample where it can be bought. */}
+      <ProfileDepth id={id} from={from} />
     </div>
   );
 }

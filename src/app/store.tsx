@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, useState, type ReactNode } from 'react';
 import { CONTENT } from '../content/index.ts';
 import { deepCard } from '../content/modules/cards-deep-keys.ts';
 import { loadModules, ModuleLoadError, STARTUP_MODULES, text, type LoadedModules, type ModuleId } from '../content/modules/registry.ts';
@@ -46,7 +46,8 @@ import type {
 import { detectLocale, MESSAGES, type Messages } from '../i18n/index.ts';
 import { onResume } from '../platform/native.ts';
 import { askToKeepStorage } from '../platform/persist.ts';
-import { CoreOnlyProvider, type EntitlementProvider, type Right } from '../domain/entitlements.ts';
+import { CoreOnlyProvider, EDITION_RIGHTS, type EntitlementProvider, type Right } from '../domain/entitlements.ts';
+import { canBuy, NO_SHOP_STATE, NoShop, type Offer, type PurchaseResult, type Shop, type ShopState } from '../domain/shop.ts';
 import { IndexedDbRepository } from '../platform/storage/indexeddb.ts';
 import type { Snapshot, StorageRepository, StoreData } from '../platform/storage/repository.ts';
 
@@ -239,7 +240,20 @@ interface AppContextValue {
   tx: (module: ModuleId, key: string) => string;
   /** The only way the UI learns about rights (never the purchase state itself, D-48). */
   has: (right: Right) => boolean;
+  /** The ARCANA Edition (V08): whether it can be bought here, and the purchase itself. */
+  edition: EditionAccess;
   today: DailyRecord | null;
+}
+
+export interface EditionAccess {
+  /** Price and product from the store; null where nothing can be bought (browser, no billing). */
+  offer: Offer | null;
+  owned: boolean;
+  /** Purchase surfaces are shown only while this is true (M6: no dummies). */
+  canBuy: boolean;
+  buy(): Promise<PurchaseResult>;
+  /** Asks the store again; true when the Edition is owned afterwards. */
+  restore(): Promise<boolean>;
 }
 
 const AppContext = createContext<AppContextValue | null>(null);
@@ -252,6 +266,8 @@ export interface AppProviderProps {
   pack?: ContentPack;
   /** Rights source. Default: the free core only (no billing). Tests pass a `TestProvider`. */
   entitlements?: EntitlementProvider;
+  /** Where the Edition is sold. Default: nowhere (`NoShop`); the Android app passes Play Billing. */
+  shop?: Shop;
 }
 
 /** Everything the derivations read (journey, card levels, reviews, journal). */
@@ -281,7 +297,7 @@ function loadedState(snap: Snapshot, settings: Settings, now: Date): Partial<App
   };
 }
 
-export function AppProvider({ children, repo: repoProp, clock = systemClock, rng = cryptoRng, pack = CONTENT, entitlements = CoreOnlyProvider }: AppProviderProps) {
+export function AppProvider({ children, repo: repoProp, clock = systemClock, rng = cryptoRng, pack = CONTENT, entitlements = CoreOnlyProvider, shop = NoShop }: AppProviderProps) {
   const repo = useMemo(() => repoProp ?? new IndexedDbRepository(), [repoProp]);
   const [state, dispatch] = useReducer(reducer, undefined, (): AppState => ({
     status: 'loading',
@@ -307,6 +323,18 @@ export function AppProvider({ children, repo: repoProp, clock = systemClock, rng
   const inflightDaily = useRef<Promise<DailyRecord> | null>(null);
   const busy = useRef(false);
   const [openAttempt, bumpOpen] = useReducer((n: number) => n + 1, 0);
+  const [shopState, setShopState] = useState<ShopState>(NO_SHOP_STATE);
+
+  // The shop answers on its own time; until then nothing is offered and nothing is owned.
+  useEffect(() => {
+    let cancelled = false;
+    void shop.load().then((s) => {
+      if (!cancelled) setShopState(s);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [shop]);
 
   // Open storage and load everything once (and on explicit retry).
   useEffect(() => {
@@ -706,8 +734,27 @@ export function AppProvider({ children, repo: repoProp, clock = systemClock, rng
   const t = MESSAGES[state.settings.locale];
   const today = state.dailies.find((d) => d.dateKey === state.todayKey) ?? null;
   const tx = useCallback((module: ModuleId, key: string) => text(state.modules, module, key), [state.modules]);
-  const has = useCallback((right: Right) => entitlements.has(right), [entitlements]);
-  const value = useMemo(() => ({ state, actions, pack, t, tx, has, today }), [state, actions, pack, t, tx, has, today]);
+  const owned = shopState.owned;
+  const has = useCallback((right: Right) => entitlements.has(right) || (owned && (EDITION_RIGHTS as readonly string[]).includes(right)), [entitlements, owned]);
+  const edition = useMemo<EditionAccess>(
+    () => ({
+      offer: shopState.offer,
+      owned: shopState.owned,
+      canBuy: canBuy(shopState),
+      async buy() {
+        const result = await shop.buy();
+        if (result === 'purchased') setShopState((s) => ({ ...s, owned: true }));
+        return result;
+      },
+      async restore() {
+        const next = await shop.restore();
+        setShopState(next);
+        return next.owned;
+      },
+    }),
+    [shop, shopState],
+  );
+  const value = useMemo(() => ({ state, actions, pack, t, tx, has, edition, today }), [state, actions, pack, t, tx, has, edition, today]);
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 }
 
