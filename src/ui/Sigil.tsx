@@ -1,10 +1,14 @@
-import { useId, type ReactNode } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 import type { ArchetypeId } from '../domain/types.ts';
 
 /**
- * Archetype emblems: one consistent medallion, eight distinct glyphs.
- * Original geometric line art drawn for this project (no external symbol sets).
+ * Archetype emblems. Since 0.8.x the eight archetypes show their painted seals (A36, bulk B8,
+ * `public/archetypes/sigils/<id>.webp`). The line-art medallion drawn for this project stays for the
+ * open (neutral) seal and as the fallback when a seal image cannot be loaded (browser offline).
  */
+const base = import.meta.env.BASE_URL;
+/** Painted seal of an archetype (256 × 256, round, transparent corners). */
+export const sigilSrc = (id: ArchetypeId) => `${base}archetypes/sigils/${id}.webp`;
 
 const pol = (r: number, deg: number, c = 50): [number, number] => {
   const a = ((deg - 90) * Math.PI) / 180;
@@ -96,8 +100,29 @@ export interface SigilProps {
   className?: string;
 }
 
-/** Medallion with the archetype glyph; `null` shows the open (neutral) seal. */
-export function Sigil({ archetype, size = 120, title, className }: SigilProps) {
+/** The seal of an archetype; `null` shows the open (neutral) seal. */
+export function Sigil(props: SigilProps) {
+  const { archetype, size = 120, title, className } = props;
+  // Remembers the archetype whose image failed, so another archetype tries its own image again.
+  const [failed, setFailed] = useState<ArchetypeId | null>(null);
+  if (archetype === null || failed === archetype) return <LineSigil {...props} />;
+  return (
+    <img
+      className={className ? `sigil-img ${className}` : 'sigil-img'}
+      src={sigilSrc(archetype)}
+      width={size}
+      height={size}
+      alt={title ?? ''}
+      aria-hidden={title ? undefined : true}
+      decoding="async"
+      draggable={false}
+      onError={() => setFailed(archetype)}
+    />
+  );
+}
+
+/** Line-art medallion with the archetype glyph. */
+function LineSigil({ archetype, size = 120, title, className }: SigilProps) {
   const uid = useId().replace(/:/g, '');
   const gold = `sg-gold-${uid}`;
   const disc = `sg-disc-${uid}`;
