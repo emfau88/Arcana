@@ -1,5 +1,6 @@
 import { useEffect, useSyncExternalStore } from 'react';
 import type { MotionPreference } from '../domain/types.ts';
+import { setSoundsEnabled } from '../platform/feedback.ts';
 import { setHapticsEnabled } from '../platform/haptics.ts';
 import { useApp } from './store.tsx';
 
@@ -31,11 +32,15 @@ export function useMotionClass(): void {
   }, [reduced]);
 }
 
-/** Hands the person's choice for touch feedback to the platform layer (0.8.1). Missing = on. */
-export function useHapticsSetting(): void {
+/** Hands the person's choices for touch feedback and sounds to the platform layer (0.8.1). Missing = on. */
+export function useFeedbackSettings(): void {
   const { state } = useApp();
-  const on = state.settings.haptics !== false;
+  const haptics = state.settings.haptics !== false;
+  const sounds = state.settings.sounds !== false;
   useEffect(() => {
-    setHapticsEnabled(on);
-  }, [on]);
+    setHapticsEnabled(haptics);
+  }, [haptics]);
+  useEffect(() => {
+    setSoundsEnabled(sounds);
+  }, [sounds]);
 }

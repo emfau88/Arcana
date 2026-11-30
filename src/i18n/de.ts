@@ -168,6 +168,7 @@ export const de = {
     haptics: 'Vibration',
     hapticsOn: 'An',
     hapticsOff: 'Aus',
+    sounds: 'Klänge',
     cardBack: 'Kartenrücken',
     cardBackBody: 'Für deine verdeckten Karten auf „Heute“ und im Orakel.',
     cardBackMore: 'Weitere Rücken kommen auf deiner Reise dazu.',

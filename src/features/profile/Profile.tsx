@@ -24,6 +24,7 @@ import { NumbersPillar } from '../pillar/Pillar.tsx';
 import { EditionEntry } from '../edition/Edition.tsx';
 
 import { APP_VERSION } from '../../app/version.ts';
+import { moment, setSoundsEnabled } from '../../platform/feedback.ts';
 import { hapticsSupported, pulse, setHapticsEnabled } from '../../platform/haptics.ts';
 import { onRadioGroupKey } from '../../ui/radiogroup.ts';
 import { reminderSupported } from '../../platform/native.ts';
@@ -317,6 +318,33 @@ export function Settings({ parsed }: { parsed: ParsedRoute }) {
               {motions.map((m) => (
                 <button key={m.id} type="button" role="radio" aria-checked={state.settings.motion === m.id} onClick={() => void guard(() => actions.setMotion(m.id))}>
                   {m.label}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="setting">
+            <span className="setting__label" id="set-sounds">
+              {t.profile.sounds}
+            </span>
+            <div className="segmented" role="radiogroup" onKeyDown={onRadioGroupKey} aria-labelledby="set-sounds">
+              {[true, false].map((on) => (
+                <button
+                  key={String(on)}
+                  type="button"
+                  role="radio"
+                  aria-checked={(state.settings.sounds !== false) === on}
+                  onClick={() =>
+                    void guard(async () => {
+                      await actions.setSounds(on);
+                      // The answer to switching them on is a sound.
+                      if (on) {
+                        setSoundsEnabled(true);
+                        moment('turn');
+                      }
+                    })
+                  }
+                >
+                  {on ? t.profile.hapticsOn : t.profile.hapticsOff}
                 </button>
               ))}
             </div>

@@ -10,7 +10,7 @@ import { CardBackContext } from '../ui/OracleCard.tsx';
 import { TabBar } from '../ui/TabBar.tsx';
 import { chunk } from './chunk.tsx';
 import { ScreenBoundary } from './ScreenBoundary.tsx';
-import { useHapticsSetting, useMotionClass } from './motion.ts';
+import { useFeedbackSettings, useMotionClass } from './motion.ts';
 import { useReminderSync } from './useReminderSync.ts';
 import { currentRoute, goBack, navigate, useRoute, type ParsedRoute, type Route } from './router.ts';
 import { factsOf, useApp } from './store.tsx';
@@ -92,6 +92,8 @@ function prefetchScreens(texts: () => Promise<unknown>): () => void {
       discoverChunk.load(),
       pillarChunk.load(),
       backupChunk.load(),
+      // 0.8.1: the sounds are computed in their own small chunk; fetched here, it is there offline.
+      import('../platform/sound.ts'),
       texts(),
     ]).catch(() => undefined);
   const schedule = () => {
@@ -171,7 +173,7 @@ export function App() {
   const firstRoute = useRef(true);
   const [initialPath] = useState(parsed.path);
   useMotionClass();
-  useHapticsSetting();
+  useFeedbackSettings();
   useReminderSync();
   const { dailies, readings, journal, events } = state;
   // V08: the back of the Edition opens with the purchase, not with the journey.

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { pulse } from '../../platform/haptics.ts';
+import { moment } from '../../platform/feedback.ts';
 import { goBack, navigate, type ParsedRoute } from '../../app/router.ts';
 import { useReducedMotion } from '../../app/motion.ts';
 import { useApp } from '../../app/store.tsx';
@@ -250,10 +250,10 @@ export function ArchetypeReveal({ parsed }: { parsed: ParsedRoute }) {
   const revealText = archetype ? tx('archetypes', `reveal.${archetype.id}`) : '';
   const complementText = second ? tx('archetypes', `complement.${second.id}`) : '';
 
-  // 0.8.1: the reveal after the questions is felt once; looking at it again from "Ich" is silent.
+  // 0.8.1: the reveal after the questions is felt and heard once; looking at it again from "Ich" is silent.
   const felt = Boolean(archetype) && !fromProfile;
   useEffect(() => {
-    if (felt) pulse('success');
+    if (felt) moment('reveal');
   }, [felt]);
 
   useEffect(() => {

@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
-import { pulse } from '../../platform/haptics.ts';
+import { moment as feedback } from '../../platform/feedback.ts';
 import { flushSync } from 'react-dom';
 import { navigate } from '../../app/router.ts';
 import { factsOf, useApp } from '../../app/store.tsx';
@@ -71,7 +71,7 @@ export function Today() {
     setPhase('drawing');
     try {
       const record = await actions.revealToday();
-      pulse('medium');
+      feedback('turn');
       setAnnounce(fmt(t.today.revealedAnnounce, { title: record.content.cardTitle }));
       if (reduced) {
         setPhase('shown');

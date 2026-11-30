@@ -168,6 +168,7 @@ export const en: Messages = {
     haptics: 'Vibration',
     hapticsOn: 'On',
     hapticsOff: 'Off',
+    sounds: 'Sounds',
     cardBack: 'Card back',
     cardBackBody: 'For your face-down cards on “Today” and in the oracle.',
     cardBackMore: 'More backs join you along your journey.',
