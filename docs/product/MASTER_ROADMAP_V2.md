@@ -297,11 +297,11 @@ Grundlage: `MONETIZATION_CONCEPT.md` §1 (M5 bis M7 neu), §2.2, §2.3 und §8; 
   - [x] K5 Legungswahl, K7 Zeile nach gespeicherter Legung, K8 Hinweis auf „Heute“ an Reisetag 8 und 12 (statt 3 und 7: dort stehen Meilensteine, S-86), am Ende der Tagesseite, höchstens ein automatisches Angebot pro Tag (Unit-Tests)
   - [x] Nach dem Kauf: Dank, Siegel, keine Angebote mehr (Unit, Ablauf im Test-Shop)
   - [x] Verbotene Stellen als Test (`tests/unit/edition-places.test.ts`): kein Angebot zwischen Ziehen und Botschaft, in laufender Legung, Ritual, Meilenstein-Moment, Rückblick, Sicherung
-- [ ] V08.5 Abschluss QG-V08 (3/4), Gate am 30.11.2026: PASS mit Hinweisen (`docs/PROJECT_STATUS.md`)
+- [x] V08.5 Abschluss QG-V08 (4/4), Gate am 30.11.2026: PASS mit Hinweisen (`docs/PROJECT_STATUS.md`)
   - [x] `npm run check` (432 Tests) und E2E (77 bestanden) grün; Kontrast DE 360 und EN 412 ohne Wert unter dem Minimum
   - [x] Leistung gegen §6 (alle Obergrenzen eingehalten, Schritt gegen v0.7.2 höchstens +1,3 %) und Android-Emulator (Kernablauf 12/12, Kaltstart ≤ 3,0 s, APK 16,0 MB). Hinweis: Kaltstart 0,1 bis 0,5 s langsamer als 0.7.0
   - [x] Datenschutztext (Abschnitt „Kauf der Edition“) und Lizenzliste (Kaufbibliothek und was sie mitbringt) angepasst
-  - [ ] Version 0.8.0 und Pull Request #18: erledigt. **Offen:** Merge und Tag `v0.8.0` nur auf Zuruf
+  - [x] Version 0.8.0, Pull Request [#18](https://github.com/emfau88/Arcana/pull/18) auf Zuruf des Eigentümers gemergt als `3494086`, Tag `v0.8.0`; #17 kam mit
 - [ ] V08.6 Echter Kauftest (im Schritt „Veröffentlichung“, 0/3)
   - [ ] Produkt in der Play Console angelegt (Eigentümer), App-Bundle im internen Test
   - [ ] Kauf, Wiederherstellen, Erstattung und Offline-Start mit Lizenztestern geprüft (Eigentümer; nie echtes Geld durch den Agenten)
