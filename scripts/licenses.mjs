@@ -1,7 +1,7 @@
 // Third-party license list for release builds (V07.5, D-77).
 //
 // Usage:
-//   node scripts/licenses.mjs docs/THIRD_PARTY_LICENSES.md [--android <gradle-deps.txt>] [--json src/features/profile/licenses.json]
+//   node scripts/licenses.mjs docs/THIRD_PARTY_LICENSES.md [--android <gradle-deps.txt>] [--json src/features/profile/licenses.json] [--web-from <licenses.json>]
 //
 // --json also writes the data of the license page in the app (Ich › Einstellungen › Lizenzen, V07.5):
 // the same packages and libraries, the license text of each web package and the Apache 2.0 terms
@@ -27,7 +27,19 @@ const jsonFile = jsonAt >= 0 ? rest[jsonAt + 1] : undefined;
 
 /* ------------------------------------------------------------------ npm */
 
-const tree = JSON.parse(execFileSync(process.platform === 'win32' ? 'npm.cmd' : 'npm', ['ls', '--omit=dev', '--all', '--json'], { encoding: 'utf8', shell: process.platform === 'win32' }));
+// In a git worktree whose node_modules is shared, npm reports the dev packages as extraneous and
+// exits with an error, but still prints the tree of the production dependencies.
+function npmTree() {
+  try {
+    return execFileSync(process.platform === 'win32' ? 'npm.cmd' : 'npm', ['ls', '--omit=dev', '--all', '--json'], { encoding: 'utf8', shell: process.platform === 'win32', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 * 1024 * 1024 });
+  } catch (e) {
+    if (typeof e.stdout === 'string' && e.stdout.trim().startsWith('{')) return e.stdout;
+    throw e;
+  }
+}
+const webAt = rest.indexOf('--web-from');
+const webFrom = webAt >= 0 ? rest[webAt + 1] : undefined;
+const tree = webFrom ? { dependencies: {} } : JSON.parse(npmTree());
 const packages = new Map();
 (function walk(deps) {
   for (const [name, info] of Object.entries(deps ?? {})) {
@@ -38,7 +50,14 @@ const packages = new Map();
 })(tree.dependencies);
 
 const LICENSE_FILE = /^(licen[cs]e|copying|ofl)(\.(md|txt))?$/i;
-const npm = [...packages.values()]
+/*
+ * --web-from <licenses.json>: keeps the web part of an earlier run. For a git worktree that shares
+ * its node_modules, where `npm ls` cannot tell production from development packages; only valid
+ * while package.json lists the same dependencies as in that run.
+ */
+const npm = webFrom
+  ? JSON.parse(readFileSync(webFrom, 'utf8')).web
+  : [...packages.values()]
   .sort((a, b) => a.name.localeCompare(b.name))
   .map(({ name, version }) => {
     const dir = join('node_modules', ...name.split('/'));
@@ -57,6 +76,7 @@ const npm = [...packages.values()]
  * ionfilesystem was read from its LICENSE file (29.11.2026), because its POM names no license.
  */
 const APACHE = { name: 'Apache License, Version 2.0', url: 'https://www.apache.org/licenses/LICENSE-2.0.txt' };
+const ANDROID_SDK = { name: 'Android Software Development Kit License', url: 'https://developer.android.com/studio/terms.html' };
 const KNOWN = {
   'androidx.*': APACHE,
   'org.jetbrains.kotlin*': APACHE,
@@ -64,6 +84,13 @@ const KNOWN = {
   'org.jspecify:jspecify': APACHE,
   'com.google.guava:listenablefuture': APACHE,
   'org.apache.cordova:framework': APACHE,
+  // V08.3, Google Play Billing and what it brings along (POMs not in the cache; licenses as
+  // published by Google: the SDK license for Play libraries, Apache 2.0 for the open-source parts).
+  'com.android.billingclient:billing': ANDROID_SDK,
+  'com.google.android.gms:*': ANDROID_SDK,
+  'com.google.android.datatransport:*': APACHE,
+  'com.google.firebase:firebase-encoders*': APACHE,
+  'javax.inject:javax.inject': APACHE,
   'io.ionic.libs:ionfilesystem-android': { name: 'MIT License, Copyright (c) 2025 Ionic', url: 'https://github.com/ionic-team/ion-android-filesystem/blob/main/LICENSE' },
 };
 
@@ -90,7 +117,7 @@ function androidLibraries(file) {
         }
       }
       const fromPom = pom ? [...pom.matchAll(/<license>\s*<name>([^<]+)<\/name>\s*(?:<url>([^<]+)<\/url>)?/g)].map((m) => ({ name: m[1].trim(), url: m[2]?.trim() ?? '' })) : [];
-      const known = KNOWN[`${lib.group}:${lib.artifact}`] ?? Object.entries(KNOWN).find(([k]) => k.endsWith('*') && lib.group.startsWith(k.slice(0, -1)))?.[1];
+      const known = KNOWN[`${lib.group}:${lib.artifact}`] ?? Object.entries(KNOWN).find(([k]) => k.endsWith('*') && `${lib.group}:${lib.artifact}`.startsWith(k.slice(0, -1).replace(/.$/, '')))?.[1];
       // A POM that only says "License" with a link is replaced by the checked entry.
       const vague = fromPom.length === 1 && fromPom[0].name === 'License';
       const licenses = fromPom.length && !vague ? fromPom : known ? [known] : fromPom;

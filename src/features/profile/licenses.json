@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29",
+ "generated": "2026-11-30",
  "web": [
   {
    "name": "@capacitor/android",
@@ -320,6 +320,66 @@
    "license": "The Apache Software License, Version 2.0"
   },
   {
+   "id": "com.android.billingclient:billing",
+   "version": "8.3.0",
+   "license": "Android Software Development Kit License"
+  },
+  {
+   "id": "com.google.android.datatransport:transport-api",
+   "version": "3.0.0",
+   "license": "Apache License, Version 2.0"
+  },
+  {
+   "id": "com.google.android.datatransport:transport-backend-cct",
+   "version": "3.1.8",
+   "license": "Apache License, Version 2.0"
+  },
+  {
+   "id": "com.google.android.datatransport:transport-runtime",
+   "version": "3.1.8",
+   "license": "Apache License, Version 2.0"
+  },
+  {
+   "id": "com.google.android.gms:play-services-base",
+   "version": "18.5.0",
+   "license": "Android Software Development Kit License"
+  },
+  {
+   "id": "com.google.android.gms:play-services-basement",
+   "version": "18.9.0",
+   "license": "Android Software Development Kit License"
+  },
+  {
+   "id": "com.google.android.gms:play-services-location",
+   "version": "19.0.0",
+   "license": "Android Software Development Kit License"
+  },
+  {
+   "id": "com.google.android.gms:play-services-places-placereport",
+   "version": "17.0.0",
+   "license": "Android Software Development Kit License"
+  },
+  {
+   "id": "com.google.android.gms:play-services-tasks",
+   "version": "18.2.0",
+   "license": "Android Software Development Kit License"
+  },
+  {
+   "id": "com.google.firebase:firebase-encoders",
+   "version": "17.0.0",
+   "license": "Apache License, Version 2.0"
+  },
+  {
+   "id": "com.google.firebase:firebase-encoders-json",
+   "version": "18.0.0",
+   "license": "Apache License, Version 2.0"
+  },
+  {
+   "id": "com.google.firebase:firebase-encoders-proto",
+   "version": "16.0.0",
+   "license": "Apache License, Version 2.0"
+  },
+  {
    "id": "com.google.guava:listenablefuture",
    "version": "1.0",
    "license": "Apache License, Version 2.0"
@@ -328,6 +388,11 @@
    "id": "io.ionic.libs:ionfilesystem-android",
    "version": "1.1.1",
    "license": "MIT License, Copyright (c) 2025 Ionic"
+  },
+  {
+   "id": "javax.inject:javax.inject",
+   "version": "1",
+   "license": "Apache License, Version 2.0"
   },
   {
    "id": "org.apache.cordova:framework",
