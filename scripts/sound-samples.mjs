@@ -102,6 +102,41 @@ function writeWav(name, samples) {
   writeWav('1-karte-umdrehen.wav', finish(s, 0.5, 0.05));
 }
 
+/* 3 · A card is laid: only the soft landing, very short, because it plays once per card. */
+{
+  const s = buffer(0.22);
+  const rnd = noise(3);
+  const brush = bandpass(Float64Array.from(s, () => rnd()), (t) => 2600 - 900 * Math.min(1, t / 0.05), 1.1);
+  for (let i = 0; i < s.length; i++) {
+    const t = i / RATE;
+    s[i] += 0.3 * Math.min(1, t / 0.004) * Math.exp(-t / 0.022) * brush[i];
+  }
+  partial(s, 0.012, 150, 0.6, 0.03, 0.002);
+  partial(s, 0.012, 300, 0.2, 0.018, 0.002);
+  writeWav('3-karte-hinlegen.wav', finish(s, 0.4, 0.04));
+}
+
+/* 4 · Milestone and purchase: the same bell as the reveal, higher, quicker and shorter. */
+{
+  const s = buffer(1.5);
+  const BELL = [
+    [1, 1, 0.7],
+    [2, 0.38, 0.42],
+    [2.76, 0.18, 0.28],
+    [4.07, 0.07, 0.16],
+  ];
+  [
+    [0, 587.33, 0.8],
+    [0.07, 739.99, 0.7],
+    [0.14, 880.0, 0.65],
+    [0.23, 1174.66, 0.5],
+  ].forEach(([start, f, gain]) => {
+    for (const [ratio, level, decay] of BELL) partial(s, start, f * ratio, gain * level, decay, 0.008);
+    partial(s, start, f * 1.003, gain * 0.3, 0.6, 0.015);
+  });
+  writeWav('4-meilenstein.wav', finish(s, 0.5, 0.3));
+}
+
 /* 2 · The reveal: three warm bell tones (D major, low to high), each with the partials of a small bell. */
 {
   const s = buffer(2.2);
