@@ -201,9 +201,13 @@ try {
   // V06.6: synthetic birth date (only this test app's data), then the second pillar.
   await wv.evaluate(`(location.hash = '#/me/birthdate?from=/me', true)`);
   await wv.evaluate(`(async () => {
-    const i = await window.__po.wait('input[type=date]');
-    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(i, '1990-07-14');
-    i.dispatchEvent(new Event('input', { bubbles: true }));
+    // 0.8.1: day, month and year are typed into three fields.
+    await window.__po.wait('#birthdate-day');
+    for (const [id, v] of [['day', '14'], ['month', '07'], ['year', '1990']]) {
+      const i = document.getElementById('birthdate-' + id);
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(i, v);
+      i.dispatchEvent(new Event('input', { bubbles: true }));
+    }
     return true;
   })()`);
   await wv.evaluate(`window.__po.click('button', ${JSON.stringify(d.birthdate.save)})`);

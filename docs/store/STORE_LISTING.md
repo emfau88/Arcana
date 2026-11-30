@@ -64,8 +64,8 @@ PRIVATE BY DESIGN
 • Everything stays on your device; the app works offline
 • Your birth date is optional and can be deleted at any time
 
-ARCANA EDITION (optional one-time purchase)
-The free app is complete. The Edition adds depth: your full profile with relationship pattern and inner tensions, the pairing of two archetypes, all twelve months of your personal year and four more spreads. No subscription.
+ARCANA PREMIUM (optional one-time purchase)
+The free app is complete. Premium adds depth: your full profile with relationship pattern and inner tensions, the pairing of two archetypes, all twelve months of your personal year and four more spreads. No subscription.
 
 Arcana offers symbolic perspectives for self-reflection. It does not predict the future and does not replace medical, psychological, legal or financial advice.
 
@@ -107,8 +107,8 @@ PRIVAT VON ANFANG AN
 • Alles bleibt auf deinem Gerät, die App läuft offline
 • Dein Geburtsdatum ist freiwillig und jederzeit löschbar
 
-ARCANA EDITION (einmaliger Kauf, freiwillig)
-Die kostenlose App ist vollständig. Die Edition bringt mehr Tiefe: dein vollständiges Profil mit Beziehungsmuster und inneren Spannungen, das Zusammenspiel zweier Archetypen, alle zwölf Monate deines persönlichen Jahres und vier weitere Legungen. Kein Abo.
+ARCANA PREMIUM (einmaliger Kauf, freiwillig)
+Die kostenlose App ist vollständig. Premium bringt mehr Tiefe: dein vollständiges Profil mit Beziehungsmuster und inneren Spannungen, das Zusammenspiel zweier Archetypen, alle zwölf Monate deines persönlichen Jahres und vier weitere Legungen. Kein Abo.
 
 Arcana bietet symbolische Perspektiven zur Selbstreflexion. Die App sagt keine Zukunft voraus und ersetzt keine medizinische, psychologische, rechtliche oder finanzielle Beratung.
 
