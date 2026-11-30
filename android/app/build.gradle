@@ -22,9 +22,9 @@ android {
         applicationId playRelease ? "com.energycrafted.mirror" : "com.energycrafted.personaloracle.dev"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        // 18: the store entry this app replaces is at versionCode 17 (D-89).
-        versionCode 18
-        versionName "0.8.0"
+        // 18 was the first upload: the store entry this app replaces was at versionCode 17 (D-89). 19 = 0.8.1.
+        versionCode 19
+        versionName "0.8.1"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
