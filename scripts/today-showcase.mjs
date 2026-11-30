@@ -59,7 +59,7 @@ function record(cardId, dateKey, profile) {
 
 async function onboard(page) {
   await page.goto(baseUrl);
-  await page.getByRole('button', { name: L ? 'Beginnen' : 'Begin' }).click();
+  await page.getByRole('button', { name: /^(Begin|Beginnen|Discover my archetype|Meinen Archetyp entdecken)$/ }).click();
   // Answer until the theme step shows (four questions up to 0.3, seven from V04.1).
   for (let i = 0; i < 12 && !(await page.locator('#theme-prompt').isVisible()); i++) {
     await page.getByRole('radio').nth(i === 3 ? 2 : i % 4).click();
