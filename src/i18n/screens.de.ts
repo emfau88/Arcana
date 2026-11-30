@@ -358,7 +358,7 @@ export const screensDe = {
     reminderTitle: 'Erinnerung',
     reminder: 'In der Android-App kannst du eine tägliche Erinnerung einschalten. Sie wird auf dem Gerät geplant; dafür fragt Android nach der Erlaubnis für Mitteilungen.',
     deleteTitle: 'Löschen',
-    delete: '„Alle Daten löschen“ unter Ich › Einstellungen entfernt alles. Auch eine Deinstallation oder das Löschen der Website-Daten entfernt die Daten. Eine Kopie gibt es nur in einer Sicherungsdatei, die du selbst erstellt hast.',
+    delete: '„Alle lokalen Daten löschen“ unter Ich › Einstellungen entfernt alles. Auch eine Deinstallation oder das Löschen der Website-Daten entfernt die Daten. Eine Kopie gibt es nur in einer Sicherungsdatei, die du selbst erstellt hast.',
   },
   licenses: {
     title: 'Lizenzen',

@@ -43,7 +43,7 @@ export const ARCHETYPES: readonly ArchetypeContent[] = [
     },
     strength: {
       de: 'Fürsorge, Beständigkeit und ein feines Gespür für Grenzen.',
-      en: 'Care, constancy and a fine sense for boundaries.',
+      en: 'Care, constancy and a fine sense of boundaries.',
     },
     shadow: {
       de: 'Wen schützt du, wenn du dich selbst zuletzt einplanst?',
@@ -107,7 +107,7 @@ export const ARCHETYPES: readonly ArchetypeContent[] = [
     },
     growth: {
       de: 'Zwischen Verwandeln und Annehmen unterscheiden lernen.',
-      en: 'Learning to tell transforming from accepting.',
+      en: 'Learning to tell when to transform and when to accept.',
     },
     reflection: {
       de: 'Was in meinem Leben ist bereit, sich zu wandeln?',

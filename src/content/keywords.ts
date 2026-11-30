@@ -20,14 +20,14 @@ export const CARD_KEYWORDS: Readonly<Record<string, Localized>> = {
   'card-wheel': { de: 'Wandel · Zyklen · Gelassenheit', en: 'Change · Cycles · Equanimity' },
   'card-justice': { de: 'Klarheit · Ausgleich · Ehrlichkeit', en: 'Clarity · Balance · Honesty' },
   'card-hanged-man': { de: 'Innehalten · Perspektive · Hingabe', en: 'Pause · Perspective · Surrender' },
-  'card-death': { de: 'Abschied · Wandlung · Neubeginn', en: 'Release · Transformation · Renewal' },
+  'card-death': { de: 'Abschied · Wandlung · Neubeginn', en: 'Farewell · Transformation · Renewal' },
   'card-temperance': { de: 'Maß · Mischung · Gleichgewicht', en: 'Moderation · Blending · Harmony' },
   'card-devil': { de: 'Muster · Bindung · Freiheit', en: 'Patterns · Attachment · Freedom' },
   'card-tower': { de: 'Umbruch · Wahrheit · Befreiung', en: 'Upheaval · Truth · Release' },
   'card-star': { de: 'Hoffnung · Erneuerung · Zuversicht', en: 'Hope · Renewal · Confidence' },
-  'card-moon': { de: 'Traum · Ahnung · Unsicherheit', en: 'Dreams · Intuition · Uncertainty' },
+  'card-moon': { de: 'Traum · Ahnung · Unsicherheit', en: 'Dreams · Hunches · Uncertainty' },
   'card-sun': { de: 'Freude · Wärme · Klarheit', en: 'Joy · Warmth · Clarity' },
-  'card-judgement': { de: 'Erwachen · Bilanz · Ruf', en: 'Awakening · Reflection · Calling' },
+  'card-judgement': { de: 'Erwachen · Bilanz · Ruf', en: 'Awakening · Review · Calling' },
   'card-world': { de: 'Vollendung · Ganzheit · Ankommen', en: 'Completion · Wholeness · Arrival' },
 };
 

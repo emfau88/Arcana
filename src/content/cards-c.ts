@@ -23,7 +23,7 @@ export const CARDS_C: readonly CardContent[] = [
         en: 'A long-term goal can act like a guiding star. Remind yourself why you set out on a path. That clarity gives you stamina for the next steps.',
       },
       change: {
-        de: 'Nach einem Umbruch zeigt sich oft ein neues Licht. Lass dir Zeit, dich neu auszurichten. Du musst nicht alles sofort wissen, ein erster heller Punkt reicht zur Orientierung.',
+        de: 'Nach einem Umbruch zeigt sich oft ein neues Licht. Lass dir Zeit, dich neu auszurichten. Du musst nicht alles sofort wissen: Ein erster heller Punkt reicht zur Orientierung.',
         en: 'After an upheaval, a new light often appears. Give yourself time to reorient. You do not have to know everything at once – one bright point is enough to steer by.',
       },
       balance: {
@@ -68,7 +68,7 @@ export const CARDS_C: readonly CardContent[] = [
     themes: {
       self: {
         de: 'Nicht alles ist gerade klar, und das ist in Ordnung. Gefühle und Ahnungen können im Halbdunkel lauter werden. Unterscheide behutsam zwischen dem, was du fühlst, und dem, was du sicher weißt.',
-        en: 'Not everything is clear right now, and that is all right. Feelings and hunches can grow louder in half-light. Gently tell apart what you feel from what you know for sure.',
+        en: 'Not everything is clear right now, and that is all right. Feelings and hunches can grow louder in half-light. Gently tell what you feel apart from what you know for sure.',
       },
       love: {
         de: 'Wo Unsicherheit herrscht, wachsen schnell Vermutungen. Prüfe, ob deine Sorgen auf Tatsachen beruhen oder auf Ängsten. Eine ehrliche Frage klärt oft mehr als langes Grübeln.',
@@ -135,8 +135,8 @@ export const CARDS_C: readonly CardContent[] = [
         en: 'You may feel a call towards something that suits you better. Take it seriously and examine it calmly. Your experience so far is the foundation for the next step.',
       },
       change: {
-        de: 'Ein Kapitel ist durchdacht, ein neues kann beginnen. Zieh Bilanz, bevor du entscheidest: Was hat sich bewährt, was nicht? Mit dieser Klarheit kannst du bewusst neu anfangen.',
-        en: 'One chapter has been thought through; a new one can begin. Look back before you decide: what has proved itself, and what has not? With that clarity you can begin anew, consciously.',
+        de: 'Vielleicht ist ein Kapitel durchlebt, und ein neues kann beginnen. Zieh Bilanz, bevor du entscheidest: Was hat sich bewährt, was nicht? Mit dieser Klarheit kannst du bewusst neu anfangen.',
+        en: 'Perhaps one chapter has been lived through, and a new one can begin. Look back before you decide: what has proved itself, and what has not? With that clarity you can begin anew, consciously.',
       },
       balance: {
         de: 'Lass alte Vorwürfe gegen dich selbst los. Du hast getan, was dir damals möglich war. Ein milder Blick zurück macht den Weg nach vorn leichter.',
@@ -166,7 +166,7 @@ export const CARDS_C: readonly CardContent[] = [
       en: 'Which call in me is waiting to be heard?',
     },
     ritual: {
-      de: 'Lies einen alten Eintrag, eine Nachricht oder sieh ein Foto von vor einem Jahr an und notiere, was sich seitdem in dir verändert hat.',
+      de: 'Lies einen alten Eintrag oder eine Nachricht, oder sieh dir ein Foto von vor einem Jahr an, und notiere, was sich seitdem in dir verändert hat.',
       en: 'Read an old entry or message, or look at a photo from a year ago, and note what has changed in you since then.',
     },
   }),
@@ -188,7 +188,7 @@ export const CARDS_C: readonly CardContent[] = [
       },
       career: {
         de: 'Vielleicht kommt ein Vorhaben gerade zum Abschluss oder ist näher daran, als du denkst. Bring es sauber zu Ende und nimm dir Zeit, den Erfolg wahrzunehmen. Danach öffnet sich der nächste Kreis.',
-        en: 'A project may be coming to completion, or be closer to it than you think. Bring it to a clean finish and take time to take in the success. Afterwards, the next circle opens.',
+        en: 'A project may be coming to completion, or be closer to it than you think. Bring it to a clean finish and make time to take in the success. Afterwards, the next circle opens.',
       },
       change: {
         de: 'Vielleicht ist ein Übergang schon fast geschafft. Schau, was du auf diesem Weg gewonnen hast. Mit diesem Wissen kannst du die nächste Schwelle gelassen betreten.',
@@ -206,7 +206,7 @@ export const CARDS_C: readonly CardContent[] = [
     positions: {
       situation: {
         de: 'Etwas rundet sich ab – ein Ziel ist erreicht oder in greifbarer Nähe.',
-        en: 'Something is rounding off – a goal is reached or within reach.',
+        en: 'Something is rounding off – a goal is achieved or within reach.',
       },
       challenge: {
         de: 'Wer nur auf das Nächste schaut, übersieht, was schon vollendet ist.',

@@ -31,7 +31,7 @@ export const texts: TextTable = archetypeTable(
     },
     guardian: {
       description:
-        'As the Guardian, you create a place to stand. People sense that something stays reliable around you, even when much else is in motion. You notice early what a room, a group or a relationship needs, and you take care of it, often without fuss. Care is not a duty for you but a form of attention.\n\nIn this grimoire, three cards stand especially close to you: the Emperor, who offers order and safe boundaries, Strength, which leads with a gentle hand rather than force, and Temperance, which balances and keeps measure. The lily is your guiding symbol, a sign of purity and protection that need not be loud.\n\nYour gift is steadiness. One invitation for you may be to grant yourself the same protection you give to others, and to notice your own needs before the end of the day.',
+        'As the Guardian, you create a place to stand. Around you, something stays reliable, even when much else is in motion. You notice early what a room, a group or a relationship needs, and you take care of it, often without fuss. Care is not a duty for you but a form of attention.\n\nIn this grimoire, three cards stand especially close to you: the Emperor, who offers order and safe boundaries, Strength, which leads with a gentle hand rather than force, and Temperance, which balances and keeps measure. The lily is your guiding symbol, a sign of purity and protection that need not be loud.\n\nYour gift is steadiness. One invitation for you may be to grant yourself the same protection you give to others, and to notice your own needs before the end of the day.',
       strengths: [
         'People can count on you. What you promise, you carry through, and others can build on it.',
         'You sense boundaries finely, your own and other people’s, and treat them with care.',
@@ -53,7 +53,7 @@ export const texts: TextTable = archetypeTable(
     },
     visionary: {
       description:
-        'As the Visionary, you perceive what lies between the lines. You sense connections before you can name them, and images, dreams or a sudden feeling often speak more clearly to you than long explanations. This sensitivity lets you watch the world closely, and you recognise patterns where others see only chance.\n\nIn this grimoire, three cards stand especially close to you: the High Priestess, who keeps inner knowledge, the Moon, which guides through twilight and intuition, and the Wheel of Fortune, which tells of cycles and turning points. The eye is your guiding symbol, a gaze that reaches inward as well as outward.\n\nYour gift is breadth of vision. One invitation for you may be to test your intuitions kindly and give them a first small, tangible step, so they do not remain only images.',
+        'As the Visionary, you perceive what lies between the lines. You sense connections before you can name them, and images, dreams or a sudden feeling often speak more clearly to you than long explanations. This sensitivity lets you watch the world closely, and you recognise patterns where others see only chance.\n\nIn this grimoire, three cards stand especially close to you: the High Priestess, who keeps inner knowledge, the Moon, which guides through twilight and hunches, and the Wheel of Fortune, which tells of cycles and turning points. The eye is your guiding symbol, a gaze that reaches inward as well as outward.\n\nYour gift is breadth of vision. One invitation for you may be to test your intuitions kindly and give them a first small, tangible step, so they do not remain only images.',
       strengths: [
         'You pick up moods and undertones that others easily miss.',
         'Your imagination opens possibilities no one has thought of yet.',
@@ -89,7 +89,7 @@ export const texts: TextTable = archetypeTable(
       reflections: [
         'Which experience from the past carries a strength for me today?',
         'What am I clinging to, and what would happen if I held it more loosely?',
-        'Where may I simply accept today instead of changing?',
+        'Where may I simply accept things today instead of changing them?',
         'Which part of me is being rebuilt right now?',
       ],
       reveal: 'What you have lived through need not stay a burden. In your hands it can become something that holds.',
@@ -119,14 +119,14 @@ export const texts: TextTable = archetypeTable(
     },
     creator: {
       description:
-        'As the Creator, you carry a joy in making things. Ideas rarely stay mere thoughts with you; they want to take form, as a picture, a text, a project or a lovingly laid table. You enjoy shaping things and often carry others along with your enthusiasm. Creating is a way for you to speak with the world.\n\nIn this grimoire, three cards stand especially close to you: the Magician, who combines the means at hand into something new, the Empress, who nourishes growth and abundance, and the Sun, which radiates joy and liveliness. The staff is your guiding symbol, a sign of drive and the spark that sets something in motion.\n\nYour gift is expression. One invitation for you may be to show unfinished work too, and not to measure your worth only by what comes of it in the end.',
+        'As the Creator, you carry a joy in making things. Ideas rarely stay mere thoughts with you; they want to take form, as a picture, a text, a project or a lovingly laid table. You enjoy shaping things and can carry others along with your enthusiasm. Creating is a way for you to speak with the world.\n\nIn this grimoire, three cards stand especially close to you: the Magician, who combines the means at hand into something new, the Empress, who nourishes growth and abundance, and the Sun, which radiates joy and liveliness. The staff is your guiding symbol, a sign of drive and the spark that sets something in motion.\n\nYour gift is expression. One invitation for you may be to show unfinished work too, and not to measure your worth only by what comes of it in the end.',
       strengths: [
         'You see material for something new in simple things, and you just begin.',
-        'Your enthusiasm is contagious and encourages others to dare something themselves.',
+        'Your enthusiasm can be contagious and encourage others to dare something themselves.',
         'You give feelings and ideas a form that can be seen, heard or touched.',
       ],
       shadows: [
-        'What would you create if no one would ever judge it?',
+        'What would you create if no one were ever to judge it?',
         'When do you prefer starting something new to letting what you began ripen in peace?',
       ],
       growth: 'Seeing pauses as part of creating, times in which something new quietly grows.',
@@ -141,11 +141,11 @@ export const texts: TextTable = archetypeTable(
     },
     sage: {
       description:
-        'As the Sage, you want to know what holds things together at their core. You listen closely, weigh things up and take your time before you judge. Knowledge is not a possession for you but a lamp that brings clarity to tangled situations, for you and for others. Many value your calm advice and your ability to name what matters.\n\nIn this grimoire, three cards stand especially close to you: the Hierophant, who passes on what has been handed down, Justice, which weighs honestly, and the Hanged Man, who sees the world from a new angle and gains insight from it. The owl is your guiding symbol; it sees in the dark and is most attentive in the quiet.\n\nYour gift is clarity. One invitation for you may be to join your knowledge with feeling, and to allow closeness where distance would be more comfortable.',
+        'As the Sage, you want to know what holds things together at their core. You listen closely, weigh things up and take your time before you judge. Knowledge is not a possession for you but a lamp that brings clarity to tangled situations, for you and for others. Your calm advice and your ability to name what matters are often sought.\n\nIn this grimoire, three cards stand especially close to you: the Hierophant, who passes on what has been handed down, Justice, which weighs honestly, and the Hanged Man, who sees the world from a new angle and gains insight from it. The owl is your guiding symbol; it sees in the dark and is most attentive in the quiet.\n\nYour gift is clarity. One invitation for you may be to join your knowledge with feeling, and to allow closeness where distance would be more comfortable.',
       strengths: [
         'You can bring order to confusion and name the essentials in a few words.',
         'You do not judge hastily; you listen first and check what was really said.',
-        'Others trust your advice because you are honest, even when it is uncomfortable.',
+        'Your advice is honest, even when that is uncomfortable, and that is what makes it reliable.',
       ],
       shadows: [
         'When do you hide a feeling behind a clever explanation?',

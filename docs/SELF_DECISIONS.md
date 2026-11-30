@@ -88,6 +88,7 @@ Nicht hier, sondern weiter beim Eigentümer: Veröffentlichung, Kosten, Billing,
 | S-76 | 29.11.2026 | Unabhängige Punkte aus V07.5 (D-77) | F-13 Tageskarte wartet auf beide Textmodule, Datum einmal; F-15 Fehler als `alert`, Pfeiltasten bewegen nur den Fokus; F-18 Ladefehler und Programmfehler getrennt; F-16 ohne `INTERNET`, FileProvider nur `cache/share`, höchstens ein Bild bleibt; F-08 Tests in drei Zonen; F-23 `docs/QA_MATRIX.md`; Lizenzliste per Skript; Release-Kaltstart mit Log-Variante gemessen | D-77, D-78, D-79, Audit F-08, F-13, F-15, F-16, F-18, F-19, F-23 |
 | S-81 | 29.11.2026 | Schnelle Fehler aus der Prüfung (0.7.1 Bulk 1, D-82) | Hinweis „wiederhergestellt“ mit derselben dunklen Fläche wie „Gespeichert“; eine Textregel für Meilenstein-Moment und Reise-Liste; eigene Sprachnamen im Satz; Löschdialog nennt alles und bietet „Vorher sichern“ als dritten Knopf | D-82, Prüfung 29.11.2026 |
 | S-82 | 29.11.2026 | Schlanker Rest von 0.7.1 (D-83) | Willkommen mit Lebenszahl; Einladung zum Geburtsdatum unter der Enthüllung; „Neu auf deiner Reise“ an Tag 2, 4, 5, 6; „Botschaft lesen“; Zahnrad oben auf „Ich“; `storage.persist()` nur im Web; Actions auf Hashes der bisherigen Versionen; Bildanfrage A35, A36 | D-82, D-83, Audit F-20, F-21, G13 |
+| S-83 | 29.11.2026 | Lektorat aller Texte DE und EN (0.7.2, E18) | 204 Textzeilen direkt korrigiert; Aussagen über andere entschärft; chalice, „joins“, drei EN-Stichworte; Geschmacksfragen offen | D-85, S-32, S-34, S-35, S-70 |
 
 ## Nachprüfen (Prüfliste für den Eigentümer)
 
@@ -108,6 +109,7 @@ Was nach dem Alleingang auf jeden Fall angesehen werden sollte. Abgehakt wird er
 - [x] Textpunkte dieser Liste (Reisetexte, Linsen, Schaufenster-Texte, Kapitel, Rückblick-Bausteine): vollständig in DE und EN gelesen und korrigiert vom Agenten im Auftrag des Eigentümers (27.11.2026, D-62, S-32 bis S-36). Beim Eigentümer bleibt nur der Geschmack
 - [x] **B-07 wählen:** Eigentümer hat B gewählt (27.11.2026, D-59), eingebaut
 - [ ] Meilenstein-Moment auf „Heute“ (Gestaltung und Zeitpunkt, S-20)
+- [ ] Lektorat 0.7.2, Geschmacksfragen (S-83): neue EN-Stichworte Farewell, Hunches, Review; „wie ein Kind im Sonnenlicht“; „Innenlicht“; Gestalten in den Reisestationen
 - [ ] Eigene Notizen als Zitat im Rückblick-Text (S-26)
 - [ ] **Kartentiefe** (V05.1, S-43): alle 22 Karten in drei Gruppen (0–VII, VIII–XIV, XV–XXI), je 15 Texte in DE und EN (`src/content/modules/cards-deep.de.ts`, `cards-deep.en.ts`); besonders Ton von Schatten und Rollen und die Symbolik gegen die Bilder
 - [ ] **Rahmen der Legungen** (V05.2, S-46, S-47): Namen, Kurzbeschreibungen, Einleitungen und Fragen aller sieben Legungen in DE und EN (`src/content/modules/spreads.de.ts`, `spreads.en.ts`); besonders Zwei Wege und Verbindung (nur die eigene Seite) und der Rückblick
@@ -1270,3 +1272,24 @@ Inhaltsversionen: `numbers-2026-11-28.3`, `angels-2026-11-28.2`, `symbols-2026-1
 **Wechsel kostet:** je ein Text in `de.ts`/`en.ts`; Zahnrad: ein Knopf in `Profile.tsx` und ein Block in `screens.css`; F-20: eine Zeile in `store.tsx`.
 
 **Nachweise:** `docs/evidence/v071-feinschliff/bulk3-6/`.
+
+## S-83 · Lektorat aller Texte in DE und EN (0.7.2, E18, D-85)
+
+**Entschieden:**
+
+- **Vorgehen:** Alle Texte in beiden Sprachen vollständig gelesen, keine Stichprobe: Tageskarten, Themen, Stichworte, Archetypen mit Profilen und Kapiteln, Linsen, Reise mit Meilensteinen und Rückblicken, Kartenvertiefung, Legungen, Zahlen, Engelszahlen, Symbole und alle Oberflächentexte. Direkt korrigiert, ohne neue Inhalte und ohne Änderung an IDs oder Schlüsseln. Geändert sind 204 Textzeilen (DE 54, EN 150): Tageskarten 32, Themen 4, Stichworte 3, Archetyp-Kurztexte 2, Linsen 17, Reise 13, Kapitel 38 (rund 50 Stellen), Archetyp-Profile 16, Kartenvertiefung 21, Legungen 3, Zahlen 31 (davon 10 Apostrophe), Engelszahlen 7, Symbole 8, Oberfläche 9.
+- **Aussagen über andere Menschen:** weiter entschärft im Sinn von S-70 T-15. „Menschen erleben dich oft als …“, „Viele schätzen an dir …“, „Andere folgen dir oft …“ wurden zu Aussagen über dich („Oft bist du die Person, die …“, „Dein Rat ist oft gefragt“, „andere können sich auf dich verlassen“) oder bekamen „vielleicht“ und „kann“. Formen mit „vielleicht“ oder „kann“ blieben stehen.
+- **Deutsch:** Konjunktiv („betrachtete“, „bitten würdest“), klare Bezüge („Die Vier steht für …“, „In dieser Zahl liegen …“), „manche wollen“, „sodass“, „zu Hause“, „denn“ statt Komma zwischen zwei Hauptsätzen. Vier lange Kapitel bekamen einen Absatz mehr.
+- **Englisch:** wörtlich übertragene Wendungen durch übliches Englisch ersetzt („Channel your energy“, „travelling light“, „long since“). Britische Schreibung, Apostroph ’ statt ', Verkürzungen bleiben. „grimoire“ und „ex libris“ im Fließtext klein. „as the Seeker“ bleibt, S-32 gilt nur für Deutsch. Der Narr bleibt ohne Geschlecht („the journey“, „their“), der Eremit und der Herrscher behalten „he“ wie im Deutschen.
+- **Einheitliche Begriffe:** Kelch heißt überall „chalice“ (vorher auch „goblet“ und „cups“), die Brücken-Rolle überall „joins“ (vorher teils „links“), die Karte des Todes im Englischen „the Death card“ (S-35).
+- **Stichworte EN** an DE angeglichen und ohne Doppelung: Tod „Release“ → „Farewell“ (DE „Abschied“; „Release“ bleibt beim Turm), Mond „Intuition“ → „Hunches“ (DE „Ahnung“; „Intuition“ bleibt bei der Hohepriesterin), Gericht „Reflection“ → „Review“ (DE „Bilanz“).
+- **Sachfehler behoben:** 1221 hat zwei Einsen („Zwei Einsen umschließen eine doppelte Zwei“); der Datenschutztext nennt den echten Knopf „Alle lokalen Daten löschen“; der Löschdialog für das Geburtsdatum nennt auch die Geburtstagszahl; „Deine Verlässlichkeit gibt Halt, anderen und dir selbst“ statt „gibt dir Halt, für andere“; über dem Löwen der Kraft leuchtet die Acht (vorher „schwebt“, doppelt mit dem Blütenkranz).
+- **Bewusst gelassen, Geschmack für den Eigentümer:** die Archetyp-Namen (D-08); der Vergleich „wie ein Kind im Sonnenlicht“ (Linse Schaffende × Sonne); Gestalten in den Stationen der Reise (der Narr wandert, S-34 betrifft nur die Kartenbilder); „Innenlicht“ im Stichwort des Eremiten; im Englischen stehen „daily card“, „card of the day“ und „today’s card“ nebeneinander (Tests hängen an den Texten).
+
+**Warum:** E18 ist mit D-85 entschieden. Der Validator prüft Längen, Satzzahlen und Verbotslisten, aber nicht Idiom, Bezüge, Begriffe und Aussagen über andere.
+
+**Alternativen:** externes menschliches Lektorat (Kosten und Wartezeit; für die Store-Texte weiter möglich); nur die Schaufenster-Texte (Minimum aus E18, ließe Linsen, Zahlen und Symbole ungeprüft); Englisch neu schreiben statt korrigieren (DE und EN würden auseinanderlaufen).
+
+**Wechsel kostet:** Die Texte stehen in zwei Commits (`1afc852` DE, `f8422d9` EN) und lassen sich einzeln oder ganz zurücknehmen; keine Logik betroffen.
+
+**Nachweise:** `npm run check` PASS (402 Unit-Tests, Inhalts-Gate 0 Fehler, 0 Warnungen); kein E2E-Test prüft einen geänderten Text (Suche über `tests/`), daher E2E NOT RUN. Bericht „QG-0.7.2“ in `docs/GATE_REPORTS.md`.

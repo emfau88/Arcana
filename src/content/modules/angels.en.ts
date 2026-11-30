@@ -57,7 +57,7 @@ export const texts: TextTable = {
   'seq.555.meaning':
     '555 is traditionally seen as the number of change. Five stands for freedom, movement and curiosity, and threefold it stands for upheaval and new departures. Many read it as an invitation not only to endure change but to help shape it. It is a reminder that the old may go so that the new can find its place, and that you have a say in the direction.',
   'seq.555.light': 'Change can bring room to breathe where things have become tight.',
-  'seq.555.shadow': 'Are you resisting a change you have actually wished for a long time?',
+  'seq.555.shadow': 'Are you resisting a change you have actually long been wishing for?',
   'seq.555.reflection': 'Which change would you like to take into your own hands?',
   'seq.555.ritual': 'Open a window, let fresh air in for a moment and take three deep breaths.',
 
@@ -154,7 +154,7 @@ export const texts: TextTable = {
   // ---- 1221
   'seq.1221.title': 'Mirror of encounters',
   'seq.1221.meaning':
-    '1221 is a mirror number: one surrounds a double two. Traditionally it stands for relationships in which you recognise yourself, and for the balance between you and others. In this reading, what you see in others often says something about you too. It invites you to use encounters as a mirror, kindly towards yourself and towards them.',
+    '1221 is a mirror number: two ones frame a double two. Traditionally it stands for relationships in which you recognise yourself, and for the balance between you and others. In this reading, what you see in others often says something about you too. It invites you to use encounters as a mirror, kindly towards yourself and towards them.',
   'seq.1221.light': 'In honest encounters you see yourself more clearly.',
   'seq.1221.shadow': 'Is something about others annoying you right now that you dislike in yourself?',
   'seq.1221.reflection': 'Which encounter recently showed you something about yourself?',
@@ -172,7 +172,7 @@ export const texts: TextTable = {
   // ---- 1313
   'seq.1313.title': 'Change with expression',
   'seq.1313.meaning':
-    '1313 traditionally alternates between the one of beginning and the three of expression. The thirteen inside it was long seen as an unlucky number, but in the reading of angel numbers it stands for change and renewal. The sequence stands for a creative way of meeting change, one in which you may show yourself too. It is a reminder that something new can arise from upheaval.',
+    '1313 traditionally alternates between the one of beginning and the three of expression. The thirteen inside it was long seen as an unlucky number, but in the reading of angel numbers it stands for change and renewal. The sequence describes a creative way of meeting change, one in which you may show yourself too. It is a reminder that something new can arise from upheaval.',
   'seq.1313.light': 'Whoever shapes change creatively also finds new ways to express themselves in it.',
   'seq.1313.shadow': 'Are old fears guiding you where curiosity is actually called for?',
   'seq.1313.reflection': 'What would you like to make of a change that is happening right now?',
@@ -193,7 +193,7 @@ export const texts: TextTable = {
     '2121 traditionally alternates between the two of connection and the one of drive. It is often read as a reminder that trust and your own initiative belong together: you may lean on others and still act yourself. The sequence invites you to tend mutual support consciously and to take your own contribution seriously.',
   'seq.2121.light': 'Whoever can lean on others walks ahead with more courage.',
   'seq.2121.shadow': 'Are you holding back until someone else starts?',
-  'seq.2121.reflection': 'Whom would you like to support, and who supports you?',
+  'seq.2121.reflection': 'Who would you like to support, and who supports you?',
   'seq.2121.ritual': 'Write a few lines of appreciation to someone you can rely on, even if you never send them.',
 
   // ---- 2222

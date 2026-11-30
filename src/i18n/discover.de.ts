@@ -144,7 +144,7 @@ export const discoverDe = {
     current: 'Gespeichert: {date}',
     delete: 'Geburtsdatum löschen',
     deleteTitle: 'Geburtsdatum löschen?',
-    deleteBody: 'Lebenszahl, persönliches Jahr und Tageszahl verschwinden dann aus der App. Festgehaltene Engelszahlen und alles andere bleiben.',
+    deleteBody: 'Lebenszahl, Geburtstagszahl, persönliches Jahr und Tageszahl verschwinden dann aus der App. Festgehaltene Engelszahlen und alles andere bleiben.',
     deleteConfirm: 'Löschen',
     deleted: 'Geburtsdatum gelöscht.',
     toNumbers: 'Zu deinen Zahlen',

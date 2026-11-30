@@ -39,7 +39,7 @@ const cards: Record<string, DeepCard> = {
     keyword:
       'For the Magician, will is not hardness but focused attention: one aim, one hand, one tool. Will means starting what you want instead of only dreaming about it.',
     symbols:
-      'On the red-draped table lie a goblet, a coin, a sword and a wand, the traditional signs of the four elements. In the middle a beam of light rises to a golden figure eight lying on its side, the sign of the infinite. Roses and lilies along the edge join passion and clarity.',
+      'On the red-draped table lie a chalice, a coin, a sword and a wand, the traditional signs of the four elements. In the middle a beam of light rises to a golden figure eight lying on its side, the sign of the infinite. Roses and lilies along the edge join passion and clarity.',
     roles: {
       light: 'Your skill holds you up, even the kind you hardly notice yourself.',
       shadow: 'You may be spreading your strength across too many tools at once. Doing one thing fully could achieve more.',
@@ -48,7 +48,7 @@ const cards: Record<string, DeepCard> = {
       bridge: 'The Magician builds a bridge between thinking and doing. Often only one clear decision lies between plan and action.',
     },
     study: [
-      'Four things lie on the table: goblet, coin, sword and wand. Each stands for a different way of acting in the world, from feeling to doing. Which one feels closest to you, and which do you rarely use?',
+      'Four things lie on the table: chalice, coin, sword and wand. Each stands for a different way of acting in the world, from feeling to doing. Which one feels closest to you, and which do you rarely use?',
       'Choose an idea you have been carrying for a while. Consider which tool you already have to begin it, and what the smallest first step would be. What keeps you from taking it today?',
     ],
     question: 'What do I want to use my skill for when no one is watching?',
@@ -65,7 +65,7 @@ const cards: Record<string, DeepCard> = {
     symbols:
       'A dark and a pale pillar frame a veil embroidered with pomegranates, and behind it glows a large moon. In front of them a blank, half-unrolled scroll rests by still water. The picture speaks of the in-between: between light and dark, between what is said and what is not.',
     roles: {
-      light: 'What supports you is your fine sense for things that have no name yet.',
+      light: 'What supports you is your fine sense of things that have no name yet.',
       shadow: 'Perhaps you treat a hunch as a fact, or pass over it because it is quiet.',
       root: 'Something unspoken from an earlier time still resonates. It may work so strongly precisely because it never found words.',
       possibility: 'If you give a quiet hunch some room, an answer that was already there could show itself.',
@@ -97,7 +97,7 @@ const cards: Record<string, DeepCard> = {
     },
     study: [
       'The heart in the wheat is not a fragile heart but a shield of gold. Care can protect and be strong. Where in your life does something tender need that kind of protection?',
-      'Bring to mind something that is growing in your life right now: a plan, a relationship, a skill. What does it need from you to keep growing well, time, rest or attention? What small care could you give it this week?',
+      'Bring to mind something that is growing in your life right now: a plan, a relationship, a skill. What does it need from you to keep growing well: time, rest or attention? What small care could you give it this week?',
     ],
     question: 'How would I look after myself if I were my own garden?',
     reflections: ['What has grown quietly that I am grateful for today?', 'Where could I allow more time so that something can ripen?'],
@@ -109,11 +109,11 @@ const cards: Record<string, DeepCard> = {
     shadow:
       'When order leaves no room, structure becomes a wall. Then it is about control rather than support, for others or for yourself. Which rule are you holding on to although it no longer serves you?',
     keyword:
-      'Structure, as the Emperor sees it, is the frame on which something can grow: agreements, habits, boundaries. It is not an end in itself but holds things up so that other things can be free.',
+      'Structure, as the Emperor sees it, is the frame on which something can grow: agreements, habits, boundaries. It is not an end in itself but holds things up so that everything else can be free.',
     symbols:
       'An empty throne of dark basalt stands on broad steps, its armrests ending in stone ram heads. Orb and sceptre lie on the seat, and red mountains glow in the dusk behind. No one sits on the throne: the responsibility is waiting to be taken up.',
     roles: {
-      light: 'Your reliability gives you support, for others and for yourself.',
+      light: 'Your reliability gives support, to others and to yourself.',
       shadow: 'Perhaps you are holding on to a plan that no longer fits what is happening now.',
       root: 'Rules and expectations from your background can still be felt. Some give you support, others may have grown too tight.',
       possibility: 'A clear framework could give you freedom instead of taking it away.',
@@ -207,7 +207,7 @@ const cards: Record<string, DeepCard> = {
       'Wanting always to stay gentle can mean swallowing what needs to be said. Then patience turns into putting up with things, and your strength turns inwards. Where are you holding back although a clear word would be yours to say?',
     keyword: 'Gentleness here is not weakness but strength that has nothing to prove. It holds what is wild instead of fighting it.',
     symbols:
-      'A calm lion rests with folded paws in the morning light, and beside it a flower grows from a cracked stone, circled by a floating garland of blossoms. Above them floats a golden figure eight lying on its side. The strong and the tender share the same light, and neither threatens the other.',
+      'A calm lion rests with folded paws in the morning light, and beside it a flower grows from a cracked stone, circled by a floating garland of blossoms. Above them glows a golden figure eight lying on its side. The strong and the tender share the same light, and neither threatens the other.',
     roles: {
       light: 'Patience with yourself gives you more strength than pressure ever could.',
       shadow: 'Quite possibly you underestimate your strength because it is quiet.',
@@ -225,7 +225,7 @@ const cards: Record<string, DeepCard> = {
   },
   'major-09-hermit': {
     light:
-      'The Hermit seeks silence not to escape but to find. A light of one’s own needs no applause to trust the path. In this light, being alone becomes a way of gathering yourself.',
+      'The Hermit seeks silence not to escape but to find. The Hermit carries his own light and needs no applause to trust his path. In this light, being alone becomes a way of gathering yourself.',
     shadow:
       'Retreat can also protect you from a closeness that feels uncomfortable. Then reflection turns into shutting yourself off, and the answer stays up on the mountain. With whom would you like to share what you found in the quiet?',
     keyword:
@@ -323,7 +323,7 @@ const cards: Record<string, DeepCard> = {
       'The Death card stands for farewells that make room. It allows something to end that has had its time, and trusts that something can grow afterwards. In its light, letting go becomes an act of care.',
     shadow:
       'Endings can come too fast when they only follow restlessness. Or they are avoided for so long that the old ties up all your strength. What are you ending too early, and what too late?',
-    keyword: 'Release, with this card, means closing a chapter deliberately instead of letting it fray. It hurts and frees at the same time.',
+    keyword: 'Farewell, with this card, means closing a chapter deliberately instead of letting it fray. It hurts and frees at the same time.',
     symbols:
       'A white rose blooms in the foreground, and behind it lies a valley dark as night. A river draws a narrow line of light towards a rising sun between two towers. The picture is still and dark, yet the water’s path leads to morning.',
     roles: {
@@ -348,7 +348,7 @@ const cards: Record<string, DeepCard> = {
       'Always wanting to balance things out can cost you your own stance. Then the middle becomes a compromise that does justice to no one, least of all you. Where are you watering down what could simply be clear?',
     keyword: 'Moderation, for Temperance, is not going without but finding the blend that does you good right now. It is not found once but tuned again and again.',
     symbols:
-      'Two golden cups, one above the other, are joined by a clear arc of water. Irises bloom by the pond, and a path leads through green meadows to distant mountains in the morning light. Nothing is lost in the pouring: the water flows calmly from one shape into the next.',
+      'Two golden chalices, one above the other, are joined by a clear arc of water. Irises bloom by the pond, and a path leads through green meadows to distant mountains in the morning light. Nothing is lost in the pouring: the water flows calmly from one shape into the next.',
     roles: {
       light: 'Your sense of the right measure helps you keep your balance even in full times.',
       shadow: 'You might be looking for a middle way where a clear decision would be easier.',
@@ -357,7 +357,7 @@ const cards: Record<string, DeepCard> = {
       bridge: 'Temperance joins opposites by blending them patiently. Neither has to disappear.',
     },
     study: [
-      'One cup pours water into a second, with no hand holding it. The arc of water is calm and unbroken. What in your life would like to flow just as slowly and steadily from one state into another?',
+      'One chalice pours water into a second, with no hand holding it. The arc of water is calm and unbroken. What in your life would like to flow just as slowly and steadily from one state into another?',
       'Look at an ordinary week in your life: work, rest, people, time for yourself. Where is there too much, and where too little? Which small shift would make the blend feel more right?',
     ],
     question: 'Which two sides of me want to work with each other instead of against each other?',
@@ -378,7 +378,7 @@ const cards: Record<string, DeepCard> = {
       shadow: 'What feels like comfort may bind you more tightly than you notice.',
       root: 'An old habit may come from a time when it helped you. Today you may check whether it still does.',
       possibility: 'Once you see a chain as a chain, it might come loose more easily than you expect.',
-      bridge: 'The Devil links attachment and freedom. Whoever sees what holds them can choose what may stay.',
+      bridge: 'The Devil joins attachment and freedom. Whoever sees what holds them can choose what may stay.',
     },
     study: [
       'The cuffs lie open on the ground and nobody is wearing them. The chains look heavy, but they no longer hold anything. Which chain in your life might already be open without your having noticed?',
@@ -396,13 +396,13 @@ const cards: Record<string, DeepCard> = {
     keyword:
       'Upheaval, for the Tower, means something changes faster than you would have planned. It clears away what no longer holds so that something new can stand on solid ground.',
     symbols:
-      'A tall tower stands calmly on a ridge under the night sky, and a fine golden bolt of lightning touches its top. The small golden crown has lifted a little away from the masonry, and two windows glow warmly. The tower does not fall: the image shows the moment when everything suddenly turns bright.',
+      'A tall tower stands calmly on a hill under the night sky, and a fine golden bolt of lightning touches its top. The small golden crown has lifted a little away from the masonry, and two windows glow warmly. The tower does not fall: the image shows the moment when everything suddenly turns bright.',
     roles: {
       light: 'Your willingness to accept what is true, even when it is uncomfortable, gives you firm footing.',
       shadow: 'You may be propping up something that has long stopped holding itself up.',
       root: 'An earlier upheaval can still be felt. Perhaps it also showed you what in you stands firm.',
       possibility: 'A sudden insight might open a clearer path than the one you had planned.',
-      bridge: 'The Tower links collapse and new beginnings. What falls clears the view.',
+      bridge: 'The Tower joins collapse and new beginnings. What falls clears the view.',
     },
     study: [
       'Lightning touches the top of the tower, and the golden crown lifts a little away from the masonry. The tower itself stands calmly and two windows glow. What would become visible in your life if such a flash of light fell into it?',
@@ -425,7 +425,7 @@ const cards: Record<string, DeepCard> = {
       shadow: 'It may be that you are waiting for a sign where a small step of your own would be enough.',
       root: 'An earlier experience of renewal is kept safe in you. It reminds you that light is possible again after dark times.',
       possibility: 'A small beginning might let hope grow again, like water on dry ground.',
-      bridge: 'The Star links sky and earth. Hope only works once it reaches the ground as well.',
+      bridge: 'The Star joins sky and earth. Hope only works once it reaches the ground as well.',
     },
     study: [
       'Two jugs pour out water, one into the pool, the other onto the dry land. Both are nourished, the full and the empty. Where in your life would you like to let something flow right now?',
@@ -448,7 +448,7 @@ const cards: Record<string, DeepCard> = {
       shadow: 'You might be taking a worry for the whole truth.',
       root: 'An old dream or an old fear still echoes. Naming it takes away some of its power.',
       possibility: 'A dream or an image from the night might give you a hint that the mind overlooks.',
-      bridge: 'The Moon links the conscious and the unconscious. A narrow, pale path runs between them.',
+      bridge: 'The Moon joins the conscious and the unconscious. A narrow, pale path runs between them.',
     },
     study: [
       'The path in the image leads between two dark towers, and the moonlight only reaches a little way. Whoever walks it never sees the end, only the next stretch. Where in your life are you walking such a path right now?',
@@ -471,7 +471,7 @@ const cards: Record<string, DeepCard> = {
       shadow: 'Good cheer may be covering something that wants to be seen.',
       root: 'An early memory of carefree joy may still be alive in you. It shows you what lightness feels like.',
       possibility: 'If you show yourself as you are, something warm might come back to you.',
-      bridge: 'The Sun links clarity and warmth. What comes to light may also be warmed.',
+      bridge: 'The Sun joins clarity and warmth. What comes to light may also be warmed.',
     },
     study: [
       'Sunflowers grow up into the sky behind an old brick wall, and the sun stands above them. The wall gives them shelter, the light gives them direction. What gives you support right now, and what gives you direction?',
@@ -494,7 +494,7 @@ const cards: Record<string, DeepCard> = {
       shadow: 'An old verdict about you may be louder than your own calling.',
       root: 'A phase of life you have completed is still waiting for a kind review.',
       possibility: 'A calling you have heard for a while might find an answer now.',
-      bridge: 'Judgement links looking back and setting out. Whoever honours what has been can move on more easily.',
+      bridge: 'Judgement joins looking back and setting out. Whoever honours what has been can move on more easily.',
     },
     study: [
       'A golden trumpet calls from the clouds, and fine beams rise from the still water. Call and answer seem to happen in the same moment. What in you answers when you think of a new beginning?',
