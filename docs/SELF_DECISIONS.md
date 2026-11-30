@@ -109,6 +109,7 @@ Was nach dem Alleingang auf jeden Fall angesehen werden sollte. Abgehakt wird er
 - [x] Textpunkte dieser Liste (Reisetexte, Linsen, Schaufenster-Texte, Kapitel, Rückblick-Bausteine): vollständig in DE und EN gelesen und korrigiert vom Agenten im Auftrag des Eigentümers (27.11.2026, D-62, S-32 bis S-36). Beim Eigentümer bleibt nur der Geschmack
 - [x] **B-07 wählen:** Eigentümer hat B gewählt (27.11.2026, D-59), eingebaut
 - [ ] Meilenstein-Moment auf „Heute“ (Gestaltung und Zeitpunkt, S-20)
+- [ ] Lektorat 0.7.2, Abschwächung prüfen (D-86): Wurden Aussagen darüber, wie andere Menschen dich sehen, zu stark abgeschwächt? Liste mit 14 Stellen, davon 8 unsicher und mit stärkerer Variante: `docs/LEKTORAT_ABSCHWAECHUNG.md`.
 - [ ] Lektorat 0.7.2, Geschmacksfragen (S-83): neue EN-Stichworte Farewell, Hunches, Review; „wie ein Kind im Sonnenlicht“; „Innenlicht“; Gestalten in den Reisestationen
 - [ ] Eigene Notizen als Zitat im Rückblick-Text (S-26)
 - [ ] **Kartentiefe** (V05.1, S-43): alle 22 Karten in drei Gruppen (0–VII, VIII–XIV, XV–XXI), je 15 Texte in DE und EN (`src/content/modules/cards-deep.de.ts`, `cards-deep.en.ts`); besonders Ton von Schatten und Rollen und die Symbolik gegen die Bilder

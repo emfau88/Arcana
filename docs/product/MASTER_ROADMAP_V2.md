@@ -1,6 +1,6 @@
 # MASTER_ROADMAP_V2 · Pakete, Bulks, Aufwand, Release-Umfang
 
-**Stand:** 29.11.2026 (Plan vom 26.11.2026; Fortschritt bis 0.7.0 und das laufende 0.7.1 in §0.1) · **Status:** verbindliche Planungsgrundlage. Umgesetzt wird **nur ein vom Eigentümer freigegebenes Paket**. Jedes Paket endet mit einem Bericht und wartet auf Freigabe. Grundlage: `PRODUCT_VISION_V2.md`, `PRODUCT_SYSTEMS.md`, `PROGRESSION_DESIGN.md`, `CONTENT_MASTERPLAN.md`, `INFORMATION_ARCHITECTURE.md`, `MONETIZATION_CONCEPT.md`. Bilder: `docs/visual/ASSET_REQUESTS.md`.
+**Stand:** 30.11.2026 (Plan vom 26.11.2026; Fortschritt bis 0.7.2 in §0.1) · **Status:** verbindliche Planungsgrundlage. Umgesetzt wird **nur ein vom Eigentümer freigegebenes Paket**. Jedes Paket endet mit einem Bericht und wartet auf Freigabe. Grundlage: `PRODUCT_VISION_V2.md`, `PRODUCT_SYSTEMS.md`, `PROGRESSION_DESIGN.md`, `CONTENT_MASTERPLAN.md`, `INFORMATION_ARCHITECTURE.md`, `MONETIZATION_CONCEPT.md`. Bilder: `docs/visual/ASSET_REQUESTS.md`.
 
 **Aufwand** in Agenten-Sitzungen (eine Sitzung ≈ ein zusammenhängender Arbeitslauf mit Tests und Bericht). Kalenderzeit hängt zusätzlich an Freigaben, Bildproduktion und Textprüfung durch den Eigentümer.
 
@@ -15,7 +15,7 @@
 | **V06** Zahlen und Symbole | 0.6 | Entdecken-Tab, Numerologie als **zweite Säule der Identität**, Engelszahlen, Symbol-Lexikon | 6–7 | B4 | QG-V06 |
 | **V07** Fertigstellung 1.0 | 0.7 | weitere Teilen-Vorlagen, Erinnerung, **Sicherung und Wiederherstellung**, Härtung (G3) | 4–5 | – | QG-V07 mit G3 |
 | **0.7.1** Feinschliff (kein V-Paket, D-82) | 0.7.1 | Befunde der unabhängigen Prüfung vom 29.11.2026: Kontrast, Sprachwechsel, erste Woche, „Ich“, Orakel schmal, Technik, Legungstexte, Lektorat, Icon | 8–11 | neuer Bulk für Icon und Sigillen | QG-0.7.1 |
-| **0.7.2** Lektorat (kein V-Paket, D-85) | 0.7.2 | alle Texte DE und EN vollständig gelesen und korrigiert (E18, S-83), keine neuen Inhalte | 1 | – | QG-0.7.2, schlank nach D-83 |
+| **0.7.2** Lektorat (kein V-Paket, D-85) | 0.7.2 | alle Texte DE und EN vollständig gelesen und korrigiert (E18, S-83), keine neuen Inhalte | 1 | – | QG-0.7.2, schlank nach D-83; gemergt `c8fd778`, Tag `v0.7.2` (D-86) |
 | **Veröffentlichung** (ohne V-Nummer, nur auf Zuruf, D-74) | 1.0 | Name und App-ID, Play-Konto, geschlossener Test falls nötig, Store-Eintrag (G4), Edition mit Play Billing (falls freigegeben) | 1–2, mit Edition ≈ 2 mehr | B5 (A18, A31) | G4 → **öffentlicher Release** |
 | 1.1 | 1.1 | Mondphasen und Rituale | 3–4 | B6 | Update |
 | 1.2 | 1.2 | erstes Premium-Deck, visueller PDF-Export, zwei Edition-Legungen, Mondreise, Sanfter Spiegel | 5–7 | B7 | Update |
@@ -255,11 +255,12 @@ Seit D-83 (Eigentümer, 29.11.2026) schlank: nur das Wichtige, minimale Tests. B
 - [ ] Bulk 5 · Orakel auf schmalem Bildschirm: zurückgestellt (D-83)
 - [x] Bulk 6 · Technik, schlank (2/2), erledigt 29.11.2026 (S-82): F-20 `storage.persist()` nur im Web, F-21 Actions auf feste Hashes; B-19 und das Aufteilen großer Dateien zurückgestellt (D-83)
 - [ ] Bulk 7 · Legungstexte: zurückgestellt (D-83)
-- [ ] Bulk 8 · Texte und Bilder für 1.0 (2/4)
+- [ ] Bulk 8 · Texte und Bilder für 1.0 (3/5)
   - [x] Bildanfrage A35 App-Icon und A36 Sigillen in `docs/visual/ASSET_REQUESTS.md`
   - [ ] Bilder A35/A36 erzeugen (Eigentümer)
-  - [ ] D-08 Archetyp-Namen (Eigentümer)
-  - [x] Lektorat E18: Eigentümer hat es Claude übertragen (D-85); alle Texte DE und EN gelesen und korrigiert, 204 Textzeilen, als 0.7.2 auf `feature/v072-lektorat` (S-83, QG-0.7.2, Pull Request [#16](https://github.com/emfau88/Arcana/pull/16))
+  - [x] D-08 Archetyp-Namen: mit dem Merge von #16 freigegeben, die Namen bleiben (D-86)
+  - [x] Lektorat E18: Eigentümer hat es Claude übertragen (D-85); alle Texte DE und EN gelesen und korrigiert, 204 Textzeilen, als 0.7.2 (S-83, QG-0.7.2, Pull Request [#16](https://github.com/emfau88/Arcana/pull/16)), gemergt als `c8fd778`, Tag `v0.7.2` (D-86)
+  - [ ] Abschwächung prüfen (Eigentümer, D-86): 14 Stellen mit Aussagen über andere Menschen, davon 8 unsicher, in `docs/LEKTORAT_ABSCHWAECHUNG.md`; der Eigentümer nennt die Nummern, die wieder stärker werden sollen
 - [ ] Bulk 9 · Echtes Gerät (Eigentümer): TalkBack mit Gesten, Kaltstart, B-11, B-13, Favicon
 - [x] Bulk 10 · Abschluss QG-0.7.1, schlank nach D-83 (3/3), erledigt 29.11.2026
   - [x] `npm run check` grün (402 Unit-Tests), E2E 73/0, Kontrast DE 360 × 800 und EN 412 × 915 je 0 Texte unter dem Mindestwert
