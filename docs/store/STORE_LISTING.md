@@ -4,6 +4,21 @@
 
 **Stand:** 30.11.2026 · **Status:** Die englischen Texte stehen seit 30.11.2026 als **Entwurf** im Store-Eintrag der App `com.energycrafted.mirror` (bisher „Heartvia: Love Tarot & Clarity“). Sie sind **nicht veröffentlicht** und nicht zur Prüfung gesendet. Veröffentlicht wird erst zusammen mit dem ersten ARCANA-Release und nur auf Zuruf des Eigentümers. Der Name ist ein Vorschlag (E11), bis der Eigentümer ihn bestätigt.
 
+## Stand des Entwurfs in der Play Console (30.11.2026, spät)
+
+Auf Zuruf des Eigentümers übernommen, alles nur als **Entwurf** gespeichert, nichts zur Prüfung gesendet:
+
+| Teil | Stand im Entwurf |
+|---|---|
+| Name, Kurzbeschreibung, Beschreibung (en-US) | neue Fassung aus `docs/store/listing.json` |
+| App-Symbol | neues Icon (A35), das alte ist aus dem Platz entfernt |
+| Vorstellungsgrafik | neue Store-Grafik (A18, auf 1024 × 500 skaliert), die alte ist aus dem Platz entfernt |
+| Telefon-Screenshots | **noch die sechs alten.** Die neuen sind erzeugt (`store-out/`), das Entfernen der alten ließ sich über die Fernsteuerung nicht ausführen |
+| Tablet-Screenshots | noch die alten |
+| Deutscher Eintrag (de-DE) | noch nicht angelegt, Texte liegen in `listing.json` bereit |
+
+**Nicht per Bildschirmfoto geprüft:** Während der Arbeit ließ sich die Seite nicht mehr abfotografieren. Der Stand oben stammt aus dem Seitentext („Deine Änderungen wurden gespeichert“, Namen der Bilder in den Plätzen). Vor einer Veröffentlichung gehört der Entwurf einmal mit eigenen Augen durchgesehen.
+
 ## Was in der Play Console gefunden wurde (30.11.2026)
 
 - Privates Entwicklerkonto. Google verlangt bis Februar 2027 die Angabe des Händlerstatus; das betrifft Apps mit Käufen direkt (E15).
