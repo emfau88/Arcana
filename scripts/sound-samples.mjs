@@ -99,21 +99,23 @@ function writeWav(name, samples) {
   // The glint: two high, quiet partials a fifth apart.
   partial(s, 0.17, 1975.5, 0.07, 0.16, 0.01);
   partial(s, 0.19, 2960, 0.045, 0.13, 0.01);
-  writeWav('1-karte-umdrehen.wav', finish(s, 0.5, 0.05));
+  writeWav('1-karte-umdrehen.wav', finish(s, 0.35, 0.05));
 }
 
-/* 3 · A card is laid: only the soft landing, very short, because it plays once per card. */
+/* 3 · A card is laid: a short brush of paper and a landing, once per card. Phone speakers play
+   almost nothing below 300 Hz, so the tap sits in the mids (owner's ear, 30.11.2026). */
 {
-  const s = buffer(0.22);
+  const s = buffer(0.3);
   const rnd = noise(3);
-  const brush = bandpass(Float64Array.from(s, () => rnd()), (t) => 2600 - 900 * Math.min(1, t / 0.05), 1.1);
+  const brush = bandpass(Float64Array.from(s, () => rnd()), (t) => 3400 - 1400 * Math.min(1, t / 0.07), 0.9);
   for (let i = 0; i < s.length; i++) {
     const t = i / RATE;
-    s[i] += 0.3 * Math.min(1, t / 0.004) * Math.exp(-t / 0.022) * brush[i];
+    s[i] += 0.7 * Math.min(1, t / 0.004) * Math.exp(-t / 0.045) * brush[i];
   }
-  partial(s, 0.012, 150, 0.6, 0.03, 0.002);
-  partial(s, 0.012, 300, 0.2, 0.018, 0.002);
-  writeWav('3-karte-hinlegen.wav', finish(s, 0.4, 0.04));
+  partial(s, 0.02, 420, 0.6, 0.04, 0.002);
+  partial(s, 0.02, 840, 0.35, 0.03, 0.002);
+  partial(s, 0.02, 1500, 0.12, 0.02, 0.002);
+  writeWav('3-karte-hinlegen.wav', finish(s, 0.6, 0.04));
 }
 
 /* 4 · Milestone and purchase: the same bell as the reveal, higher, quicker and shorter. */
@@ -134,7 +136,7 @@ function writeWav(name, samples) {
     for (const [ratio, level, decay] of BELL) partial(s, start, f * ratio, gain * level, decay, 0.008);
     partial(s, start, f * 1.003, gain * 0.3, 0.6, 0.015);
   });
-  writeWav('4-meilenstein.wav', finish(s, 0.5, 0.3));
+  writeWav('4-meilenstein.wav', finish(s, 0.35, 0.3));
 }
 
 /* 2 · The reveal: three warm bell tones (D major, low to high), each with the partials of a small bell. */
@@ -163,5 +165,5 @@ function writeWav(name, samples) {
     const t = i / RATE;
     s[i] += 0.03 * Math.min(1, t / 0.2) * Math.exp(-t / 0.5) * air[i];
   }
-  writeWav('2-enthuellung.wav', finish(s, 0.5, 0.35));
+  writeWav('2-enthuellung.wav', finish(s, 0.35, 0.35));
 }
