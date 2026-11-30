@@ -163,7 +163,7 @@ export const de = {
     cardBack: 'Kartenrücken',
     cardBackBody: 'Für deine verdeckten Karten auf „Heute“ und im Orakel.',
     cardBackMore: 'Weitere Rücken kommen auf deiner Reise dazu.',
-    backs: { standard: 'Klassisch', crescent: 'Mondsichel', compass: 'Sternenkompass', 'golden-wheel': 'Goldenes Rad' },
+    backs: { standard: 'Klassisch', crescent: 'Mondsichel', compass: 'Sternenkompass', 'golden-wheel': 'Goldenes Rad', edition: 'Edition' },
     privacy: 'Datenschutz',
     privacyBody: 'Kein Konto, kein Tracking, keine Werbung. Profil, Karten, Notizen und dein freiwilliges Geburtsdatum liegen nur auf diesem Gerät. Browser und Android-App speichern getrennt. Das Löschen von Website-Daten oder eine Deinstallation entfernt sie. Eine Kopie gibt es nur in einer Sicherungsdatei, die du selbst erstellst.',
     delete: 'Alle lokalen Daten löschen',

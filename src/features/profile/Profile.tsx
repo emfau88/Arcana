@@ -6,7 +6,7 @@ import { getArchetype, resolveTheme } from '../../content/index.ts';
 import { ModuleLoadError } from '../../content/modules/registry.ts';
 import { QUESTIONNAIRE_VERSION } from '../../domain/archetypes.ts';
 import { lastBackup } from '../../domain/backup-reminder.ts';
-import { CARD_BACKS, openBacks } from '../../domain/cardbacks.ts';
+import { CARD_BACKS, EDITION_BACK, openBacks } from '../../domain/cardbacks.ts';
 import { dateFromKey } from '../../domain/clock.ts';
 import { journeyDays } from '../../domain/progress.ts';
 import { LOCALES, type ArchetypeId, type Locale, type MotionPreference } from '../../domain/types.ts';
@@ -256,7 +256,7 @@ export function Profile() {
 /* ------------------------------------------------------------- Settings */
 
 export function Settings({ parsed }: { parsed: ParsedRoute }) {
-  const { t, pack, state, actions } = useApp();
+  const { t, pack, state, actions, has } = useApp();
   const s = useScreenText();
   const toast = useToast();
   const guard = useGuard();
@@ -275,7 +275,7 @@ export function Settings({ parsed }: { parsed: ParsedRoute }) {
   };
 
   const back = useContext(CardBackContext);
-  const open = openBacks(journeyDays(factsOf(state)));
+  const open = openBacks(journeyDays(factsOf(state)), has('edition.identity'));
   const last = lastBackup(state.events);
 
   const motions: { id: MotionPreference; label: string }[] = [
@@ -345,7 +345,7 @@ export function Settings({ parsed }: { parsed: ParsedRoute }) {
                 </button>
               ))}
             </div>
-            {open.length < CARD_BACKS.length ? <p className="small muted backs__more">{t.profile.cardBackMore}</p> : null}
+            {open.filter((id) => id !== EDITION_BACK).length < CARD_BACKS.length - 1 ? <p className="small muted backs__more">{t.profile.cardBackMore}</p> : null}
           </div>
         </section>
       ) : null}

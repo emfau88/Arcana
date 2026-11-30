@@ -16,6 +16,7 @@ export const screensDe = {
       { title: 'Zusammenspiel', body: 'Dein Archetyp und der eines anderen Menschen: was die beiden Muster einander schenken und wo sie sich reiben. Alle 36 Paare.' },
       { title: 'Dein Jahr in Zahlen', body: 'Alle zwölf Monate deines persönlichen Jahres und die Herausforderung jeder Lebenszahl ausführlich.' },
       { title: 'Vier weitere Legungen', body: 'Zwei Wege, Verbindung, Innerer Konflikt und Lebensbogen mit sieben Karten.' },
+      { title: 'Siegel und Kartenrücken', body: 'Das Edition-Siegel in deinem Ex Libris und ein eigener Kartenrücken zur Wahl.' },
     ],
     free: 'Alles, was ARCANA kostenlos bietet, bleibt kostenlos: Tageskarte, Reise, Grimoire und dein Profil.',
     oneTime: 'Einmaliger Kauf über Google Play. Kein Abo.',
@@ -257,6 +258,7 @@ export const screensDe = {
     /* Ex Libris (E4) */
     exLibris: 'Ex Libris',
     exShare: 'Ex Libris teilen',
+    exSeal: 'ARCANA Edition',
     exArchetype: 'Archetyp',
     exLifePath: 'Lebenszahl',
     exYear: 'Persönliches Jahr',

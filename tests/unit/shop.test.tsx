@@ -7,6 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { backTarget, parsePath } from '../../src/app/router.ts';
 import { AppProvider, useApp } from '../../src/app/store.tsx';
 import { EDITION_RIGHTS } from '../../src/domain/entitlements.ts';
+import { activeBack, openBacks } from '../../src/domain/cardbacks.ts';
 import { milestoneAt } from '../../src/domain/progress.ts';
 import { canBuy, EDITION_FIRST_KEY, EDITION_HINT_DAYS, editionHintKey, NoShop, shopRights, TestShop, type Shop } from '../../src/domain/shop.ts';
 import { IndexedDbRepository } from '../../src/platform/storage/indexeddb.ts';
@@ -135,5 +136,15 @@ describe('the quiet Edition hint on "Heute" (K8)', () => {
   it('at most one automatic offer per day: not on the day of the one-time page', () => {
     expect(editionHintKey({ ...base, seen: [at(EDITION_FIRST_KEY, '2026-12-08')] })).toBeNull();
     expect(editionHintKey({ ...base, seen: [at(EDITION_FIRST_KEY, '2026-12-01')] })).not.toBeNull();
+  });
+});
+
+describe('the card back of the Edition (A31)', () => {
+  it('opens with the Edition only, never with the journey', () => {
+    expect(openBacks(400)).not.toContain('edition');
+    expect(openBacks(1, true)).toEqual(['standard', 'edition']);
+    expect(activeBack('edition', 400)).toBe('standard');
+    expect(activeBack('edition', 1, true)).toBe('edition');
+    expect(activeBack('compass', 5, true)).toBe('compass');
   });
 });

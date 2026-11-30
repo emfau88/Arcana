@@ -137,7 +137,7 @@ export function Book() {
  * a birth date the numbers are an invitation, never an empty row (G13).
  */
 function ExLibris() {
-  const { pack, state, tx } = useApp();
+  const { pack, state, tx, has } = useApp();
   const s = useScreenText().book;
   const locale = state.settings.locale;
   const facts = factsOf(state);
@@ -172,6 +172,17 @@ function ExLibris() {
           </div>
         ))}
       </dl>
+      {/* V08: the seal of the ARCANA Edition, drawn in code; only with the right. */}
+      {has('edition.identity') ? (
+        <p className="book__seal">
+          <svg className="book__seal-mark" viewBox="0 0 48 48" width="44" height="44" aria-hidden="true">
+            <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" strokeWidth="1.4" />
+            <circle cx="24" cy="24" r="17.5" fill="none" stroke="currentColor" strokeWidth="0.8" strokeDasharray="1.2 2.6" />
+            <path fill="currentColor" d="M24 9c.5 7.8 1.6 11.7 3.6 13.4 1.4 1.2 3.6 1.5 6.4 1.6-2.8.1-5 .4-6.4 1.6C25.600 27.3 24.500 31.200 24 39c-.5-7.800-1.600-11.700-3.600-13.400-1.400-1.200-3.600-1.500-6.400-1.600 2.800-.1 5-.4 6.400-1.600C22.400 20.700 23.500 16.800 24 9z" />
+          </svg>
+          <span>{s.exSeal}</span>
+        </p>
+      ) : null}
       {core ? null : (
         <button type="button" className="text-link book__exlibris-invite" onClick={() => navigate('/me/birthdate?from=/grimoire')}>
           {s.exBirthdate}

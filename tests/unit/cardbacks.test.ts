@@ -9,20 +9,20 @@ const base = { locale: 'de', motion: 'system', onboardingDone: true } as const;
 
 describe('card backs (V05.5, D-66)', () => {
   it('opens the three backs on journey days 2, 5 and 10, read from the milestone table', () => {
-    expect(CARD_BACKS.map(backOpensOn)).toEqual([0, 2, 5, 10]);
+    expect(CARD_BACKS.map(backOpensOn)).toEqual([0, 2, 5, 10, Number.POSITIVE_INFINITY]);
     expect(openBacks(0)).toEqual(['standard']);
     expect(openBacks(1)).toEqual(['standard']);
     expect(openBacks(2)).toEqual(['standard', 'crescent']);
     expect(openBacks(9)).toEqual(['standard', 'crescent', 'compass']);
     expect(openBacks(10)).toEqual(['standard', 'crescent', 'compass', 'golden-wheel']);
-    expect(openBacks(400)).toEqual([...CARD_BACKS]);
+    expect(openBacks(400)).toEqual(CARD_BACKS.filter((id) => id !== 'edition'));
   });
 
   it('draws the chosen back only when it is open; anything else is the standard back', () => {
     expect(activeBack(undefined, 50)).toBe('standard');
     expect(activeBack('compass', 5)).toBe('compass');
     expect(activeBack('golden-wheel', 9)).toBe('standard');
-    expect(activeBack('edition', 400)).toBe('standard'); // the Edition back is not part of this set
+    expect(activeBack('edition', 400)).toBe('standard'); // the Edition back opens with the purchase only
     expect(activeBack('', 400)).toBe('standard');
   });
 

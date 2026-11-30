@@ -164,7 +164,7 @@ function sceneOf(route: Route): WorldScene {
 }
 
 export function App() {
-  const { state, t, actions } = useApp();
+  const { state, t, actions, has } = useApp();
   const parsed = useRoute();
   const mainRef = useRef<HTMLElement>(null);
   const parsedRef = useRef<ParsedRoute>(parsed);
@@ -173,9 +173,11 @@ export function App() {
   useMotionClass();
   useReminderSync();
   const { dailies, readings, journal, events } = state;
+  // V08: the back of the Edition opens with the purchase, not with the journey.
+  const editionBack = has('edition.identity');
   const back = useMemo(
-    () => activeBack(state.settings.cardBack, journeyDays(factsOf({ dailies, readings, journal, events }))),
-    [state.settings.cardBack, dailies, readings, journal, events],
+    () => activeBack(state.settings.cardBack, journeyDays(factsOf({ dailies, readings, journal, events })), editionBack),
+    [state.settings.cardBack, dailies, readings, journal, events, editionBack],
   );
 
   // The archetype texts (reveal sentence, second voice) come along, so the reveal is complete offline
