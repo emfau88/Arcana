@@ -1,5 +1,7 @@
 # Store-Eintrag bei Google Play (Entwurf)
 
+> **Neuer Stand 30.11.2026 abends (S-90):** Die auf Auffindbarkeit überarbeiteten Texte stehen in `docs/store/listing.json` (Name, Kurzbeschreibung, Beschreibung und Screenshot-Überschriften, EN und DE). Vorschau des Auftritts: `docs/store/preview/`. Die Texte weiter unten sind die erste Fassung, die als Entwurf in der Play Console liegt; sie wird nach der Durchsicht durch den Eigentümer ersetzt.
+
 **Stand:** 30.11.2026 · **Status:** Die englischen Texte stehen seit 30.11.2026 als **Entwurf** im Store-Eintrag der App `com.energycrafted.mirror` (bisher „Heartvia: Love Tarot & Clarity“). Sie sind **nicht veröffentlicht** und nicht zur Prüfung gesendet. Veröffentlicht wird erst zusammen mit dem ersten ARCANA-Release und nur auf Zuruf des Eigentümers. Der Name ist ein Vorschlag (E11), bis der Eigentümer ihn bestätigt.
 
 ## Was in der Play Console gefunden wurde (30.11.2026)

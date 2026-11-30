@@ -95,6 +95,7 @@ Nicht hier, sondern weiter beim Eigentümer: Veröffentlichung, Kosten, Billing,
 | S-87 | 30.11.2026 | Kauf-Technik (V08.3) | Play Billing 8.3.0 als eigenes Plugin; Produkt-ID `arcana_edition`; Internet-Berechtigung der Bibliothek entfernt; letzter bestätigter Stand gilt offline | D-87, E14 |
 | S-88 | 30.11.2026 | Gate QG-V08 | Leistung im Wechsel gegen Referenz und v0.7.2; Android-Kaltstart im Wechsel gegen 0.7.0, weil der Emulator langsamer war; Lizenzliste: Web-Teil übernommen, Android-Teil neu | D-83, D-87 |
 | S-89 | 30.11.2026 | Store-Eintrag als Entwurf | Name „Arcana: Tarot Oracle & Journal“ als Vorschlag, englische Texte als Entwurf in der Play Console gespeichert, nichts veröffentlicht; Bilder erst mit dem Icon | D-74, D-88, E11 |
+| S-90 | 30.11.2026 | Release-Vorbereitung und Store-Auftritt | Schalter statt fester Umstellung; Schlüssel nur per Pfad; Name „Arcana: Daily Tarot & Oracle“ und „Arcana: Tarot & Orakel täglich“; sechs Screenshots mit Überschrift | D-89 |
 
 ## Nachprüfen (Prüfliste für den Eigentümer)
 
@@ -1398,3 +1399,16 @@ Inhaltsversionen: `numbers-2026-11-28.3`, `angels-2026-11-28.2`, `symbols-2026-1
 5. **Alter Upload-Schlüssel gefunden**, nur gelesen, nichts verändert. Passwörter wurden weder angezeigt noch kopiert.
 
 Texte und Fundstand: `docs/store/STORE_LISTING.md`.
+
+## S-90 · Release-Vorbereitung und Store-Auftritt
+
+**Entschieden:**
+
+1. **Schalter statt fester Umstellung.** `-PplayRelease` baut unter der Kennung der alten App; ohne den Schalter bleibt alles bei der Entwicklungs-Kennung, damit Emulator-Skripte und Tests unverändert laufen. Nur die Kennung der App wechselt, der interne Java-Namensraum bleibt.
+2. **Schlüsseldaten nur per Pfad.** Der Build liest die Datei mit Schlüsselspeicher, Alias und Passwörtern dort, wo sie liegt. Nichts davon wird kopiert, angezeigt oder ins Repo geschrieben.
+3. **versionCode 18** für alle Builds (die alte App steht bei 17). Der sichtbare Versionsname bleibt 0.8.0; ob der erste öffentliche Release 1.0.0 oder höher heißen soll (die alte App hieß 1.1.1), entscheidet der Eigentümer.
+4. **Name auf Suchbegriffe ausgelegt:** Englisch „Arcana: Daily Tarot & Oracle“, Deutsch „Arcana: Tarot & Orakel täglich“. „Journal“ ist aus dem Namen gewichen, weil „Daily Tarot“ näher an dem liegt, wonach Menschen suchen. Kurzbeschreibung und erster Absatz nennen Tarot-Tageskarte, Numerologie, Engelszahlen und Archetyp. Das ist eine begründete Einschätzung ohne Messdaten; Suchvolumen kann ich nicht nachsehen.
+5. **Sechs Screenshots mit Überschrift**, in der Reihenfolge Tageskarte, Archetyp, Botschaft, Orakel, Zahlen, Grimoire. Die ersten beiden tragen die stärksten Bilder, weil im Store meist nur sie ohne Wischen zu sehen sind.
+6. **Nichts im Store geändert.** Der Entwurf in der Play Console enthält noch die Texte vom Nachmittag (S-89); die neuen Texte kommen erst nach der Durchsicht dorthin.
+
+**Nicht geprüft:** ob der Fingerabdruck des Schlüssels mit dem bei Google hinterlegten übereinstimmt (zeigt sich beim Upload oder in der Play Console unter App-Integrität); das Bundle auf einem Gerät (es ist anders signiert als die Debug-App).
