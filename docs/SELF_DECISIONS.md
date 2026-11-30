@@ -94,6 +94,7 @@ Nicht hier, sondern weiter beim Eigentümer: Veröffentlichung, Kosten, Billing,
 | S-86 | 30.11.2026 | Aufbau der Edition-Flächen und Kaufmomente (V08.2, V08.4) | Shop als eigene Schicht mit Test-Shop nur im Test-Build; „Lebensbogen“ statt „Lebensweg“; K8 an Reisetag 8 und 12; sieben Karten in zwei Reihen; Siegel und Kartenrücken später | D-87, D-88, S-84 |
 | S-87 | 30.11.2026 | Kauf-Technik (V08.3) | Play Billing 8.3.0 als eigenes Plugin; Produkt-ID `arcana_edition`; Internet-Berechtigung der Bibliothek entfernt; letzter bestätigter Stand gilt offline | D-87, E14 |
 | S-88 | 30.11.2026 | Gate QG-V08 | Leistung im Wechsel gegen Referenz und v0.7.2; Android-Kaltstart im Wechsel gegen 0.7.0, weil der Emulator langsamer war; Lizenzliste: Web-Teil übernommen, Android-Teil neu | D-83, D-87 |
+| S-89 | 30.11.2026 | Store-Eintrag als Entwurf | Name „Arcana: Tarot Oracle & Journal“ als Vorschlag, englische Texte als Entwurf in der Play Console gespeichert, nichts veröffentlicht; Bilder erst mit dem Icon | D-74, D-88, E11 |
 
 ## Nachprüfen (Prüfliste für den Eigentümer)
 
@@ -1385,3 +1386,15 @@ Inhaltsversionen: `numbers-2026-11-28.3`, `angels-2026-11-28.2`, `symbols-2026-1
 4. **Lizenzliste:** In einer Arbeitskopie mit geteiltem `node_modules` kann `npm ls` Produktions- und Entwicklungspakete nicht trennen. Der Web-Teil ist darum aus dem letzten Stand übernommen (`--web-from`; die Abhängigkeiten in `package.json` sind unverändert), der Android-Teil ist neu erzeugt. Für die Google-Bibliotheken liegt keine POM im Cache; eingetragen ist die Lizenz, unter der Google sie veröffentlicht (SDK-Lizenz für Play-Bibliotheken, Apache 2.0 für die offenen Teile).
 
 **Nicht gelaufen:** echter Kauf (V08.6), TalkBack mit Gesten, Leistung im Release-Build, große Schrift 130 % auf den neuen Flächen.
+
+## S-89 · Store-Eintrag als Entwurf
+
+**Entschieden:**
+
+1. **Nur Entwurf.** Der Eigentümer hat darum gebeten, den Store-Eintrag in der Play Console umzustellen. Die englischen Texte sind als Entwurf gespeichert („Als Entwurf speichern“), nicht zur Prüfung gesendet. Grund: Solange die alte App live ist, würde ein ARCANA-Eintrag eine andere App beschreiben, als installiert wird. Veröffentlicht wird der Eintrag zusammen mit dem ersten ARCANA-Release.
+2. **Name als Vorschlag:** „Arcana: Tarot Oracle & Journal“ (30 Zeichen, das Maximum). Der Name ist die offene Entscheidung E11; der Entwurf lässt sich jederzeit ändern oder verwerfen.
+3. **Bilder später in einem Zug:** Das Icon (A35) fehlt noch. Symbol, Store-Grafik und Screenshots wechseln zusammen, damit der Eintrag nie halb alt und halb neu aussieht.
+4. **Kein Kaufprodukt angelegt:** Google erlaubt das erst nach dem Upload einer App-Datei mit der Berechtigung `BILLING`.
+5. **Alter Upload-Schlüssel gefunden**, nur gelesen, nichts verändert. Passwörter wurden weder angezeigt noch kopiert.
+
+Texte und Fundstand: `docs/store/STORE_LISTING.md`.
