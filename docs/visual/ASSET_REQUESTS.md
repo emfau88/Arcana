@@ -33,8 +33,8 @@ Dieses Manifest legt fest, welche Bilder extern (z. B. mit ChatGPT) erzeugt werd
 | A22 | `cardback-golden-wheel.png` | B5 / V05 | Kartenrücken „Goldenes Rad“ (Reisetag 10, D-66) | einzeln | eingebaut (`public/cards/backs/`, V05.5, S-52) |
 | A31 | `cardback-edition.png` | B5 / V08 | Kartenrücken der Edition | einzeln | eingebaut 30.11.2026 (V08.2): exportiert nach `public/cards/backs/` (93,9 kB und 14,7 kB, im Budget), wählbar nur mit der Edition |
 | A34 | `bg-moon.png` | B6 / 1.1 | Mondwelt | einzeln | geliefert (Lieferordner), Einbau in 1.1 |
-| A35 | `app-icon.png` | B8 / 0.7.1 | App-Icon (Android, Favicon, Store-Icon) im Stil von Deck v2 | einzeln | **angefragt** 29.11.2026 (D-82) |
-| A36 | `sigils-sheet.png` | B8 / 0.7.1, optional | acht Archetyp-Sigillen im Stil von Deck v2 | ein Sheet, transparent | angefragt, optional; ohne Lieferung bleiben die Vektor-Sigillen |
+| A35 | `app-icon.png` | B8 / 0.8.x | App-Icon (Android, Favicon, Store-Icon) im Stil von Deck v2 | einzeln | **geliefert und eingebaut 30.11.2026** (S-91): Android-Launcher (adaptiv, alle Dichten), `public/icons/`, Store-Icon 512 × 512 lokal. Eine zweite Fassung mit transparentem Grund kam nicht; der adaptive Vordergrund entsteht aus dem einen Bild |
+| A36 | `sigils-sheet.png` | B8 / 0.8.x, optional | acht Archetyp-Sigillen im Stil von Deck v2 | ein Sheet | **geliefert in zwei Fassungen, die zweite (schlichtere) eingebaut 30.11.2026** (S-91): `public/archetypes/sigils/<id>.webp`, 256 × 256, 22 bis 27 kB. Die Vektor-Sigillen bleiben für das offene Siegel und als Ersatz, wenn ein Bild nicht lädt |
 | – | Zusatzdeck (23 Bilder) | B7 / 1.2 | erstes Kartendeck als Einzelkauf | Serie | geliefert (Lieferordner, 23 Dateien „Sternenwerkstatt“), Einbau erst nach Entscheidung |
 | A16 | `props-sheet.png` | zurückgestellt | Dekor-Objekte | Sheet | nur falls ein Screen es braucht |
 | A17 | `card-<id>.png` | zurückgestellt | figurative Ersatzkarten | einzeln | Entscheidung E3 |
@@ -48,7 +48,7 @@ Dieses Manifest legt fest, welche Bilder extern (z. B. mit ChatGPT) erzeugt werd
 - [ ] B5 · für V07 · im Lieferordner vollständig (3 Dateien: A18, A22, A31; Stand 27.11.2026); A22 für V05 vorgezogen und exportiert (27.11.2026, `art/b5/`, S-51); A18 Einbau im Schritt „Veröffentlichung“ (D-74), A31 nur mit Billing
 - [ ] B6 · für 1.1 · im Lieferordner vollständig (A34); Einbau in 1.1
 - [ ] B7 · für 1.2 · im Lieferordner vollständig (Rücken und 22 Karten, Stand 27.11.2026); Prüfung und Einbau erst nach der Entscheidung für das Zusatzdeck
-- [ ] B8 · für 0.7.1 (D-82) · A35 App-Icon angefragt 29.11.2026, A36 Sigillen optional; Lieferordner `%USERPROFILE%\Pictures\Arcana\B8\`
+- [x] B8 · A35 App-Icon und A36 Sigillen geliefert im Chat am 30.11.2026, geprüft, exportiert (`scripts/export-b8.mjs`, `art/b8/`) und eingebaut (S-91)
 
 **Lieferweg:** Ein Bild-Agent legt die Masters nach und nach in `%USERPROFILE%\Pictures\Arcana\<Bulk>\` ab (nicht im Repo). Eingebaut wird **erst im Paket, das sie braucht** (B2 in V04, B3 in V05 usw.): dort geprüft, als WebP exportiert und ins Repo übernommen. Bis dahin bleiben sie im Lieferordner.
 

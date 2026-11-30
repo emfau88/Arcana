@@ -96,6 +96,7 @@ Nicht hier, sondern weiter beim Eigentümer: Veröffentlichung, Kosten, Billing,
 | S-88 | 30.11.2026 | Gate QG-V08 | Leistung im Wechsel gegen Referenz und v0.7.2; Android-Kaltstart im Wechsel gegen 0.7.0, weil der Emulator langsamer war; Lizenzliste: Web-Teil übernommen, Android-Teil neu | D-83, D-87 |
 | S-89 | 30.11.2026 | Store-Eintrag als Entwurf | Name „Arcana: Tarot Oracle & Journal“ als Vorschlag, englische Texte als Entwurf in der Play Console gespeichert, nichts veröffentlicht; Bilder erst mit dem Icon | D-74, D-88, E11 |
 | S-90 | 30.11.2026 | Release-Vorbereitung und Store-Auftritt | Schalter statt fester Umstellung; Schlüssel nur per Pfad; Name „Arcana: Daily Tarot & Oracle“ und „Arcana: Tarot & Orakel täglich“; sechs Screenshots mit Überschrift | D-89 |
+| S-91 | 30.11.2026 | Einbau von Icon und Sigillen (B8) | zweite Sigillen-Fassung; adaptives Icon aus einem Bild mit Motiv bei 72 %; Vektor-Sigillen als Ersatz; großes Web-Icon entfernt | D-82, D-89 |
 
 ## Nachprüfen (Prüfliste für den Eigentümer)
 
@@ -1412,3 +1413,18 @@ Texte und Fundstand: `docs/store/STORE_LISTING.md`.
 6. **Nichts im Store geändert.** Der Entwurf in der Play Console enthält noch die Texte vom Nachmittag (S-89); die neuen Texte kommen erst nach der Durchsicht dorthin.
 
 **Nicht geprüft:** ob der Fingerabdruck des Schlüssels mit dem bei Google hinterlegten übereinstimmt (zeigt sich beim Upload oder in der Play Console unter App-Integrität); das Bundle auf einem Gerät (es ist anders signiert als die Debug-App).
+
+## S-91 · Einbau von Icon und Sigillen (B8)
+
+**Entschieden:**
+
+1. **Sigillen: die zweite, schlichtere Fassung.** Die erste hat vier Zacken am Rand jedes Siegels; bei 30 bis 44 px, wo die Sigillen meist stehen, machen sie den Rand unruhig. Die zweite hat einen glatten Ring und ist klein klarer zu lesen. Beide Vorlagen liegen lokal, der Wechsel ist ein Aufruf des Export-Skripts.
+2. **Ausschneiden statt Nachbearbeiten.** Jedes Siegel wird an seinen eigenen Rändern gefunden und rund ausgeschnitten; das Motiv bleibt unverändert.
+3. **Die gemalten Sigillen ersetzen die gezeichneten überall**, wo ein Archetyp gezeigt wird (Linse auf „Heute“, Porträt-Siegel, „Warum?“, Auswahl, Zusammenspiel). Das war der Zweck der Bildanfrage A36. Die gezeichnete Fassung bleibt für das offene Siegel (kein Archetyp) und als Ersatz, wenn ein Bild nicht geladen werden kann (Browser ohne Netz).
+4. **Adaptives Android-Icon aus dem einen Bild.** Eine Fassung auf transparentem Grund kam nicht. Der Vordergrund zeigt das Bild bei 72 % auf einer weichgezeichneten Kopie seiner selbst, damit der Ring aus Monden bei jeder Launcher-Form ganz bleibt. Bei 85 % waren die Monde oben und unten angeschnitten.
+5. **Das 512-px-Icon liegt nicht mehr im Web-Paket** (446 kB, nirgends verwendet). Das Store-Icon liegt lokal bei den Upload-Dateien.
+6. **Der alte Icon-Generator** (`scripts/render-art.mjs`) schreibt das gezeichnete Icon nur noch mit `--drawn-icon`.
+
+**Geprüft:** `npm run check` 432 Tests, E2E 77 bestanden (ein Zeitwert beim Bildexport lag im vollen Lauf über der Grenze und im Einzellauf darunter, bekannt als B-20). **Nicht geprüft:** das Icon auf dem Startbildschirm des Emulators; Kontrast neu gemessen wurde nicht (die Sigillen sind Bilder, kein Lesetext).
+
+**Zum Ansehen:** `docs/evidence/b8-icon-sigillen/`, Store-Vorschau mit dem neuen Icon in `docs/store/preview/`.
