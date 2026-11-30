@@ -1,6 +1,6 @@
 # Lektorat 0.7.2: abgeschwächte Aussagen über andere Menschen
 
-**Stand:** 30.11.2026 · **Anlass:** Freigabe von Pull Request #16. Der Eigentümer hat den Merge freigegeben, aber gefragt, ob die Aussagen darüber, wie andere Menschen dich sehen, zu stark abgeschwächt wurden. · **Status:** offen, wartet auf die Entscheidung des Eigentümers. Die Texte bleiben vorerst unverändert.
+**Stand:** 30.11.2026 · **Anlass:** Freigabe von Pull Request #16. Der Eigentümer hat den Merge freigegeben, aber gefragt, ob die Aussagen darüber, wie andere Menschen dich sehen, zu stark abgeschwächt wurden. · **Status:** entschieden am 30.11.2026 (D-93). Die acht mit ⚠ markierten Stellen (A3, A4, A5, A7, A9, A10, A11, A13) tragen seit 0.8.1 die stärkere Variante in DE und EN. Die übrigen sechs Stellen aus Teil A und Teil B bleiben. Die Spalte „nachher“ unten zeigt den Stand von 0.7.2.
 
 ## Worum es geht
 
