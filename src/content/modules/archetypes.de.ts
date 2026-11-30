@@ -124,7 +124,7 @@ export const texts: TextTable = archetypeTable(
         'In dir steckt die Freude am Machen. Ideen bleiben bei dir selten nur Gedanken, sie wollen Form annehmen, sei es als Bild, als Text, als Projekt oder als liebevoll gedeckter Tisch. Du gestaltest gern und kannst andere mit deiner Begeisterung anstecken. Schaffen ist für dich eine Art, mit der Welt zu sprechen.\n\nIn diesem Grimoire stehen dir drei Karten besonders nah: der Magier, der die vorhandenen Mittel zu etwas Neuem verbindet, die Herrscherin, die Wachstum und Fülle nährt, und die Sonne, die Freude und Lebendigkeit ausstrahlt. Der Stab ist dein Leitsymbol, ein Zeichen für Tatkraft und den Funken, der etwas in Gang setzt.\n\nDeine Gabe ist Ausdruck. Eine Einladung an dich kann sein, auch Unfertiges zu zeigen und deinen Wert nicht allein an dem zu messen, was am Ende daraus entsteht.',
       strengths: [
         'Du siehst in einfachen Dingen Material für etwas Neues und fängst einfach an.',
-        'Deine Begeisterung kann anstecken und andere ermutigen, selbst etwas zu wagen.',
+        'Deine Begeisterung steckt an und ermutigt andere, selbst etwas zu wagen.',
         'Du gibst Gefühlen und Ideen eine Form, die man sehen, hören oder anfassen kann.',
       ],
       shadows: [
@@ -143,11 +143,11 @@ export const texts: TextTable = archetypeTable(
     },
     sage: {
       description:
-        'Dich interessiert, was die Dinge im Innersten zusammenhält. Du hörst genau zu, wägst ab und nimmst dir Zeit, bevor du urteilst. Wissen ist für dich kein Besitz, sondern eine Lampe, die Klarheit in verworrene Lagen bringt, für dich und für andere. Dein ruhiger Rat und deine Fähigkeit, das Wesentliche zu benennen, sind oft gefragt.\n\nIn diesem Grimoire stehen dir drei Karten besonders nah: der Hierophant, der überliefertes Wissen weitergibt, die Gerechtigkeit, die ehrlich abwägt, und der Gehängte, der die Welt aus einem neuen Blickwinkel betrachtet und dadurch Einsicht gewinnt. Die Eule ist dein Leitsymbol. Sie sieht auch im Dunkeln und ist gerade in der Stille aufmerksam.\n\nDeine Gabe ist Klarheit. Eine Einladung an dich kann sein, dein Wissen mit Gefühl zu verbinden und dir Nähe zu erlauben, wo Abstand gerade bequemer wäre.',
+        'Dich interessiert, was die Dinge im Innersten zusammenhält. Du hörst genau zu, wägst ab und nimmst dir Zeit, bevor du urteilst. Wissen ist für dich kein Besitz, sondern eine Lampe, die Klarheit in verworrene Lagen bringt, für dich und für andere. Dein ruhiger Rat und deine Fähigkeit, das Wesentliche zu benennen, sind oft gefragt und geschätzt.\n\nIn diesem Grimoire stehen dir drei Karten besonders nah: der Hierophant, der überliefertes Wissen weitergibt, die Gerechtigkeit, die ehrlich abwägt, und der Gehängte, der die Welt aus einem neuen Blickwinkel betrachtet und dadurch Einsicht gewinnt. Die Eule ist dein Leitsymbol. Sie sieht auch im Dunkeln und ist gerade in der Stille aufmerksam.\n\nDeine Gabe ist Klarheit. Eine Einladung an dich kann sein, dein Wissen mit Gefühl zu verbinden und dir Nähe zu erlauben, wo Abstand gerade bequemer wäre.',
       strengths: [
         'Du kannst Verwirrendes ordnen und das Wesentliche in wenigen Worten benennen.',
         'Du urteilst nicht vorschnell, sondern hörst erst zu und prüfst, was wirklich gesagt wurde.',
-        'Dein Rat ist ehrlich, auch wenn das unbequem ist, und gerade darum verlässlich.',
+        'Dein ehrlicher Rat ist ein Halt, auf den andere bauen können, auch wenn er unbequem ist.',
       ],
       shadows: [
         'Wann versteckst du ein Gefühl hinter einer klugen Erklärung?',

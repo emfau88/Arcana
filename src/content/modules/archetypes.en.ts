@@ -122,7 +122,7 @@ export const texts: TextTable = archetypeTable(
         'As the Creator, you carry a joy in making things. Ideas rarely stay mere thoughts with you; they want to take form, as a picture, a text, a project or a lovingly laid table. You enjoy shaping things and can carry others along with your enthusiasm. Creating is a way for you to speak with the world.\n\nIn this grimoire, three cards stand especially close to you: the Magician, who combines the means at hand into something new, the Empress, who nourishes growth and abundance, and the Sun, which radiates joy and liveliness. The staff is your guiding symbol, a sign of drive and the spark that sets something in motion.\n\nYour gift is expression. One invitation for you may be to show unfinished work too, and not to measure your worth only by what comes of it in the end.',
       strengths: [
         'You see material for something new in simple things, and you just begin.',
-        'Your enthusiasm can be contagious and encourage others to dare something themselves.',
+        'Your enthusiasm is contagious and encourages others to dare something themselves.',
         'You give feelings and ideas a form that can be seen, heard or touched.',
       ],
       shadows: [
@@ -141,11 +141,11 @@ export const texts: TextTable = archetypeTable(
     },
     sage: {
       description:
-        'As the Sage, you want to know what holds things together at their core. You listen closely, weigh things up and take your time before you judge. Knowledge is not a possession for you but a lamp that brings clarity to tangled situations, for you and for others. Your calm advice and your ability to name what matters are often sought.\n\nIn this grimoire, three cards stand especially close to you: the Hierophant, who passes on what has been handed down, Justice, which weighs honestly, and the Hanged Man, who sees the world from a new angle and gains insight from it. The owl is your guiding symbol; it sees in the dark and is most attentive in the quiet.\n\nYour gift is clarity. One invitation for you may be to join your knowledge with feeling, and to allow closeness where distance would be more comfortable.',
+        'As the Sage, you want to know what holds things together at their core. You listen closely, weigh things up and take your time before you judge. Knowledge is not a possession for you but a lamp that brings clarity to tangled situations, for you and for others. Your calm advice and your ability to name what matters are often sought and valued.\n\nIn this grimoire, three cards stand especially close to you: the Hierophant, who passes on what has been handed down, Justice, which weighs honestly, and the Hanged Man, who sees the world from a new angle and gains insight from it. The owl is your guiding symbol; it sees in the dark and is most attentive in the quiet.\n\nYour gift is clarity. One invitation for you may be to join your knowledge with feeling, and to allow closeness where distance would be more comfortable.',
       strengths: [
         'You can bring order to confusion and name the essentials in a few words.',
         'You do not judge hastily; you listen first and check what was really said.',
-        'Your advice is honest, even when that is uncomfortable, and that is what makes it reliable.',
+        'Your honest advice is something others can build on, even when it is uncomfortable.',
       ],
       shadows: [
         'When do you hide a feeling behind a clever explanation?',
