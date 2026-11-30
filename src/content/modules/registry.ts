@@ -8,7 +8,7 @@
  */
 import type { Locale } from '../../domain/types.ts';
 
-export type ModuleId = 'identity' | 'archetypes' | 'chapters' | 'journey' | 'cards-deep' | 'spreads' | 'numbers' | 'angels' | 'symbols' | 'moon';
+export type ModuleId = 'identity' | 'archetypes' | 'chapters' | 'journey' | 'cards-deep' | 'spreads' | 'numbers' | 'angels' | 'symbols' | 'moon' | 'edition';
 export type TextTable = Readonly<Record<string, string>>;
 
 type Loader = () => Promise<{ texts: TextTable }>;
@@ -51,6 +51,11 @@ export const MODULE_LOADERS: Partial<Record<ModuleId, Record<Locale, Loader>>> =
     de: () => import('./symbols.de.ts'),
     en: () => import('./symbols.en.ts'),
   },
+  // V08.1: Edition texts. Loaded only where the Edition is shown (MONETIZATION_CONCEPT M6).
+  edition: {
+    de: () => import('./edition.de.ts'),
+    en: () => import('./edition.en.ts'),
+  },
 };
 
 /** Module versions, stored nowhere but reported by the content gate and the build. */
@@ -64,6 +69,7 @@ export const MODULE_VERSIONS: Partial<Record<ModuleId, string>> = {
   numbers: 'numbers-2026-11-28.3',
   angels: 'angels-2026-11-28.2',
   symbols: 'symbols-2026-11-28.2',
+  edition: 'edition-2026-11-30.1',
 };
 
 /** Modules every start needs (onboarding, today). Loaded in parallel with the database. */

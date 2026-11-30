@@ -275,9 +275,9 @@ Grundlage: `MONETIZATION_CONCEPT.md` §1 (M5 bis M7 neu), §2.2, §2.3 und §8; 
 - [x] V08.0 Regeln und Plan (2/2), erledigt 30.11.2026
   - [x] Regelwerk geändert (M5, M6, M7, Kaufmomente K1 bis K9), Plan in Bulks, Entscheidungen E21 bis E23 (D-87, S-84)
   - [x] Mittelweg für die erste Sitzung eingetragen: Edition-Seite (K2) direkt nach der Enthüllung, vor der ersten Karte, mit „Später“; Einbau freigegeben (D-88)
-- [ ] V08.1 Edition-Inhalte DE und EN (0/5)
-  - [ ] Profil: Beziehungsmuster, innere Spannungen, Vertiefung der Ergänzung, Ritualreihe je Archetyp
-  - [ ] Zusammenspiel: 36 Paare, ohne Aussagen über Gedanken oder Gefühle der anderen Person (Content-Gate erweitert)
+- [ ] V08.1 Edition-Inhalte DE und EN (2/5)
+  - [x] Profil: Beziehungsmuster, innere Spannungen, Vertiefung der Ergänzung, Ritualreihe je Archetyp (Modul `edition`, 64 Texte je Sprache, S-85)
+  - [x] Zusammenspiel: 36 Paare mit je Titel, Leseprobe, Geschenk, Reibung und Frage (180 Texte je Sprache), ohne Aussagen über Gedanken oder Gefühle der anderen Person (Content-Gate: `FORBIDDEN_OTHERS`, Unit-Test)
   - [ ] Zahlen: Herausforderungen ausführlich, Jahresverlauf
   - [ ] Legungen: Rahmen und Beschreibungen für Zwei Wege, Verbindung, Innerer Konflikt, Lebensweg
   - [ ] Texte der Edition-Seite, der Leseproben und der Kaufmomente; Content-Gate 0 Fehler

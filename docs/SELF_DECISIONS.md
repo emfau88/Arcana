@@ -90,6 +90,7 @@ Nicht hier, sondern weiter beim Eigentümer: Veröffentlichung, Kosten, Billing,
 | S-82 | 29.11.2026 | Schlanker Rest von 0.7.1 (D-83) | Willkommen mit Lebenszahl; Einladung zum Geburtsdatum unter der Enthüllung; „Neu auf deiner Reise“ an Tag 2, 4, 5, 6; „Botschaft lesen“; Zahnrad oben auf „Ich“; `storage.persist()` nur im Web; Actions auf Hashes der bisherigen Versionen; Bildanfrage A35, A36 | D-82, D-83, Audit F-20, F-21, G13 |
 | S-83 | 29.11.2026 | Lektorat aller Texte DE und EN (0.7.2, E18) | 204 Textzeilen direkt korrigiert; Aussagen über andere entschärft; chalice, „joins“, drei EN-Stichworte; Geschmacksfragen offen | D-85, S-32, S-34, S-35, S-70 |
 | S-84 | 30.11.2026 | Plan für Edition und In-App-Kauf (V08, D-87) | Edition um die Person gebaut, neu „Zusammenspiel“, zwei Legungen vorgezogen; Kaufmomente K1 bis K9 mit Leseproben; Startpreis 4,99 €; seit D-88 Edition-Seite direkt nach der Enthüllung mit „Später“ | D-87, D-88, E21 bis E23 |
+| S-85 | 30.11.2026 | Aufbau der Edition-Texte (V08.1) | eigenes Modul `edition`; Beziehungsmuster in zwei Teilen (Teil 1 ist die Leseprobe); Paare ungeordnet mit fünf Bausteinen; Archetyp-Namen nicht im Fließtext | D-87, S-84 |
 
 ## Nachprüfen (Prüfliste für den Eigentümer)
 
@@ -1322,3 +1323,20 @@ Inhaltsversionen: `numbers-2026-11-28.3`, `angels-2026-11-28.2`, `symbols-2026-1
 **Kosten einer Änderung:** Preis: keine (Play Console). K2 oder K8 abschalten: klein. Umfang kleiner: Texte fallen weg, keine Technik. Abo später: neues Produkt, die Edition bleibt gültig (Bestandsschutz).
 
 **Nachtrag 30.11.2026 (D-88):** Der Eigentümer hat den Mittelweg gewählt. Punkt 3 und 4 oben ändern sich so: Die Edition-Seite (K2) kommt einmalig direkt nach der Enthüllung und **vor** der ersten Karte, mit gleichwertigem „Später“; „kein Angebot vor der ersten Karte“ gilt nicht mehr. Alles andere bleibt: kein kleinerer kostenloser Umfang, keine gehäuften Angebote, keine Täuschung. Die Alternative „Abo mit Probezeit“ ist auf später gelegt (E16), nicht verworfen.
+
+## S-85 · Aufbau der Edition-Texte (V08.1)
+
+**Entschieden:**
+
+1. **Eigenes Textmodul `edition`** (DE und EN), das erst geladen wird, wo die Edition gezeigt wird. Das Start-Bundle wächst nicht (147,7 kB).
+2. **Beziehungsmuster in zwei Teilen.** Teil 1 (zwei Sätze) ist die freie Leseprobe am Ende des Profils (K3), Teil 2 gehört zur Edition. Die Leseprobe ist damit immer echter Text und kein eigens geschriebener Werbetext.
+3. **Zusammenspiel als 36 ungeordnete Paare** (auch ein Archetyp mit sich selbst), je Titel, Leseprobe (K4), „Was es schenkt“, „Wo es reibt“ und eine Frage. Ein Paar hat einen Text für beide Blickrichtungen.
+4. **Die Texte beschreiben Muster**, nie die andere Person: „die eine Seite“, „das eine Muster“. Das Content-Gate lehnt Sätze über Gedanken und Gefühle anderer ab (`FORBIDDEN_OTHERS`), dazu Vorhersagen, Rituale mit Kauf oder Flamme und die Anrede „als <Name>“.
+5. **Archetyp-Namen stehen nicht im Fließtext der Paare.** Die Seite zeigt beide Namen als Überschrift, der Text spricht von Neugier, Halt, Gespür und so weiter.
+6. **Ritualreihe = drei Schritte, die aufeinander aufbauen**, nur mit Papier, Stift, Raum und Weg.
+
+**Warum:** Ein Text je Paar hält die Menge bei 180 statt 320 Texten je Sprache und vermeidet Widersprüche zwischen zwei Blickrichtungen. Ohne Namen im Fließtext bleibt D-08 gewahrt (Namen sind Titel ohne Artikel).
+
+**Alternativen:** je Blickrichtung ein eigener Text (64 Paare, persönlicher, doppelter Aufwand); Paare mit Punktwert oder „Passung in Prozent“ (verworfen: wäre eine Vorhersage und ein Urteil über Menschen); Edition-Texte in den bestehenden Modulen `archetypes` und `numbers` (verworfen: sie würden auch ohne Edition geladen).
+
+**Kosten einer Änderung:** Texte umschreiben klein; auf zwei Blickrichtungen umstellen mittel (Schlüssel und 180 neue Texte je Sprache).
