@@ -1,6 +1,6 @@
 # MONETIZATION_CONCEPT · Geschäftsmodell (Konzept, keine Umsetzung)
 
-**Stand:** 26.11.2026 · **Status:** Konzept. Billing, Store-Konten, Preise und jede Bibliothek dafür brauchen eine **eigene Freigabe** (Entscheidungen E14–E16 in `MASTER_ROADMAP_V2.md`). Alle Preise und Quoten unten sind **Hypothesen**, keine Zusagen. Gebühren, Steuern und Store-Regeln sind vor jeder Umsetzung an der aktuellen Quelle zu prüfen; steuerliche Fragen gehören zu einer Fachperson.
+**Stand:** 30.11.2026 · **Status:** Konzept mit freigegebenem Einbauplan (D-87): Die Edition mit In-App-Kauf wird als Paket V08 **vor dem ersten Upload** eingebaut (`MASTER_ROADMAP_V2.md` §0.1 „V08“); der Einbau beginnt auf Zuruf des Eigentümers. Preis, Zahlungsprofil, Steuer und ein Abo bleiben eigene Freigaben (E15, E16, E21). Alle Preise und Quoten unten sind **Hypothesen**, keine Zusagen. Gebühren, Steuern und Store-Regeln sind vor der Umsetzung an der aktuellen Quelle zu prüfen; steuerliche Fragen gehören zu einer Fachperson.
 
 ## 1 · Grundsätze (verbindlich)
 
@@ -10,9 +10,9 @@
 | M2 | **Die Reise ist nie käuflich.** Kein Überspringen, kein Beschleunigen, keine bezahlten Meilensteine | Fortschritt bleibt ehrlich und emotional wertvoll |
 | M3 | **Bezahlt wird Tiefe und Vielfalt, nie „Wahrheit“.** Keine „genauere“ Deutung, keine „Antwort, die nur Käufer sehen“ | ethisch bei einem Publikum in Umbruchphasen |
 | M4 | **Keine Werbung, kein Tracking, kein Datenverkauf** | passt zu lokal-only und zum Vertrauensversprechen |
-| M5 | **Kein Druck:** keine Countdowns, keine Rabattuhr, keine Kaufaufforderung in einer laufenden Legung, einem Ritual oder in der ersten Sitzung | Bewertungen und Rückerstattungsquote schützen |
-| M6 | **Keine Attrappen:** Ohne freigegebenes Billing werden Edition-Inhalte gar nicht angezeigt. Kein „Bald verfügbar“-Shop | ehrliche UI, kein toter Knopf |
-| M7 | **Billing blockiert den Release nie.** 1.0 erscheint auch ohne Kaufmöglichkeit | Marktkontakt früh, Risiko klein |
+| M5 | **Angebote ohne Druck, ab der ersten Sitzung (seit D-87).** Die Edition darf schon in der ersten Sitzung vorgestellt werden, aber nur an den festen Stellen aus §2.3, immer mit einem Tipp schließbar und mit echter Leseprobe. Weiter verboten: Countdowns, Rabattuhr, erfundene Rabatte, Schuldgefühle, ein Angebot zwischen Kartenziehen und Botschaft, in einer laufenden Legung, einem Ritual oder einem Meilenstein-Moment, und mehr als ein automatisches Angebot pro Tag | Der stärkste Kaufmoment (nach der Enthüllung) wird genutzt; Bewertungen und Rückerstattungsquote bleiben geschützt |
+| M6 | **Keine Attrappen:** Kaufflächen erscheinen nur dort, wo wirklich gekauft werden kann (Android-App mit Play Billing). Im Web und in jedem Build ohne Billing sind Edition-Inhalte und Angebote unsichtbar. Kein „Bald verfügbar“-Shop. Eine Leseprobe zeigt immer echten Edition-Text | ehrliche UI, kein toter Knopf |
+| M7 | **Die Edition ist Teil des ersten Releases (seit D-87, vorher: „Billing blockiert den Release nie“).** 1.0 erscheint mit In-App-Kauf. Fällt das Zahlungsprofil (E15) aus, kann 1.0 trotzdem ohne Kaufflächen erscheinen, weil M6 gilt | ein Release, eine App, Kauf von Anfang an |
 | M8 | **Datensicherung ist kein Premium.** Lokale Sicherung und Wiederherstellung (ab spätestens 1.0), Löschen, Barrierefreiheit, Sprache: immer kostenlos | Vertrauen |
 
 ## 2 · Modell: Freemium mit Einmalkauf
@@ -22,7 +22,7 @@
 | Angebot | Preis (Hypothese) | Inhalt | ab |
 |---|---|---|---|
 | **ARCANA** (kostenlos) | 0 € | Kern nach M1 | 1.0 |
-| **ARCANA Edition** (einmalig, dauerhaft) | 6,99–9,99 € (Startvorschlag 7,99 €) | alle Edition-Inhalte von 1.0 **und aller künftigen 1.x-Updates** | 1.0 mit Billing, sonst 1.0.x |
+| **ARCANA Edition** (einmalig, dauerhaft, In-App-Kauf in derselben App) | Start 4,99 € (Vorschlag, E21), später 7,99 €, wenn mehr Inhalt enthalten ist. Kein Hinweis „nur für kurze Zeit“ | alle Edition-Inhalte von 1.0 **und aller künftigen 1.x-Updates** | 1.0 (V08) |
 | **Premium-Kartendeck** (einmalig je Deck) | 2,99–3,99 € | alternative Kunst für 22 Karten plus Rücken, gleiche Texte | 1.2 |
 | **Spirituelle Themenreise** (einmalig je Reise) | 1,99–3,99 € | geführter Pfad über 7–21 Tage zu einem Thema (z. B. Loslassen, Neubeginn, Selbstvertrauen), reiner Text | 1.3+ |
 | **Abo** (optional, erst später) | 2,99 €/Monat oder 19,99 €/Jahr | nur bei echtem Inhaltsstrom (Mondreisen, Jahreskreis, Themenreisen) | frühestens nach 1.1, Entscheidung E16 |
@@ -31,34 +31,47 @@
 
 **Bestandsschutz:** Wer die Edition gekauft hat, behält alle Edition-Inhalte. Wird später ein Abo eingeführt, gilt es nur für **neue** Inhaltsströme, nie für Dinge, die zur Edition gehören.
 
-### 2.2 Edition-Inhalte (aus `PRODUCT_SYSTEMS.md`)
+### 2.2 Edition-Inhalte (aus `PRODUCT_SYSTEMS.md`, Schwerpunkt seit D-87: die Person)
 
-| Bereich | Edition-Inhalt | Release | Bildbedarf |
+Die Edition wird um die eigene Person gebaut, nicht um Legungen: Menschen zahlen am ehesten für Texte, die von ihnen selbst handeln, und für das Thema Beziehung (Einschätzung, keine Messung; S-84).
+
+| Rang | Bereich | Edition-Inhalt | Release | Texte je Sprache (ca.) |
+|---|---|---|---|---|
+| 1 | Identität (C) | **Dein vollständiges Profil:** Beziehungsmuster, innere Spannungen, Vertiefung des Ergänzungsarchetyps, Ritualreihe je Archetyp | 1.0 | 8 + 16 + 8 + 8 Reihen |
+| 2 | Identität (C11, neu) | **Zusammenspiel:** der eigene Archetyp und der eines anderen Menschen. Beschrieben wird, was die beiden Muster miteinander machen, **nie** was die andere Person denkt oder fühlt | 1.0 | 36 Paare |
+| 3 | Zahlen (G) | Jahresverlauf mit den Monaten des persönlichen Jahres, Herausforderungen ausführlich | 1.0 | vorhandene Bausteine plus Herausforderungen |
+| 4 | Legungen (F) | Zwei Wege (5), Verbindung (5), **vorgezogen aus 1.2:** Innerer Konflikt (4), Lebensweg (7) | 1.0 | Definitionen und Rahmen; die Rollen-Texte gibt es schon |
+| 5 | Gestaltung | Edition-Siegel im Ex Libris, Kartenrücken der Edition (A31, geliefert) | 1.0 | – |
+| später | Rituale (I) | Ritualreihe mit 6 weiteren Ritualen | 1.1 | |
+| später | Mond (I) | Mondreise über 29 Tage | 1.2 | (oder Abo, E16) |
+| später | Zahlen (G) | Namenszahlen | 1.3+ | |
+
+**Wirtschaftliche Logik:** Die Edition kostet fast **nur Text**, keine Bilder. Inhalt entsteht in denselben Content-Modulen und durch dieselben Gates. Außer den Entitlements und dem Kauf braucht kein Feature eigene Technik.
+
+**Gegenprüfung:** Kein Edition-Inhalt ist für das Verständnis eines Free-Inhalts nötig. Free-Legungen enden vollständig. Das Profil ist auch ohne Edition ein vollständiges Profil. Nichts, was in 0.7.2 kostenlos ist, wird gesperrt.
+
+### 2.3 Kaufmomente: wo und wann die Edition erscheint (seit D-87)
+
+Jeder Kaufmoment steht **nach** einem erlebten Wert, nie davor. Alle Flächen führen auf dieselbe Edition-Seite; gekauft wird nur dort.
+
+| # | Ort | Darstellung | frühestens |
 |---|---|---|---|
-| Legungen (F) | Zwei Wege (5), Verbindung (5) | 1.0 | keiner |
-| Legungen (F) | Innerer Konflikt (4), Lebensweg (7) | 1.2 | keiner |
-| Identität (C) | Vertiefung des Ergänzungsarchetyps (8 Texte), Beziehungsmuster, innere Spannungen, Ritualreihe je Archetyp | 1.0 | keiner (Porträts sind Free) |
-| Zahlen (G) | Herausforderungen ausführlich, Jahresverlauf mit 12 Monatstexten | 1.0 | keiner |
-| Rituale (I) | Ritualreihe mit 6 weiteren Ritualen | 1.1 | keiner |
-| Mond (I) | Mondreise über 29 Tage | 1.2 | keiner (oder Abo, E16) |
-| Zahlen (G) | Namenszahlen | 1.3+ | keiner |
-| Gestaltung | Edition-Siegel im Ex Libris, ein zusätzlicher Kartenrücken (A31, siehe Asset-Plan) | 1.0 | 1 Bild |
+| K1 | Enthüllung des Archetyps | unter dem Enthüllungstext und dem Teilen: eine ruhige Karte „Dein Profil geht tiefer“ mit zwei echten Sätzen aus dem eigenen Beziehungsmuster | erste Sitzung |
+| K2 | nach der Botschaft der ersten Tageskarte | **einmalig** eine eigene Seite „ARCANA Edition“: Inhalt, Preis, „Kaufen“ und gleichwertig „Später“. Erscheint nie wieder von selbst | erste Sitzung |
+| K3 | Ich › Archetyp, Ende des Profils | Leseprobe: Beziehungsmuster und innere Spannungen beginnen lesbar, danach „weiter in der Edition“ | erste Sitzung |
+| K4 | Ich › Zusammenspiel | Paar wählen; Überschrift und erster Absatz frei, der Rest in der Edition | erste Sitzung |
+| K5 | Orakel › Legungswahl | Edition-Legungen als eigener, ruhig markierter Abschnitt unter den Free-Legungen, mit Beschreibung | erste Sitzung |
+| K6 | Zahlen › persönliches Jahr | der laufende Monat ist frei, die übrigen Monate in der Edition | sobald ein Geburtsdatum eingetragen ist |
+| K7 | nach einer **abgeschlossenen** Free-Legung | eine Zeile unter dem Ergebnis: „Mehr Legungen in der Edition“ | erste Legung |
+| K8 | Hinweis (A6) | je einmal an Reisetag 3 und 7, nur wenn kein Meilenstein und keine Kartenstufe ansteht | Reisetag 3 |
+| K9 | Ich › „ARCANA Edition“ | die Edition-Seite, dazu „Käufe wiederherstellen“ | immer |
+| Nie | zwischen Kartenziehen und Botschaft, in einer laufenden Legung, im Ritual, im Meilenstein-Moment, im Rückblick, in der Sicherung | – | – |
 
-**Wirtschaftliche Logik:** Die Edition kostet fast **nur Text**, keine Bilder. Inhalt entsteht in denselben Content-Modulen und durch dieselben Gates. Kein Feature braucht für die Edition eigene Technik außer den Entitlements.
+**Regeln für alle Kaufmomente:** ein Tipp schließt sie; kein Schloss-Symbol auf Inhalten, die frei sind; höchstens ein automatisches Angebot pro Tag (K2 und K8 zählen, K1 und K3 bis K7 stehen nur still an ihrem Ort); nach dem Kauf verschwinden alle Angebote. Die erste Sitzung bleibt bei ≤ 90 s bis zur Karte, weil K1 nichts blockiert und K2 erst nach der Botschaft kommt.
 
-**Gegenprüfung:** Kein Edition-Inhalt ist für das Verständnis eines Free-Inhalts nötig. Free-Legungen enden vollständig. Das Profil ist auch ohne Edition ein vollständiges Profil.
+**Nach einem Kauf:** ein kurzer Dank, das Edition-Siegel erscheint im Ex Libris, der Kartenrücken der Edition ist wählbar, der Hinweis (A6) zeigt am nächsten Tag die neuen Inhalte.
 
-### 2.3 Wo und wann die Edition erscheint
-
-| Ort | Darstellung | frühestens |
-|---|---|---|
-| Ich › „ARCANA Edition“ | eine ruhige Seite: was enthalten ist, Preis, Kaufen, Käufe wiederherstellen | Reisetag 1 (aber nicht beworben) |
-| Orakel › Legungswahl | Edition-Legungen als eigener, ruhig markierter Abschnitt unter den Free-Legungen, mit Beschreibung | Reisetag 1 |
-| Profil, Zahlen | ein Absatz „In der Edition: …“ **am Ende** der Seite, nie dazwischen | Reisetag 1 |
-| Hinweis (A6) | **einmalig** eine Vorstellung der Edition, nur wenn kein Meilenstein ansteht | Reisetag 7 |
-| Nie | erste Sitzung, Enthüllung, laufende Legung, Ritual, Meilenstein-Moment, Rückblick | – |
-
-Nach einem Kauf: ein kurzer Dank, das Edition-Siegel erscheint im Ex Libris, der Hinweis (A6) zeigt am nächsten Tag die neuen Inhalte.
+**Gestaltung:** K1, K2, die Edition-Seite und die Leseproben sind neue sichtbare Flächen. Sie entstehen als Vorschlag mit Screenshots zur Durchsicht durch den Eigentümer (D-57), bevor sie als fertig gelten.
 
 ### 2.4 Langfristige Erlöse: Premium-Decks und Themenreisen
 
@@ -138,3 +151,11 @@ Es gibt keine In-App-Analyse. Gemessen wird nur über die aggregierten Zahlen de
 | Bezahlte „Live-Deutung“, KI-Orakel | laufende Kosten, Haftung, widerspricht Leitplanken |
 | Trinkgeld / Förderkauf | wenig Wirkung, verwässert das Angebot. Später neu bewerten |
 | Lebenslanges Abo-Angebot zum Start | ohne Inhaltsstrom nicht zu rechtfertigen |
+
+## 8 · Einbau vor dem Upload (V08, D-87)
+
+Der Eigentümer hat am 30.11.2026 entschieden: In-App-Käufe gehören in die eine App und in den ersten Release, und die Edition darf schon in der ersten Sitzung angeboten werden. Der Einbau ist das Paket **V08 · Edition und In-App-Kauf (0.8.0)** mit den Bulks V08.1 bis V08.6 in `MASTER_ROADMAP_V2.md` §0.1; die Gründe und Alternativen stehen in `docs/SELF_DECISIONS.md` S-84.
+
+**Reihenfolge mit dem Upload:** Inhalte, Flächen und Kauf-Technik entstehen vor dem Upload und werden mit einem Test-Provider und im Emulator geprüft. Ein **echter Kauf** lässt sich erst prüfen, wenn das App-Bundle im internen Test von Google Play liegt und das Produkt dort angelegt ist (Lizenztester, kein echtes Geld). Der interne Test ist nicht öffentlich. Öffentlich wird 1.0 erst nach diesem Kauftest.
+
+**Offen beim Eigentümer:** Preis (E21), Umfang zum Start (E22), Durchsicht der Kaufflächen (E23), Zahlungsprofil, öffentliche Kontaktadresse und Steuer (E15), App-ID und Store-Eintrag (E11; das Kaufprodukt hängt am Eintrag).

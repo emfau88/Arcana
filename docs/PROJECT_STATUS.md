@@ -2,6 +2,7 @@
 
 **Stand:** 30.11.2026 · **Version:** 0.7.2 auf `main` (Tag `v0.7.2`, Merge `c8fd778`) · Lektorat 0.7.2 gemergt (D-85, D-86) · Feinschliff 0.7.1 gemergt (D-82, D-83, D-84); V07 „Fertigstellung 1.0“ fertig und gemergt, **QG-V07 PASS** (D-80, D-81)
 
+- **Geplant, noch nicht begonnen:** V08 · Edition und In-App-Kauf (0.8.0). Der Eigentümer will In-App-Käufe in der einen App, eingebaut vor dem Upload, mit Angebot schon in der ersten Sitzung (D-87). Regelwerk geändert, Plan in Bulks V08.1 bis V08.6 (`docs/product/MASTER_ROADMAP_V2.md` §0.1), Gründe in S-84. Der Einbau beginnt auf Zuruf. Beim Eigentümer: Preis (E21), Umfang (E22), Durchsicht der Kaufflächen (E23), Zahlungsprofil, Adresse und Steuer (E15).
 - **Fertig und gemergt:** 0.7.2 Lektorat. E18 ist entschieden: Claude hat alle Texte in DE und EN gelesen und korrigiert (D-85). 204 Textzeilen geändert, keine neuen Inhalte (S-83); QG-0.7.2 PASS, schlank nach D-83. Pull Request [#16](https://github.com/emfau88/Arcana/pull/16), Merge `c8fd778`, Tag `v0.7.2` (D-86). Mit dem Merge ist D-08 freigegeben, die Archetyp-Namen bleiben.
 - **Offen aus dem Lektorat:** Der Eigentümer fragt, ob die Aussagen darüber, wie andere Menschen dich sehen, zu stark abgeschwächt wurden. Die Liste mit 14 Stellen, davon 8 als unsicher markiert, steht in `docs/LEKTORAT_ABSCHWAECHUNG.md` (D-86). Die Texte bleiben, bis der Eigentümer entscheidet.
 - **Davor gemergt:** 0.7.1 Feinschliff aus der unabhängigen Prüfung vom 29.11.2026 (Bulks in `docs/product/MASTER_ROADMAP_V2.md` §0.1). Ohne 200 % Schrift und ohne Google Play (D-82); seit D-83 schlank mit minimalen Tests, Bulk 2, 5 und 7 zurückgestellt. Pull Request [#14](https://github.com/emfau88/Arcana/pull/14), Merge `baf51fd`, Tag `v0.7.1` (D-84).
@@ -130,7 +131,7 @@ Behobene Fehler bis 0.7.0 (B-01 bis B-10, B-12 bis B-18) stehen im Archiv.
 
 **0.7.2 Lektorat** ist fertig und gemergt (schlank nach D-83, Bericht „QG-0.7.2“; Pull Request #16, `c8fd778`, Tag `v0.7.2`, D-86): `npm run check` PASS mit 402 Unit-Tests, Inhalts-Gate 0 Fehler und 0 Warnungen; E2E, Kontrast, Leistung und Android NOT RUN mit Begründung im Bericht (nur Texte, kein Test prüft einen geänderten Text). Auf GitHub waren alle vier Checks grün (check und e2e je zweimal).
 
-**Als Nächstes:** die Punkte des Eigentümers: Abschwächung im Lektorat prüfen (`docs/LEKTORAT_ABSCHWAECHUNG.md`, D-86), Bilder A35/A36, echtes Gerät; danach nur auf Zuruf der Schritt „Veröffentlichung“ (D-74). Die Pages-Vorschau zeigt 0.7.2 (D-86). Jubiläen und der Meilenstein an Tag 50 kommen nach dem Release (D-76).
+**Als Nächstes:** auf Zuruf V08 Edition und In-App-Kauf (D-87), vor dem Upload; daneben die Punkte des Eigentümers: Abschwächung im Lektorat prüfen (`docs/LEKTORAT_ABSCHWAECHUNG.md`, D-86), Bilder A35/A36, echtes Gerät; danach nur auf Zuruf der Schritt „Veröffentlichung“ (D-74). Die Pages-Vorschau zeigt 0.7.2 (D-86). Jubiläen und der Meilenstein an Tag 50 kommen nach dem Release (D-76).
 
 ## Schnellprüfung
 

@@ -89,6 +89,7 @@ Nicht hier, sondern weiter beim Eigentümer: Veröffentlichung, Kosten, Billing,
 | S-81 | 29.11.2026 | Schnelle Fehler aus der Prüfung (0.7.1 Bulk 1, D-82) | Hinweis „wiederhergestellt“ mit derselben dunklen Fläche wie „Gespeichert“; eine Textregel für Meilenstein-Moment und Reise-Liste; eigene Sprachnamen im Satz; Löschdialog nennt alles und bietet „Vorher sichern“ als dritten Knopf | D-82, Prüfung 29.11.2026 |
 | S-82 | 29.11.2026 | Schlanker Rest von 0.7.1 (D-83) | Willkommen mit Lebenszahl; Einladung zum Geburtsdatum unter der Enthüllung; „Neu auf deiner Reise“ an Tag 2, 4, 5, 6; „Botschaft lesen“; Zahnrad oben auf „Ich“; `storage.persist()` nur im Web; Actions auf Hashes der bisherigen Versionen; Bildanfrage A35, A36 | D-82, D-83, Audit F-20, F-21, G13 |
 | S-83 | 29.11.2026 | Lektorat aller Texte DE und EN (0.7.2, E18) | 204 Textzeilen direkt korrigiert; Aussagen über andere entschärft; chalice, „joins“, drei EN-Stichworte; Geschmacksfragen offen | D-85, S-32, S-34, S-35, S-70 |
+| S-84 | 30.11.2026 | Plan für Edition und In-App-Kauf (V08, D-87) | Edition um die Person gebaut, neu „Zusammenspiel“, zwei Legungen vorgezogen; Kaufmomente K1 bis K9 mit Leseproben; Startpreis 4,99 €; Angebot nie vor der ersten Karte | D-87, E21 bis E23 |
 
 ## Nachprüfen (Prüfliste für den Eigentümer)
 
@@ -1294,3 +1295,28 @@ Inhaltsversionen: `numbers-2026-11-28.3`, `angels-2026-11-28.2`, `symbols-2026-1
 **Wechsel kostet:** Die Texte stehen in zwei Commits (`1afc852` DE, `f8422d9` EN) und lassen sich einzeln oder ganz zurücknehmen; keine Logik betroffen.
 
 **Nachweise:** `npm run check` PASS (402 Unit-Tests, Inhalts-Gate 0 Fehler, 0 Warnungen); kein E2E-Test prüft einen geänderten Text (Suche über `tests/`), daher E2E NOT RUN. Bericht „QG-0.7.2“ in `docs/GATE_REPORTS.md`.
+
+## S-84 · Plan für Edition und In-App-Kauf (V08, D-87)
+
+**Entschieden:**
+
+1. **Schwerpunkt Person.** Die Edition führt mit „Dein vollständiges Profil“ (Beziehungsmuster, innere Spannungen, Ergänzung, Ritualreihe) und dem neuen „Zusammenspiel“ zweier Archetypen (36 Paare). Legungen und Zahlen sind die Zugabe.
+2. **Mehr Umfang zum Start.** „Innerer Konflikt“ und „Lebensweg“ kommen aus 1.2 nach 1.0. Die Rollen-Texte gibt es schon, es fehlen nur Rahmen und Beschreibungen.
+3. **Kaufmomente K1 bis K9** (`MONETIZATION_CONCEPT.md` §2.3). In der ersten Sitzung: eine ruhige Karte unter der Enthüllung (K1) und einmalig eine eigene Edition-Seite nach der Botschaft der ersten Karte (K2). Sonst Leseproben am Ende echter Inhalte.
+4. **Grenzen, die bleiben.** Kein Angebot vor der ersten Karte, keines zwischen Ziehen und Botschaft, in Legung, Ritual oder Meilenstein-Moment; kein Countdown, kein erfundener Rabatt; höchstens ein automatisches Angebot pro Tag; nichts aus 0.7.2 wird gesperrt.
+5. **Startpreis 4,99 €**, später 7,99 € mit mehr Inhalt. Ohne Hinweis „nur kurz“.
+6. **Technik Option A** (eigenes Plugin mit der Play Billing Library), wie im Konzept empfohlen. Der Preis kommt zur Laufzeit von Google.
+7. **Web bleibt ohne Kaufflächen** (M6).
+
+**Warum:** Der Eigentümer will die beste Monetarisierung und hat die erste Sitzung dafür geöffnet. Üblich ist, dass Menschen in solchen Apps für Persönliches und für das Thema Beziehung zahlen und direkt nach einem erlebten Wert kaufen; für ARCANA selbst gibt es keine Messwerte, das ist eine Einschätzung. Der Eigentümer hat nur die Regel zur ersten Sitzung geöffnet, nicht AGENTS.md Regel 5 (keine Dark Patterns). Darum steht jedes Angebot nach einem Wert, ist mit einem Tipp schließbar und zeigt echten Text. Eine Sperre vor der ersten Karte würde die 90 Sekunden bis zur Karte brechen und in diesem Publikum eher Bewertungen kosten als Käufe bringen. Der niedrige Startpreis soll bei wenig Reichweite früh Käufe und Bewertungen bringen.
+
+**Alternativen:**
+
+- **Bezahlschranke direkt nach dem Fragebogen** (vor der Enthüllung oder vor der ersten Karte): in vielen Apps die höchste Kaufquote je Installation, aber ein Druckmuster, mehr Abbrüche und Erstattungen. Verworfen wegen Regel 5.
+- **Kostenlose Probezeit mit Abo:** bringt in diesem Markt auf Dauer am meisten, braucht aber laufend neuen Inhalt (E16 bleibt: frühestens nach 1.1).
+- **Nur K3 bis K9, nichts in der ersten Sitzung:** der alte Stand; der Eigentümer hat ihn ausdrücklich geöffnet.
+- **K2 weglassen** (nur die Karte K1): sanfter, vermutlich weniger Käufe. Leicht umzustellen, K2 ist ein Schalter in der Hinweis-Logik.
+- **Zusammenspiel kostenlos** als Mittel für Reichweite, Edition nur das Profil: mehr geteilte Bilder, weniger Kaufgrund. Mittelweg gewählt: Leseprobe frei und teilbar.
+- **7,99 € von Anfang an:** mehr je Kauf, vermutlich weniger Käufe; in der Play Console jederzeit änderbar.
+
+**Kosten einer Änderung:** Preis: keine (Play Console). K2 oder K8 abschalten: klein. Umfang kleiner: Texte fallen weg, keine Technik. Abo später: neues Produkt, die Edition bleibt gültig (Bestandsschutz).
