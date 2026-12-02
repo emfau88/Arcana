@@ -1,0 +1,62 @@
+{
+  "device": {
+    "sdk": 36,
+    "release": "16",
+    "screenH": 2400,
+    "status": {
+      "top": 0,
+      "bottom": 136
+    },
+    "nav": {
+      "top": 2337,
+      "bottom": 2400
+    }
+  },
+  "today": {
+    "dpr": 2.625,
+    "innerH": 2202,
+    "headTop": 11,
+    "tabTop": 2033,
+    "tabBottom": 2203,
+    "safeTop": 0,
+    "safeBottom": 0,
+    "injected": "0px"
+  },
+  "results": [
+    {
+      "check": "Android 16 (API 36): nothing under the status bar",
+      "status": "PASS",
+      "detail": "status bar 0–136 px, first heading at 147 px, safe top 0 px, WebView 2202 of 2400 px"
+    },
+    {
+      "check": "Android 16 (API 36): tab bar above the navigation bar",
+      "status": "PASS",
+      "detail": "navigation bar 2337–2400 px, tab bar ends at 2339 px, safe bottom 0 px"
+    },
+    {
+      "check": "Android 16: edge to edge",
+      "status": "INFO",
+      "detail": "the WebView sits between the bars (2202 of 2400 px)"
+    },
+    {
+      "check": "Moon on \"Heute\"",
+      "status": "PASS",
+      "detail": "Moon · Waning CrescentRest before the next beginning.To the moon calendar ›"
+    },
+    {
+      "check": "The row opens the moon page",
+      "status": "PASS",
+      "detail": "#/discover/moon?from=/today"
+    },
+    {
+      "check": "Moon drawn in the gate",
+      "status": "PASS",
+      "detail": "{\"x\":50,\"w\":146}"
+    },
+    {
+      "check": "Share card J6 drawn within 1.5 s",
+      "status": "PASS",
+      "detail": "493 ms, #/share/moon/waning-crescent?from=/discover/moon"
+    }
+  ]
+}
