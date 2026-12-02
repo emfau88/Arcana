@@ -117,6 +117,7 @@ Nicht hier, sondern weiter beim Eigentümer: Veröffentlichung, Kosten, Billing,
 | S-111 | 02.12.2026 | Papier-Klang für „Karte hinlegen“ (D-111) | Rauschen statt Sinustöne: kurzes Gleiten mit feiner Körnung, dann weiches Aufsetzen; 0,13 s statt 0,30 s; Pegel der ersten Karte wie bisher (0,6), danach 72 %, 58 %, ab der vierten 50 %; kein eigener Klang für große Legungen | D-111, D-96 |
 | S-112 | 02.12.2026 | Mond-Kachel unter „Entdecken“, Tageskarte größer und antippbar (D-114) | Kachel über der Suche statt in der Liste; nächster Neu- oder Vollmond als Datum, kein Countdown; Karte 0,96 statt 0,8 der Bühnengröße, nur ab 720 px Höhe; Tipp auf die aufgedeckte Karte öffnet die Kartenseite, ohne sichtbares Schild | D-114, S-95, S-103 |
 | S-113 | 02.12.2026 | Merge von #30 und Einreichen von 0.9.2 (D-115) | #30 mit rotem E2E gemergt (Fehler von mir), danach behoben: Test wählt „Ansehen“ genau; Version 0.9.2 mit versionCode 22 auf eigenem Branch `release/v092`; Check und E2E einmal ganz, sonst nichts; Versionshinweise en-US selbst formuliert | D-115, D-114, S-106, S-93 |
+| S-114 | 02.12.2026 | Alpha-Track in der Play Console (D-116) | Pausiert statt gelöscht, weil die Console für den eingebauten Alpha-Track kein Löschen anbietet; Prüfung von 0.9.2 dafür neu gestartet | D-116, D-115 |
 
 ## Nachprüfen (Prüfliste für den Eigentümer)
 
@@ -1763,3 +1764,12 @@ Die Texte schreibt der Agent im Auftrag des Eigentümers (D-62); wie bei der Rei
 **Geprüft:** `npm run check` PASS (501 Tests); E2E PASS (83 bestanden, 89 übersprungen, 0 fehlgeschlagen). **NOT RUN:** das signierte Bundle auf einem Gerät oder Emulator, Kontrast, Leistung. Ergebnis der Prüfung bei Google: offen.
 
 **Wechsel kostet:** Version: vier Dateien (`package.json`, `package-lock.json`, `src/app/version.ts`, `android/app/build.gradle`).
+
+## S-114 · Alpha-Track in der Play Console (D-116)
+
+**Auftrag:** den nicht mehr benötigten Alpha-Track löschen (D-116). Selbst entschieden:
+
+1. **Pausiert, nicht gelöscht.** „Geschlossener Test - Alpha“ ist der eingebaute Track; die Play Console bietet dort nur „Track pausieren“ an, kein Löschen. Pausiert heißt: die Tester bekommen die alte App 13 (1.0.11) nicht mehr. Der Track bleibt in der Liste stehen und lässt sich wieder aktivieren.
+2. **Prüfung von 0.9.2 neu gestartet.** Die Pause ist eine Änderung, die Google prüft. Sie zu senden, startet die laufende Prüfung neu; die lief erst seit wenigen Minuten, deshalb jetzt statt nach dem Live-Gang. Alternative: erst nach 0.9.2 senden (verworfen: bliebe als offener Handgriff liegen).
+
+**Stand:** beide Änderungen (Produktion 22 (0.9.2), Alpha pausieren) stehen unter „Änderungen, die überprüft werden“. Ergebnis offen.
