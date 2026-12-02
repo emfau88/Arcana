@@ -360,7 +360,7 @@ Mondphase, Mondkalender, Deutung, Neumond-Intention, Vollmond-Reflexion, 12 Ritu
   - [x] Leistung gegen `03abb3c` (§6): fünf Durchgänge, gleichauf mit v0.8.1; „Heute“ in einem Durchgang 36 ms über 1.250 ms (Streuung, v0.8.1 ebenso)
   - [x] Android-Emulator mit Android 16 und Android 14: randlose Anzeige ohne Text unter den Systemleisten, Mond, Mondseite, J6; Release-APK 15,0 MB ohne Internet-Berechtigung
   - [x] Version 0.9.0 (versionCode 20); Lizenzliste unverändert, weil keine neue Abhängigkeit; `ASSET_LICENSES.md` ergänzt; Store-Texte mit Mond in `docs/store/listing-next.json`
-  - [ ] Pull Request, Freigabe des Eigentümers, Merge, Tag `v0.9.0`
+  - [ ] Pull Request [#23](https://github.com/emfau88/Arcana/pull/23) (offen seit 02.12.2026), Freigabe des Eigentümers, Merge, Tag `v0.9.0`
   - [ ] signiertes App Bundle und Einreichen bis etwa 28.12.2026
 
 **Beim Eigentümer währenddessen:** echter Kauftest von Premium (V08.6), Blick in die Live-App 0.8.1 auf dem Handy, Durchsicht der Store-Texte aus `docs/store/listing-next.json` (dazu der neue deutsche Eintrag).

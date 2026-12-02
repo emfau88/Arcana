@@ -318,7 +318,7 @@ Nachtrag 30.11.2026 (D-86): Der Eigentümer hat den Merge freigegeben. Alle vier
 
 ## QG-0.9.0 · Mond — PASS mit Hinweisen, Pull Request offen (S-101)
 
-Version 0.9.0 (versionCode 20) · Branch `feature/v09-mond` · geprüft am 02.12.2026
+Version 0.9.0 (versionCode 20) · Branch `feature/v09-mond` · Pull Request [#23](https://github.com/emfau88/Arcana/pull/23) · geprüft am 02.12.2026
 
 Umfang: Bulk 0 Designvorschlag (S-95, D-101), Bulk 1 Astronomie (S-96), Bulk 2 Texte `moon` (S-97), Bulk 3 Mondseite (S-98), Bulk 4 Neumond-Intention und Vollmond-Reflexion (S-99), Bulk 5 Rituale, Mond auf „Heute“ und Teilen J6 (S-100). Bulk 6 ist dieses Gate (S-101).
 
