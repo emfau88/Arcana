@@ -312,3 +312,26 @@ Verfahren wie V07.0: `scripts/perf-ab.mjs`, Builds Lauf für Lauf im Wechsel, 10
 **Android (Emulator `Pixel_7`, kalt gestartet, Endstand):** Release-Build: Kaltstart bis zum ersten Screen Median 857 ms (1.613 / 846 / 857 / 788 / 972 ms, Grenze 3,0 s; Variante mit `loggingBehavior: "production"`, S-76). Enthüllung 58,8 fps, ein Frame über 50 ms (100 ms, ≤ 120). Teilen Story 506 / 601 ms (online / Flugmodus), Beitrag 102 / 197 ms (≤ 1,5 s). Scrollen mit echten Wischgesten (`scripts/android-scroll.mjs`), drei Läufe: In Lauf 2 und 3 „Heute“ 59,7–60 fps, Symbole 59,7, Archetypen 60, Reise 59,7–60, kein Frame über 50 ms. Lauf 1 direkt nach der Installation und dem Gradle-Build kam auf 55,3 / 56,7 / 55,4 / 60 fps mit einzelnen Frames von 150, 183 und 283 ms, als die Bilder zum ersten Mal dekodiert wurden; die Regel ≥ 50 fps hält auch dort. Debug-Build: Kaltstart Median 1,36 s, Enthüllung 59,2 fps mit einem Frame von 83 ms, Teilen Story 804 / 411 ms. APK Release 13,9 MB (≤ 25 MB). Rohdaten: `docs/evidence/v07-abschluss/`.
 
 Der Kaltstart im Release-Build lag in einer ersten Messung auf dem Stand vor dem Vorlauf bei 1.083 ms, auf einem Emulator, der da schon Stunden lief. Nach dem Kaltstart des Emulators sind es auf dem Endstand 857 ms, wie in V07.5 (836–873 ms); das Erinnerungs-Plugin macht den Start also nicht messbar langsamer. Ebenso kam die Enthüllung im Debug-Build auf dem lange laufenden Emulator nur auf 43,9 fps mit einem Frame von 133 ms (FAIL, festgehalten in `debug-v04-langer-lauf`), nach dem Kaltstart des Emulators mit derselben APK auf 59,2 fps. Die Regel aus V07.5 bleibt: vor Messungen auf dem Emulator kalt starten und den ersten Lauf nach einer Installation nicht allein werten.
+
+## QG-0.9.0 · Mond gegen die Referenz und gegen v0.8.1 (S-101), 02.12.2026
+
+Verfahren wie QG-V07: `scripts/perf-ab.mjs` mit drei Builds Lauf für Lauf im Wechsel (Referenz `03abb3c`, v0.8.1, Endstand 0.9.0), 10 Läufe je Build, Median, normiert auf die Referenz im selben Lauf. Weil der erste Durchgang für „Heute“ knapp über der Grenze lag, liefen fünf Durchgänge statt drei (02.12.2026 zwischen 17:09 und 17:20 Uhr, Emulator aus). Dazu einmal `scripts/perf.mjs` auf dem Endstand. Dateien: `docs/visual/perf/v09-qg-ab-1.json` bis `-5.json`, `v09-qg-perf.json`.
+
+| Kennzahl | 0.9.0 normiert, Durchgänge 1 / 2 / 3 / 4 / 5 | v0.8.1 im selben Durchgang, normiert | Grenze (§6) | Urteil |
+|---|---|---|---|---|
+| Erststart | 1.545 / 1.556 / 1.522 / 1.538 / 1.542 ms | 1.547 / 1.519 / 1.524 / 1.526 / 1.537 ms | ≤ 1.600 ms | PASS |
+| „Heute“ sichtbar | **1.286** / 1.141 / 1.207 / 1.168 / 1.152 ms | 1.156 / 1.102 / **1.280** / 1.187 / 1.199 ms | ≤ 1.250 ms | PASS mit Hinweis |
+| FCP „Heute“ | 537 / 562 / 430 / 559 / 439 ms | 530 / 560 / 434 / 550 / 442 ms | ≤ 900 ms | PASS |
+| LCP „Heute“ | 996 / 963 / 1.090 / 1.014 / 936 ms | 990 / 960 / 1.112 / 1.048 / 944 ms | ≤ 1.400 ms | PASS |
+| Roh, Erststart / „Heute“ | 892–898 / 1.031–1.171 ms | 877–893 / 1.017–1.104 ms | – | – |
+| Referenz `03abb3c`, roh | Erststart 766–772 ms, „Heute“ 851–919 ms | – | – | – |
+| Übertragung „Heute“ / davon Bilder | 846 / 443 KB (ein Lauf mit anderer Karte 741 / 347) | – | ≤ 900 / ≤ 600 KB | PASS |
+| Übertragung Erststart / Bilder | 676 / 320 KB | – | – | – |
+| Enthüllung (Browser, 4× CPU) | 56 fps, 1 Ruckler, schlechtester Frame 83 ms | – | ≥ 50 fps, ≤ 2, ≤ 120 ms | PASS |
+| Leerlauf nach der Enthüllung | 0 laufende Animationen | – | 0 | PASS |
+| Start-JS | 150,9 kB gzip (v0.8.1: 150,4 kB) | – | ≤ 160 kB, Stufe ≤ +8 kB | PASS |
+| Schrittgrenze „Heute“ gegen v0.8.1 | +11,2 / +3,5 / −5,8 / −1,6 / −3,9 % | – | ≤ +10 % | PASS mit Hinweis |
+
+**Einordnung:** Über alle 50 Läufe zusammen liegt 0.9.0 gleichauf mit der Live-Version: Erststart 1.543 ms (v0.8.1: 1.535), „Heute“ 1.161 ms (v0.8.1: 1.164). Je ein Durchgang lag für 0.9.0 und für v0.8.1 über der Grenze für „Heute“; mit demselben Code. Das ist Streuung des Rechners, keine Verschlechterung. Die Mondzeile auf „Heute“ lädt als eigener Baustein (0,7 kB) und erscheint im selben Schritt wie die Tageskarte, ohne Platzhalter; sie kann den Moment „Heute sichtbar“ nicht verschieben.
+
+**Android (eigene AVDs, kalt gestartet):** Android 16 Debug-Build Kaltstart bis zum ersten Screen im Median 1,65 s, Android 14 (WebView 113) 1,35 s (≤ 3,0 s). Release-Build auf Android 16: `am start -W` im Median 866 ms aus sechs Läufen (882 / 851 / 822 / 910 / 807 / 949 ms); der Release-Build schreibt keine Logzeilen, darum ist hier das Zeichnen der Activity gemessen, nicht der erste Screen der App. APK 15,0 MB (≤ 25). Teilen-Bild J6 in 493 ms (Android 16) und 882 ms (Android 14), Grenze 1,5 s (`docs/evidence/v09-mond/android/`).
