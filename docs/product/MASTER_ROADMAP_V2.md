@@ -384,7 +384,10 @@ Mondphase, Mondkalender, Deutung, Neumond-Intention, Vollmond-Reflexion, 12 Ritu
 - [x] Mond als große Kachel an erster Stelle unter „Entdecken“
 - [x] Tageskarte 20 % größer mit Luft, ab 720 px Höhe; aufgedeckte Karte antippbar
 - [x] `npm run check` grün, Blick im Browser in drei Größen
-- [ ] Pull Request nach `main`, Freigabe des Eigentümers, Merge
+- [x] Pull Request nach `main`, Freigabe des Eigentümers, Merge (#30, D-115)
+- [x] E2E nach dem Merge wieder grün (S-113)
+- [x] Version 0.9.2 (versionCode 22) bei Google Play zur Prüfung eingereicht (D-115, S-113)
+- [ ] Prüfung bei Google bestanden, 0.9.2 live
 
 ### Veröffentlichung (Google Play, ohne V-Nummer, nur auf Zuruf des Eigentümers, D-74)
 
