@@ -391,6 +391,10 @@ Drei Durchgänge zu je zehn Läufen im Wechsel mit der Referenz und mit `main` @
 
 Über alle 30 Läufe zusammen: Erststart 1.557 ms (`main` 1.532), „Heute“ 1.229 ms (`main` 1.211), Schritt +1,5 %. **Urteil:** PASS mit Hinweis. Der erste Durchgang lag für „Heute“ über der Grenze; in ihm hatten auch die Referenz (2,4 s) und `main` (3,1 s) Ausreißer, die beiden folgenden lagen darunter und gleichauf mit `main`. Das Start-Bundle ist gleich groß (JS +68 Bytes gzip, CSS −42 Bytes gzip); „Heute“ ändert sich nur in der Größe der Karte. Einzelmessung von Übertragung, Enthüllung und Leerlauf mit `scripts/perf.mjs`: NOT RUN (unverändert gegenüber QG-0.9.0).
 
+### Nachtrag: neues App-Icon (D-108, S-107)
+
+Nach dem Gate kam das neue App-Icon in 0.9.1 (nur Bilddateien und `scripts/export-icon.mjs`, kein Code der App). Schlank geprüft auf Wunsch des Eigentümers: `npm run check` PASS (Typecheck, ESLint, Inhalts-Gate, Unit-Tests, Build, Bundle-Budgets); Android 16 (`Arcana_API36`) Startbildschirm, App-Liste und Startbild angesehen, das Icon ist vollständig zu sehen (`docs/evidence/icon-v2/`). E2E, Android 14 und Leistung: NOT RUN (das Favicon wächst von 8,7 auf 10,0 kB und lädt nicht vor dem ersten Bild).
+
 ## Nächstes Gate
 
 Kein weiteres Paket-Gate vor 1.0. QG-V07 ist freigegeben und gemergt (D-81, `cd12379`, Tag `v0.7.0`). Der Feinschliff 0.7.1 ist ebenfalls gemergt (D-84, `baf51fd`, Tag `v0.7.1`). Das Lektorat 0.7.2 (D-85) ist ebenfalls gemergt (D-86, `c8fd778`, Tag `v0.7.2`). Danach kommt nur auf Zuruf des Eigentümers der Schritt „Veröffentlichung“ (Name, App-ID, Google-Play-Konto, Store-Eintrag, Edition mit Play Billing; D-73, D-74). Dort wird die Version 1.0.0, mit eigener Prüfung des AAB mit endgültiger ID und Signatur. Jubiläen und der Meilenstein an Tag 50 kommen nach dem Release (D-76), danach 1.1 Mondphasen. Stand 02.12.2026: 0.8.1 ist live, das Paket 0.9.0 Mond (im Plan „1.1 Mond“) hat sein Gate QG-0.9.0 oben und ist gemergt (`2b36628`, Tag `v0.9.0`, D-103); es folgen signiertes App Bundle und Einreichen, nur mit Freigabe des Eigentümers.
