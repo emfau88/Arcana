@@ -7,7 +7,6 @@
   margin-inline: auto;
 }
 .edition-items,
-.edition-spreads__list,
 .edition-year__months,
 .edition-steps {
   display: grid;
@@ -23,7 +22,6 @@
   align-items: baseline;
 }
 .edition-items__text,
-.edition-spreads__list li,
 .edition-year__text,
 .edition-steps li {
   display: grid;
@@ -55,7 +53,6 @@
 /* ------------------------------------------------ Samples and quiet lines */
 .edition-entry,
 .edition-sample,
-.edition-spreads,
 .edition-year {
   display: grid;
   gap: var(--s-3);
@@ -133,11 +130,7 @@
   text-align: center;
 }
 
-/* On the painted observatory the panel passes over the lit window while the page scrolls: the
-   descriptions read in the body colour there, as longer texts do on that stage (S-58). */
-.stage--scene-oracle .edition-spreads .small {
-  color: var(--text-1);
-}
+/* K5 in the oracle: the Edition spreads are rows of the list of spreads (oracle-stage.css, S-103). */
 
 /* "Ich": the same distance to the next panel as the pillars above it. */
 .me > .edition-entry {

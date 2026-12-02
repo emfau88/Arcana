@@ -107,6 +107,33 @@ export function availableSpreads(ctx: SpreadContext): SpreadDef[] {
   );
 }
 
+/**
+ * Oracle sample (S-103): the order in which spreads suit a theme. The classic three cards stay
+ * first everywhere (the quick way); then what fits the theme best. Spreads not named here follow,
+ * the reviews last.
+ */
+const THEME_ORDER: Readonly<Record<ThemeId, readonly SpreadId[]>> = {
+  self: ['classic-3', 'light-shadow-3', 'inner-conflict-4', 'life-arc-7', 'new-beginning-4'],
+  love: ['classic-3', 'connection-5', 'light-shadow-3', 'new-beginning-4'],
+  career: ['classic-3', 'new-beginning-4', 'light-shadow-3'],
+  change: ['classic-3', 'new-beginning-4', 'two-ways-5', 'light-shadow-3'],
+  balance: ['classic-3', 'light-shadow-3', 'new-beginning-4'],
+  creativity: ['classic-3', 'new-beginning-4', 'light-shadow-3'],
+};
+
+/**
+ * The given spreads that can be read in a theme, best fit first. A spread with a fixed theme is
+ * listed only under that theme, so choosing it never changes the theme the person picked.
+ */
+export function spreadsForTheme(spreads: readonly SpreadDef[], theme: ThemeId): SpreadDef[] {
+  const order = THEME_ORDER[theme];
+  const rank = (s: SpreadDef) => {
+    const i = order.indexOf(s.id);
+    return i >= 0 ? i : order.length + (s.review ? 1 : 0);
+  };
+  return spreads.filter((s) => s.theme === 'chosen' || s.theme === theme).sort((a, b) => rank(a) - rank(b));
+}
+
 /* ----------------------------------------------------------------- Drawing */
 
 /**
@@ -206,12 +233,19 @@ export function composeSpread(
 
 /* ------------------------------------------------------------------- Texts */
 
-/** Keys of the module `spreads` (content gate). The classic spread keeps its labels in core. */
+/**
+ * Keys of the module `spreads` (content gate). The classic spread keeps its labels in core; its
+ * position questions live here and are shown only while the cards are turned (oracle sample).
+ */
 export function spreadTextKeys(): string[] {
   const keys = ROLES.map((r) => `role.${r}.label`);
   for (const s of SPREADS) {
-    keys.push(`spread.${s.id}.name`, `spread.${s.id}.tagline`);
-    if (s.id === CLASSIC_SPREAD) continue;
+    // Oracle sample (S-103): the questions of a spread in one line, and the sentence before laying.
+    keys.push(`spread.${s.id}.name`, `spread.${s.id}.tagline`, `spread.${s.id}.asks`, `spread.${s.id}.prompt`);
+    if (s.id === CLASSIC_SPREAD) {
+      s.roles.forEach((_, i) => keys.push(`pos.${s.id}.${i + 1}.question`));
+      continue;
+    }
     keys.push(`spread.${s.id}.intro`);
     s.roles.forEach((_, i) => keys.push(`pos.${s.id}.${i + 1}.label`, `pos.${s.id}.${i + 1}.question`));
   }

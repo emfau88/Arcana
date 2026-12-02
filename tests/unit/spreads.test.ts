@@ -7,7 +7,7 @@ import { CoreOnlyProvider, TestProvider } from '../../src/domain/entitlements.ts
 import { createDraft, createSpreadDraft, finalizeReading, revealAll, revealPosition } from '../../src/domain/oracle.ts';
 import { cardEncounters, type Facts } from '../../src/domain/progress.ts';
 import { seededRng } from '../../src/domain/random.ts';
-import { availableSpreads, composeSpread, reviewCards, roleText, SPREADS, spreadTextKeys, type SpreadDef } from '../../src/domain/spreads.ts';
+import { availableSpreads, composeSpread, reviewCards, roleText, SPREADS, spreadsForTheme, spreadTextKeys, type SpreadDef } from '../../src/domain/spreads.ts';
 import { LOCALES, POSITIONS, ROLES, type CardId, type DailyRecord, type Locale, type ThemeId } from '../../src/domain/types.ts';
 import { isDraft, isReading } from '../../src/platform/storage/validate.ts';
 
@@ -49,7 +49,23 @@ describe('spread definitions (V05.2)', () => {
     }
     expect(SPREADS.filter((s) => s.right === 'edition.spreads').map((s) => s.id)).toEqual(['two-ways-5', 'connection-5', 'inner-conflict-4', 'life-arc-7']);
     expect(new Set(SPREADS.flatMap((s) => s.roles))).toEqual(new Set(ROLES));
-    expect(spreadTextKeys()).toHaveLength(100);
+    // 100 since V05.2; the oracle sample (S-103) adds a line of questions and a prompt per spread
+    // and the three questions of the classic spread.
+    expect(spreadTextKeys()).toHaveLength(121);
+  });
+
+  it('S-103: lists the spreads of a theme best fit first; a fixed theme appears only under its own theme', () => {
+    const names = (theme: ThemeId) => spreadsForTheme(SPREADS, theme).map((s) => s.id);
+    expect(names('self')).toEqual(['classic-3', 'light-shadow-3', 'inner-conflict-4', 'life-arc-7', 'new-beginning-4', 'review-week', 'review-month']);
+    expect(names('love')).toEqual(['classic-3', 'connection-5', 'light-shadow-3', 'new-beginning-4', 'review-week', 'review-month']);
+    expect(names('change')).toEqual(['classic-3', 'new-beginning-4', 'two-ways-5', 'light-shadow-3', 'review-week', 'review-month']);
+    for (const theme of themes) {
+      const listed = spreadsForTheme(SPREADS, theme);
+      expect(listed[0]?.id, theme).toBe('classic-3');
+      for (const s of listed) expect(s.theme === 'chosen' || s.theme === theme, `${s.id} under ${theme}`).toBe(true);
+    }
+    // Every spread can be found under at least one theme.
+    expect(new Set(themes.flatMap((t) => spreadsForTheme(SPREADS, t).map((s) => s.id)))).toEqual(new Set(SPREADS.map((s) => s.id)));
   });
 
   it('every card has a text in every role, in both languages', async () => {
