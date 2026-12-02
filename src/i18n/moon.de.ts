@@ -52,6 +52,17 @@ export const moonDe = {
   save: 'Festhalten',
   saved: 'Im Tagebuch gespeichert',
   toJournal: 'Im Tagebuch ansehen',
+  /* Bulk 5: rituals, the row on "Heute", sharing */
+  ritualLabel: 'Ritual für diese Phase',
+  ritualNeeds: 'Du brauchst: {needs}',
+  ritualsAll: 'Alle Rituale ansehen',
+  ritualsLess: 'Weniger anzeigen',
+  ritualFamilies: { rest: 'Ruhe', grow: 'Wachstum', release: 'Loslassen' },
+  ritualsPremium: 'Sechs weitere Rituale gehören zu Premium.',
+  premiumOpen: 'Premium ansehen',
+  rowLabel: 'Mond',
+  toCalendar: 'Zum Mondkalender',
+  share: 'Mondphase teilen',
 };
 
 export type MoonMessages = Widen<typeof moonDe>;

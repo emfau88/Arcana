@@ -47,4 +47,15 @@ export const moonEn: MoonMessages = {
   save: 'Save',
   saved: 'Saved in your journal',
   toJournal: 'View in your journal',
+  /* Bulk 5: rituals, the row on "Today", sharing */
+  ritualLabel: 'Ritual for this phase',
+  ritualNeeds: 'You need: {needs}',
+  ritualsAll: 'See all rituals',
+  ritualsLess: 'Show less',
+  ritualFamilies: { rest: 'Rest', grow: 'Growth', release: 'Letting go' },
+  ritualsPremium: 'Six more rituals come with Premium.',
+  premiumOpen: 'View Premium',
+  rowLabel: 'Moon',
+  toCalendar: 'To the moon calendar',
+  share: 'Share moon phase',
 };

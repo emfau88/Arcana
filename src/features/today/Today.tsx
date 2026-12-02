@@ -28,6 +28,8 @@ import { useReducedMotion } from '../../app/motion.ts';
 
 /** The day energy line (V06.6, A5): its own chunk, fetched only with a birth date. */
 const DayEnergy = lazy(() => import('../pillar/Pillar.tsx').then((m) => ({ default: m.DayEnergy })));
+/** The moon in the day energy (0.9.0 Bulk 5, A5, I7): without a birth date a small panel of its own. */
+const MoonPanel = lazy(() => import('../moon/MoonToday.tsx').then((m) => ({ default: m.MoonPanel })));
 /** The backup hint (V07.3): its own chunk, it shows at most once per 30 journey days. */
 const BackupHint = lazy(() => import('./BackupHint.tsx').then((m) => ({ default: m.BackupHint })));
 const ReminderOffer = lazy(() => import('./ReminderOffer.tsx').then((m) => ({ default: m.ReminderOffer })));
@@ -322,7 +324,11 @@ export function Today() {
                   <Suspense fallback={null}>
                     <DayEnergy cardOrder={today.content.cardOrder} otherHint={hints.other || hints.backup !== null || hints.offer || hints.edition !== null} />
                   </Suspense>
-                ) : null}
+                ) : (
+                  <Suspense fallback={null}>
+                    <MoonPanel />
+                  </Suspense>
+                )}
                 <div className="today__pair">
                   <section className="panel">
                     <h3 className="panel__label">

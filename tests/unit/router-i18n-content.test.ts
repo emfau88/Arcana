@@ -60,7 +60,9 @@ describe('router', () => {
     expect(parsePath('#/share/symbol/eye').route).toEqual({ name: 'share', template: 'symbol', id: 'eye' });
     expect(parsePath('#/share/journey').route).toEqual({ name: 'share', template: 'journey', id: '' });
     expect(parsePath('#/share/ex-libris').route).toEqual({ name: 'share', template: 'ex-libris', id: '' });
-    expect(parsePath('#/share/moon').route.name).toBe('notfound');
+    // 0.9.0 J6: the moon phase; the id is a phase, checked by the template table.
+    expect(parsePath('#/share/moon/full').route).toEqual({ name: 'share', template: 'moon', id: 'full' });
+    expect(parsePath('#/share/sun').route.name).toBe('notfound');
     expect(parsePath('#/share/symbol/eye/x').route.name).toBe('notfound');
     // J4 (V06.6): always the person's own life path number, never one taken from the address.
     expect(parsePath('#/share/number').route).toEqual({ name: 'share', template: 'number', id: '' });

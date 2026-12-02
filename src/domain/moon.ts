@@ -22,6 +22,7 @@ export interface MoonEvent {
 /** The eight phases in their order through one cycle. */
 export const MOON_PHASES: readonly MoonPhaseId[] = ['new', 'waxing-crescent', 'first-quarter', 'waxing-gibbous', 'full', 'waning-gibbous', 'last-quarter', 'waning-crescent'];
 export const MAIN_PHASES: readonly MainPhase[] = ['new', 'first-quarter', 'full', 'last-quarter'];
+export const isMoonPhaseId = (v: string): v is MoonPhaseId => (MOON_PHASES as readonly string[]).includes(v);
 
 const RAD = Math.PI / 180;
 const SYNODIC = 29.530588861;

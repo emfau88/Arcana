@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { litPath, MARIA, MIRROR, TURN } from './moon-shape.ts';
 import './moon-disc.css';
 
 /**
@@ -24,10 +25,9 @@ export function MoonDisc({
 }) {
   const id = useId().replace(/:/g, '');
   const f = Math.min(1, Math.max(0, fraction));
-  const k = Math.abs(1 - 2 * f) * 50;
-  const lit = f < 0.004 ? null : f > 0.996 ? 'full' : `M 50 0 A 50 50 0 0 1 50 100 A ${k.toFixed(2)} 50 0 0 ${f > 0.5 ? 1 : 0} 50 0 Z`;
-  const flip = waxing ? undefined : 'translate(100 0) scale(-1 1)';
-  const turn = south ? 'rotate(180 50 50)' : undefined;
+  const lit = litPath(f);
+  const flip = waxing ? undefined : MIRROR;
+  const turn = south ? TURN : undefined;
   const litShape = lit === 'full' ? <circle cx="50" cy="50" r="50" /> : lit ? <path d={lit} /> : null;
   // a clipPath takes shapes only (no <g>), so the mirror sits on the shape itself
   const clipShape = lit === 'full' ? <circle cx="50" cy="50" r="50" /> : lit ? <path d={lit} transform={flip} /> : null;
@@ -74,16 +74,11 @@ export function MoonDisc({
         {litShape ? (
           <g clipPath={`url(#${id}-lit)`}>
             <circle cx="50" cy="50" r="50" fill={`url(#${id}-light)`} />
-            {/* the large maria of the near side, roughly where they lie: Imbrium, Serenitatis,
-                Tranquillitatis, Crisium, Fecunditatis, Procellarum, Nubium */}
+            {/* the large maria of the near side, roughly where they lie (moon-shape.ts) */}
             <g filter={`url(#${id}-soft)`} fill="rgba(128, 116, 98, 0.16)">
-              <ellipse cx="38" cy="31" rx="12" ry="10" />
-              <ellipse cx="57" cy="32" rx="7.5" ry="7" />
-              <ellipse cx="63" cy="45" rx="9" ry="8" />
-              <ellipse cx="80" cy="37" rx="4.5" ry="5.5" />
-              <ellipse cx="74" cy="58" rx="5" ry="7" />
-              <ellipse cx="22" cy="50" rx="10" ry="17" />
-              <ellipse cx="41" cy="66" rx="7" ry="6" />
+              {MARIA.map(([cx, cy, rx, ry]) => (
+                <ellipse key={`${cx}-${cy}`} cx={cx} cy={cy} rx={rx} ry={ry} />
+              ))}
             </g>
           </g>
         ) : null}

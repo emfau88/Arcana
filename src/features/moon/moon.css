@@ -110,6 +110,10 @@
 .moon-day p {
   margin: 0 0 var(--s-2);
 }
+.moon-meaning__share {
+  display: flex;
+  margin: var(--s-3) auto 0;
+}
 .moon-meaning__question {
   font-family: var(--font-display);
   font-style: italic;
@@ -244,6 +248,56 @@
   justify-content: space-between;
   gap: var(--s-2);
   margin-top: var(--s-3);
+}
+
+/* --- rituals (Bulk 5): the ritual for this phase, all rituals on request --------------------- */
+.moon-ritual__title {
+  margin: 0 0 var(--s-2);
+}
+.moon-ritual p {
+  margin: 0 0 var(--s-2);
+}
+.moon-ritual .moon-ritual__needs {
+  color: var(--text-3);
+}
+.moon-ritual > .text-link {
+  padding: 0;
+}
+.moon-rituals {
+  display: grid;
+  gap: var(--s-4);
+  margin-top: var(--s-3);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--surface-line);
+}
+.moon-rituals__label {
+  margin: 0 0 var(--s-2);
+}
+.moon-rituals__list {
+  display: grid;
+  gap: var(--s-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.moon-rituals__item p {
+  margin: 0 0 var(--s-1);
+}
+.moon-ritual .moon-rituals__title {
+  margin-bottom: 2px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-1);
+}
+.moon-rituals__more {
+  margin: 0;
+  text-align: center;
+}
+.moon-rituals__more .text-link {
+  display: inline;
+  min-height: 0;
+  padding: 0;
 }
 
 .moon-note {

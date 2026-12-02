@@ -8,6 +8,7 @@
  */
 import type { ContentPack } from '../content/schema.ts';
 import type { LexiconSymbolId } from '../content/symbols.ts';
+import type { MoonPhaseId } from '../domain/moon.ts';
 import type { LifeNumber } from '../domain/numerology.ts';
 import type { ArchetypeId, CardId, Locale } from '../domain/types.ts';
 
@@ -81,6 +82,23 @@ export interface SignShareModel {
   readonly question: string;
 }
 
+/**
+ * J6 moon phase (0.9.0 Bulk 5): the phase drawn in its typical look, its name and the first
+ * sentence of its meaning, which names the tradition. Only the phase leaves the app: no date, no
+ * intention, no reflection, no note.
+ */
+export interface MoonShareModel {
+  readonly template: 'moon';
+  readonly phase: MoonPhaseId;
+  /** South of the tropics the moon is drawn upside down, as it is seen there (S-98). */
+  readonly south: boolean;
+  readonly locale: Locale;
+  /** "Mondphase · symbolische Deutung". */
+  readonly label: string;
+  readonly name: string;
+  readonly meaning: string;
+}
+
 /** Row labels of the journey and Ex Libris cards (UI text, the same for everyone). */
 export interface ShareRowLabels {
   readonly day: string;
@@ -126,8 +144,8 @@ export interface ExLibrisShareModel {
   readonly labels: ShareRowLabels;
 }
 
-/** Every share model (J6 joins with the moon in 1.1). */
-export type ShareModel = ArchetypeShareModel | LifeNumberShareModel | DayCardShareModel | SignShareModel | JourneyShareModel | ExLibrisShareModel;
+/** Every share model (J6 since 0.9.0). */
+export type ShareModel = ArchetypeShareModel | LifeNumberShareModel | DayCardShareModel | SignShareModel | JourneyShareModel | ExLibrisShareModel | MoonShareModel;
 
 /** Fields that must never reach a share image (IA §6: private class). */
 export type PrivateField =
@@ -164,6 +182,7 @@ export const SHARE_MODEL_KEYS: Readonly<Record<ShareModel['template'], readonly 
   symbol: ['template', 'signId', 'display', 'locale', 'label', 'name', 'meaning', 'question'],
   journey: ['template', 'locale', 'label', 'day', 'station', 'archetype', 'symbolId', 'symbolName', 'labels'],
   'ex-libris': ['template', 'locale', 'label', 'day', 'archetype', 'lifeNumber', 'symbolId', 'symbolName', 'labels'],
+  moon: ['template', 'phase', 'south', 'locale', 'label', 'name', 'meaning'],
 };
 
 /** Keys of the row labels of J5 (unit test). */
@@ -225,6 +244,8 @@ export function isComplete(model: ShareModel): boolean {
         return [model.label, model.station, ...(model.symbolId ? [model.symbolName ?? ''] : [])];
       case 'ex-libris':
         return [model.label, ...(model.symbolId ? [model.symbolName ?? ''] : [])];
+      case 'moon':
+        return [model.label, model.name, model.meaning];
     }
   })();
   return texts.every((s) => s.trim().length > 0);

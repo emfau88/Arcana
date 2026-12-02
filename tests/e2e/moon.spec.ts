@@ -58,3 +58,68 @@ test('0.9.0: intention at the new moon, chapter and filter "Mond", reflection at
   await expect(page.getByText('Sie ist gewachsen, leise.')).toBeVisible();
   expect(problems).toEqual([]);
 });
+
+/* 0.9.0 Bulk 5: the moon on "Heute", the ritual of the phase and the share card J6 (full moon). */
+
+/** The feed picture at a quarter of its size, compared with the reference (as in share.spec.ts). */
+async function compareFeed(page: Page, name: string) {
+  const img = page.locator('.share-page__preview--feed img');
+  await expect(img).toBeVisible({ timeout: 5000 });
+  const quarter = await img.evaluate(async (el: HTMLImageElement) => {
+    await el.decode();
+    const c = document.createElement('canvas');
+    c.width = Math.round(el.naturalWidth / 4);
+    c.height = Math.round(el.naturalHeight / 4);
+    c.getContext('2d')!.drawImage(el, 0, 0, c.width, c.height);
+    return c.toDataURL('image/png');
+  });
+  expect(Buffer.from(quarter.split(',')[1]!, 'base64')).toMatchSnapshot(name, { maxDiffPixelRatio: 0.01 });
+}
+
+test('0.9.0: the moon on "Heute", the ritual of the phase and the moon phase as a share card', async ({ page }, info) => {
+  test.skip(!['mobile-de-412', 'mobile-en-360'].includes(info.project.name), 'one viewport per language');
+  const t = ui(info);
+  const s = screens(info);
+  const de = String(info.project.use.locale ?? 'de').startsWith('de');
+  const m = de ? moonDe : moonEn;
+  const problems = guard(page);
+  await page.clock.setFixedTime(new Date(2026, 11, 24, 12, 0));
+  // No system share sheet in the test browser: the card is saved as a file instead.
+  await page.addInitScript(() => Object.defineProperty(navigator, 'canShare', { value: () => false, configurable: true }));
+  await completeOnboarding(page, t);
+
+  // "Heute" without a birth date: the moon alone in the day energy, the whole row leads to the moon page.
+  await page.getByRole('button', { name: t.today.draw }).click();
+  await expect(page.getByText(t.today.message, { exact: true })).toBeVisible();
+  const row = page.getByRole('button', { name: new RegExp(`^${m.rowLabel} · `) });
+  await expect(row).toContainText(m.toCalendar);
+  await row.click();
+  await expect(page).toHaveURL(/#\/discover\/moon\?from=\/today$/);
+
+  // The ritual of the phase; all rituals on request, six of them without Premium.
+  const ritual = page.getByRole('region', { name: m.ritualLabel });
+  await expect(ritual.getByText(new RegExp(`^${m.ritualNeeds.replace('{needs}', '')}`)).first()).toBeVisible();
+  await ritual.getByRole('button', { name: m.ritualsAll }).click();
+  await expect(ritual.getByRole('listitem')).toHaveCount(6);
+
+  // J6: the full moon with its name and the first sentence of its meaning, saved under a neutral name.
+  await page.getByRole('button', { name: m.share }).click();
+  await expect(page).toHaveURL(/#\/share\/moon\/full\?from=\/discover\/moon$/);
+  await expect(page.getByRole('heading', { level: 1, name: s.share.moonTitle })).toBeVisible();
+  await expect(page.getByRole('link', { name: t.nav.discover })).toHaveAttribute('aria-current', 'page');
+  const preview = page.locator('.share-page__preview img');
+  await expect(preview).toBeVisible({ timeout: 5000 });
+  expect(Number(await page.locator('.share-page__preview').getAttribute('data-export-ms')), 'export time in ms').toBeLessThanOrEqual(1500);
+  await page.getByRole('radio', { name: s.share.feed }).click();
+  await compareFeed(page, `moon-feed-${de ? 'de' : 'en'}.png`);
+  const file = page.waitForEvent('download');
+  await page.getByRole('button', { name: s.share.action, exact: true }).click();
+  expect((await file).suggestedFilename()).toBe('arcana-moon-full-feed.png');
+  await page.getByRole('button', { name: t.common.back }).click();
+  await expect(page).toHaveURL(/#\/discover\/moon$/);
+
+  // A date is not a phase: the address cannot carry a day.
+  await page.goto('./#/share/moon/2026-12-24');
+  await expect(page.getByRole('heading', { level: 1, name: t.detail.notFound })).toBeVisible();
+  expect(problems).toEqual([]);
+});

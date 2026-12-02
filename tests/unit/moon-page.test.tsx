@@ -8,10 +8,14 @@ import { AppProvider, useApp } from '../../src/app/store.tsx';
 import type { LexiconSymbolId } from '../../src/content/symbols.ts';
 import { searchDiscover } from '../../src/domain/discover-search.ts';
 import { isSouthernZone } from '../../src/domain/hemisphere.ts';
+import { MOON_RITUALS } from '../../src/domain/moon-rituals.ts';
 import { seededRng } from '../../src/domain/random.ts';
+import { TestShop, type Shop } from '../../src/domain/shop.ts';
 import type { JournalEntry, Locale } from '../../src/domain/types.ts';
 import { MoonDisc } from '../../src/features/moon/MoonDisc.tsx';
 import { MoonPage } from '../../src/features/moon/MoonPage.tsx';
+import { MoonPanel } from '../../src/features/moon/MoonToday.tsx';
+import { texts as moonTextsDe } from '../../src/content/modules/moon.de.ts';
 import { discoverDe } from '../../src/i18n/discover.de.ts';
 import { discoverEn } from '../../src/i18n/discover.en.ts';
 import { moonDe } from '../../src/i18n/moon.de.ts';
@@ -88,12 +92,13 @@ describe('moon page texts', () => {
 });
 
 /** Like the app: screens show only once the store has read its data. */
-function WhenReady() {
+function WhenReady({ today = false }: { today?: boolean }) {
   const { state } = useApp();
-  return state.status === 'ready' ? <MoonPage parsed={parsePath('#/discover/moon')} /> : null;
+  if (state.status !== 'ready') return null;
+  return today ? <MoonPanel /> : <MoonPage parsed={parsePath('#/discover/moon')} />;
 }
 
-async function page(locale: Locale, at: Date, journal: JournalEntry[] = []) {
+async function page(locale: Locale, at: Date, journal: JournalEntry[] = [], options: { shop?: Shop; today?: boolean } = {}) {
   vi.useFakeTimers({ toFake: ['Date'], now: at });
   const factory = new IDBFactory();
   const repo = new IndexedDbRepository({ factory, name: `moon-${locale}` });
@@ -103,8 +108,8 @@ async function page(locale: Locale, at: Date, journal: JournalEntry[] = []) {
   for (const j of journal) await repo.putJournalEntry(j);
   repo.close();
   render(
-    <AppProvider repo={repo} clock={{ now: () => new Date() }} rng={seededRng(3)}>
-      <WhenReady />
+    <AppProvider repo={repo} clock={{ now: () => new Date() }} rng={seededRng(3)} shop={options.shop}>
+      <WhenReady today={options.today} />
     </AppProvider>,
   );
 }
@@ -208,5 +213,71 @@ describe('Neumond-Intention and Vollmond-Reflexion on the moon page (Bulk 4)', (
     next('Zurückschauen');
     expect(screen.getByText(/keine Intention festgehalten, und das ist in Ordnung/)).toBeTruthy();
     expect(screen.queryByText(/verpasst|vergessen|leider/i)).toBeNull();
+  });
+});
+
+/* 0.9.0 Bulk 5: rituals, the moon on "Heute" and the share card J6. */
+
+const title = (id: string) => moonTextsDe[`ritual.${id}.title`]!;
+const FREE = MOON_RITUALS.filter((r) => !r.premium).map((r) => title(r.id));
+const PREMIUM = MOON_RITUALS.filter((r) => r.premium).map((r) => title(r.id));
+
+describe('moon rituals', () => {
+  it('shows the ritual for this phase and, on request, the six free rituals; Premium stays invisible without billing', async () => {
+    await page('de', new Date(2026, 11, 2, 12, 0));
+    const panel = await screen.findByRole('region', { name: 'Ritual für diese Phase' });
+    // 2 December: waning crescent, so a ritual of rest
+    const shown = within(panel).getByRole('heading', { level: 3 }).textContent!;
+    expect(['Stilles Wasser', 'Das dunkle Fenster']).toContain(shown);
+    expect(within(panel).getByText(/^Du brauchst: /)).toBeTruthy();
+    const more = within(panel).getByRole('button', { name: /Alle Rituale ansehen/ });
+    expect(more.getAttribute('aria-expanded')).toBe('false');
+    fireEvent.click(more);
+    expect(within(panel).getByRole('button', { name: /Weniger anzeigen/ }).getAttribute('aria-expanded')).toBe('true');
+    expect(within(panel).getAllByRole('listitem')).toHaveLength(6);
+    for (const t of FREE) expect(within(panel).getAllByText(t).length).toBeGreaterThan(0);
+    for (const t of PREMIUM) expect(within(panel).queryByText(t)).toBeNull();
+    expect(within(panel).getByRole('heading', { name: 'Ruhe' })).toBeTruthy();
+    expect(within(panel).getByRole('heading', { name: 'Wachstum' })).toBeTruthy();
+    expect(within(panel).getByRole('heading', { name: 'Loslassen' })).toBeTruthy();
+    // no shop: no line about Premium at all (M6)
+    expect(within(panel).queryByText(/Premium/)).toBeNull();
+  });
+
+  it('names the six more rituals once where Premium can be bought, and shows all twelve with it', async () => {
+    await page('de', new Date(2026, 11, 2, 12, 0), [], { shop: TestShop() });
+    let panel = await screen.findByRole('region', { name: 'Ritual für diese Phase' });
+    fireEvent.click(within(panel).getByRole('button', { name: /Alle Rituale ansehen/ }));
+    expect(await within(panel).findByText('Sechs weitere Rituale gehören zu Premium.')).toBeTruthy();
+    expect(within(panel).getAllByRole('listitem')).toHaveLength(6);
+    cleanup();
+    await page('en', new Date(2026, 11, 2, 12, 0), [], { shop: TestShop({ owned: true }) });
+    panel = await screen.findByRole('region', { name: 'Ritual for this phase' });
+    fireEvent.click(within(panel).getByRole('button', { name: /See all rituals/ }));
+    expect(await within(panel).findAllByRole('listitem')).toHaveLength(12);
+    expect(within(panel).queryByText(/Premium/)).toBeNull();
+  });
+
+  it('offers to share the phase of today, nothing else', async () => {
+    await page('de', new Date(2026, 11, 2, 12, 0));
+    fireEvent.click(await screen.findByRole('button', { name: 'Mondphase teilen' }));
+    expect(window.location.hash).toBe('#/share/moon/waning-crescent?from=/discover/moon');
+  });
+});
+
+describe('moon on "Heute"', () => {
+  it('shows the phase and its line as one way to the moon page (DE without a birth date)', async () => {
+    window.location.hash = '#/today';
+    await page('de', new Date(2026, 11, 24, 12, 0), [], { today: true });
+    const row = await screen.findByRole('button', { name: /^Mond · Vollmond/ });
+    expect(row.textContent).toContain('Zum Mondkalender');
+    expect(screen.getByRole('region', { name: 'Mond' })).toBeTruthy();
+    fireEvent.click(row);
+    expect(window.location.hash).toBe('#/discover/moon?from=/today');
+  });
+
+  it('speaks English as well', async () => {
+    await page('en', new Date(2026, 11, 9, 12, 0), [], { today: true });
+    expect(await screen.findByRole('button', { name: /^Moon · New Moon/ })).toBeTruthy();
   });
 });

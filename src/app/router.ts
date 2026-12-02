@@ -53,8 +53,8 @@ export type Route =
 
 /** Chapters with their own page in the book; archetypes and journey have theirs since V04. */
 export type BookPage = 'cards' | 'symbols' | 'journal' | 'rituals' | 'numbers' | 'moon';
-/** Share templates in `#/share/<template>/<id>` (V04.7 J2, V06.6 J4, V07.1 J1 J3 J5; table in share/templates.ts). */
-export const SHARE_TEMPLATES = ['archetype', 'number', 'day', 'angel', 'symbol', 'journey', 'ex-libris'] as const;
+/** Share templates in `#/share/<template>/<id>` (V04.7 J2, V06.6 J4, V07.1 J1 J3 J5, 0.9.0 J6; table in share/templates.ts). */
+export const SHARE_TEMPLATES = ['archetype', 'number', 'day', 'angel', 'symbol', 'journey', 'ex-libris', 'moon'] as const;
 export type ShareTemplate = (typeof SHARE_TEMPLATES)[number];
 const isShareTemplate = (v: string | undefined): v is ShareTemplate => (SHARE_TEMPLATES as readonly (string | undefined)[]).includes(v);
 
