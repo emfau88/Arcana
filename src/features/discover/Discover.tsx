@@ -182,6 +182,8 @@ export function DiscoverHub({ parsed }: { parsed: ParsedRoute }) {
   const { state, tx } = useApp();
   const d = useDiscoverText();
   const { status } = useModules(['symbols']);
+  // 0.9.2 (D-114): the moon is the first, large tile; its phase name and line come from the module `moon`.
+  const moonTexts = useModules(['moon']).status === 'ready';
   const [query, setQuery] = useState('');
   const [searchInput, setSearchInput] = useState<HTMLInputElement | null>(null);
   const placeholderFits = usePlaceholderFits(searchInput, d.hub.searchPlaceholder);
@@ -199,13 +201,27 @@ export function DiscoverHub({ parsed }: { parsed: ParsedRoute }) {
       body: d.hub.symbolsBody,
       emblem: <img className="discover-world__symbol" src={symbolSrc('star', true)} alt="" width={56} height={56} decoding="async" />,
     },
-    { path: '/discover/moon', title: d.hub.moon, body: d.hub.moonBody, emblem: moonEmblem(52, true) },
   ];
+  // The next new or full moon, whichever comes first, as a date (no countdown).
+  const nextMoon = moon.nextNewMoon.at < moon.nextFullMoon.at ? moon.nextNewMoon : moon.nextFullMoon;
+  const nextMoonDate = new Intl.DateTimeFormat(state.settings.locale === 'de' ? 'de-DE' : 'en-GB', { day: 'numeric', month: 'long' }).format(nextMoon.at);
   const go = (path: string) => navigate(`${path}?from=${from}`);
 
   return (
     <div className="screen discover">
       <Head eyebrow={d.hub.eyebrow} title={d.hub.title} intro={d.hub.intro} />
+      <button type="button" className="discover-moon" onClick={() => go('/discover/moon')}>
+        <span className="discover-moon__disc">{moonEmblem(84, true)}</span>
+        <span className="discover-moon__text">
+          <span className="panel__label discover-moon__label">{d.hub.moonToday}</span>
+          <span className="discover-moon__title">{moonTexts ? tx('moon', `phase.${moon.phase}.name`) : d.hub.moon}</span>
+          <span className="discover-moon__line">{moonTexts ? tx('moon', `phase.${moon.phase}.impulse`) : d.hub.moonBody}</span>
+          <span className="small discover-moon__next">{fmt(nextMoon.phase === 'new' ? d.hub.moonNextNew : d.hub.moonNextFull, { date: nextMoonDate })}</span>
+          <span className="small discover-moon__link">
+            {d.hub.moonOpen} <span aria-hidden="true">›</span>
+          </span>
+        </span>
+      </button>
       <form className="panel discover-search" role="search" onSubmit={(e) => e.preventDefault()}>
         <label className="panel__label" htmlFor="discover-search">
           {d.hub.searchLabel}

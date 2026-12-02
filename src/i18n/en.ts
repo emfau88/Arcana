@@ -79,6 +79,7 @@ export const en: Messages = {
     draw: 'Reveal card',
     drawHint: 'Take a breath. Tap the card when you are ready.',
     cardBackLabel: 'Face-down card of the day. Tap to reveal.',
+    viewCard: 'View card',
     revealing: 'Revealing the card …',
     skipAnimation: 'Skip animation',
     message: 'Your message',

@@ -31,6 +31,11 @@ export const discoverDe = {
     symbolsBody: '24 Symbole aus den Bildern der Karten und der Resonanz der Archetypen.',
     moon: 'Mond',
     moonBody: 'Mondphase, Mondkalender und Rituale für den Zyklus.',
+    /* 0.9.2: the moon as the first, large tile of the hub (D-114). */
+    moonToday: 'Mond heute',
+    moonNextNew: 'Neumond am {date}',
+    moonNextFull: 'Vollmond am {date}',
+    moonOpen: 'Zum Mondkalender',
   },
   numbers: {
     eyebrow: 'Entdecken',

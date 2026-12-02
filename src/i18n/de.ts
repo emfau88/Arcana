@@ -78,6 +78,8 @@ export const de = {
     draw: 'Karte enthüllen',
     drawHint: 'Nimm dir einen Atemzug Zeit. Tippe auf die Karte, wenn du bereit bist.',
     cardBackLabel: 'Verdeckte Tageskarte. Zum Enthüllen tippen.',
+    /** 0.9.2: the shown card opens its page in the grimoire. */
+    viewCard: 'Karte ansehen',
     revealing: 'Die Karte wird enthüllt …',
     skipAnimation: 'Animation überspringen',
     message: 'Deine Botschaft',

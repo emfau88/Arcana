@@ -115,6 +115,7 @@ Nicht hier, sondern weiter beim Eigentümer: Veröffentlichung, Kosten, Billing,
 | S-107 | 02.12.2026 | Neues App-Icon: das Bild des Eigentümers unverändert (D-108) | ganzes Bild statt Ausschnitt; adaptiver Vordergrund mit dem Bild auf zwei Dritteln der Ebene, alles in der sicheren Zone; Rand setzt die Bildkante weich fort; Startbild unverändert aus derselben Ebene; eigenes Skript `scripts/export-icon.mjs`; Store-Icon mit dem Release getauscht; schlank geprüft | D-108, S-91 |
 | S-110 | 02.12.2026 | Kaufseite von Premium neu formuliert (D-110) | Titel „Mehr über dich und deine Beziehungen“; sieben Punkte nach Nutzen statt sechs nach Stückzahl; zweite Stimme unter Vorbehalt, Geburtsdatum genannt, Legungen mit Zweck; Archetyp-Name in der Einleitung; Kaufsatz vor dem Satz zum kostenlosen Umfang; Leseprobe und alles Sichtbare darüber hinaus nur im Plan | D-110, D-87, D-88, MONETIZATION_CONCEPT §2.3 |
 | S-111 | 02.12.2026 | Papier-Klang für „Karte hinlegen“ (D-111) | Rauschen statt Sinustöne: kurzes Gleiten mit feiner Körnung, dann weiches Aufsetzen; 0,13 s statt 0,30 s; Pegel der ersten Karte wie bisher (0,6), danach 72 %, 58 %, ab der vierten 50 %; kein eigener Klang für große Legungen | D-111, D-96 |
+| S-112 | 02.12.2026 | Mond-Kachel unter „Entdecken“, Tageskarte größer und antippbar (D-114) | Kachel über der Suche statt in der Liste; nächster Neu- oder Vollmond als Datum, kein Countdown; Karte 0,96 statt 0,8 der Bühnengröße, nur ab 720 px Höhe; Tipp auf die aufgedeckte Karte öffnet die Kartenseite, ohne sichtbares Schild | D-114, S-95, S-103 |
 
 ## Nachprüfen (Prüfliste für den Eigentümer)
 
@@ -1732,3 +1733,18 @@ Die Texte schreibt der Agent im Auftrag des Eigentümers (D-62); wie bei der Rei
 **Geprüft:** `npm run check` grün (499 Tests, drei neue: der Klang endet vor der nächsten Karte, kein schmales Band sticht heraus, spätere Karten sind nie lauter). Gehört hat ihn der Eigentümer als Hörprobe im Browser; in der Android-App: NOT RUN.
 
 **Wechsel kostet:** Variante B oder C: die Werte im Block `lay` in `src/platform/sound-synth.ts` (Hörproben mit `scripts/sound-samples.mjs`); Staffelung: eine Zeile in `layGain`.
+
+## S-112 · Mond-Kachel unter „Entdecken“, Tageskarte größer und antippbar (D-114)
+
+**Auftrag:** Mond an die erste Stelle mit einer schönen Kachel; Tageskarte rund 20 % größer mit etwas Raum, antippbar, wenn es dafür schon etwas zum Zeigen gibt (D-114). Selbst entschieden:
+
+1. **Die Mond-Kachel steht über der Suche**, direkt unter der Überschrift, nicht als erste der Listen-Kacheln. Nur so ist sie ohne Scrollen sichtbar. Sie ist gebaut wie die Sternkarte im Grimoire (Messingrand, Verlauf, Bild links, Text rechts). Die drei Nachschlage-Kacheln bleiben unverändert darunter. Alternative: erste Kachel der Liste in gleicher Form (verworfen: bleibt auf 360 px unter dem Falz und sieht aus wie die anderen).
+2. **Inhalt der Kachel:** große Mondscheibe mit der Phase von jetzt (84 px, dieselbe Zeichnung wie überall), „Mond heute“, Name der Phase, ihr kurzer Satz, der nächste Neu- oder Vollmond, „Zum Mondkalender“. Name und Satz kommen aus dem Modul `moon`; bis es geladen ist, stehen „Mond“ und der bisherige Kacheltext da, damit nichts springt.
+3. **Der nächste Mond steht als Datum** („Neumond am 9. Dezember“), nicht als „in 3 Tagen“: kein Countdown, wie bei der Reise.
+4. **Karte 0,96 statt 0,8 der Bühnengröße**, also 20 % größer als nach dem Orakel-Muster (S-103), dazu etwas mehr Abstand über und unter der Karte. Nur die Karte wächst, Schein und Sockel der Bühne bleiben. Der Platz kommt von dem Feld, das bisher unter dem Hauptknopf hereinragte.
+5. **Nur ab 720 px Bildschirmhöhe.** Gemessen: bei 412 × 915 und 360 × 740 bleibt „Botschaft lesen“ ganz über der Menüleiste (40 und 33 px Luft). Bei 320 × 640 lag der Knopf schon vorher teils unter der Leiste, weil die Karte dort eine Mindestgröße hat; dort bleibt alles wie bisher.
+6. **Tipp auf die aufgedeckte Karte öffnet ihre Seite im Grimoire**, „Zurück“ führt wieder zu „Heute“. Kein sichtbares Schild; für Screenreader heißt die Karte dann „… · Karte ansehen“. Alternative: eigene Großansicht nur für das Bild (verworfen: gibt es nicht, die Kartenseite zeigt mehr).
+
+**Geprüft:** `npm run check` grün (501 Tests, Start-JS 151,3 kB bei Grenze 160). Ein Blick im Browser bei 412 × 915, 360 × 740 und 320 × 640: Lage von Karte, Knopf und Leiste gemessen, Tipp auf die Karte und Rückweg, Tipp auf die Mond-Kachel, kein waagerechter Überlauf, keine Fehler. Kein Kontrastlauf, kein E2E lokal, Android NOT RUN (D-114: schlank).
+
+**Wechsel kostet:** Kartengröße: ein Wert (`--hero-card-scale`) in `src/styles/screens.css`; Kachel zurück in die Liste: ein Eintrag in `worlds` in `src/features/discover/Discover.tsx` und den Knopf `discover-moon` entfernen.

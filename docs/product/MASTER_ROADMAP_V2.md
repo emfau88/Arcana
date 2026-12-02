@@ -379,6 +379,13 @@ Mondphase, Mondkalender, Deutung, Neumond-Intention, Vollmond-Reflexion, 12 Ritu
 - [ ] Pull Request nach `main`, Freigabe des Eigentümers, Merge
 - [ ] Hörprobe in der Android-App (Eigentümer)
 
+### 0.9.2 · Mond-Kachel und größere Tageskarte · Branch `feature/v092-mond-karte` (D-114, S-112)
+
+- [x] Mond als große Kachel an erster Stelle unter „Entdecken“
+- [x] Tageskarte 20 % größer mit Luft, ab 720 px Höhe; aufgedeckte Karte antippbar
+- [x] `npm run check` grün, Blick im Browser in drei Größen
+- [ ] Pull Request nach `main`, Freigabe des Eigentümers, Merge
+
 ### Veröffentlichung (Google Play, ohne V-Nummer, nur auf Zuruf des Eigentümers, D-74)
 
 - [ ] Name und App-ID (E11), Play-Konto mit Händlerprofil (E15), geschlossener Test nur falls nötig (E17)
