@@ -359,7 +359,7 @@ Nachtrag 02.12.2026 (D-102, S-102): Auf Wunsch des Eigentümers hat die Mondseit
 
 Nachtrag 02.12.2026 (D-103): Der Eigentümer hat den Merge freigegeben; den Gegenlauf des Kontrasts bei 320 px mit 130 % Schrift auf dem gebauten Stand hat er abgewählt (NOT RUN). Gemergt als `2b36628`, Tag `v0.9.0`. Die Pages-Vorschau zeigt 0.9.0 (Lauf 46934571070, dasselbe Start-Bündel wie der lokale Build); Mondseite und „Zurück“ dort geprüft, ohne Seitenfehler und ohne Anfragen nach außen. Signiertes App Bundle und Einreichen: offen, mit eigener Freigabe.
 
-## QG-0.9.1 · Orakel-Muster mit 0.9.1 — PASS mit Hinweis
+## QG-0.9.1 · Orakel-Muster mit 0.9.1 — PASS mit Hinweis (Pull Request [#28](https://github.com/emfau88/Arcana/pull/28))
 
 Version 0.9.1 (versionCode 21) · Branch `muster/orakel` mit `main` @ `d72a926` (0.9.1: Kaufseite #25, Papier-Klang #26) · geprüft am 02.12.2026 · Freigabe zum Mergen und Einreichen: D-107
 
