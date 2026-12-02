@@ -324,9 +324,9 @@ Aus dem ersten Blick des Eigentümers in die Live-App (30.11.2026). Vorher-Nachh
 
 Mondphase, Mondkalender, Deutung, Neumond-Intention, Vollmond-Reflexion, 12 Rituale, Mond auf „Heute“ und Teilen J6, wie in `PRODUCT_SYSTEMS.md` §I beschrieben. **Ziel:** live vor dem Neumond am 07.01.2027 (21:25 Uhr MEZ); Einreichen bei Google bis etwa 28.12.2026 (Prüfung bis zu sieben Tage). Gebaut wird erst, wenn der Eigentümer im Designvorschlag gewählt hat (D-57). Die Jubiläen mit dem Meilenstein an Reisetag 50 folgen danach; Reisetag 50 ist frühestens am 18.01.2027 erreichbar.
 
-- [ ] Bulk 0 · Designvorschlag (1/2)
+- [x] Bulk 0 · Designvorschlag (2/2), erledigt 02.12.2026
   - [x] Muster als echte Screens auf dem Branch `muster/mond` (Weg aus S-42, wird nicht gemergt): Mondseite in zwei Varianten, Mond-Zeile auf „Heute“; Screenshots DE bei 360 × 804 in `docs/evidence/v09-mond/muster/` (S-95, Empfehlung A „Mondtor“)
-  - [ ] Wahl des Eigentümers (Variante und Änderungen)
+  - [x] Wahl des Eigentümers: Variante A „Mondtor“ ohne Änderungen (D-101)
 - [ ] Bulk 1 · Astronomie (0/4)
   - [ ] `src/domain/moon.ts`: `moonPhase(date, tz)` nach Meeus Kap. 47–49: acht Phasen, Beleuchtung in %, zunehmend oder abnehmend, nächster Neu- und Vollmond mit lokaler Uhrzeit; ohne Netz und ohne neues Paket
   - [ ] Hauptphasen gelten für den lokalen Kalendertag, in den der genaue Zeitpunkt fällt; die Zwischenphasen füllen die Tage dazwischen (`CONTENT_MASTERPLAN.md` §6)
@@ -342,7 +342,7 @@ Mondphase, Mondkalender, Deutung, Neumond-Intention, Vollmond-Reflexion, 12 Ritu
   - [ ] Aktuelle Phase mit sachlicher Astronomie-Zeile (Beleuchtung, nächste Hauptphasen mit lokaler Uhrzeit) und davon getrennt die Deutung (L5)
   - [ ] Mondkalender des Monats mit gezeichneten Monden, Tag antippen zeigt Phase und Deutung, Monat vor und zurück; Textalternative für Screenreader
   - [ ] Vierte Welt im Entdecken-Hub und in der Suche
-  - [ ] Gestaltung wie die gewählte Variante aus Bulk 0
+  - [ ] Gestaltung wie die gewählte Variante A „Mondtor“ (D-101)
 - [ ] Bulk 4 · Neumond-Intention und Vollmond-Reflexion (0/4)
   - [ ] Tagebuch-Arten `moon-intention` und `moon-reflection` mit `refs.moonCycle`, additiv (D-09); Sicherung und Wiederherstellung kennen sie
   - [ ] Intention ab dem Neumondtag, Reflexion ab dem Vollmond mit der Intention desselben Zyklus; wer einen Mond auslässt, verliert nichts und liest kein Druckwort
