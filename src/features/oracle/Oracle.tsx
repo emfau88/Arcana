@@ -9,7 +9,7 @@
  * explains itself (one card, one question); spreads that suit the theme come first, the rest wait
  * under "More spreads". A sentence before laying gathers the question.
  */
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { navigate } from '../../app/router.ts';
 import { factsOf, useApp } from '../../app/store.tsx';
 import { useModules } from '../../app/useModules.ts';
@@ -54,11 +54,19 @@ export function Oracle() {
   const [savedId, setSavedId] = useState<string | null>(null);
   // Drafts that already existed when this screen opened were restored from storage.
   const [restoredDraftId] = useState(state.draft?.id ?? null);
+  const saved = savedId ? state.readings.find((r) => r.id === savedId) : undefined;
+  const view = state.draft ? 'draft' : saved ? 'saved' : 'choose';
+  // S-104: the choice starts at its title, also after "New reading", "Change selection" or a discarded
+  // reading. These change the view without a new route, so App's reset to the top does not run.
+  const lastView = useRef(view);
+  useEffect(() => {
+    if (view === 'choose' && lastView.current !== 'choose') document.getElementById('main')?.scrollTo({ top: 0 });
+    lastView.current = view;
+  }, [view]);
 
   if (state.draft) {
     return <DraftReading draft={state.draft} restored={restoredDraftId === state.draft.id} onSaved={setSavedId} onLeave={remember} />;
   }
-  const saved = savedId ? state.readings.find((r) => r.id === savedId) : undefined;
   if (saved) return <SavedReading reading={saved} onNew={() => setSavedId(null)} />;
   return <OracleEntry initial={lastChoice} />;
 }
@@ -93,8 +101,6 @@ function OracleEntry({ initial }: { initial: Choice | null }) {
   const showMore = moreOpen ?? more.some((s) => s.id === spread.id);
   // K5: Edition spreads of this theme, where the Edition can be bought and is not owned yet.
   const premium = texts && !has('edition.spreads') ? spreadsForTheme(SPREADS.filter((s) => s.right === 'edition.spreads'), theme) : [];
-  const labels =
-    spread.id === CLASSIC_SPREAD ? POSITIONS.map((p) => pack.positionLabels[p][locale]) : spread.roles.map((_, i) => texts?.[`pos.${spread.id}.${i + 1}.label`] ?? '');
   // A review lays the thread card face up; only the new card is drawn.
   const toDraw = spread.review ? 1 : spread.roles.length;
   const drawLabel = toDraw === 3 ? t.oracle.draw : t.oracle.drawCount[toDraw as 1 | 4 | 5 | 7];
@@ -139,7 +145,11 @@ function OracleEntry({ initial }: { initial: Choice | null }) {
   );
 
   return (
-    <div className="screen oracle oracle-stage" style={stageStyle(spread.roles.length)}>
+    // Oracle sample, step 2 (S-104): the choice is its own scene, right under the title. The empty
+    // places on the table are gone (the line of questions tells the number of cards); the painting
+    // waits zoomed on the moon window and dimmed, and moves down to the table once the cards are laid
+    // (`oracle-stage--choose` in oracle-stage.css).
+    <div className="screen oracle oracle-stage oracle-stage--choose">
       <div className="oracle-stage__top">
         <header className="screen-head">
           <Flank className="screen-head__flank">{t.oracle.eyebrow}</Flank>
@@ -148,24 +158,12 @@ function OracleEntry({ initial }: { initial: Choice | null }) {
           </h1>
         </header>
       </div>
-      {/* 0.8.1: before the cards are laid the table shows the empty places of the chosen spread,
-          each with its number and name, so the count and the layout are seen before drawing. */}
-      <ol className="stage-spread stage-spread--empty" data-n={labels.length}>
-        {labels.map((label, i) => (
-          <li key={`${spread.id}-${i}`} className="stage-spread__slot">
-            <span className="stage-spread__place">
-              <span className="stage-spread__num">{toRoman(i + 1)}</span>
-              <span className="stage-spread__pos">{label}</span>
-            </span>
-          </li>
-        ))}
-      </ol>
 
       {state.readings.length === 0 ? <p className="oracle-stage__intro">{t.oracle.intro}</p> : null}
 
       <section className="oracle-step">
         <h2 className="oracle-step__label">
-          <span className="oracle-step__n">1</span> {t.oracle.stepTheme}
+          {t.oracle.stepTheme}
         </h2>
         <div className="theme-grid" role="radiogroup" onKeyDown={onRadioGroupKey} aria-label={t.oracle.chooseTheme}>
           {pack.themes.map((th) => (
@@ -190,7 +188,7 @@ function OracleEntry({ initial }: { initial: Choice | null }) {
       {listed.length > 1 || premium.length > 0 ? (
         <section className="oracle-step">
           <h2 className="oracle-step__label">
-            <span className="oracle-step__n">2</span> {t.oracle.stepSpread}
+            {t.oracle.stepSpread}
           </h2>
           <div className="spread-list" role="radiogroup" onKeyDown={onRadioGroupKey} aria-label={t.oracle.chooseSpread}>
             {main.map(row)}
@@ -249,10 +247,11 @@ function DraftReading({
   const [lastTurned, setLastTurned] = useState<number | null>(null);
   const untouched = draft.revealed.filter((r) => !r).length === startHidden && startHidden > 0;
   const reduced = useReducedMotion();
-  // Each card is felt and heard as it lands (timed to the deal in oracle-stage.css); once without motion.
+  // Each card is felt and heard as it lands (timed to the deal in oracle-stage.css, which waits for the
+  // camera since S-104); once without motion.
   useEffect(() => {
     if (!deal) return;
-    return laySeries(reduced ? 1 : startHidden, reduced ? 0 : 420, 150);
+    return laySeries(reduced ? 1 : startHidden, reduced ? 0 : 820, 150);
   }, [deal, reduced, startHidden]);
   const next = draft.revealed.findIndex((r) => !r);
   const allUp = isFullyRevealed(draft);

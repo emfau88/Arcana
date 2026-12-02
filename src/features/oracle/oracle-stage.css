@@ -17,6 +17,14 @@
 .oracle-stage .screen-head {
   margin-bottom: var(--s-3);
 }
+/* Oracle sample, step 2 (S-104): choosing is a scene of its own. Nothing waits on the table yet, so
+   the choice follows the title directly instead of starting below the table. */
+.oracle-stage--choose .oracle-stage__top {
+  min-height: 0;
+}
+.oracle-stage--choose .screen-head {
+  margin-bottom: 0;
+}
 /* Everything above the cards: its height puts the lower edge of the cards on the table. The
    painting starts at the top of the stage, the screen below the status-bar inset. */
 .oracle-stage__top {
@@ -31,7 +39,7 @@
   justify-content: center;
   column-gap: var(--row-gap);
 }
-.stage--scene-oracle :is(.flank__text, .screen-head h1, .oracle-stage__theme, .oracle-stage__tagline, .oracle__ethics, .oracle__controls p, .spread__name, .spread__pos, .stage-spread__pos, .interpretation__intro) {
+.stage--scene-oracle :is(.flank__text, .screen-head h1, .oracle-stage__theme, .oracle-stage__tagline, .oracle__ethics, .oracle__controls p, .spread__name, .spread__pos, .interpretation__intro) {
   text-shadow:
     0 1px 10px rgba(6, 8, 18, 0.95),
     0 0 2px rgba(6, 8, 18, 0.9);
@@ -39,14 +47,16 @@
 /* Contrast on A03 (S-58): the moonlit window behind the position names and the lit table top are
    brighter than the other rooms. The halo there is denser, and buttons and the saved note get the
    dark fill they have in the room of "Ich" (S-23), so every reading text reaches 4.5:1. */
-.stage--scene-oracle :is(.spread__pos, .stage-spread__pos, .stage-spread__num, .spread__name, .oracle-stage__theme, .oracle-stage__tagline, .oracle__ethics, .oracle__controls p, .interpretation__intro) {
+.stage--scene-oracle :is(.spread__pos, .spread__name, .oracle-stage__theme, .oracle-stage__tagline, .oracle__ethics, .oracle__controls p, .interpretation__intro) {
   text-shadow:
     0 0 2px rgba(6, 8, 18, 0.95),
     0 0 6px rgba(6, 8, 18, 0.85),
     0 1px 12px rgba(6, 8, 18, 0.9);
 }
-/* 0.8.1: the lines of the entry stand on the lit floor of the painting as well. */
-.stage--scene-oracle :is(.oracle-stage__intro, .oracle-step__label, .oracle-stage__prompt, .spread-more) {
+/* 0.8.1: the lines of the entry stand on the lit floor of the painting as well. S-104: while
+   choosing, the eyebrow stands on the zoomed window light (3.3:1 with the light halo). */
+.stage--scene-oracle :is(.oracle-stage__intro, .oracle-step__label, .oracle-stage__prompt, .spread-more),
+.stage--scene-oracle .oracle-stage--choose .screen-head .flank__text {
   text-shadow:
     0 0 2px rgba(6, 8, 18, 0.95),
     0 0 6px rgba(6, 8, 18, 0.9),
@@ -65,15 +75,17 @@
 /* Short labels sit right on the window light, the theme line on the lit floor: a soft dark pool under
    them, the halo of D-49 widened.
    Longer texts read in the body colour instead of grey (as on "Ich", S-23). */
-.stage--scene-oracle :is(.spread__pos, .stage-spread__pos, .stage-spread__num, .oracle-step__label, .spread__name, .oracle-stage__theme, .oracle-stage__tagline) {
+.stage--scene-oracle :is(.spread__pos, .oracle-step__label, .spread__name, .oracle-stage__theme, .oracle-stage__tagline),
+.stage--scene-oracle .oracle-stage--choose .screen-head .flank__text {
   position: relative;
 }
 .stage--scene-oracle .oracle-stage__tagline {
   isolation: isolate;
 }
-/* 0.9.0 Bulk 6: the step labels and the numerals of the empty places stand on the window light as
-   well (3.88 and 4.26:1 at 360 px before). */
-.stage--scene-oracle :is(.spread__pos, .stage-spread__pos, .stage-spread__num, .oracle-step__label, .spread__name, .oracle-stage__theme, .oracle-stage__tagline)::before {
+/* 0.9.0 Bulk 6: the step labels stand on the window light as well (3.88:1 at 360 px before).
+   S-104: so does the eyebrow while choosing (3.7:1 at 360 px with the dense halo alone). */
+.stage--scene-oracle :is(.spread__pos, .oracle-step__label, .spread__name, .oracle-stage__theme, .oracle-stage__tagline)::before,
+.stage--scene-oracle .oracle-stage--choose .screen-head .flank__text::before {
   content: '';
   position: absolute;
   inset: -6px -10px;
@@ -81,7 +93,11 @@
   background: radial-gradient(closest-side, rgba(6, 8, 18, 0.72), rgba(6, 8, 18, 0.45) 62%, transparent);
   pointer-events: none;
 }
-.stage--scene-oracle :is(.spread__pos, .stage-spread__pos) {
+/* S-104: the position names keep the lighter gold of S-58. They stand above the glow of the ring
+   that marks the next card: while it breathes it reached under the name (3.8:1), so name and its
+   soft pool are painted above it. */
+.stage--scene-oracle .spread__pos {
+  z-index: 1;
   color: #f0dcae;
 }
 .stage--scene-oracle :is(.oracle-stage__tagline, .oracle__ethics, .oracle__controls p, .interpretation__intro) {
@@ -117,29 +133,15 @@
   margin-top: var(--s-4);
 }
 .oracle-step__label {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+  /* S-104: like the panel labels of "Ich" and "Entdecken" (base.css .panel__label), a step lighter
+     in colour for the painted room. */
   margin: 0 0 var(--s-2);
   font-family: var(--font-body, inherit);
-  font-size: 0.74rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
+  font-size: var(--fs-eyebrow);
+  font-weight: 700;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #f0dcae;
-}
-.oracle-step__n {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  border: 1px solid var(--brass-400);
-  background: rgba(14, 12, 32, 0.85);
-  font-size: 0.74rem;
-  letter-spacing: 0;
-  color: #fff4d2;
+  color: var(--brass-300);
 }
 .spread-list {
   display: grid;
@@ -172,13 +174,16 @@
   outline-offset: 2px;
 }
 .spread-row__name {
+  /* S-104: list titles elsewhere (worlds in "Entdecken", moon rituals, the grimoire) are set in the
+     display face; the spreads now are too. */
   min-width: 0;
-  font-weight: 700;
-  font-size: 0.95rem;
-  line-height: 1.25;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.18rem;
+  line-height: 1.2;
 }
 .spread-row[aria-checked='true'] .spread-row__name {
-  color: #fff4d2;
+  color: var(--text-1);
 }
 /* Oracle sample (S-103): what the cards of a spread ask, on every row. The number of cards follows
    from it (one card, one question) and stands small beside the name; the marks per card are gone. */
@@ -233,7 +238,7 @@
   font: inherit;
   font-size: 0.88rem;
   font-weight: 700;
-  color: #f0dcae;
+  color: var(--brass-300);
   cursor: pointer;
 }
 .spread-more__chevron {
@@ -274,7 +279,7 @@
   background:
     linear-gradient(180deg, rgba(216, 184, 121, 0.3), rgba(216, 184, 121, 0.14)),
     rgba(14, 12, 32, 0.85);
-  color: #fff4d2;
+  color: var(--text-1);
 }
 .theme-pill:focus-visible {
   outline: 2px solid var(--brass-300);
@@ -316,39 +321,15 @@
   font-style: italic;
   font-size: 1.02rem;
   line-height: 1.3;
-  color: #f0dcae;
-}
-
-/* ------------------------------------------------------------- Empty places (entry, 0.8.1) */
-.stage-spread__place {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  width: 100%;
-  aspect-ratio: 2 / 3;
-  padding: 0;
-  border-radius: 7px;
-  border: 1px dashed var(--brass-line-strong);
-  background: rgba(10, 12, 26, 0.62);
-  box-shadow: inset 0 0 18px rgba(216, 184, 121, 0.08);
-}
-.stage-spread--empty .stage-spread__pos {
-  margin-inline: 0;
-  max-width: 100%;
-  font-size: 0.57rem;
-  letter-spacing: 0;
-}
-.stage-spread--empty .stage-spread__pos::before {
-  content: none;
+  color: var(--brass-300);
 }
 
 /* ------------------------------------------------------------- Laying and turning (0.8.1) */
-/* A new draft: the cards come down onto the table one after another (transform and opacity only). */
+/* A new draft: the cards come down onto the table one after another (transform and opacity only).
+   S-104: the first lands as the camera arrives at the table (below), not before. */
 .spread--deal .ocard:not(.is-up) {
   animation: oracle-deal 460ms var(--ease-out) both;
-  animation-delay: calc(var(--i, 0) * 150ms + 80ms);
+  animation-delay: calc(var(--i, 0) * 150ms + 480ms);
 }
 @keyframes oracle-deal {
   0% {
@@ -374,7 +355,7 @@
   animation: oracle-next 1300ms var(--ease-in-out) 3 both;
 }
 .spread--deal .spread__slot.is-next .ocard::after {
-  animation-delay: 900ms;
+  animation-delay: 1300ms;
 }
 @keyframes oracle-next {
   0%,
@@ -408,7 +389,7 @@
   font-style: italic;
   font-size: 1.15rem;
   line-height: 1.3;
-  color: #fff4d2;
+  color: var(--text-1);
 }
 .oracle__next-hint {
   font-size: 0.84rem;
@@ -421,71 +402,32 @@
   gap: 0 var(--s-3);
 }
 
-/* ------------------------------------------------------------- Face-down row (entry) */
-.stage-spread {
-  display: grid;
-  grid-template-columns: repeat(var(--n, 3), var(--card-w));
-  justify-content: center;
-  gap: var(--row-gap);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.stage-spread .ocard,
+/* ------------------------------------------------------------- Cards on the table */
 .oracle-stage--laid .spread .ocard {
   filter: drop-shadow(0 16px 12px rgba(0, 0, 0, 0.6));
 }
-.stage-spread__slot {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-}
-.stage-spread__pos {
-  /* "HERAUSFORDERUNG" fits on one line by reaching a little into the gaps (design plan point 4). */
-  margin-inline: -14px;
-  max-width: calc(100% + 28px);
-  font-size: 0.7rem;
-  font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  text-align: center;
-  overflow-wrap: anywhere;
-  hyphens: auto;
-  color: #f0dcae;
-}
 /* Two, four or five cards: longer names of several words wrap within their own column. */
-:is(.stage-spread, .spread):not([data-n='3']) :is(.stage-spread__pos, .spread__pos) {
+.spread:not([data-n='3']) .spread__pos {
   margin-inline: -4px;
   max-width: calc(100% + 8px);
 }
 /* Seven cards (V08, Lebensbogen): two rows, four and three, the second one centred. Each card
    takes two of eight half columns, so the row of three can start half a card further in. */
-:is(.stage-spread, .spread)[data-n='7'] {
+.spread[data-n='7'] {
   grid-template-columns: repeat(8, minmax(0, 1fr));
   column-gap: 0;
   row-gap: var(--s-4);
 }
-:is(.stage-spread, .oracle-stage--laid .spread)[data-n='7'] {
+.oracle-stage--laid .spread[data-n='7'] {
   grid-template-columns: repeat(8, calc((var(--card-w) + var(--row-gap)) / 2));
 }
-:is(.stage-spread, .spread)[data-n='7'] > li {
+.spread[data-n='7'] > li {
   grid-column: span 2;
   padding-inline: calc(var(--row-gap) / 2);
 }
-:is(.stage-spread, .spread)[data-n='7'] > li:nth-child(5) {
+.spread[data-n='7'] > li:nth-child(5) {
   grid-column: 2 / span 2;
 }
-.stage-spread__num {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 0.95rem;
-  letter-spacing: 0.16em;
-  color: var(--brass-400);
-}
-
 /* ------------------------------------------------------------- Reading texts */
 .interpretation__ask {
   margin: 2px 0 0;
@@ -536,5 +478,30 @@
   .oracle-stage {
     --row-w: calc(100vw - 2 * var(--s-3));
     --row-gap: var(--s-2);
+  }
+}
+
+/* ------------------------------------------------------------- The camera (S-104) */
+/* While choosing, the camera looks up at the moon window: the painting is zoomed on the moon, which
+   then stands behind the title, and dimmed like the quiet rooms, so the lists read on it. Once the
+   cards are laid the camera moves back and down to the lit table; choosing again moves it up.
+   Transform and opacity only, on the painting of World (ui/World.tsx). The moon lies 33 % of the
+   painting's width below its top edge (ui/world.css sizes the painting by its width). */
+.stage--scene-oracle .world-scene__image {
+  --paint-w: max(118cqw, calc(0.57 * var(--world-h, 100cqh)));
+  transform-origin: 50% calc(0.33 * var(--paint-w));
+  transition:
+    opacity 900ms var(--ease-out),
+    transform 1000ms var(--ease-in-out);
+}
+.stage--scene-oracle:has(.oracle-stage--choose) .world-scene__image {
+  transform: translateY(calc(-0.16 * var(--paint-w))) scale(1.18);
+}
+.stage--scene-oracle:has(.oracle-stage--choose) .world-scene__dim {
+  opacity: 0.7;
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage--scene-oracle .world-scene__image {
+    transition: opacity 900ms var(--ease-out);
   }
 }
