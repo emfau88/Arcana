@@ -1,0 +1,78 @@
+{
+ "android": "14",
+ "down": {
+  "fps": 59.6,
+  "janks": 0,
+  "worstMs": 33,
+  "runs": [
+   {
+    "frames": 157,
+    "fps": 55.1,
+    "janks": 1,
+    "worstMs": 200
+   },
+   {
+    "frames": 168,
+    "fps": 60,
+    "janks": 0,
+    "worstMs": 17
+   },
+   {
+    "frames": 164,
+    "fps": 58.2,
+    "janks": 1,
+    "worstMs": 100
+   },
+   {
+    "frames": 168,
+    "fps": 59.6,
+    "janks": 0,
+    "worstMs": 33
+   },
+   {
+    "frames": 168,
+    "fps": 59.6,
+    "janks": 0,
+    "worstMs": 33
+   }
+  ]
+ },
+ "up": {
+  "fps": 58.8,
+  "janks": 0,
+  "worstMs": 50,
+  "runs": [
+   {
+    "frames": 102,
+    "fps": 58.8,
+    "janks": 0,
+    "worstMs": 50
+   },
+   {
+    "frames": 95,
+    "fps": 56.4,
+    "janks": 1,
+    "worstMs": 117
+   },
+   {
+    "frames": 92,
+    "fps": 54.1,
+    "janks": 1,
+    "worstMs": 183
+   },
+   {
+    "frames": 100,
+    "fps": 59.4,
+    "janks": 0,
+    "worstMs": 33
+   },
+   {
+    "frames": 101,
+    "fps": 59.4,
+    "janks": 0,
+    "worstMs": 33
+   }
+  ]
+ },
+ "status": "PASS"
+}

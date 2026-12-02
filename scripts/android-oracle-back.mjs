@@ -77,6 +77,17 @@ const scale = () => evaluate(`(() => { const i = document.querySelector('.world-
 if (await waitFor('button', 8000)) await clickText([de.welcome.skipAll, en.welcome.skipAll]);
 await waitFor('.tabbar');
 await evaluate(`(location.hash = '#/oracle', true)`);
+await waitFor('.oracle-stage');
+await sleep(1500);
+// A reading left by an earlier run (open, complete or saved) is cleared first through the UI.
+for (let i = 0; i < 4 && (await scene()) !== 'choice'; i++) {
+  if (await has('.oracle__saved')) await click('.oracle__actions .btn--primary');
+  else if (await has('.oracle__links')) await evaluate(`(document.querySelectorAll('.oracle__links button')[1]?.click(), true)`);
+  else await click('.oracle__actions .btn--quiet');
+  await sleep(700);
+  if (await has('dialog[open]')) await click('dialog[open] .btn--danger');
+  await sleep(1500);
+}
 await waitFor('.oracle__draw');
 await sleep(1500);
 note('Start on the choice', (await scene()) === 'choice', `scene ${await scene()}, painting scale ${await scale()}`);

@@ -1,0 +1,40 @@
+{
+ "android": "14",
+ "results": [
+  {
+   "check": "Start on the choice",
+   "status": "PASS",
+   "detail": "scene choice, painting scale 1.18"
+  },
+  {
+   "check": "Back on the table before turning goes to the choice",
+   "status": "PASS",
+   "detail": "scene choice, #/oracle, painting scale 1 → 1.18"
+  },
+  {
+   "check": "Back after turning a card leaves to \"Heute\"",
+   "status": "PASS",
+   "detail": "#/today"
+  },
+  {
+   "check": "The begun reading waits on the oracle",
+   "status": "PASS",
+   "detail": "scene table, notice true"
+  },
+  {
+   "check": "Back closes the question to discard, the reading stays",
+   "status": "PASS",
+   "detail": "dialog was open, now closed, scene table"
+  },
+  {
+   "check": "Back after saving goes to the choice",
+   "status": "PASS",
+   "detail": "saved view true, now scene choice, #/oracle"
+  },
+  {
+   "check": "Back on the choice goes to \"Heute\" as before",
+   "status": "PASS",
+   "detail": "#/today"
+  }
+ ]
+}
