@@ -52,7 +52,7 @@ export type Route =
   | { name: 'notfound'; path: string };
 
 /** Chapters with their own page in the book; archetypes and journey have theirs since V04. */
-export type BookPage = 'cards' | 'symbols' | 'journal' | 'rituals' | 'numbers';
+export type BookPage = 'cards' | 'symbols' | 'journal' | 'rituals' | 'numbers' | 'moon';
 /** Share templates in `#/share/<template>/<id>` (V04.7 J2, V06.6 J4, V07.1 J1 J3 J5; table in share/templates.ts). */
 export const SHARE_TEMPLATES = ['archetype', 'number', 'day', 'angel', 'symbol', 'journey', 'ex-libris'] as const;
 export type ShareTemplate = (typeof SHARE_TEMPLATES)[number];
@@ -95,7 +95,7 @@ export function parsePath(rawPath: string): ParsedRoute {
         if (seg[1] === 'reading' && seg[2]) return { name: 'reading', id: seg[2] };
         // V04 links to the history land in the journal, which now holds it (V05.3).
         if ((seg[1] === 'history' || seg[1] === 'journal') && seg[2] === undefined) return { name: 'bookChapter', chapter: 'journal' };
-        if ((seg[1] === 'cards' || seg[1] === 'rituals' || seg[1] === 'symbols' || seg[1] === 'numbers') && seg[2] === undefined) return { name: 'bookChapter', chapter: seg[1] };
+        if ((seg[1] === 'cards' || seg[1] === 'rituals' || seg[1] === 'symbols' || seg[1] === 'numbers' || seg[1] === 'moon') && seg[2] === undefined) return { name: 'bookChapter', chapter: seg[1] };
         if (seg[1] === 'archetypes') return seg[2] ? { name: 'archetypeDetail', id: seg[2] } : { name: 'archetypes' };
         if (seg[1] === 'journey' && seg[2] === undefined) return { name: 'journey' };
         if (seg[1] === 'chapter' && seg[2]) return { name: 'chapter', id: seg[2] };
@@ -152,6 +152,7 @@ const ALLOWED_FROM = new Set([
   '/grimoire/rituals',
   '/grimoire/symbols',
   '/grimoire/numbers',
+  '/grimoire/moon',
   '/me',
   '/me/edition',
   '/me/pairing',

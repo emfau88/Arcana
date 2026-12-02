@@ -201,6 +201,51 @@
   color: var(--text-2);
 }
 
+/* --- Neumond-Intention and Vollmond-Reflexion (Bulk 4) ----------------------------------- */
+.moon-journal .panel__label {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+.moon-journal p {
+  margin: 0 0 var(--s-3);
+}
+.moon-journal .moon-journal__caption {
+  margin-bottom: var(--s-1);
+  font-size: var(--fs-small);
+  color: var(--text-2);
+}
+.moon-journal__quote {
+  margin: 0 0 var(--s-3);
+  padding-left: var(--s-3);
+  border-left: 2px solid var(--brass-line-strong);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--fs-lead);
+  color: var(--text-1);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.moon-journal__then {
+  color: var(--text-2);
+}
+.moon-journal__link {
+  padding: 0;
+}
+.moon-journal .moon-flow__step {
+  margin-bottom: var(--s-1);
+  color: var(--text-3);
+}
+.moon-flow__text:focus {
+  outline: none;
+}
+.moon-flow__actions {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-2);
+  margin-top: var(--s-3);
+}
+
 .moon-note {
   margin: 0;
   text-align: center;

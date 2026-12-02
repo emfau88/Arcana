@@ -15,6 +15,7 @@ import { fmt } from '../../i18n/index.ts';
 import { useMoonText, type MoonMessages } from '../../i18n/moon.ts';
 import { Flank } from '../../ui/Ornaments.tsx';
 import { MoonDisc } from './MoonDisc.tsx';
+import { MoonJournal } from './MoonJournal.tsx';
 import './moon.css';
 
 const tag = (locale: Locale) => (locale === 'de' ? 'de-DE' : 'en-GB');
@@ -111,6 +112,7 @@ export function MoonPage({ parsed: _parsed }: { parsed: ParsedRoute }) {
       ) : null}
       <Calendar todayKey={todayKey} selected={selected} onSelect={setSelected} f={f} mt={mt} name={(id) => phaseText(id, 'name')} south={south} />
       {ready && selected !== todayKey ? <DayDetail dayKey={selected} f={f} mt={mt} text={phaseText} south={south} /> : null}
+      {ready ? <MoonJournal mt={mt} long={f.long} south={south} /> : null}
       {ready ? (
         <>
           <p className="small moon-note">{tx('moon', 'about.astronomy')}</p>

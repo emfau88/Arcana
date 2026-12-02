@@ -5,17 +5,18 @@
  */
 import { localDateKey } from './clock.ts';
 import { cardEncounters, cardLevel, type Facts } from './progress.ts';
-import type { ActivityEvent, CardId, DailyRecord, Locale, SeenFlag } from './types.ts';
+import type { ActivityEvent, CardId, DailyRecord, JournalEntry, Locale, SeenFlag } from './types.ts';
 
 /* ---------------------------------------------------------------- Chapters */
 
 /**
  * Chapters in book order (PRODUCT_SYSTEMS E). Symbols and numbers joined with their worlds in V06.6,
- * between archetypes and journal and between rituals and journey. The roman numerals follow the
- * order, so tests find chapters by name, never by numeral.
+ * between archetypes and journal and between rituals and journey; the moon (0.9.0) after the numbers,
+ * so the journey stays the last chapter. The roman numerals follow the order of the chapters shown,
+ * so tests find chapters by name, never by numeral.
  */
-export type BookChapterId = 'cards' | 'archetypes' | 'symbols' | 'journal' | 'rituals' | 'numbers' | 'journey';
-export const BOOK_CHAPTERS: readonly BookChapterId[] = ['cards', 'archetypes', 'symbols', 'journal', 'rituals', 'numbers', 'journey'];
+export type BookChapterId = 'cards' | 'archetypes' | 'symbols' | 'journal' | 'rituals' | 'numbers' | 'moon' | 'journey';
+export const BOOK_CHAPTERS: readonly BookChapterId[] = ['cards', 'archetypes', 'symbols', 'journal', 'rituals', 'numbers', 'moon', 'journey'];
 
 export const CHAPTER_PATH: Readonly<Record<BookChapterId, string>> = {
   cards: '/grimoire/cards',
@@ -24,8 +25,18 @@ export const CHAPTER_PATH: Readonly<Record<BookChapterId, string>> = {
   journal: '/grimoire/journal',
   rituals: '/grimoire/rituals',
   numbers: '/grimoire/numbers',
+  moon: '/grimoire/moon',
   journey: '/grimoire/journey',
 };
+
+/**
+ * The chapters a person sees. "Mond" appears with the first moon entry (PRODUCT_SYSTEMS E6) and
+ * stays, also when its words are deleted later: a chapter never disappears again (S-49).
+ */
+export function bookChapters(journal: readonly JournalEntry[]): BookChapterId[] {
+  const moon = journal.some((j) => j.kind === 'moon-intention' || j.kind === 'moon-reflection');
+  return BOOK_CHAPTERS.filter((id) => id !== 'moon' || moon);
+}
 
 /* ----------------------------------------------------------------- Rituals */
 

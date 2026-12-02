@@ -9,7 +9,7 @@ import type { LexiconSymbolId } from '../../src/content/symbols.ts';
 import { searchDiscover } from '../../src/domain/discover-search.ts';
 import { isSouthernZone } from '../../src/domain/hemisphere.ts';
 import { seededRng } from '../../src/domain/random.ts';
-import type { Locale } from '../../src/domain/types.ts';
+import type { JournalEntry, Locale } from '../../src/domain/types.ts';
 import { MoonDisc } from '../../src/features/moon/MoonDisc.tsx';
 import { MoonPage } from '../../src/features/moon/MoonPage.tsx';
 import { discoverDe } from '../../src/i18n/discover.de.ts';
@@ -93,13 +93,14 @@ function WhenReady() {
   return state.status === 'ready' ? <MoonPage parsed={parsePath('#/discover/moon')} /> : null;
 }
 
-async function page(locale: Locale, at: Date) {
+async function page(locale: Locale, at: Date, journal: JournalEntry[] = []) {
   vi.useFakeTimers({ toFake: ['Date'], now: at });
   const factory = new IDBFactory();
   const repo = new IndexedDbRepository({ factory, name: `moon-${locale}` });
   await repo.open();
   await repo.putProfile({ answers: {}, themeId: 'self', archetypeId: 'seeker', profileVersion: 1, updatedAt: '2026-11-26T10:00:00.000Z' });
   await repo.putSettings({ locale, motion: 'system', onboardingDone: true });
+  for (const j of journal) await repo.putJournalEntry(j);
   repo.close();
   render(
     <AppProvider repo={repo} clock={{ now: () => new Date() }} rng={seededRng(3)}>
@@ -144,5 +145,68 @@ describe('moon page', () => {
     expect(screen.getByText(/^Full Moon at 02:28 · (99|100)% lit$/)).toBeTruthy();
     expect(screen.getByText(/New Moon · Thu 7 Jan, 21:24/)).toBeTruthy();
     expect(screen.getByRole('group', { name: 'Moon calendar December 2026' })).toBeTruthy();
+  });
+});
+
+describe('Neumond-Intention and Vollmond-Reflexion on the moon page (Bulk 4)', () => {
+  const intention = (text: string): JournalEntry => ({
+    id: 'i1',
+    kind: 'moon-intention',
+    dateKey: '2026-12-10',
+    text,
+    refs: { moonCycle: '2026-12-09' },
+    createdAt: '2026-12-10T19:00:00.000Z',
+    updatedAt: '2026-12-10T19:00:00.000Z',
+  });
+  const next = (label: string) => fireEvent.click(screen.getByRole('button', { name: label }));
+
+  it('guides through three steps at the new moon and then shows the intention (DE, 09.12.2026)', async () => {
+    await page('de', new Date(2026, 11, 9, 12, 0));
+    expect(await screen.findByText(/^Heute ist Neumond, ein neuer Zyklus beginnt\./)).toBeTruthy();
+    next('Intention festhalten');
+    expect(screen.getByText('Schritt 1 von 3')).toBeTruthy();
+    next('Weiter');
+    next('Weiter');
+    expect(screen.getByText('Schritt 3 von 3')).toBeTruthy();
+    const save = screen.getByRole('button', { name: 'Festhalten' });
+    expect(save.hasAttribute('disabled')).toBe(true);
+    fireEvent.change(screen.getByLabelText('Deine Intention'), { target: { value: 'Ich lasse Geduld wachsen.' } });
+    fireEvent.click(save);
+    // the field also holds the words while saving, so wait for the panel that shows them afterwards
+    expect(await screen.findByText('Deine Intention für diesen Zyklus')).toBeTruthy();
+    expect(screen.getByText('Ich lasse Geduld wachsen.').tagName).toBe('BLOCKQUOTE');
+    expect(screen.getByText(/Zum Vollmond am 24\. Dezember kannst du auf sie zurückschauen\./)).toBeTruthy();
+  });
+
+  it('can step back and cancel without writing anything', async () => {
+    await page('de', new Date(2026, 11, 15, 12, 0));
+    expect(await screen.findByText(/^Seit dem Neumond am 9\. Dezember läuft ein neuer Zyklus\./)).toBeTruthy();
+    next('Intention festhalten');
+    next('Weiter');
+    next('Zurück');
+    next('Abbrechen');
+    expect(screen.getByRole('button', { name: 'Intention festhalten' })).toBeTruthy();
+  });
+
+  it('looks back on the intention of the same cycle at the full moon (EN, 24.12.2026)', async () => {
+    await page('en', new Date(2026, 11, 24, 12, 0), [intention('In this cycle, I am growing patience.')]);
+    expect(await screen.findByText('Today is the full moon. If you like, look back on this cycle.')).toBeTruthy();
+    expect(screen.getByText('In this cycle, I am growing patience.')).toBeTruthy();
+    next('Look back');
+    expect(screen.getByText(/^Read your intention from the new moon/)).toBeTruthy();
+    next('Next');
+    next('Next');
+    fireEvent.change(screen.getByLabelText('Your reflection'), { target: { value: 'Patience grew in small ways.' } });
+    next('Save');
+    expect(await screen.findByText(/^Your reflection is now in your journal\./)).toBeTruthy();
+    expect(screen.getByText('Patience grew in small ways.').tagName).toBe('BLOCKQUOTE');
+  });
+
+  it('reflects without an intention and names nothing as missed (DE, 26.12.2026)', async () => {
+    await page('de', new Date(2026, 11, 26, 12, 0));
+    expect(await screen.findByText('Am 24. Dezember war Vollmond. Wenn du magst, schau auf diesen Zyklus zurück.')).toBeTruthy();
+    next('Zurückschauen');
+    expect(screen.getByText(/keine Intention festgehalten, und das ist in Ordnung/)).toBeTruthy();
+    expect(screen.queryByText(/verpasst|vergessen|leider/i)).toBeNull();
   });
 });

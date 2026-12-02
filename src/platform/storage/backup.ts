@@ -211,6 +211,8 @@ function refsOk(refs: Obj, c: RestoreCatalog, numbers: Readonly<Record<string, r
   return Object.entries(refs).every(([key, value]) => {
     if (value === undefined) return true;
     if (key === 'cardId') return isStr(value) && c.cardIds.has(value);
+    // 0.9.0: a moon entry names its cycle by the UTC date of its new moon
+    if (key === 'moonCycle') return isStr(value) && /^\d{4}-\d{2}-\d{2}$/.test(value);
     if (numbers[key]) return numbers[key].includes(value as number);
     return isStr(value);
   });

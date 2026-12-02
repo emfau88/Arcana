@@ -1,7 +1,8 @@
 /**
  * The Grimoire as a book (V05.3, PRODUCT_SYSTEMS E, S-55): the cover with the names of one's
  * archetypes, the Ex Libris (E4, V06.6) and the contents, then a page per chapter. Cards, symbols,
- * journal, rituals and numbers live here; archetypes and journey keep their pages from V04.
+ * journal, rituals, numbers and the moon (0.9.0) live here; archetypes and journey keep their pages
+ * from V04.
  * Everything shown is derived from stored facts. Loaded as its own chunk.
  */
 import { memo, useEffect, useMemo, useRef, useState, type JSX } from 'react';
@@ -12,9 +13,10 @@ import { useModules } from '../../app/useModules.ts';
 import { findCard, getArchetype } from '../../content/index.ts';
 import { LEXICON_SYMBOL_IDS, type LexiconSymbolId } from '../../content/symbols.ts';
 import { encounterCounts, lookupAngel } from '../../domain/angel.ts';
-import { BOOK_CHAPTERS, BOOK_OPENED, CHAPTER_PATH, metRituals, newCardLevels, type BookChapterId } from '../../domain/book.ts';
+import { BOOK_OPENED, bookChapters, CHAPTER_PATH, metRituals, newCardLevels, type BookChapterId } from '../../domain/book.ts';
 import { dateFromKey } from '../../domain/clock.ts';
 import { availableFilters, indexJournal, journalItems, queryJournal, type JournalFilter, type JournalItem } from '../../domain/journal.ts';
+import { cycleNewMoon, isMoonKind, moonCycles } from '../../domain/moon-journal.ts';
 import { numerology } from '../../domain/numerology.ts';
 import { cardEncounters, cardLevel, journeyDays, journeyDayToday, levelCounts } from '../../domain/progress.ts';
 import { discoveredSymbols, PERSONAL_SYMBOL_DAY, personalSymbol } from '../../domain/symbol-discovery.ts';
@@ -34,7 +36,8 @@ import './book.css';
 
 const base = import.meta.env.BASE_URL;
 const vignette = (name: BookChapterId | 'tailpiece') => `${base}world/vignettes/${name}.webp`;
-const numberOf = (id: BookChapterId) => toRoman(BOOK_CHAPTERS.indexOf(id) + 1);
+/** Numerals follow the chapters shown: the moon chapter appears with the first moon entry. */
+const numberOf = (id: BookChapterId, shown: readonly BookChapterId[]) => toRoman(shown.indexOf(id) + 1);
 const symbolThumb = (id: LexiconSymbolId) => `${base}symbols/thumbs/${id}.webp`;
 
 /* ------------------------------------------------------------------ Cover */
@@ -53,6 +56,8 @@ export function Book() {
   const year = state.personal?.birthDate ? numerology(state.personal.birthDate, state.todayKey).personalYear.value : null;
   const cardsNew = newCardLevels(facts, state.seen).size > 0;
   const opened = state.seen.some((f) => f.key === BOOK_OPENED);
+  const chapters = bookChapters(state.journal);
+  const cycles = moonCycles(state.journal).length;
 
   // The first visit marks the start of the "new" glow (E2), so an update does not light up every card.
   useEffect(() => {
@@ -80,6 +85,8 @@ export function Book() {
         return symbols === 0 ? s.symbolsCountNone : fmt(s.symbolsCount, { n: symbols, total: LEXICON_SYMBOL_IDS.length });
       case 'numbers':
         return year === null ? s.numbersCountNone : fmt(s.numbersCount, { n: year });
+      case 'moon':
+        return cycles === 1 ? s.moonCountOne : fmt(s.moonCount, { n: cycles });
     }
   };
   const isNew = (id: BookChapterId) => (id === 'cards' && cardsNew) || (id === 'journey' && journeyNew);
@@ -106,12 +113,12 @@ export function Book() {
         <h2 id="book-contents" className="book-page__title">
           {s.contents}
         </h2>
-        <ol className="book__chapters">
-          {BOOK_CHAPTERS.map((id) => (
+        <ol className={chapters.length > 7 ? 'book__chapters book__chapters--eight' : 'book__chapters'}>
+          {chapters.map((id) => (
             <li key={id}>
               <button type="button" className="book__chapter" onClick={() => navigate(CHAPTER_PATH[id])}>
                 <img className="book__vignette" src={vignette(id)} width={52} height={52} alt="" decoding="async" />
-                <span className="book__num">{numberOf(id)}</span>{' '}
+                <span className="book__num">{numberOf(id, chapters)}</span>{' '}
                 <span className="book__chapter-text">
                   <span className="book__chapter-title">{s.chapters[id]}</span>
                   <span className="book__count">{count(id)}</span>
@@ -233,10 +240,11 @@ function ExLibris() {
 
 function ChapterHead({ id, count, intro }: { id: BookChapterId; count: string; intro: string }) {
   const s = useScreenText().book;
+  const { state } = useApp();
   return (
     <header className="chapter-head">
       <img className="chapter-head__vignette" src={vignette(id)} width={96} height={96} alt="" decoding="async" />
-      <p className="chapter-head__num">{fmt(s.chapterNum, { n: numberOf(id) })}</p>
+      <p className="chapter-head__num">{fmt(s.chapterNum, { n: numberOf(id, bookChapters(state.journal)) })}</p>
       <h1 className="display h1" tabIndex={-1}>
         {s.chapters[id]}
       </h1>
@@ -507,9 +515,10 @@ const JournalRow = memo(function JournalRow({
     title = reading?.content.themeLabel ?? titles;
     to = `/grimoire/reading/${item.id}?from=${from}`;
   } else {
-    eyebrow = s.kinds[item.kind === 'study' ? 'study' : item.kind === 'reflection' ? 'reflection' : 'free'];
+    const kind = item.kind ?? 'free';
+    eyebrow = s.kinds[kind === 'study' || kind === 'reflection' || isMoonKind(kind) ? kind : 'free'];
     title = titles;
-    to = cards[0] ? `/grimoire/card/${cards[0].id}?from=${from}` : null;
+    to = cards[0] ? `/grimoire/card/${cards[0].id}?from=${from}` : isMoonKind(kind) ? `/grimoire/moon?from=${from}` : null;
   }
   const sub = item.source === 'daily' ? (daily?.content.themeLabel ?? '') : item.source === 'reading' ? titles : '';
   const body = (
@@ -621,6 +630,7 @@ const CHAPTER_PAGES: Readonly<Record<BookPage, () => JSX.Element>> = {
   journal: JournalChapter,
   rituals: RitualsChapter,
   numbers: NumbersChapter,
+  moon: MoonChapter,
 };
 
 /* ------------------------------------------------------------ III · Symbols */
@@ -793,6 +803,49 @@ function NumbersChapter() {
           {s.toAngels}
         </button>
       </section>
+    </>
+  );
+}
+
+/* --------------------------------------------------------------- VII · Moon */
+
+/**
+ * 0.9.0 Bulk 4 (PRODUCT_SYSTEMS E6, I4): the new moon intentions and full moon reflections, one
+ * page per cycle, newest first. The entries are the journal's own; nothing is copied.
+ */
+function MoonChapter() {
+  const { state } = useApp();
+  const s = useScreenText().book;
+  const locale = state.settings.locale;
+  const cycles = moonCycles(state.journal);
+  return (
+    <>
+      <ChapterHead id="moon" count={cycles.length === 1 ? s.moonCountOne : fmt(s.moonCount, { n: cycles.length })} intro={s.moonIntro} />
+      {cycles.length === 0 ? (
+        <div className="book-page book-empty">
+          <p className="book-empty__text">{s.moonEmpty}</p>
+        </div>
+      ) : (
+        <ol className="panel-stack book-moon">
+          {cycles.map((c) => (
+            <li key={c.id} className="panel book-moon__cycle">
+              <h2 className="panel__label">{fmt(s.moonCycle, { date: formatDate(cycleNewMoon(c.id), locale) })}</h2>
+              {c.intention ? (
+                <>
+                  <p className="small book-moon__kind">{s.moonIntention}</p>
+                  <p className="italic-serif book-moon__text">{c.intention.text}</p>
+                </>
+              ) : null}
+              {c.reflection ? (
+                <>
+                  <p className="small book-moon__kind">{s.moonReflection}</p>
+                  <p className="italic-serif book-moon__text">{c.reflection.text}</p>
+                </>
+              ) : null}
+            </li>
+          ))}
+        </ol>
+      )}
     </>
   );
 }
