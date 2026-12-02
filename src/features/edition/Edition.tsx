@@ -32,7 +32,7 @@ import './edition.css';
 export { EDITION_FIRST_KEY };
 
 /** Where each part of the Edition lives, in the order of `edition.items`. */
-const ITEM_PATHS = ['/me', '/me/pairing', '/discover/numbers', '/oracle', '/discover/moon', '/me/settings'] as const;
+const ITEM_PATHS = ['/me', '/me/pairing', '/me', '/oracle', '/discover/numbers', '/discover/moon', '/me/settings'] as const;
 
 function useBuy(onBought?: () => void) {
   const { edition } = useApp();
@@ -98,9 +98,13 @@ function Contents({ linked }: { linked: boolean }) {
 }
 
 export function EditionPage({ parsed, first }: { parsed: ParsedRoute; first: boolean }) {
-  const { actions, edition } = useApp();
+  const { actions, edition, state, pack } = useApp();
   const s = useScreenText();
   const toast = useToast();
+  // The offer names the own archetype where there is one; an open profile reads the plain lead.
+  const own = state.profile?.archetypeId;
+  const name = own ? getArchetype(pack, own).name[state.settings.locale] : null;
+  const offerLead = name ? fmt(first ? s.edition.welcomeLead : s.edition.leadNamed, { name }) : s.edition.lead;
   const toToday = () => navigate('/today', { replace: true });
   const { buy, busy } = useBuy(first ? toToday : undefined);
   const [restoring, setRestoring] = useState(false);
@@ -139,14 +143,14 @@ export function EditionPage({ parsed, first }: { parsed: ParsedRoute; first: boo
         <h1 className="display h1" tabIndex={-1}>
           {edition.owned ? s.edition.ownedTitle : first ? s.edition.welcomeTitle : s.edition.title}
         </h1>
-        <p className="lead edition-page__lead">{edition.owned ? s.edition.ownedLead : first ? s.edition.welcomeLead : s.edition.lead}</p>
+        <p className="lead edition-page__lead">{edition.owned ? s.edition.ownedLead : offerLead}</p>
       </header>
       <div className="panel-stack">
         <Contents linked={edition.owned} />
         {edition.owned ? null : (
           <section className="panel edition-page__terms">
-            <p>{s.edition.free}</p>
-            <p className="small">{s.edition.oneTime}</p>
+            <p>{s.edition.oneTime}</p>
+            <p className="small">{s.edition.free}</p>
           </section>
         )}
       </div>
