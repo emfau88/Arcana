@@ -4,6 +4,8 @@
  * the card page fetch it only when a birth date exists, so the start bundle does not grow.
  * Everything is derived from the birth date and the local day (D-09); nothing new is stored.
  */
+import { muster } from '../../app/muster.ts';
+import { MoonRow } from '../moon/MoonPage.tsx';
 import { useApp } from '../../app/store.tsx';
 import { useModules } from '../../app/useModules.ts';
 import { findCard } from '../../content/index.ts';
@@ -156,7 +158,7 @@ export function DayEnergy({ cardOrder, otherHint }: { cardOrder: number; otherHi
   const [month, day] = pd.parts;
 
   return (
-    <section className="panel day-energy" aria-labelledby="day-energy">
+    <section className={muster('today') ? 'panel day-energy day-energy--with-moon' : 'panel day-energy'} aria-labelledby="day-energy">
       <Medallion label={String(pd.value)} size="s" />
       <div className="day-energy__text">
         <h3 id="day-energy" className="panel__label">
@@ -179,6 +181,7 @@ export function DayEnergy({ cardOrder, otherHint }: { cardOrder: number; otherHi
           </button>
         </details>
       </div>
+      {muster('today') ? <MoonRow onOpen={() => navigate('/discover/moon?from=/today')} /> : null}
     </section>
   );
 }

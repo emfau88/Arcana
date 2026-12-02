@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { SMALL_SCREEN, WORLD_IMAGES, type WorldScene } from './world-images.ts';
 import './world.css';
 
@@ -6,6 +6,8 @@ export { warmWorld, type WorldScene } from './world-images.ts';
 
 const base = import.meta.env.BASE_URL;
 const CORNERS = ['tl', 'tr', 'bl', 'br'] as const;
+/** Proposal muster/mond: the moon in the painted gate, in its own chunk. */
+const GateMoon = lazy(() => import('../features/moon/MoonPage.tsx').then((m) => ({ default: m.GateMoon })));
 
 /**
  * Layer 1 of every screen (docs/visual/ART_DIRECTION.md §1): an illustrated world behind
@@ -67,6 +69,11 @@ export function World({ scene }: { scene: WorldScene }) {
           <source media={SMALL_SCREEN} srcSet={`${base}${image.srcSmall}`} />
           <img src={`${base}${image.src}`} alt="" decoding="async" fetchPriority="low" onLoad={() => setLoaded(image.src)} />
         </picture>
+      ) : null}
+      {scene === 'moon' && painted ? (
+        <Suspense fallback={null}>
+          <GateMoon />
+        </Suspense>
       ) : null}
       <div className="world-scene__veil" />
       <div className="world-scene__dim" />

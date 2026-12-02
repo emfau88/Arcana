@@ -4,6 +4,10 @@
  * Knowledge is never locked: every page opens for everyone; texts load with their module.
  * Loaded as its own chunk, so "Heute" does not grow.
  */
+import { muster, musterNow } from '../../app/muster.ts';
+import { dayKey, illuminatedFraction, moonDay } from '../../domain/moon.ts';
+import { MoonDisc } from '../moon/MoonDisc.tsx';
+import { UI as MOON_UI } from '../moon/moon-text.ts';
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { navigate, originOf, type ParsedRoute } from '../../app/router.ts';
 import { useApp } from '../../app/store.tsx';
@@ -193,11 +197,14 @@ export function DiscoverHub({ parsed }: { parsed: ParsedRoute }) {
       emblem: <img className="discover-world__symbol" src={symbolSrc('star', true)} alt="" width={56} height={56} decoding="async" />,
     },
   ];
+  if (muster('moon')) {
+    worlds.push({ path: '/discover/moon', title: MOON_UI.hub, body: MOON_UI.hubBody, emblem: <MoonDisc fraction={illuminatedFraction(musterNow())} waxing={moonDay(dayKey(musterNow())).waxing} size={52} detailed /> });
+  }
   const go = (path: string) => navigate(`${path}?from=${from}`);
 
   return (
     <div className="screen discover">
-      <Head eyebrow={d.hub.eyebrow} title={d.hub.title} intro={d.hub.intro} />
+      <Head eyebrow={d.hub.eyebrow} title={d.hub.title} intro={muster('moon') ? MOON_UI.hubIntro : d.hub.intro} />
       <form className="panel discover-search" role="search" onSubmit={(e) => e.preventDefault()}>
         <label className="panel__label" htmlFor="discover-search">
           {d.hub.searchLabel}

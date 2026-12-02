@@ -12,6 +12,7 @@ import { chunk } from './chunk.tsx';
 import { ScreenBoundary } from './ScreenBoundary.tsx';
 import { useFeedbackSettings, useMotionClass } from './motion.ts';
 import { useReminderSync } from './useReminderSync.ts';
+import { muster } from './muster.ts';
 import { currentRoute, goBack, navigate, useRoute, type ParsedRoute, type Route } from './router.ts';
 import { factsOf, useApp } from './store.tsx';
 
@@ -39,6 +40,9 @@ const pillarChunk = chunk(() => import('../features/pillar/Pillar.tsx'));
 const backupChunk = chunk(() => import('../features/profile/Backup.tsx'));
 const aboutChunk = chunk(() => import('../features/profile/About.tsx'));
 const editionChunk = chunk(() => import('../features/edition/Edition.tsx'));
+/** Proposal muster/mond. */
+const moonChunk = chunk(() => import('../features/moon/MoonPage.tsx'));
+const MoonPage = moonChunk.screen((m) => m.MoonPage);
 const Questionnaire = onboardingChunk.screen((m) => m.Questionnaire);
 const ArchetypeReveal = onboardingChunk.screen((m) => m.ArchetypeReveal);
 const Oracle = oracleChunk.screen((m) => m.Oracle);
@@ -160,6 +164,8 @@ function sceneOf(route: Route): WorldScene {
     case 'symbols':
     case 'symbol':
       return 'discover-calm';
+    case 'moon':
+      return muster('moon') === 'b' ? 'moon-calm' : 'moon';
     default:
       return 'calm';
   }
@@ -377,6 +383,9 @@ export function App() {
       break;
     case 'symbol':
       screen = <SymbolPage key={route.id} id={route.id} parsed={parsed} />;
+      break;
+    case 'moon':
+      screen = <MoonPage parsed={parsed} />;
       break;
     case 'notfound':
       screen = <Today />;

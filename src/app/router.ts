@@ -40,6 +40,8 @@ export type Route =
   | { name: 'angel'; raw: string }
   | { name: 'symbols' }
   | { name: 'symbol'; id: string }
+  /** Proposal muster/mond: the moon page. */
+  | { name: 'moon' }
   | { name: 'archetypes' }
   | { name: 'archetypeDetail'; id: string }
   | { name: 'journey' }
@@ -124,6 +126,8 @@ export function parsePath(rawPath: string): ParsedRoute {
             return seg[2] ? { name: 'angel', raw: seg[2] } : { name: 'angels' };
           case 'symbols':
             return seg[2] ? { name: 'symbol', id: seg[2] } : { name: 'symbols' };
+          case 'moon':
+            return seg[2] ? { name: 'notfound', path } : { name: 'moon' };
           default:
             return { name: 'notfound', path };
         }
@@ -159,6 +163,7 @@ const ALLOWED_FROM = new Set([
   '/discover/numbers',
   '/discover/angel',
   '/discover/symbols',
+  '/discover/moon',
 ]);
 /** Pages with an id that may be the origin of another page (`from` carries the id). */
 const FROM_PATTERN = /^\/(?:grimoire\/(archetypes\/[a-z]+|review\/(week|month)\/\d{1,3})|discover\/(numbers\/\d{1,2}|symbols\/[a-z]+|angel\/\d{1,2}(:\d{2}|\d{0,4})))$/;
@@ -224,6 +229,7 @@ export function backTarget(parsed: ParsedRoute): string | 'exit' {
     case 'numbers':
     case 'angels':
     case 'symbols':
+    case 'moon':
       return safeFrom ?? '/discover';
     case 'number':
       return safeFrom ?? '/discover/numbers';

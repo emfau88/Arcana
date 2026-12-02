@@ -1,3 +1,4 @@
+import { muster } from '../../app/muster.ts';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { moment as feedback } from '../../platform/feedback.ts';
 import { flushSync } from 'react-dom';
@@ -32,6 +33,8 @@ const DayEnergy = lazy(() => import('../pillar/Pillar.tsx').then((m) => ({ defau
 const BackupHint = lazy(() => import('./BackupHint.tsx').then((m) => ({ default: m.BackupHint })));
 const ReminderOffer = lazy(() => import('./ReminderOffer.tsx').then((m) => ({ default: m.ReminderOffer })));
 const EditionHint = lazy(() => import('./EditionHint.tsx').then((m) => ({ default: m.EditionHint })));
+/** Proposal muster/mond: the moon in the day energy. */
+const MoonPanel = lazy(() => import('../moon/MoonPage.tsx').then((m) => ({ default: m.MoonPanel })));
 
 type Phase = 'hidden' | 'drawing' | 'flipping' | 'shown';
 
@@ -321,6 +324,10 @@ export function Today() {
                 {state.personal?.birthDate ? (
                   <Suspense fallback={null}>
                     <DayEnergy cardOrder={today.content.cardOrder} otherHint={hints.other || hints.backup !== null || hints.offer || hints.edition !== null} />
+                  </Suspense>
+                ) : muster('today') ? (
+                  <Suspense fallback={null}>
+                    <MoonPanel onOpen={() => navigate('/discover/moon?from=/today')} />
                   </Suspense>
                 ) : null}
                 <div className="today__pair">
