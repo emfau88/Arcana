@@ -337,12 +337,12 @@ Mondphase, Mondkalender, Deutung, Neumond-Intention, Vollmond-Reflexion, 12 Ritu
   - [x] Abläufe Neumond-Intention und Vollmond-Reflexion (je drei Schritte und ein Abschluss)
   - [x] Zwölf Rituale für Loslassen, Ruhe und Wachstum, nur mit Papier, Stift, Wasser, Fenster oder Atem; sechs frei, sechs Premium
   - [x] Content-Gate mit den Verbotslisten `moon` und Rituale (`CONTENT_MASTERPLAN.md` §7); Deutung als Deutung markiert; beide Sprachen ganz gelesen
-- [ ] Bulk 3 · Mondseite `#/discover/moon` (0/5)
-  - [ ] Mondwelt A34 als WebP (+ `-720`); die App zeichnet die aktuelle Phase in die Öffnung des Mondtors, Lage auf ±3 % kalibriert
-  - [ ] Aktuelle Phase mit sachlicher Astronomie-Zeile (Beleuchtung, nächste Hauptphasen mit lokaler Uhrzeit) und davon getrennt die Deutung (L5)
-  - [ ] Mondkalender des Monats mit gezeichneten Monden, Tag antippen zeigt Phase und Deutung, Monat vor und zurück; Textalternative für Screenreader
-  - [ ] Vierte Welt im Entdecken-Hub und in der Suche
-  - [ ] Gestaltung wie die gewählte Variante A „Mondtor“ (D-101)
+- [x] Bulk 3 · Mondseite `#/discover/moon` (5/5), erledigt 02.12.2026 (S-98)
+  - [x] Mondwelt A34 als WebP (+ `-720`); die App zeichnet die aktuelle Phase in die Öffnung des Mondtors, Lage auf ±3 % kalibriert (gemessen 0,7 % bei 360, 412, 768 und 1280 px Breite)
+  - [x] Aktuelle Phase mit sachlicher Astronomie-Zeile (Beleuchtung, nächste Hauptphasen mit lokaler Uhrzeit) und davon getrennt die Deutung (L5)
+  - [x] Mondkalender des Monats mit gezeichneten Monden, Tag antippen zeigt Phase und Deutung, Monat vor und zurück; Textalternative für Screenreader
+  - [x] Vierte Welt im Entdecken-Hub und in der Suche
+  - [x] Gestaltung wie die gewählte Variante A „Mondtor“ (D-101)
 - [ ] Bulk 4 · Neumond-Intention und Vollmond-Reflexion (0/4)
   - [ ] Tagebuch-Arten `moon-intention` und `moon-reflection` mit `refs.moonCycle`, additiv (D-09); Sicherung und Wiederherstellung kennen sie
   - [ ] Intention ab dem Neumondtag, Reflexion ab dem Vollmond mit der Intention desselben Zyklus; wer einen Mond auslässt, verliert nichts und liest kein Druckwort

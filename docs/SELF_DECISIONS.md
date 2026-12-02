@@ -103,6 +103,7 @@ Nicht hier, sondern weiter beim Eigentümer: Veröffentlichung, Kosten, Billing,
 | S-95 | 02.12.2026 | Designvorschlag Mond (Muster) | Zwei Varianten der Mondseite, Empfehlung A „Mondtor“ (Mond in der Öffnung des gemalten Tors); Mond als SVG aus der Beleuchtung; Astronomie und Deutung getrennt; Mond-Zeile in der Tagesenergie auf „Heute“; Südhalbkugel offen für Bulk 3 | D-100, S-94, S-42 |
 | S-96 | 02.12.2026 | Mond-Astronomie (0.9.0 Bulk 1) | Zeitzone des Geräts statt eines `tz`-Parameters; Zyklus-Kennung = UTC-Datum des Neumonds; USNO-Tabelle als veröffentlichte Referenz; ΔT fest 69 s | D-100, D-101 |
 | S-97 | 02.12.2026 | Mond-Texte (0.9.0 Bulk 2) | Rituale nach Familie: dunkler Mond Ruhe, zunehmend Wachstum, voll und abnehmend Loslassen; je Familie 2 frei, 2 Premium; Ritual des Tages wechselt täglich; Reflexion auch ohne Intention; Gate prüft das Nennen der Überlieferung | D-62, D-101 |
+| S-98 | 02.12.2026 | Mondseite (0.9.0 Bulk 3) | Südhalbkugel an der Zeitzone erkannt, Mond dort auf dem Kopf; kein Zurück-Link wie im gewählten Muster; „Entdecken“ zeigt den Mond als aktiven Tab; Erklärung am Seitenende; Kalender als beschriftete Gruppe statt Tabelle; Lage im Tor aus dem Bild gemessen | D-101, S-95 |
 
 ## Nachprüfen (Prüfliste für den Eigentümer)
 
@@ -1511,3 +1512,18 @@ Die Texte schreibt der Agent im Auftrag des Eigentümers (D-62); wie bei der Rei
 6. **Englischer Satzanfang der Intention:** „In this cycle, I am growing …“ statt wörtlich „I let … grow“ (klingt im Englischen gebrochen).
 
 **Wechsel kostet:** Familien und Premium-Zuordnung stehen an einer Stelle (`src/domain/moon-rituals.ts`); Texte ändern ist eine neue Modulversion.
+
+## S-98 · Mondseite (0.9.0 Bulk 3)
+
+**Auftrag:** Variante A „Mondtor“ bauen (D-101). Gebaut wie im Muster; diese Punkte habe ich selbst entschieden:
+
+1. **Südhalbkugel.** Dort steht der Mond auf dem Kopf (zunehmend links hell). ARCANA hat keinen Standort, also entscheidet die Zeitzone des Geräts: Australien, Neuseeland, Argentinien, Chile, Südbrasilien, Uruguay, Paraguay, das südliche Afrika, Mauritius, Réunion, Madagaskar, Fidschi, Tonga, Neukaledonien, Antarktis. Zonen nahe am Äquator bleiben beim Nordbild, weil die Sichel dort ohnehin auf dem Rücken liegt. Alternativen: immer Nordbild (verworfen: falsch für Australien und Neuseeland), Standort abfragen (verworfen: neue Berechtigung, widerspricht dem Datenschutz-Grundsatz), Schalter in den Einstellungen (verworfen: noch ein Schalter für wenige).
+2. **Kein Zurück-Link oben.** Das gewählte Muster hat keinen; die anderen Entdecken-Seiten haben einen. Ich bleibe beim freigegebenen Bild. Zurück geht mit der Android-Zurück-Taste und über den Tab „Entdecken“, der auf der Mondseite jetzt als aktiv markiert ist (im Muster war kein Tab markiert; das war ein Fehler des Musters, kein Gestaltungsmerkmal). **Bitte ansehen:** Soll oben ein „Zurück“ wie auf den anderen Seiten stehen?
+3. **Erklärung am Seitenende.** Die zwei Sätze „Astronomie“ und „Deutung“ aus dem Modul ersetzen den Hinweissatz des Musters, gleiche Stelle und Schrift.
+4. **Kalender für Screenreader.** Die Tage sind Knöpfe in einer beschrifteten Gruppe („Mondkalender Dezember 2026“), jeder sagt Wochentag, Datum, Phase und Licht („Mittwoch, 2. Dezember: Abnehmende Sichel, 37 % beleuchtet“), heute ist als aktuelles Datum markiert. Die Wochentagszeile ist nur fürs Auge. Die Hauptphasen des Monats stehen darunter als Textzeile; ein Eintrag bricht nie in sich um. Alternative: Tabelle mit Zeilen und Zellen (verworfen: viel Aufwand für dieselbe Auskunft, Muster nutzte ein ungültiges `grid` ohne Zeilen).
+5. **Lage im Tor gemessen, nicht geschätzt.** Die Öffnung im Bild `bg-moon.webp` habe ich aus den Helligkeitswerten bestimmt: Mitte bei 49,7 % der Breite, 44,9 % der Breite weit, freier Himmel von 19,3 % bis 44,5 % der Höhe. Der Mond sitzt bei 33,8 % der Höhe und bleibt ganz im freien Himmel. `scripts/moon-showcase.mjs` misst bei 360, 412, 768 und 1280 px Breite: 0,67 % waagrecht, 0 % senkrecht daneben (Grenze 3 %).
+6. **Englische Phasennamen groß** („Full Moon“), auch in der Astronomie-Tafel („Full Moon · Thu 24 Dec, 02:28“), damit Tafel und Überschrift gleich schreiben.
+
+**Geprüft:** 7 Unit-Tests (`tests/unit/moon-page.test.tsx`: Route, Suche, Südhimmel, Texte DE/EN, Seite am 02.12. und 24.12.), 1 E2E-Test in DE 412 und EN 360 (`tests/e2e/discover.spec.ts`), 12 Screenshots ohne Seitenfehler (`docs/evidence/v09-mond/bulk3/`, Übersicht `00-uebersicht.webp`), `npm run check` grün. **Nicht geprüft:** Android, Kontrast gemessen, Leistung; das folgt in Bulk 6.
+
+**Wechsel kostet:** Zurück-Link oder andere Südhalbkugel-Regel sind je eine kleine Änderung in `src/features/moon/MoonPage.tsx` bzw. `src/domain/hemisphere.ts`.
