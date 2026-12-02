@@ -27,6 +27,10 @@ export const discoverEn: DiscoverMessages = {
     symbolsBody: '24 symbols from the pictures of the cards and the resonance of the archetypes.',
     moon: 'Moon',
     moonBody: 'Moon phase, moon calendar and rituals for the cycle.',
+    moonToday: 'Moon today',
+    moonNextNew: 'New moon on {date}',
+    moonNextFull: 'Full moon on {date}',
+    moonOpen: 'To the moon calendar',
   },
   numbers: {
     eyebrow: 'Discover',

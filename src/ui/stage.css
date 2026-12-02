@@ -15,7 +15,7 @@
    message, journey and main action (--today-chrome, set by the screen), so the
    main action stays visible on normal phones. Card ratio 2:3. */
 .cstage .ocard--hero {
-  width: calc(var(--stage-scale) * min(54vw, 236px, max(150px, calc((var(--main-h, 100dvh) - var(--today-chrome, 31.5rem)) / 1.5))));
+  width: calc(var(--hero-card-scale, var(--stage-scale)) * min(54vw, 236px, max(150px, calc((var(--main-h, 100dvh) - var(--today-chrome, 31.5rem)) / 1.5))));
 }
 .cstage__card {
   position: relative;

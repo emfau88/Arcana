@@ -362,7 +362,19 @@ h1[tabindex='-1']:focus {
   /* Height of everything on the first screen except the card (worst case: a
      three-line core message). Feeds the hero card size in stage.css. */
   --today-chrome: 31.5rem;
+  /* 0.9.2 (D-114): the card alone is a fifth larger than the rest of the stage (0.8 × 1.2), with
+     a little more air above and below. The height budget above still keeps the main action on
+     the first screen; the room comes from the panel that used to peek in below it. Set below. */
   padding-top: var(--s-2);
+}
+/* Only where the screen is tall enough: below 720 px the main action would slip under the menu. */
+@media (min-height: 720px) {
+  .screen.today {
+    --hero-card-scale: 0.96;
+  }
+  .screen.today .cstage {
+    padding-block: clamp(14px, 2.4dvh, 28px);
+  }
 }
 /* Shorter phones and laptop windows: a tighter first screen so card, core message
    and the main action still fit together. */

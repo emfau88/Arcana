@@ -224,8 +224,8 @@ export function Today() {
           faceUp={faceUp}
           size="hero"
           animated={phase === 'flipping'}
-          label={today ? `${toRoman(today.content.cardOrder)} · ${today.content.cardTitle}` : t.today.cardBackLabel}
-          onActivate={phase === 'hidden' ? reveal : phase === 'flipping' ? skipAnimation : undefined}
+          label={today ? `${toRoman(today.content.cardOrder)} · ${today.content.cardTitle}${phase === 'shown' ? ` · ${t.today.viewCard}` : ''}` : t.today.cardBackLabel}
+          onActivate={phase === 'hidden' ? reveal : phase === 'flipping' ? skipAnimation : today ? () => navigate(`/grimoire/card/${today.cardId}?from=/today`) : undefined}
           disabled={phase === 'drawing'}
         />
       </CardStage>
