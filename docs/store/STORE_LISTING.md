@@ -1,6 +1,6 @@
 # Store-Eintrag bei Google Play (Entwurf)
 
-> **Stand 01.12.2026 (D-99):** Die App-Kategorie ist „Lifestyle“ statt „Dating“, eingereicht mit 0.8.1 als Einreichung 26 („Wird überprüft“). Grund: Google hatte das Update wegen der Kinderschutz-Pflicht für Dating-Apps abgelehnt. Die englische Beschreibung in der Console ist die Fassung mit „Premium“ aus `listing.json` (1.756 Zeichen).
+> **Stand 01.12.2026 (D-99):** Die App-Kategorie ist „Lifestyle“ statt „Dating“, eingereicht mit 0.8.1 als Einreichung 26 („Wird überprüft“). Grund: Google hatte das Update wegen der Kinderschutz-Pflicht für Dating-Apps abgelehnt. Die englische Beschreibung in der Console ist die Fassung mit „Premium“ aus `listing.json` (1.756 Zeichen). **Seit 02.12.2026 ist 0.8.1 live**; der Entwurf `listing-next.json` (EN und neuer de-DE-Eintrag) kann nach der Durchsicht durch den Eigentümer eingereicht werden.
 
 > **Entwurf für nach 0.8.1 (30.11.2026, nachts):** `docs/store/listing-next.json` enthält eine überarbeitete Beschreibung in EN und DE. Neu darin: das Orakel in Schritten, Sternenkarte, Erinnerung, Klänge und Vibration; die Rückblick-Legungen stehen mit ihrem Zeitpunkt (Tag 7 und Tag 30). Name und Kurzbeschreibung sind unverändert. **Nichts davon ist in der Play Console.** Einreichen erst, wenn 0.8.1 live ist (eine Änderung während der laufenden Prüfung kann diese neu starten), und erst nach der Durchsicht durch den Eigentümer. Der deutsche Eintrag (de-DE) wäre neu und zeigt ohne eigene Bilder die englischen Screenshots.
 
