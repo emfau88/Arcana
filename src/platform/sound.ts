@@ -20,8 +20,11 @@ function audio(): AudioContext | null {
   return context;
 }
 
-/** `rate` shifts the pitch a little, so several cards in a row do not sound stamped. */
-export function playSound(id: SoundId, rate = 1): void {
+/**
+ * `rate` shifts the pitch a little, so several cards in a row do not sound stamped. `gain` below 1
+ * plays it quieter (the later cards of a spread).
+ */
+export function playSound(id: SoundId, rate = 1, gain = 1): void {
   const ctx = audio();
   if (!ctx) return;
   try {
@@ -36,7 +39,12 @@ export function playSound(id: SoundId, rate = 1): void {
     const source = ctx.createBufferSource();
     source.buffer = buf;
     source.playbackRate.value = rate;
-    source.connect(ctx.destination);
+    if (gain < 1) {
+      const level = ctx.createGain();
+      level.gain.value = Math.max(0, gain);
+      source.connect(level);
+      level.connect(ctx.destination);
+    } else source.connect(ctx.destination);
     source.start();
   } catch {
     // A sound is an extra.
