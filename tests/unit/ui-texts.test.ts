@@ -6,10 +6,12 @@ import { screensDe } from '../../src/i18n/screens.de.ts';
 import { screensEn } from '../../src/i18n/screens.en.ts';
 import { discoverDe } from '../../src/i18n/discover.de.ts';
 import { discoverEn } from '../../src/i18n/discover.en.ts';
+import { moonDe } from '../../src/i18n/moon.de.ts';
+import { moonEn } from '../../src/i18n/moon.en.ts';
 
 describe('content gate for interface texts (audit F-14)', () => {
   it('passes for all interface texts in both languages', () => {
-    const report = validateUiTexts({ de, en, screensDe, screensEn, discoverDe, discoverEn });
+    const report = validateUiTexts({ de, en, screensDe, screensEn, discoverDe, discoverEn, moonDe, moonEn });
     expect(report.errors).toEqual([]);
     expect(report.strings).toBeGreaterThan(1000);
   });

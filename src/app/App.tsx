@@ -39,6 +39,9 @@ const pillarChunk = chunk(() => import('../features/pillar/Pillar.tsx'));
 const backupChunk = chunk(() => import('../features/profile/Backup.tsx'));
 const aboutChunk = chunk(() => import('../features/profile/About.tsx'));
 const editionChunk = chunk(() => import('../features/edition/Edition.tsx'));
+/** 0.9.0: the moon page in its own chunk. */
+const moonChunk = chunk(() => import('../features/moon/MoonPage.tsx'));
+const MoonPage = moonChunk.screen((m) => m.MoonPage);
 const Questionnaire = onboardingChunk.screen((m) => m.Questionnaire);
 const ArchetypeReveal = onboardingChunk.screen((m) => m.ArchetypeReveal);
 const Oracle = oracleChunk.screen((m) => m.Oracle);
@@ -160,6 +163,8 @@ function sceneOf(route: Route): WorldScene {
     case 'symbols':
     case 'symbol':
       return 'discover-calm';
+    case 'moon':
+      return 'moon';
     default:
       return 'calm';
   }
@@ -377,6 +382,9 @@ export function App() {
       break;
     case 'symbol':
       screen = <SymbolPage key={route.id} id={route.id} parsed={parsed} />;
+      break;
+    case 'moon':
+      screen = <MoonPage parsed={parsed} />;
       break;
     case 'notfound':
       screen = <Today />;

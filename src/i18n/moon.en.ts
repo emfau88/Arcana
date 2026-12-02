@@ -1,0 +1,28 @@
+import type { MoonMessages } from './moon.de.ts';
+
+export const moonEn: MoonMessages = {
+  loading: 'Loading texts …',
+  loadFailed: 'The texts could not be loaded right now. Nothing was changed.',
+  eyebrow: 'Discover',
+  title: 'Moon',
+  today: 'Today, {date}',
+  astronomy: 'Astronomy',
+  symbolic: 'Symbolic meaning',
+  lit: '{pct}% lit, {direction}',
+  litEvent: '{phase} at {time} · {pct}% lit',
+  waxing: 'waxing',
+  waning: 'waning',
+  nextNew: 'New Moon · {date}, {time}',
+  nextFull: 'Full Moon · {date}, {time}',
+  calendar: 'Moon calendar',
+  calendarOf: 'Moon calendar {month}',
+  prevMonth: 'Previous month',
+  nextMonth: 'Next month',
+  weekdays: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'],
+  dayLabel: '{date}: {phase}, {pct}% lit',
+  dayOn: 'On {date}',
+  dayEvent: '{time} · {pct}% lit',
+  dayLit: '{pct}% lit',
+  legendItem: '{phase} {date}',
+  legendLabel: 'Main phases in {month}',
+};

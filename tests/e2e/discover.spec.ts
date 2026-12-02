@@ -2,6 +2,8 @@ import { expect, test, type TestInfo } from '@playwright/test';
 import { discoverDe, type DiscoverMessages } from '../../src/i18n/discover.de.ts';
 import { discoverEn } from '../../src/i18n/discover.en.ts';
 import { fmt } from '../../src/i18n/index.ts';
+import { moonDe } from '../../src/i18n/moon.de.ts';
+import { moonEn } from '../../src/i18n/moon.en.ts';
 import { completeOnboarding, fillBirthDate, guard, ui } from './helpers.ts';
 
 /*
@@ -101,5 +103,34 @@ test('V06: birth date, numbers, an angel encounter and the symbol lexicon', asyn
   await expect(page.getByText(d.birthdate.deleted)).toBeVisible();
   await page.goto('./#/discover/numbers');
   await expect(page.getByRole('button', { name: d.numbers.inviteAction })).toBeVisible();
+  expect(problems).toEqual([]);
+});
+
+test('0.9.0: the moon world opens the moon page with today, the calendar and a chosen day', async ({ page }, info) => {
+  test.skip(!['mobile-de-412', 'mobile-en-360'].includes(info.project.name), 'one viewport per language');
+  const t = ui(info);
+  const d = discover(info);
+  const isDe = d === discoverDe;
+  const m = isDe ? moonDe : moonEn;
+  await page.clock.setFixedTime(new Date(2026, 11, 2, 12, 0));
+  const problems = guard(page);
+  await completeOnboarding(page, t);
+
+  await page.getByRole('link', { name: t.nav.discover }).click();
+  await page.getByRole('button', { name: new RegExp(`^${d.hub.moon}`) }).click();
+  await expect(page).toHaveURL(/#\/discover\/moon/);
+  await expect(page.getByRole('heading', { level: 1, name: m.title })).toBeAttached();
+  await expect(page.getByRole('heading', { level: 2, name: isDe ? 'Abnehmende Sichel' : 'Waning Crescent' })).toBeVisible();
+  await expect(page.locator('.world-gate-moon')).toBeVisible();
+
+  const calendar = page.getByRole('group', { name: fmt(m.calendarOf, { month: isDe ? 'Dezember 2026' : 'December 2026' }) });
+  await expect(calendar.getByRole('button')).toHaveCount(31);
+  await calendar.getByRole('button', { name: isDe ? /^Donnerstag, 24\. Dezember: Vollmond/ : /^Thursday,? 24 December: Full Moon/ }).click();
+  await expect(page.getByRole('region', { name: fmt(m.dayOn, { date: isDe ? 'Donnerstag, 24. Dezember' : 'Thursday 24 December' }) })).toBeVisible();
+  await page.getByRole('button', { name: m.nextMonth }).click();
+  await expect(page.getByRole('group', { name: fmt(m.calendarOf, { month: isDe ? 'Januar 2027' : 'January 2027' }) })).toBeVisible();
+
+  await page.goBack();
+  await expect(page.getByRole('heading', { level: 1, name: d.hub.title })).toBeVisible();
   expect(problems).toEqual([]);
 });

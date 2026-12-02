@@ -19,6 +19,7 @@ function activeTab(route: Route): Tab | null {
     case 'angel':
     case 'symbols':
     case 'symbol':
+    case 'moon':
       return 'discover';
     case 'grimoire':
     case 'card':
