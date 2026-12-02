@@ -324,8 +324,8 @@ Aus dem ersten Blick des Eigentümers in die Live-App (30.11.2026). Vorher-Nachh
 
 Mondphase, Mondkalender, Deutung, Neumond-Intention, Vollmond-Reflexion, 12 Rituale, Mond auf „Heute“ und Teilen J6, wie in `PRODUCT_SYSTEMS.md` §I beschrieben. **Ziel:** live vor dem Neumond am 07.01.2027 (21:25 Uhr MEZ); Einreichen bei Google bis etwa 28.12.2026 (Prüfung bis zu sieben Tage). Gebaut wird erst, wenn der Eigentümer im Designvorschlag gewählt hat (D-57). Die Jubiläen mit dem Meilenstein an Reisetag 50 folgen danach; Reisetag 50 ist frühestens am 18.01.2027 erreichbar.
 
-- [ ] Bulk 0 · Designvorschlag (0/2)
-  - [ ] Muster als echte Screens auf dem Branch `muster/mond` (Weg aus S-42, wird nicht gemergt): Mondseite in zwei Varianten, Mond-Zeile auf „Heute“; Screenshots DE bei 360 × 804 in `docs/evidence/v09-mond/muster/`
+- [ ] Bulk 0 · Designvorschlag (1/2)
+  - [x] Muster als echte Screens auf dem Branch `muster/mond` (Weg aus S-42, wird nicht gemergt): Mondseite in zwei Varianten, Mond-Zeile auf „Heute“; Screenshots DE bei 360 × 804 in `docs/evidence/v09-mond/muster/` (S-95, Empfehlung A „Mondtor“)
   - [ ] Wahl des Eigentümers (Variante und Änderungen)
 - [ ] Bulk 1 · Astronomie (0/4)
   - [ ] `src/domain/moon.ts`: `moonPhase(date, tz)` nach Meeus Kap. 47–49: acht Phasen, Beleuchtung in %, zunehmend oder abnehmend, nächster Neu- und Vollmond mit lokaler Uhrzeit; ohne Netz und ohne neues Paket

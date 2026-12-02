@@ -100,6 +100,7 @@ Nicht hier, sondern weiter beim Eigentümer: Veröffentlichung, Kosten, Billing,
 | S-92 | 30.11.2026 | Store-Eintrag fertig im Entwurf, nichts eingereicht | Bilder getauscht; Einreichen zurückgehalten, weil die App-Datei nicht hochgeladen werden konnte und der Eintrag nicht ohne die App live gehen darf | D-89 |
 | S-93 | 30.11.2026 | Einreichen von 0.8.1 bei Google Play | Bundle in zwei Teilen in die Seite geladen, dort zusammengesetzt und per Prüfsumme verglichen; Versionshinweise nur en-US, selbst formuliert; kein deutscher Store-Eintrag angelegt; Produktname vor dem Live-Gang der App geändert | D-98, D-97 |
 | S-94 | 02.12.2026 | Plan für das Mond-Paket | Versionsnummer 0.9.0; Branch vom Stand nach 0.8.1 mit den Doku-Nachträgen; Mond als vierte Welt in „Entdecken“ plus Zeile auf „Heute“; Designvorschlag als Muster-Branch mit zwei Varianten; Android 14 im Gate | D-100, D-57 |
+| S-95 | 02.12.2026 | Designvorschlag Mond (Muster) | Zwei Varianten der Mondseite, Empfehlung A „Mondtor“ (Mond in der Öffnung des gemalten Tors); Mond als SVG aus der Beleuchtung; Astronomie und Deutung getrennt; Mond-Zeile in der Tagesenergie auf „Heute“; Südhalbkugel offen für Bulk 3 | D-100, S-94, S-42 |
 
 ## Nachprüfen (Prüfliste für den Eigentümer)
 
@@ -1469,3 +1470,21 @@ Texte und Fundstand: `docs/store/STORE_LISTING.md`.
 5. **Android 14 im Gate.** Die Play Console meldet für 0.8.1 einen allgemeinen Hinweis zur randlosen Anzeige ab Android 15. Die App hält die Ränder ein (B-06); geprüft wurde bisher nur Android 16. Darum läuft der Emulator im Gate auch einmal mit Android 14.
 
 **Wechsel kostet:** Versionsnummer und Ort lassen sich bis zum Merge ohne Aufwand ändern.
+
+## S-95 · Designvorschlag Mond (Muster)
+
+**Auftrag des Eigentümers (02.12.2026):** den Plan für den Mond mit Designvorschlag aufsetzen (D-100, S-94). Das Muster liegt auf `muster/mond`, die Screenshots in `docs/evidence/v09-mond/muster/` (`00-uebersicht.webp` zeigt die vier wichtigsten Ansichten nebeneinander). Zuschalten im Browser: `localStorage` `arcana.muster` = `moon=a;today=1` (oder `moon=b`, dazu `moondate=2026-12-24` für ein anderes Datum).
+
+1. **Zwei Varianten der Mondseite.** A „Mondtor“: das gemalte Tor (A34) ist die Bühne, der Mond von heute steht in seiner Öffnung, darunter Phase, ein Satz, Astronomie, Deutung, Kalender, Intention, Ritual. B „Almanach“: das Tor gedimmt im Hintergrund, oben eine kompakte Tafel mit kleinem Mond, dann gleich der große Kalender; ein getippter Tag öffnet seine Deutung darunter. **Empfehlung: A.** Sie nutzt das Bild so, wie es bestellt wurde („Kein Mond im Bild“, der Mond kommt von der App), passt zu den anderen gemalten Welten und zeigt die Phase von heute groß, ohne Text. Der Kalender ist eine Bildschirmhöhe tiefer. B ist schneller beim Nachschlagen, wirkt aber wie ein Werkzeug.
+2. **Der Mond wird gezeichnet, nicht gemalt.** SVG aus der Beleuchtung in Prozent: Lichtform als Ellipse, schwaches Erdlicht auf der dunklen Seite, Schein, der mit dem Licht wächst, sieben weiche Mare ungefähr an ihrer echten Stelle. Er blendet nur ein und bewegt sich nicht. Alternative: acht gemalte Phasenbilder (verworfen: passt nie genau zum Prozentwert, mehr Bildgewicht, neue Bildanfrage).
+3. **Astronomie und Deutung getrennt** (L5): eine Tafel „Astronomie“ mit Prozent, zu- oder abnehmend und dem nächsten Neu- und Vollmond mit Uhrzeit; an einem Hauptphasentag die genaue Zeit („Vollmond um 02:28 Uhr“). Darunter „Symbolische Deutung“ mit Schlagworten, Deutung und Frage.
+4. **Kalender:** Wochen ab Montag, jeder Tag mit kleinem Mond, Hauptphasentage mit hellem Ring, darunter die Hauptphasen des Monats als Zeile. Monat vor und zurück mit Pfeilen.
+5. **„Entdecken“:** der Mond als vierte Welt, das Zeichen zeigt die Phase von heute; der Einleitungssatz nennt den Mond mit.
+6. **„Heute“:** der Mond als eine Zeile in der Tagesenergie (Phase, ein Satz, „Zum Mondkalender“). Mit Geburtsdatum unter der Tageszahl, durch eine Linie getrennt; ohne Geburtsdatum als eigene kleine Tafel an derselben Stelle. Alternative: eigene Mondkarte über der Botschaft (verworfen: drängt die Karte des Tages nach unten).
+7. **Nur Deutsch, Texte als Entwurf.** Die Mustertexte zeigen Länge und Ton; die echten Texte DE und EN mit Content-Gate kommen in Bulk 2.
+
+**Offen für Bulk 3, braucht keine Wahl jetzt:** Die Lichtseite gilt für die Nordhalbkugel (zunehmend rechts hell). Vorschlag: auf der Südhalbkugel spiegeln, erkannt an der Zeitzone des Geräts, ohne Standort.
+
+**Geprüft:** 13 Screenshots ohne Seitenfehler (`scripts/moon-muster-showcase.mjs`), Typecheck, Lint, `npm run check`. **Nicht geprüft:** Android, Englisch, Kontrast gemessen, Leistung; das folgt nach der Wahl in Bulk 3 und 6.
+
+**Wechsel kostet:** Variante, Größe und Stelle des Mondes lassen sich bis Bulk 3 ohne Aufwand ändern.
