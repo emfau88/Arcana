@@ -161,7 +161,7 @@ test('V05.5: card backs open on journey days 2, 5 and 10 and change every face-d
   await expect(page.getByText(fmt(de.milestone.cardBack, { name: de.profile.backs['golden-wheel'] }), { exact: true })).toBeVisible();
   await expect(page.getByText(de.milestone.personalSymbol, { exact: true })).toBeVisible();
   await expect(page.locator('.milestone-moment__text')).toHaveCount(1);
-  await page.getByRole('button', { name: de.milestone.view }).click();
+  await page.getByRole('button', { name: de.milestone.view, exact: true }).click();
   await expect(page.locator('.book__exlibris-row', { hasText: screensDe.book.exSymbol })).toBeVisible();
   await page.goto('./#/me/settings');
   await expect(backs).toHaveCount(4);
