@@ -104,7 +104,7 @@ await page.evaluate(() => {
   const labels = document.querySelectorAll('.oracle-step__label');
   labels[1]?.scrollIntoView({ block: 'start', behavior: 'instant' });
 });
-await shot('04-orakel-legungen');
+await shot('04-orakel-legungen', { contrast: true });
 
 // --- Laying: the glowing card names its question; then the first card turned (inscription)
 await page.locator('.oracle__draw').click();
