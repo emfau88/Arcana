@@ -1,6 +1,8 @@
 // Evidence for the oracle sample (S-103): "Heute" at 80 %, the oracle choice (theme first, then the
 // spread with its questions), laying and turning with the question of the next card, the inscription
 // on three cards, the stars on four and seven cards, and "More spreads" once the Edition is owned.
+// Step 2 (S-104): the choice as its own scene under the title, the camera moving down to the table
+// (one frame on the way), and the choice again for a returning person (without the intro).
 // Needs a build with the test shop (VITE_SHOP=test), so the Edition spreads can be shown and bought.
 // Usage: node --experimental-strip-types scripts/oracle-sample-showcase.mjs <baseUrl> <outDir>
 //          [--locale de|en] [--width 360] [--height 804] [--contrast]
@@ -107,12 +109,19 @@ await shot('04-orakel-legungen');
 // --- Laying: the glowing card names its question; then the first card turned (inscription)
 await page.locator('.oracle__draw').click();
 await page.waitForSelector('.oracle__next');
-await shot('05-gelegt', { wait: 2400, contrast: true });
+await shot('05a-kamera-unterwegs', { wait: 380 });
+await shot('05-gelegt', { wait: 2000, contrast: true });
 await page.locator('.spread button.ocard').first().click();
 await shot('06-erste-karte', { wait: 1800, contrast: true });
 await page.getByRole('button', { name: t.oracle.revealAll }).click();
 await shot('07-drei-offen', { wait: 1800 });
 checks.three = await cardMarks();
+
+// --- Saved, then a new reading: the choice of a returning person, without the intro
+await page.getByRole('button', { name: t.oracle.save }).click();
+await page.getByRole('button', { name: t.oracle.newReading }).click();
+await page.waitForSelector('.oracle-stage--choose');
+await shot('07b-orakel-wieder', { wait: 1600, contrast: true });
 
 // --- Four cards (Neuanfang under "Veränderung"): two stars instead of the micro text
 const discard = async () => {
@@ -120,8 +129,7 @@ const discard = async () => {
   await page.getByRole('button', { name: t.oracle.discardConfirm, exact: true }).click();
   await page.waitForSelector('.spread-row');
 };
-await discard();
-checks.keptAfterDiscard = await page.evaluate(() => document.querySelector('.theme-grid [aria-checked=true]')?.textContent);
+checks.keptAfterSave = await page.evaluate(() => document.querySelector('.theme-grid [aria-checked=true]')?.textContent);
 await radio(t.oracle.chooseTheme, themeLabel('change')).click();
 await radio(t.oracle.chooseSpread, new RegExp(`^${s['spread.new-beginning-4.name']}`)).click();
 await shot('08-veraenderung-wahl', { wait: 600 });
