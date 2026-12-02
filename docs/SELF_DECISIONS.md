@@ -99,6 +99,7 @@ Nicht hier, sondern weiter beim Eigentümer: Veröffentlichung, Kosten, Billing,
 | S-91 | 30.11.2026 | Einbau von Icon und Sigillen (B8) | zweite Sigillen-Fassung; adaptives Icon aus einem Bild mit Motiv bei 72 %; Vektor-Sigillen als Ersatz; großes Web-Icon entfernt | D-82, D-89 |
 | S-92 | 30.11.2026 | Store-Eintrag fertig im Entwurf, nichts eingereicht | Bilder getauscht; Einreichen zurückgehalten, weil die App-Datei nicht hochgeladen werden konnte und der Eintrag nicht ohne die App live gehen darf | D-89 |
 | S-93 | 30.11.2026 | Einreichen von 0.8.1 bei Google Play | Bundle in zwei Teilen in die Seite geladen, dort zusammengesetzt und per Prüfsumme verglichen; Versionshinweise nur en-US, selbst formuliert; kein deutscher Store-Eintrag angelegt; Produktname vor dem Live-Gang der App geändert | D-98, D-97 |
+| S-94 | 02.12.2026 | Plan für das Mond-Paket | Versionsnummer 0.9.0; Branch vom Stand nach 0.8.1 mit den Doku-Nachträgen; Mond als vierte Welt in „Entdecken“ plus Zeile auf „Heute“; Designvorschlag als Muster-Branch mit zwei Varianten; Android 14 im Gate | D-100, D-57 |
 
 ## Nachprüfen (Prüfliste für den Eigentümer)
 
@@ -1456,3 +1457,15 @@ Texte und Fundstand: `docs/store/STORE_LISTING.md`.
 5. **KI-Kennzeichnung der Store-Bilder** unverändert auf „nicht kennzeichnen“ (D-90).
 
 **Nicht geprüft:** das signierte Bundle auf einem Gerät; ein echter Kauf; das Ergebnis der Prüfung bei Google.
+
+## S-94 · Plan für das Mond-Paket
+
+**Auftrag des Eigentümers (02.12.2026):** den Plan für „1.1 Mond“ mit Designvorschlag aufsetzen (D-100).
+
+1. **Versionsnummer 0.9.0.** Live ist 0.8.1; den Schritt „Veröffentlichung“ sollte 1.0.0 abschließen (D-73, D-74), und dort sind deutscher Store-Eintrag, echter Kauftest und Händlerstatus noch offen. Alternativen: 1.1.0 wie im Plan (verworfen: überspringt 1.0 und wirkt nach außen wie ein Sprung); 1.0.0 für den Mond (verworfen: 1.0 soll für den abgeschlossenen Release-Schritt stehen). Der Paketname „1.1 Mond“ bleibt in den Produktdokumenten als Inhaltsbeschreibung.
+2. **Branch vom Stand nach 0.8.1.** `feature/v09-mond` beginnt bei `3f1e796` auf `feature/v081-orakel`: Code gleich dem Tag `v0.8.1`, dazu fünf Doku-Commits (Store, D-99, Live-Gang). Alternative: vom Tag (verworfen: die Statusdokumente würden beim Merge zweimal geändert und kollidieren).
+3. **Ort in der App.** Wie in `INFORMATION_ARCHITECTURE.md` geplant: `#/discover/moon` als vierte Welt in „Entdecken“, dazu der Mond in der Tagesenergie-Zeile auf „Heute“. Alternative: eigener Tab (verworfen: die Tab-Leiste bleibt fest, und der Mond ist Wissen und Ritual, kein Tagesablauf).
+4. **Designvorschlag als Muster.** Wie bei den Design-Punkten 2, 5 und 6 (S-42): echte Screens auf einem eigenen Branch `muster/mond`, zuschaltbar über `localStorage` `arcana.muster`, nicht zum Mergen; zwei Varianten der Mondseite, die Zeile auf „Heute“ einmal. Alternative: Zeichnung oder Bildmontage (verworfen: sagt nichts über Schrift, Lesbarkeit und das Zusammenspiel mit dem gemalten Mondtor).
+5. **Android 14 im Gate.** Die Play Console meldet für 0.8.1 einen allgemeinen Hinweis zur randlosen Anzeige ab Android 15. Die App hält die Ränder ein (B-06); geprüft wurde bisher nur Android 16. Darum läuft der Emulator im Gate auch einmal mit Android 14.
+
+**Wechsel kostet:** Versionsnummer und Ort lassen sich bis zum Merge ohne Aufwand ändern.

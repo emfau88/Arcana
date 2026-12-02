@@ -1,6 +1,6 @@
 # MASTER_ROADMAP_V2 · Pakete, Bulks, Aufwand, Release-Umfang
 
-**Stand:** 30.11.2026 (Plan vom 26.11.2026; Fortschritt bis 0.7.2 in §0.1) · **Status:** verbindliche Planungsgrundlage. Umgesetzt wird **nur ein vom Eigentümer freigegebenes Paket**. Jedes Paket endet mit einem Bericht und wartet auf Freigabe. Grundlage: `PRODUCT_VISION_V2.md`, `PRODUCT_SYSTEMS.md`, `PROGRESSION_DESIGN.md`, `CONTENT_MASTERPLAN.md`, `INFORMATION_ARCHITECTURE.md`, `MONETIZATION_CONCEPT.md`. Bilder: `docs/visual/ASSET_REQUESTS.md`.
+**Stand:** 02.12.2026 (Plan vom 26.11.2026; Fortschritt bis 0.8.1 und Plan für 0.9.0 Mond in §0.1) · **Status:** verbindliche Planungsgrundlage. Umgesetzt wird **nur ein vom Eigentümer freigegebenes Paket**. Jedes Paket endet mit einem Bericht und wartet auf Freigabe. Grundlage: `PRODUCT_VISION_V2.md`, `PRODUCT_SYSTEMS.md`, `PROGRESSION_DESIGN.md`, `CONTENT_MASTERPLAN.md`, `INFORMATION_ARCHITECTURE.md`, `MONETIZATION_CONCEPT.md`. Bilder: `docs/visual/ASSET_REQUESTS.md`.
 
 **Aufwand** in Agenten-Sitzungen (eine Sitzung ≈ ein zusammenhängender Arbeitslauf mit Tests und Bericht). Kalenderzeit hängt zusätzlich an Freigaben, Bildproduktion und Textprüfung durch den Eigentümer.
 
@@ -18,7 +18,7 @@
 | **0.7.2** Lektorat (kein V-Paket, D-85) | 0.7.2 | alle Texte DE und EN vollständig gelesen und korrigiert (E18, S-83), keine neuen Inhalte | 1 | – | QG-0.7.2, schlank nach D-83; gemergt `c8fd778`, Tag `v0.7.2` (D-86) |
 | **V08** Edition und In-App-Kauf (D-87) | 0.8 | läuft (D-88): Edition-Inhalte, Edition-Seite und Leseproben, Kaufmomente ab der ersten Sitzung, Play Billing als eigenes Plugin | 6–7 | A31 (geliefert) | QG-V08; echter Kauftest im internen Test |
 | **Veröffentlichung** (ohne V-Nummer, nur auf Zuruf, D-74) | 1.0 | Name und App-ID, Play-Konto, geschlossener Test falls nötig, Store-Eintrag (G4), Edition mit Play Billing (falls freigegeben) | 1–2, mit Edition ≈ 2 mehr | B5 (A18, A31) | G4 → **öffentlicher Release** |
-| 1.1 | 1.1 | Mondphasen und Rituale | 3–4 | B6 | Update |
+| **Mond** (im Plan „1.1“, D-100) | 0.9 | geplant seit 02.12.2026: Mondphase, Mondkalender, Deutung, Neumond-Intention, Vollmond-Reflexion, 12 Rituale, Mond auf „Heute“, Teilen J6; Ziel live vor dem Neumond am 07.01.2027 | 3–4 (mit Designvorschlag ≈ 4–5) | B6 (A34, geliefert) | QG-0.9, Update |
 | 1.2 | 1.2 | erstes Premium-Deck, visueller PDF-Export, Mondreise, Sanfter Spiegel | 5–7 | B7 | Update |
 | 1.3+ | – | spirituelle Themenreisen, weitere Decks, Traumtagebuch, Namenszahlen, Jahreskreis, virtuelle Talismane (Backlog), ggf. Kleine Arkana | offen | offen | nach Marktdaten (G5) |
 
@@ -320,6 +320,43 @@ Aus dem ersten Blick des Eigentümers in die Live-App (30.11.2026). Vorher-Nachh
 - [x] Bulks 5 bis 9 (D-97): Hintergrund bleibt bei offener Tastatur stehen · Geburtsdatum zum Tippen · Sternenkarte von „Heute“ und oben im Grimoire · Lautlos-Abfrage für die Klänge · „Premium“ statt „Edition“
 - [x] Bulk 4 · Prüfen und ausliefern (8/8): [x] `npm run check` · [x] E2E · [x] Lizenzliste · [x] Android-Emulator mit Lautlos- und Tastatur-Prüfung · [x] Version 0.8.1 (versionCode 19) und Pull Request · [x] signiertes App Bundle · [x] Freigabe des Eigentümers, Merge `bb7156e` (Pull Request #21), Tag `v0.8.1` · [x] Upload und „Premium“ in der Play Console: am 30.11.2026 eingereicht (D-98, S-93); am 01.12.2026 abgelehnt (Kinderschutz-Pflicht der Kategorie „Dating“), vom Eigentümer mit der Kategorie „Lifestyle“ neu eingereicht (D-99), live seit 02.12.2026
 
+### 0.9.0 · Mond (im Plan „1.1 Mond“) · Branch `feature/v09-mond` (D-100, S-94)
+
+Mondphase, Mondkalender, Deutung, Neumond-Intention, Vollmond-Reflexion, 12 Rituale, Mond auf „Heute“ und Teilen J6, wie in `PRODUCT_SYSTEMS.md` §I beschrieben. **Ziel:** live vor dem Neumond am 07.01.2027 (21:25 Uhr MEZ); Einreichen bei Google bis etwa 28.12.2026 (Prüfung bis zu sieben Tage). Gebaut wird erst, wenn der Eigentümer im Designvorschlag gewählt hat (D-57). Die Jubiläen mit dem Meilenstein an Reisetag 50 folgen danach; Reisetag 50 ist frühestens am 18.01.2027 erreichbar.
+
+- [ ] Bulk 0 · Designvorschlag (0/2)
+  - [ ] Muster als echte Screens auf dem Branch `muster/mond` (Weg aus S-42, wird nicht gemergt): Mondseite in zwei Varianten, Mond-Zeile auf „Heute“; Screenshots DE bei 360 × 804 in `docs/evidence/v09-mond/muster/`
+  - [ ] Wahl des Eigentümers (Variante und Änderungen)
+- [ ] Bulk 1 · Astronomie (0/4)
+  - [ ] `src/domain/moon.ts`: `moonPhase(date, tz)` nach Meeus Kap. 47–49: acht Phasen, Beleuchtung in %, zunehmend oder abnehmend, nächster Neu- und Vollmond mit lokaler Uhrzeit; ohne Netz und ohne neues Paket
+  - [ ] Hauptphasen gelten für den lokalen Kalendertag, in den der genaue Zeitpunkt fällt; die Zwischenphasen füllen die Tage dazwischen (`CONTENT_MASTERPLAN.md` §6)
+  - [ ] Unit-Tests: Phasenzeiten gegen Meeus Beispiel 49.a und veröffentlichte Tabellen 2026/2027 auf ±10 min; Phasenname je lokalem Tag in UTC−10, UTC und UTC+14; Monats- und Jahreswechsel
+  - [ ] Ein Monatskalender rechnet in unter 5 ms
+- [ ] Bulk 2 · Texte `moon` DE und EN (0/4)
+  - [ ] Acht Phasen mit je fünf Texten (Name, Schlagworte, Deutung, Frage, kleiner Impuls) und eine kurze Erklärung, was Astronomie und was Deutung ist
+  - [ ] Abläufe Neumond-Intention und Vollmond-Reflexion (je drei Schritte und ein Abschluss)
+  - [ ] Zwölf Rituale für Loslassen, Ruhe und Wachstum, nur mit Papier, Stift, Wasser, Fenster oder Atem; sechs frei, sechs Premium
+  - [ ] Content-Gate mit den Verbotslisten `moon` und Rituale (`CONTENT_MASTERPLAN.md` §7); Deutung als Deutung markiert; beide Sprachen ganz gelesen
+- [ ] Bulk 3 · Mondseite `#/discover/moon` (0/5)
+  - [ ] Mondwelt A34 als WebP (+ `-720`); die App zeichnet die aktuelle Phase in die Öffnung des Mondtors, Lage auf ±3 % kalibriert
+  - [ ] Aktuelle Phase mit sachlicher Astronomie-Zeile (Beleuchtung, nächste Hauptphasen mit lokaler Uhrzeit) und davon getrennt die Deutung (L5)
+  - [ ] Mondkalender des Monats mit gezeichneten Monden, Tag antippen zeigt Phase und Deutung, Monat vor und zurück; Textalternative für Screenreader
+  - [ ] Vierte Welt im Entdecken-Hub und in der Suche
+  - [ ] Gestaltung wie die gewählte Variante aus Bulk 0
+- [ ] Bulk 4 · Neumond-Intention und Vollmond-Reflexion (0/4)
+  - [ ] Tagebuch-Arten `moon-intention` und `moon-reflection` mit `refs.moonCycle`, additiv (D-09); Sicherung und Wiederherstellung kennen sie
+  - [ ] Intention ab dem Neumondtag, Reflexion ab dem Vollmond mit der Intention desselben Zyklus; wer einen Mond auslässt, verliert nichts und liest kein Druckwort
+  - [ ] Ein Mond-Eintrag zählt als Reisetag (B1); Tagebuchfilter „Mond“; das Kapitel „Mond“ im Grimoire erscheint mit dem ersten Mond-Eintrag (E6)
+  - [ ] Unit- und E2E-Tests
+- [ ] Bulk 5 · Rituale, „Heute“ und Teilen (0/4)
+  - [ ] Zwölf Rituale; die sechs Premium-Rituale nur mit dem Recht `edition.*`, ohne Billing unsichtbar (keine Attrappen); Premium-Seite und Store-Text nennen sie
+  - [ ] Mond in der Tagesenergie-Zeile auf „Heute“ (A5, I7), höchstens zwei Einträge, tippbar zur Mondseite
+  - [ ] Teilen-Bild J6 mit Phase und Deutungssatz, ohne Notiz und ohne Intention
+  - [ ] Die Mondseite lädt als eigener Baustein; Start-JS bleibt ≤ 160 kB
+- [ ] Bulk 6 · Prüfen und ausliefern (0/8): [ ] `npm run check` · [ ] E2E · [ ] Kontrast als Mindestwert DE 360 und EN 412 · [ ] Leistung gegen `03abb3c` (§6) · [ ] Android-Emulator mit Android 16 und Android 14 (randlose Anzeige, Hinweis der Play Console) · [ ] Version 0.9.0 (versionCode 20), Lizenzliste, Store-Texte mit Mond · [ ] Pull Request, Freigabe des Eigentümers, Merge, Tag `v0.9.0` · [ ] signiertes App Bundle und Einreichen bis etwa 28.12.2026
+
+**Beim Eigentümer währenddessen:** echter Kauftest von Premium (V08.6), Blick in die Live-App 0.8.1 auf dem Handy, Durchsicht der Store-Texte aus `docs/store/listing-next.json` (dazu der neue deutsche Eintrag).
+
 ### Veröffentlichung (Google Play, ohne V-Nummer, nur auf Zuruf des Eigentümers, D-74)
 
 - [ ] Name und App-ID (E11), Play-Konto mit Händlerprofil (E15), geschlossener Test nur falls nötig (E17)
@@ -476,7 +513,7 @@ Schritte in der Checkliste §0.1. **Fertig, wenn** der Eigentümer den Tagesorak
 
 | Version | Inhalt | Abhängigkeit | Aufwand | Bilder |
 |---|---|---|---|---|
-| **1.1 Mond** | Mondphase (Meeus), Kalender, Deutung, Neumond-Intention, Vollmond-Reflexion, 12 Rituale (6 Edition), Mond in Heute, Teilen J6 | 1.0 | 3–4 | B6: A34 Mondwelt |
+| **1.1 Mond** (wird 0.9.0, D-100, S-94; Bulks in §0.1) | Mondphase (Meeus), Kalender, Deutung, Neumond-Intention, Vollmond-Reflexion, 12 Rituale (6 Edition), Mond in Heute, Teilen J6 | 1.0 | 3–4 | B6: A34 Mondwelt |
 | **1.2** | erstes Premium-Deck (Einzelkauf), visueller PDF-Export (E6), Mondreise (E16), Sanfter Spiegel | 1.1, Billing | 5–7 | B7: Deck (23 Bilder), Anfrage erst nach Entscheidung |
 | **1.3+** | spirituelle Themenreisen (Einzelkauf, Edition-Erweiterung oder Abo), weitere Premium-Decks als Serie, Traumtagebuch mit Symbolen, Namenszahlen (E12), Jahreskreis (8 Feste), virtuelle Talismane und Sammelobjekte als **kostenlose** Entdeckung (Backlog: keine Zufallsziehung, keine Lootbox, keine virtuelle Währung). Kleine Arkana nur bei klarer Nachfrage | Marktdaten (G5) | offen | offen |
 
