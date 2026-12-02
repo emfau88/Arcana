@@ -63,9 +63,9 @@ export const screensDe = {
     gift: 'Was es schenkt',
     friction: 'Wo es reibt',
     question: 'Eine Frage an dich',
-    spreadsTitle: 'Premium-Legungen',
+    /** Oracle sample (S-103): the mark on a Premium spread in the list of spreads. */
+    spreadTag: 'Premium',
     spreadsMore: 'Mehr Legungen gibt es mit Premium.',
-    spreadCards: '{n} Karten',
     yearTitle: 'Dein Jahr {year} in Monaten',
     monthNow: 'Dieser Monat',
     yearRest: 'Die übrigen elf Monate gehören zu Premium.',

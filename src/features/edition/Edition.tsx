@@ -18,7 +18,7 @@ import { getArchetype } from '../../content/index.ts';
 import { pairId } from '../../content/modules/edition-keys.ts';
 import { personalMonth, personalYear, type LifeNumber } from '../../domain/numerology.ts';
 import { EDITION_FIRST_KEY } from '../../domain/shop.ts';
-import { SPREADS } from '../../domain/spreads.ts';
+import type { SpreadDef } from '../../domain/spreads.ts';
 import { isArchetypeId, type ArchetypeId } from '../../domain/types.ts';
 import { fmt } from '../../i18n/index.ts';
 import { useScreenText } from '../../i18n/screens.ts';
@@ -431,28 +431,30 @@ export function PairingPage({ parsed, other }: { parsed: ParsedRoute; other: str
 
 /* ----------------------------------------------------------- Oracle (K5, K7) */
 
-/** K5: the Edition spreads as a quiet section under the free ones, with what each one is for. */
-export function EditionSpreads({ texts }: { texts: Readonly<Record<string, string>> | undefined }) {
+/**
+ * K5: the Edition spreads that suit the chosen theme, in the list of spreads right under the free
+ * ones (oracle sample, S-103). Each row says what its cards ask and carries a quiet "Premium"; a
+ * tap opens the Edition page. Before, all four stood in a panel of their own before the main
+ * action and looked choosable without being so.
+ */
+export function EditionSpreads({ texts, spreads }: { texts: Readonly<Record<string, string>> | undefined; spreads: readonly SpreadDef[] }) {
   const { edition } = useApp();
   const s = useScreenText();
-  if (!edition.canBuy || !texts) return null;
+  if (!edition.canBuy || !texts || spreads.length === 0) return null;
   return (
-    <section className="panel edition-spreads" aria-labelledby="ed-spreads">
-      <h2 id="ed-spreads" className="panel__label">
-        {s.edition.spreadsTitle}
-      </h2>
-      <ul className="edition-spreads__list">
-        {SPREADS.filter((sp) => sp.right === 'edition.spreads').map((sp) => (
-          <li key={sp.id}>
-            <span className="edition-items__title">
-              {texts[`spread.${sp.id}.name`]} <span className="small">· {fmt(s.edition.spreadCards, { n: sp.roles.length })}</span>
+    <ul className="spread-list edition-spreads">
+      {spreads.map((sp) => (
+        <li key={sp.id}>
+          <button type="button" className="spread-row spread-row--premium" onClick={() => navigate('/me/edition?from=/oracle')}>
+            <span className="spread-row__name">{texts[`spread.${sp.id}.name`]}</span>
+            <span className="spread-row__premium">
+              {s.edition.spreadTag} <span aria-hidden="true">›</span>
             </span>
-            <span className="small">{texts[`spread.${sp.id}.tagline`]}</span>
-          </li>
-        ))}
-      </ul>
-      <EditionLink from="/oracle">{s.edition.open}</EditionLink>
-    </section>
+            <span className="spread-row__asks">{texts[`spread.${sp.id}.asks`]}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
   );
 }
 

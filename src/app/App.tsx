@@ -12,7 +12,7 @@ import { chunk } from './chunk.tsx';
 import { ScreenBoundary } from './ScreenBoundary.tsx';
 import { useFeedbackSettings, useMotionClass } from './motion.ts';
 import { useReminderSync } from './useReminderSync.ts';
-import { currentRoute, goBack, navigate, useRoute, type ParsedRoute, type Route } from './router.ts';
+import { currentRoute, deviceBack, navigate, useRoute, type ParsedRoute, type Route } from './router.ts';
 import { factsOf, useApp } from './store.tsx';
 
 const FLOW_ROUTES = new Set(['welcome', 'onboarding', 'archetype']);
@@ -214,7 +214,7 @@ export function App() {
   }, [state.status, state.settings.onboardingDone, parsed.route.name]);
 
   // Android back gesture / button follows the same rules as the in-app back links.
-  useEffect(() => onHardwareBack(() => goBack(parsedRef.current)), []);
+  useEffect(() => onHardwareBack(() => deviceBack(parsedRef.current)), []);
 
   // New screen: start at the top and move focus to its heading for screen readers.
   useEffect(() => {

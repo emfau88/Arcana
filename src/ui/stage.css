@@ -1,8 +1,9 @@
 /* Card stage – light around the hero card (ART_DIRECTION.md §4). */
 .cstage {
-  /* D-51: the whole stage (card, gold frame, light) is drawn at 90 %, so the card of the
-     day does not dominate the phone screen. One factor keeps every part in proportion. */
-  --stage-scale: 0.9;
+  /* D-51: the whole stage (card, gold frame, light) is drawn smaller, so the card of the day
+     does not dominate the phone screen. One factor keeps every part in proportion. Oracle
+     sample (S-103): 80 % instead of 90 %, the message starts higher on the first screen. */
+  --stage-scale: 0.8;
   position: relative;
   display: grid;
   place-items: center;

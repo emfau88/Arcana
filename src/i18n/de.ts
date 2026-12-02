@@ -95,22 +95,29 @@ export const de = {
     storedLocale: 'Gespeichert auf {lang}. Gespeicherte Deutungen werden nicht nachträglich übersetzt.',
   },
   oracle: {
-    eyebrow: 'Freie Legung',
+    /** Oracle sample (S-103): "Freie Legung" read like "a free (gratis) reading". */
+    eyebrow: 'Karten legen',
     title: 'Befrage das Orakel',
     chooseTheme: 'Thema',
     chooseSpread: 'Legung',
-    /** 0.8.1: the entry in steps. The intro shows until the first reading is saved. */
-    intro: 'Wähle eine Legung und ein Thema. Dann legst du die Karten und deckst sie einzeln auf.',
-    stepSpread: 'Legung wählen',
-    stepTheme: 'Worum geht es?',
+    /** 0.8.1: the entry in steps. The intro shows until the first reading is saved. Sample: theme first. */
+    intro: 'Wähle, was dich beschäftigt und wie du hinschauen möchtest. Dann legst du die Karten und deckst sie einzeln auf.',
+    stepTheme: 'Was beschäftigt dich?',
+    stepSpread: 'Wie möchtest du hinschauen?',
     cards: { 1: '1 Karte', n: '{n} Karten' },
-    summary: '{spread} · {theme}',
+    /** A review lays one of the person's own cards face up and draws one new card. */
+    cardsReview: '1 neue Karte',
+    moreSpreads: 'Weitere Legungen ({n})',
+    fewerSpreads: 'Weniger Legungen',
+    /** Before laying, when the spread texts are not loaded (offline without the module). */
+    prompt: 'Denk an eine Frage, die dich gerade beschäftigt.',
     draw: 'Drei Karten legen',
     drawCount: { 1: 'Eine Karte legen', 4: 'Vier Karten legen', 5: 'Fünf Karten legen', 7: 'Sieben Karten legen' },
     change: 'Auswahl ändern',
     turned: 'Aufgedeckt',
+    nextCard: 'Als Nächstes',
     revealAll: 'Alle aufdecken',
-    tapToReveal: 'Denk an deine Frage und tippe auf eine Karte, um sie aufzudecken.',
+    tapToReveal: 'Tippe auf die leuchtende Karte.',
     cardHidden: '{position}: verdeckte Karte. Zum Aufdecken tippen.',
     cardShown: '{position}: {title}',
     synthesis: 'Im Licht deines Themas',

@@ -293,6 +293,9 @@ export const MODULE_RULES: Partial<Record<ModuleId, ModuleRules>> = {
       { pattern: /^role\.(?:situation|challenge|impulse|light|shadow|root|possibility|bridge)\.label$/, maxLen: 24 },
       { pattern: /^spread\.[a-z0-9-]+\.name$/, maxLen: 32 },
       { pattern: /^spread\.[a-z0-9-]+\.tagline$/, maxLen: 120, sentences: [1, 1] },
+      // Oracle sample (S-103): the questions of a spread in one line, and one sentence before laying.
+      { pattern: /^spread\.[a-z0-9-]+\.asks$/, maxLen: 160, question: true },
+      { pattern: /^spread\.[a-z0-9-]+\.prompt$/, maxLen: 90, sentences: [1, 1] },
       { pattern: /^spread\.[a-z0-9-]+\.intro$/, maxLen: 260, sentences: [2, 3] },
       { pattern: /^pos\.[a-z0-9-]+\.[1-7]\.label$/, maxLen: 28 },
       { pattern: /^pos\.[a-z0-9-]+\.[1-7]\.question$/, maxLen: 80, sentences: [1, 1], question: true, group: 'question' },

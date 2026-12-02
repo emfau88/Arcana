@@ -359,6 +359,38 @@ Nachtrag 02.12.2026 (D-102, S-102): Auf Wunsch des Eigentümers hat die Mondseit
 
 Nachtrag 02.12.2026 (D-103): Der Eigentümer hat den Merge freigegeben; den Gegenlauf des Kontrasts bei 320 px mit 130 % Schrift auf dem gebauten Stand hat er abgewählt (NOT RUN). Gemergt als `2b36628`, Tag `v0.9.0`. Die Pages-Vorschau zeigt 0.9.0 (Lauf 46934571070, dasselbe Start-Bündel wie der lokale Build); Mondseite und „Zurück“ dort geprüft, ohne Seitenfehler und ohne Anfragen nach außen. Signiertes App Bundle und Einreichen: offen, mit eigener Freigabe.
 
+## QG-0.9.1 · Orakel-Muster mit 0.9.1 — PASS mit Hinweis (Pull Request [#28](https://github.com/emfau88/Arcana/pull/28))
+
+Version 0.9.1 (versionCode 21) · Branch `muster/orakel` mit `main` @ `d72a926` (0.9.1: Kaufseite #25, Papier-Klang #26) · geprüft am 02.12.2026 · Freigabe zum Mergen und Einreichen: D-107
+
+Umfang: Orakel-Muster Schritt 1 (S-103, D-104), Schritt 2 „Erst fragen, dann zum Tisch“ (S-104, D-105), Android-Zurück und Premium-Zeilen (S-105, D-106), dazu die schon gemergten Teile von 0.9.1 (S-110, S-111). Schlank geprüft (S-106): der Eigentümer fragte, ob die Prüfungen übertrieben seien; Kontrast nur auf den geänderten Orakel-Screens, Leistung in drei Durchgängen statt fünf.
+
+| Prüfung | Ergebnis |
+|---|---|
+| `npm run check` | PASS: Typecheck, ESLint, Inhalts-Gate 0 Fehler und 0 Warnungen, 501 Unit-Tests, Build, Bundle-Budgets |
+| E2E | PASS: 83 bestanden, 89 bewusst übersprungen, 0 fehlgeschlagen, auf dem Stand mit `main` |
+| Kontrast als Mindestwert | PASS auf den geänderten Screens: Orakel DE 360 (128 Texte), EN 360 (128), DE 412 (129) in Schritt 2; Legungsliste mit Premium-Zeilen DE und EN 360 (je 160); je 0 unter dem Mindestwert. Übrige Screens unverändert gegenüber QG-0.9.0, nicht neu gemessen |
+| Layout 360/390/412 | PASS: keine Überläufe, Namen auf den Karten nicht abgeschnitten (`scripts/oracle-sample-showcase.mjs`) |
+| Leistung gegen `03abb3c` | PASS mit Hinweis, siehe unten |
+| Kamerafahrt (neu) | PASS: Android 16 hinunter 58,6 fps, 1 Frame über 50 ms, schlechtester 67 ms; hinauf 57,6 fps, 1, 83 ms. Android 14 hinunter 59,6 fps, 0, 33 ms; hinauf 58,8 fps, 0, 50 ms (Median aus 5 Runden, `scripts/android-oracle-camera.mjs`) |
+| Android 16 (`Arcana_API36`) | PASS: Kernablauf 13/13 (`scripts/android-evidence.mjs`), Kaltstart Debug im Median 1,43 s (≤ 3,0); Schrift 1,3 und 2,0 angesehen; Zurück auf dem Orakel 7/7 (`scripts/android-oracle-back.mjs`) |
+| Android 14 (`Arcana_API34`, WebView 113) | PASS mit Hinweis: Kernablauf 12/13, der eine FAIL ist wie in QG-0.9.0 `#root` ohne Namen (kein Bedienelement); Kaltstart Debug im Median 1,52 s; Zurück auf dem Orakel 7/7 |
+| Gefundener Fehler | behoben: eine nach dem Neustart wiederhergestellte Legung mit aufgedeckter Karte wurde von „Auswahl ändern“ ohne Frage verworfen (seit 0.8.1, S-105); E2E prüft es jetzt |
+| Echtes Gerät, TalkBack, echter Kauf | NOT RUN (Eigentümer) |
+
+### Leistung gegen die Referenz `03abb3c` (§6)
+
+Drei Durchgänge zu je zehn Läufen im Wechsel mit der Referenz und mit `main` @ `d72a926` (0.9.1 ohne Muster), normiert auf die Basiswerte der Referenz (`docs/visual/perf/v091-qg-ab-1.json` bis `-3.json`).
+
+| Durchgang | Erststart neu | „Heute“ neu | „Heute“ `main` | FCP / LCP „Heute“ neu |
+|---|---|---|---|---|
+| 1 | 1.580 ms | **1.342 ms** (über 1.250) | 1.190 ms | 395 / 1.156 ms |
+| 2 | 1.547 ms | 1.243 ms | 1.228 ms | 378 / 1.115 ms |
+| 3 | 1.561 ms | 1.181 ms | 1.169 ms | 361 / 981 ms |
+| Grenze | ≤ 1.600 ms | ≤ 1.250 ms | | ≤ 900 / ≤ 1.400 ms |
+
+Über alle 30 Läufe zusammen: Erststart 1.557 ms (`main` 1.532), „Heute“ 1.229 ms (`main` 1.211), Schritt +1,5 %. **Urteil:** PASS mit Hinweis. Der erste Durchgang lag für „Heute“ über der Grenze; in ihm hatten auch die Referenz (2,4 s) und `main` (3,1 s) Ausreißer, die beiden folgenden lagen darunter und gleichauf mit `main`. Das Start-Bundle ist gleich groß (JS +68 Bytes gzip, CSS −42 Bytes gzip); „Heute“ ändert sich nur in der Größe der Karte. Einzelmessung von Übertragung, Enthüllung und Leerlauf mit `scripts/perf.mjs`: NOT RUN (unverändert gegenüber QG-0.9.0).
+
 ## Nächstes Gate
 
 Kein weiteres Paket-Gate vor 1.0. QG-V07 ist freigegeben und gemergt (D-81, `cd12379`, Tag `v0.7.0`). Der Feinschliff 0.7.1 ist ebenfalls gemergt (D-84, `baf51fd`, Tag `v0.7.1`). Das Lektorat 0.7.2 (D-85) ist ebenfalls gemergt (D-86, `c8fd778`, Tag `v0.7.2`). Danach kommt nur auf Zuruf des Eigentümers der Schritt „Veröffentlichung“ (Name, App-ID, Google-Play-Konto, Store-Eintrag, Edition mit Play Billing; D-73, D-74). Dort wird die Version 1.0.0, mit eigener Prüfung des AAB mit endgültiger ID und Signatur. Jubiläen und der Meilenstein an Tag 50 kommen nach dem Release (D-76), danach 1.1 Mondphasen. Stand 02.12.2026: 0.8.1 ist live, das Paket 0.9.0 Mond (im Plan „1.1 Mond“) hat sein Gate QG-0.9.0 oben und ist gemergt (`2b36628`, Tag `v0.9.0`, D-103); es folgen signiertes App Bundle und Einreichen, nur mit Freigabe des Eigentümers.

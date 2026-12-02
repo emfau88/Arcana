@@ -1,6 +1,6 @@
 import { TEMPLATES } from '../../src/share/templates.ts';
 import { describe, expect, it } from 'vitest';
-import { backTarget, originOf, parsePath } from '../../src/app/router.ts';
+import { backTarget, deviceBack, onSceneBack, originOf, parsePath } from '../../src/app/router.ts';
 import { CONTENT } from '../../src/content/index.ts';
 import { validateContent } from '../../src/content/validate.ts';
 import { de } from '../../src/i18n/de.ts';
@@ -143,6 +143,25 @@ describe('router', () => {
     expect(back('#/grimoire/card/x?from=/grimoire/journal')).toBe('/grimoire/journal');
     expect(back('#/grimoire/reading/x')).toBe('/grimoire/journal');
     expect(back('#/grimoire/day/2026-11-26?from=/grimoire/history')).toBe('/grimoire/history');
+  });
+
+  it('asks the newest scene first on Android back, then the route (S-105)', () => {
+    const today = parsePath('#/today');
+    const asked: string[] = [];
+    const offOuter = onSceneBack(() => {
+      asked.push('outer');
+      return true;
+    });
+    const offInner = onSceneBack(() => {
+      asked.push('inner');
+      return false;
+    });
+    expect(deviceBack(today)).toBe('handled');
+    expect(asked).toEqual(['inner', 'outer']);
+    offOuter();
+    offInner();
+    expect(deviceBack(today)).toBe('exit');
+    expect(asked).toHaveLength(2);
   });
 
   it('ignores untrusted "from" targets', () => {

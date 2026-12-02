@@ -305,3 +305,21 @@ export function goBack(parsed: ParsedRoute): 'handled' | 'exit' {
   navigate(target, { replace: true });
   return 'handled';
 }
+
+/**
+ * Android back on a screen with scenes of its own (S-105): the oracle's table goes back to its choice
+ * before back leaves the tab. The handler registered last is asked first and returns true when it took
+ * the step. In-app back links keep using goBack.
+ */
+const sceneBacks: Array<() => boolean> = [];
+export function onSceneBack(handler: () => boolean): () => void {
+  sceneBacks.push(handler);
+  return () => {
+    const i = sceneBacks.lastIndexOf(handler);
+    if (i >= 0) sceneBacks.splice(i, 1);
+  };
+}
+export function deviceBack(parsed: ParsedRoute): 'handled' | 'exit' {
+  for (let i = sceneBacks.length - 1; i >= 0; i--) if (sceneBacks[i]!()) return 'handled';
+  return goBack(parsed);
+}
