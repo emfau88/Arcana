@@ -102,6 +102,7 @@ Nicht hier, sondern weiter beim Eigentümer: Veröffentlichung, Kosten, Billing,
 | S-94 | 02.12.2026 | Plan für das Mond-Paket | Versionsnummer 0.9.0; Branch vom Stand nach 0.8.1 mit den Doku-Nachträgen; Mond als vierte Welt in „Entdecken“ plus Zeile auf „Heute“; Designvorschlag als Muster-Branch mit zwei Varianten; Android 14 im Gate | D-100, D-57 |
 | S-95 | 02.12.2026 | Designvorschlag Mond (Muster) | Zwei Varianten der Mondseite, Empfehlung A „Mondtor“ (Mond in der Öffnung des gemalten Tors); Mond als SVG aus der Beleuchtung; Astronomie und Deutung getrennt; Mond-Zeile in der Tagesenergie auf „Heute“; Südhalbkugel offen für Bulk 3 | D-100, S-94, S-42 |
 | S-96 | 02.12.2026 | Mond-Astronomie (0.9.0 Bulk 1) | Zeitzone des Geräts statt eines `tz`-Parameters; Zyklus-Kennung = UTC-Datum des Neumonds; USNO-Tabelle als veröffentlichte Referenz; ΔT fest 69 s | D-100, D-101 |
+| S-97 | 02.12.2026 | Mond-Texte (0.9.0 Bulk 2) | Rituale nach Familie: dunkler Mond Ruhe, zunehmend Wachstum, voll und abnehmend Loslassen; je Familie 2 frei, 2 Premium; Ritual des Tages wechselt täglich; Reflexion auch ohne Intention; Gate prüft das Nennen der Überlieferung | D-62, D-101 |
 
 ## Nachprüfen (Prüfliste für den Eigentümer)
 
@@ -1497,3 +1498,16 @@ Texte und Fundstand: `docs/store/STORE_LISTING.md`.
 3. **Referenz für „veröffentlichte Tabellen“**: die Mondphasen 2026 und 2027 des U.S. Naval Observatory (Astronomical Applications API, UT auf die Minute), als Test-Fixture `tests/fixtures/usno-moon-phases-2026-2027.json`. Ergebnis: alle 99 Phasen in derselben Reihenfolge, höchstens 47 s daneben, im Mittel 19 s; dazu Meeus 49.a (Neumond Feb. 1977) und 49.b (letztes Viertel Jan. 2044) auf fünf Nachkommastellen der JDE.
 4. **ΔT fest 69 s.** Für 2026/2027 genügt das; für ferne Jahre wird die Uhrzeit um Sekunden bis Minuten ungenauer, der Tag praktisch nie. Alternative: ΔT-Polynom (verworfen: mehr Code ohne sichtbaren Nutzen im Kalender).
 5. **Ein Monat sucht die Hauptphasen einmal** und verteilt sie auf die Tage (0,13 ms im Median, Budget 5 ms). `moonDay` für einen einzelnen Tag nutzt dieselbe Regel; ein Test prüft für jeden Tag 2026 und 2027, dass beide gleich rechnen.
+
+## S-97 · Mond-Texte (0.9.0 Bulk 2)
+
+Die Texte schreibt der Agent im Auftrag des Eigentümers (D-62); wie bei der Reise (D-54) entfällt die Stilprobe aus `CONTENT_MASTERPLAN.md` §8. Beide Sprachen sind ganz gelesen; Englisch ist eine Anpassung, keine Übersetzung.
+
+1. **Rituale nach Familie.** Neumond und abnehmende Sichel: Ruhe; zunehmende Sichel, erstes Viertel und zunehmender Mond: Wachstum; Vollmond, abnehmender Mond und letztes Viertel: Loslassen. Alternative: Neumond als Wachstum (verworfen: der Anfang hat schon den Ablauf „Neumond-Intention“, und der dunkle Mond gilt in vielen Traditionen als Zeit der Ruhe).
+2. **Je Familie zwei freie und zwei Premium-Rituale.** So hat jede Phase ohne Kauf zwei Rituale, und Premium verdoppelt die Auswahl. Alternative: eine ganze Familie als Premium (verworfen: dann fehlte dem freien Kern eine Phase, gegen M1).
+3. **Ein Ritual des Tages**, das täglich innerhalb der Familie wechselt und den ganzen Tag gleich bleibt (Datum als Startwert, kein Zufall); mit Premium aus allen vier. Alternative: immer das erste Ritual (verworfen: wirkt starr über eine Woche gleicher Phase).
+4. **Reflexion auch ohne Intention.** Der erste Schritt hat eine eigene Fassung für einen Zyklus ohne Intention, und der Abschluss nennt keine Intention. Wer einen Neumond auslässt, verliert nichts und liest kein Druckwort (Bulk 4).
+5. **Gate:** Eine Deutung ohne „traditionell“, „Überlieferung“, „Traditionen“ oder „gilt“ (EN: traditionally, tradition, is seen as) ist ein Fehler. Verboten im Modul: Wirkung des Mondes, heilen, Energie reinigen oder aufladen (auch mit Wörtern dazwischen; die erste Fassung der Regel ließ „reinigt diese Nacht deine Energie“ durch, der Test hat es gefunden), dazu Rituale, Zukunft, Druckwörter und Aussagen über andere. Ein Test prüft, dass „Du brauchst“ nur Papier, Stift, Wasser, Fenster oder Atem nennt.
+6. **Englischer Satzanfang der Intention:** „In this cycle, I am growing …“ statt wörtlich „I let … grow“ (klingt im Englischen gebrochen).
+
+**Wechsel kostet:** Familien und Premium-Zuordnung stehen an einer Stelle (`src/domain/moon-rituals.ts`); Texte ändern ist eine neue Modulversion.

@@ -332,11 +332,11 @@ Mondphase, Mondkalender, Deutung, Neumond-Intention, Vollmond-Reflexion, 12 Ritu
   - [x] Hauptphasen gelten für den lokalen Kalendertag, in den der genaue Zeitpunkt fällt; die Zwischenphasen füllen die Tage dazwischen (`CONTENT_MASTERPLAN.md` §6)
   - [x] Unit-Tests: Phasenzeiten gegen Meeus Beispiel 49.a und veröffentlichte Tabellen 2026/2027 auf ±10 min; Phasenname je lokalem Tag in UTC−10, UTC und UTC+14; Monats- und Jahreswechsel (Meeus 49.a und 49.b genau; alle 99 Phasen der USNO-Tabelle höchstens 47 s daneben)
   - [x] Ein Monatskalender rechnet in unter 5 ms (gemessen 0,13 ms im Median)
-- [ ] Bulk 2 · Texte `moon` DE und EN (0/4)
-  - [ ] Acht Phasen mit je fünf Texten (Name, Schlagworte, Deutung, Frage, kleiner Impuls) und eine kurze Erklärung, was Astronomie und was Deutung ist
-  - [ ] Abläufe Neumond-Intention und Vollmond-Reflexion (je drei Schritte und ein Abschluss)
-  - [ ] Zwölf Rituale für Loslassen, Ruhe und Wachstum, nur mit Papier, Stift, Wasser, Fenster oder Atem; sechs frei, sechs Premium
-  - [ ] Content-Gate mit den Verbotslisten `moon` und Rituale (`CONTENT_MASTERPLAN.md` §7); Deutung als Deutung markiert; beide Sprachen ganz gelesen
+- [x] Bulk 2 · Texte `moon` DE und EN (4/4), erledigt 02.12.2026 (S-97)
+  - [x] Acht Phasen mit je fünf Texten (Name, Schlagworte, Deutung, Frage, kleiner Impuls) und eine kurze Erklärung, was Astronomie und was Deutung ist
+  - [x] Abläufe Neumond-Intention und Vollmond-Reflexion (je drei Schritte und ein Abschluss)
+  - [x] Zwölf Rituale für Loslassen, Ruhe und Wachstum, nur mit Papier, Stift, Wasser, Fenster oder Atem; sechs frei, sechs Premium
+  - [x] Content-Gate mit den Verbotslisten `moon` und Rituale (`CONTENT_MASTERPLAN.md` §7); Deutung als Deutung markiert; beide Sprachen ganz gelesen
 - [ ] Bulk 3 · Mondseite `#/discover/moon` (0/5)
   - [ ] Mondwelt A34 als WebP (+ `-720`); die App zeichnet die aktuelle Phase in die Öffnung des Mondtors, Lage auf ±3 % kalibriert
   - [ ] Aktuelle Phase mit sachlicher Astronomie-Zeile (Beleuchtung, nächste Hauptphasen mit lokaler Uhrzeit) und davon getrennt die Deutung (L5)
