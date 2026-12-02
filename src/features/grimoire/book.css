@@ -647,6 +647,11 @@
   line-height: 1.2;
   color: var(--gold-200);
 }
+/* B-22 (0.9.0 Bulk 6): the line under the title took the ink of the parchment pages (1.69:1 on the
+   dark panel); it reads in the secondary colour of the dark panels instead. */
+.book-starmap .book__count {
+  color: var(--text-2);
+}
 
 /* Moon chapter (0.9.0 Bulk 4): one panel per cycle, intention and reflection in the journal's hand. */
 .book-moon {
