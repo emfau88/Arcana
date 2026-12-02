@@ -200,9 +200,9 @@
   color: var(--brass-300);
 }
 /* K5 (V08) in the sample: an Edition spread is a row like the others, marked quietly and with the
-   way to the Edition page instead of a choice. */
+   way to the Edition page instead of a choice. S-105: a solid frame like the other rows (the dashed
+   one looked technical, like the empty places before); the small gold label tells it apart. */
 .spread-row--premium {
-  border-style: dashed;
   background: rgba(14, 12, 32, 0.72);
 }
 .spread-row__premium {
@@ -212,6 +212,7 @@
   padding: 1px 8px;
   border: 1px solid var(--brass-line-strong);
   border-radius: 999px;
+  background: linear-gradient(180deg, rgba(216, 184, 121, 0.22), rgba(216, 184, 121, 0.08));
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.04em;

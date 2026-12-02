@@ -135,6 +135,10 @@ test('a half-revealed reading is restored after reload, not silently re-drawn', 
   await page.reload();
   await expect(page.locator('.spread__name.is-shown').first()).toHaveText(firstName!);
   await expect(page.locator('.spread button.ocard')).toHaveCount(2);
+  // S-105: a card was turned before the reload, so the reading is not changed or dropped without a question.
+  await expect(page.getByRole('button', { name: t.oracle.change })).toHaveCount(0);
+  await page.getByRole('button', { name: t.oracle.discard, exact: true }).click();
+  await expect(page.getByRole('button', { name: t.oracle.discardConfirm, exact: true })).toBeVisible();
 });
 
 test('notes are saved locally and survive a reload; back returns to the origin', async ({ page }, info) => {

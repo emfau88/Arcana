@@ -10,7 +10,7 @@
  * under "More spreads". A sentence before laying gathers the question.
  */
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { navigate } from '../../app/router.ts';
+import { navigate, onSceneBack } from '../../app/router.ts';
 import { factsOf, useApp } from '../../app/store.tsx';
 import { useModules } from '../../app/useModules.ts';
 import { findCard, getTheme, resolveTheme } from '../../content/index.ts';
@@ -162,9 +162,7 @@ function OracleEntry({ initial }: { initial: Choice | null }) {
       {state.readings.length === 0 ? <p className="oracle-stage__intro">{t.oracle.intro}</p> : null}
 
       <section className="oracle-step">
-        <h2 className="oracle-step__label">
-          {t.oracle.stepTheme}
-        </h2>
+        <h2 className="oracle-step__label">{t.oracle.stepTheme}</h2>
         <div className="theme-grid" role="radiogroup" onKeyDown={onRadioGroupKey} aria-label={t.oracle.chooseTheme}>
           {pack.themes.map((th) => (
             <button
@@ -187,9 +185,7 @@ function OracleEntry({ initial }: { initial: Choice | null }) {
 
       {listed.length > 1 || premium.length > 0 ? (
         <section className="oracle-step">
-          <h2 className="oracle-step__label">
-            {t.oracle.stepSpread}
-          </h2>
+          <h2 className="oracle-step__label">{t.oracle.stepSpread}</h2>
           <div className="spread-list" role="radiogroup" onKeyDown={onRadioGroupKey} aria-label={t.oracle.chooseSpread}>
             {main.map(row)}
             {showMore ? more.map(row) : null}
@@ -240,12 +236,16 @@ function DraftReading({
   const [confirm, setConfirm] = useState(false);
   const [saving, setSaving] = useState(false);
   const [justRevealed, setJustRevealed] = useState<Set<number>>(new Set());
-  // 0.8.1: cards that lay face down when this view opened. A new draft deals them onto the table;
-  // as long as none of them is turned, the selection can still be changed without a question.
+  // 0.8.1: cards that lay face down when this view opened. A new draft deals them onto the table.
   const [startHidden] = useState(() => draft.revealed.filter((r) => !r).length);
   const [deal] = useState(() => !restored && startHidden > 0);
   const [lastTurned, setLastTurned] = useState<number | null>(null);
-  const untouched = draft.revealed.filter((r) => !r).length === startHidden && startHidden > 0;
+  // A spread lays its cards face down, a review its thread card face up (V05.2). While no other card is
+  // turned, the selection can still be changed without a question. S-105: counted on the draft itself,
+  // so a draft restored after a restart with a turned card is no longer taken as untouched (before,
+  // "Change selection" then discarded it without asking).
+  const laidUp = getSpread(spreadId).review ? 1 : 0;
+  const untouched = draft.revealed.filter(Boolean).length === laidUp && draft.revealed.some((r) => !r);
   const reduced = useReducedMotion();
   // Each card is felt and heard as it lands (timed to the deal in oracle-stage.css, which waits for the
   // camera since S-104); once without motion.
@@ -322,6 +322,17 @@ function DraftReading({
       toast(t.errors.writeFailed, 'error');
     }
   };
+  // S-105: Android back on the table. An open question closes first. While no card is turned, back is
+  // "Change selection" and the camera moves up to the choice. Once a card is turned the reading waits
+  // and back leaves the tab as before; going back to the choice would mean discarding it.
+  useEffect(() =>
+    onSceneBack(() => {
+      if (confirm) setConfirm(false);
+      else if (untouched) void discard();
+      else return false;
+      return true;
+    }),
+  );
 
   return (
     <div className="screen oracle oracle-stage oracle-stage--laid" style={stageStyle(draft.cardIds.length)}>
@@ -418,6 +429,13 @@ function DraftReading({
 
 function SavedReading({ reading, onNew }: { reading: Reading; onNew(): void }) {
   const { t, state } = useApp();
+  // S-105: Android back after saving goes back to the choice, like "New reading".
+  useEffect(() =>
+    onSceneBack(() => {
+      onNew();
+      return true;
+    }),
+  );
   // Classic readings store no spread name; the sample names them like the others.
   const classicName = !reading.spreadId || reading.spreadId === CLASSIC_SPREAD ? state.modules.spreads?.[`spread.${CLASSIC_SPREAD}.name`] : undefined;
   return (
