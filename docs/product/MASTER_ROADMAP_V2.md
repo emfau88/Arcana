@@ -343,11 +343,11 @@ Mondphase, Mondkalender, Deutung, Neumond-Intention, Vollmond-Reflexion, 12 Ritu
   - [x] Mondkalender des Monats mit gezeichneten Monden, Tag antippen zeigt Phase und Deutung, Monat vor und zurück; Textalternative für Screenreader
   - [x] Vierte Welt im Entdecken-Hub und in der Suche
   - [x] Gestaltung wie die gewählte Variante A „Mondtor“ (D-101)
-- [ ] Bulk 4 · Neumond-Intention und Vollmond-Reflexion (0/4)
-  - [ ] Tagebuch-Arten `moon-intention` und `moon-reflection` mit `refs.moonCycle`, additiv (D-09); Sicherung und Wiederherstellung kennen sie
-  - [ ] Intention ab dem Neumondtag, Reflexion ab dem Vollmond mit der Intention desselben Zyklus; wer einen Mond auslässt, verliert nichts und liest kein Druckwort
-  - [ ] Ein Mond-Eintrag zählt als Reisetag (B1); Tagebuchfilter „Mond“; das Kapitel „Mond“ im Grimoire erscheint mit dem ersten Mond-Eintrag (E6)
-  - [ ] Unit- und E2E-Tests
+- [x] Bulk 4 · Neumond-Intention und Vollmond-Reflexion (4/4), erledigt 02.12.2026 (S-99)
+  - [x] Tagebuch-Arten `moon-intention` und `moon-reflection` mit `refs.moonCycle`, additiv (D-09); Sicherung und Wiederherstellung kennen sie (eine Zyklus-Kennung, die kein Datum ist, wird abgewiesen)
+  - [x] Intention ab dem Neumondtag, Reflexion ab dem Vollmond mit der Intention desselben Zyklus; wer einen Mond auslässt, verliert nichts und liest kein Druckwort (die Reflexion geht auch ohne Intention)
+  - [x] Ein Mond-Eintrag zählt als Reisetag (B1); Tagebuchfilter „Mond“; das Kapitel „Mond“ im Grimoire erscheint mit dem ersten Mond-Eintrag (E6), als Kapitel VII vor der Reise, mit einer Vignette aus der Mondwelt A34
+  - [x] Unit- und E2E-Tests: 13 neue Unit-Tests, 1 E2E-Test in DE und EN, 16 Screenshots in `docs/evidence/v09-mond/bulk4/`
 - [ ] Bulk 5 · Rituale, „Heute“ und Teilen (0/4)
   - [ ] Zwölf Rituale; die sechs Premium-Rituale nur mit dem Recht `edition.*`, ohne Billing unsichtbar (keine Attrappen); Premium-Seite und Store-Text nennen sie
   - [ ] Mond in der Tagesenergie-Zeile auf „Heute“ (A5, I7), höchstens zwei Einträge, tippbar zur Mondseite
