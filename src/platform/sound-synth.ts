@@ -2,7 +2,8 @@
  * The four sounds of the app (0.8.1, D-96), computed instead of recorded: nothing is licensed and no
  * audio file ships. Pure and deterministic; the app renders each sound once on first use
  * (`sound.ts`), and `scripts/sound-samples.mjs` writes the same samples as WAV files for the ear.
- * Levels follow the owner's listening test of 30.11.2026.
+ * Levels follow the owner's listening test of 30.11.2026. The laid card is paper since 02.12.2026
+ * (D-111): the earlier one had three short sine tones and sounded like a tap on a plastic box.
  */
 export const SOUND_RATE = 44100;
 
@@ -79,19 +80,31 @@ function bells(s: Float32Array, notes: ReadonlyArray<readonly [number, number, n
 }
 
 const RENDER: Record<SoundId, () => Float32Array> = {
-  // A short brush of paper and a landing. Phone speakers play almost nothing below 300 Hz, so the
-  // tap sits in the mids.
+  // Paper on a table: a short slide of filtered noise with a fine grain, then a soft pat. No tone
+  // anywhere, so nothing knocks. Over within about 90 ms, so cards laid 150 ms apart stay apart.
+  // Phone speakers play almost nothing below 300 Hz, so the pat sits in the mids.
   lay: () => {
-    const s = buffer(0.3);
-    const brush = bandpass(s.length, 3, (t) => 3400 - 1400 * Math.min(1, t / 0.07), 0.9);
+    const s = buffer(0.13);
+    const slide = bandpass(s.length, 3, (t) => 5200 - 2600 * Math.min(1, t / 0.06), 0.8);
+    const pat = bandpass(s.length, 19, () => 900, 0.7);
+    // Grain: the level flutters every 1.2 ms, smoothed, the way fibres catch and let go.
+    const rnd = noise(41);
+    const step = Math.round(0.0012 * SOUND_RATE);
+    const patFrom = Math.round(0.038 * SOUND_RATE);
+    let grain = 1;
+    let target = 1;
     for (let i = 0; i < s.length; i++) {
+      if (i % step === 0) target = 1 - 0.35 * (0.5 + 0.5 * rnd());
+      grain += (target - grain) * 0.25;
       const t = i / SOUND_RATE;
-      s[i] = 0.7 * Math.min(1, t / 0.004) * Math.exp(-t / 0.045) * (brush[i] ?? 0);
+      let v = grain * Math.min(1, t / 0.006) * Math.exp(-t / 0.028) * (slide[i] ?? 0);
+      if (i >= patFrom) {
+        const u = (i - patFrom) / SOUND_RATE;
+        v += 0.8 * Math.min(1, u / 0.003) * Math.exp(-u / 0.016) * (pat[i] ?? 0);
+      }
+      s[i] = v;
     }
-    partial(s, 0.02, 420, 0.6, 0.04, 0.002);
-    partial(s, 0.02, 840, 0.35, 0.03, 0.002);
-    partial(s, 0.02, 1500, 0.12, 0.02, 0.002);
-    return finish(s, 0.6, 0.04);
+    return finish(s, 0.6, 0.02);
   },
   // A breath of paper, a soft landing, a thin glint on top.
   turn: () => {

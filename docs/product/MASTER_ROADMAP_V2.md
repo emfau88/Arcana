@@ -365,6 +365,20 @@ Mondphase, Mondkalender, Deutung, Neumond-Intention, Vollmond-Reflexion, 12 Ritu
 
 **Beim Eigentümer währenddessen:** echter Kauftest von Premium (V08.6), Blick in die Live-App 0.8.1 auf dem Handy, Durchsicht der Store-Texte aus `docs/store/listing-next.json` (dazu der neue deutsche Eintrag).
 
+### 0.9.1 · Kaufseite von Premium (nur Texte) · Branch `feature/v091-premium-texte` (D-110, S-110)
+
+- [x] Kaufseite, Variante nach der Enthüllung, Eintrag unter „Ich“ und Hinweis auf „Heute“ neu formuliert, DE und EN
+- [x] `npm run check` grün, Screenshots und Kontrast der Kaufflächen (`docs/evidence/v091-premium/`)
+- [ ] Pull Request nach `main`, Freigabe des Eigentümers, Merge
+- [ ] Ausbau von Premium: Plan in `docs/product/PREMIUM_PLAN.md`, **nicht freigegeben**
+
+### 0.9.1 · Papier-Klang für „Karte hinlegen“ · Branch `feature/v091-sound-legen` (D-111, S-111)
+
+- [x] Variante A „Papier weich“ ersetzt den bisherigen Klang; je Karte kurz, spätere Karten leiser
+- [x] `npm run check` grün
+- [ ] Pull Request nach `main`, Freigabe des Eigentümers, Merge
+- [ ] Hörprobe in der Android-App (Eigentümer)
+
 ### Veröffentlichung (Google Play, ohne V-Nummer, nur auf Zuruf des Eigentümers, D-74)
 
 - [ ] Name und App-ID (E11), Play-Konto mit Händlerprofil (E15), geschlossener Test nur falls nötig (E17)

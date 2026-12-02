@@ -111,6 +111,8 @@ Nicht hier, sondern weiter beim Eigentümer: Veröffentlichung, Kosten, Billing,
 | S-103 | 02.12.2026 | Orakel-Muster: Königsweg, Kartenbeschriftung, Karte auf „Heute“ 80 % | erst Thema, dann Legung; Legungen mit festem Thema nur unter ihrem Thema; Reihenfolge je Thema, drei sichtbar, Rückblicke immer; jede Legung nennt die Fragen ihrer Karten; klassische Legung heißt „Überblick“; Kopfzeile „Karten legen“; Premium-Legungen als Zeilen; ein Satz vor dem Legen; Kasten „Als Nächstes“ mit der Frage; Auswahl nur im Arbeitsspeicher; Name und Zahl bis drei Karten, sonst zwei Sterne; Karte auf „Heute“ 80 % | D-51, D-104, S-58 |
 | S-104 | 02.12.2026 | Orakel-Muster Schritt 2: Erst fragen, dann zum Tisch | Auswahl als eigene Szene unter dem Titel, keine leeren Plätze; Kamera über `:has()` (Gemälde 1,18-fach, Mondfenster hinter dem Titel, gedämpft) und Fahrt zum Tisch beim Legen; Austeilen wartet auf die Kamera; Schrittüberschriften wie auf den anderen Screens ohne Kreise; Namen der Legungen in der Schmuckschrift; Farben auf gemeinsame Werte; Kopfzeile mit Halo und Hof; Positionen über dem Ringleuchten; Rückkehr zur Auswahl beginnt oben | D-105, S-103, S-58 |
 | S-105 | 02.12.2026 | Orakel-Muster: Android-Zurück und Premium-Zeilen (D-106) | Zurück vom Tisch zur Auswahl, solange keine Karte aufgedeckt ist; danach wartet die Legung und Zurück verlässt den Tab wie bisher; eine offene Frage schließt zuerst; nach dem Speichern zur Auswahl; „unberührt“ zählt auf der Legung selbst (behebt stilles Verwerfen nach dem Wiederherstellen); Premium-Zeilen mit durchgehendem Rahmen und goldenem Etikett | D-106, S-103, S-104 |
+| S-110 | 02.12.2026 | Kaufseite von Premium neu formuliert (D-110) | Titel „Mehr über dich und deine Beziehungen“; sieben Punkte nach Nutzen statt sechs nach Stückzahl; zweite Stimme unter Vorbehalt, Geburtsdatum genannt, Legungen mit Zweck; Archetyp-Name in der Einleitung; Kaufsatz vor dem Satz zum kostenlosen Umfang; Leseprobe und alles Sichtbare darüber hinaus nur im Plan | D-110, D-87, D-88, MONETIZATION_CONCEPT §2.3 |
+| S-111 | 02.12.2026 | Papier-Klang für „Karte hinlegen“ (D-111) | Rauschen statt Sinustöne: kurzes Gleiten mit feiner Körnung, dann weiches Aufsetzen; 0,13 s statt 0,30 s; Pegel der ersten Karte wie bisher (0,6), danach 72 %, 58 %, ab der vierten 50 %; kein eigener Klang für große Legungen | D-111, D-96 |
 
 ## Nachprüfen (Prüfliste für den Eigentümer)
 
@@ -1665,3 +1667,36 @@ Die Texte schreibt der Agent im Auftrag des Eigentümers (D-62); wie bei der Rei
 **Geprüft:** `npm run check` PASS (498 Unit-Tests, neu: Reihenfolge der Zurück-Schritte); E2E voll PASS (83 bestanden, 89 bewusst übersprungen, 0 fehlgeschlagen); Android 16 im Emulator `Arcana_API36` mit `scripts/android-oracle-back.mjs` 7 von 7 PASS (Auswahl → Tisch → Zurück zur Auswahl, Kamera 1 → 1,18; nach dem Aufdecken zu „Heute“ und die Legung wartet mit Hinweis; offene Frage schließt; nach dem Speichern zur Auswahl; von der Auswahl zu „Heute“), Screenshots in `docs/evidence/muster-orakel/zurueck-premium/android/`. Kontrast der Legungsliste mit Premium-Zeilen DE und EN 360 px: 160 Texte, 0 unter dem Mindestwert, Etikett „Premium“ 8,0:1. Die ARCANA-Testinstallation im Emulator war mit einem anderen Schlüssel signiert und wurde dafür neu installiert (nur Testdaten). Android 14 NOT RUN.
 
 **Wechsel kostet:** Zurück: die beiden `onSceneBack`-Effekte in `src/features/oracle/Oracle.tsx` entfernen, dann gilt wieder nur die Route. Premium-Zeilen: `.spread-row--premium` in `src/features/oracle/oracle-stage.css`.
+
+## S-110 · Kaufseite von Premium neu formuliert (D-110)
+
+**Auftrag:** Die Formulierungen der Kaufseite deutlich verbessern, DE und EN; sonst nichts ändern (D-110). Selbst entschieden:
+
+1. **Titel „Mehr über dich und deine Beziehungen“** statt „Mehr Tiefe für dein Profil“. Der alte Titel deckte zwei von sechs Punkten ab und nannte keinen Nutzen. Alternative: „Lies mehr über dich und deine Beziehungen“ (verworfen: bricht bei 320 px auf drei Zeilen).
+2. **Sieben Punkte statt sechs, nach Nutzen sortiert.** Das Profil ist in „Dein Beziehungsmuster“ und „Deine inneren Spannungen“ geteilt, das Zusammenspiel steht an zweiter Stelle. Jeder Punkt sagt, wozu er da ist, nicht wie viele Stücke er hat.
+3. **Drei Stellen, an denen die alte Seite mehr versprach, als jeder bekommt.** Zweite Stimme: „wenn dein Profil eine zweite Stimme hat“ (rund 66 %, D-53). Jahr in Zahlen: „Für dein Jahr braucht es dein Geburtsdatum. Es bleibt auf deinem Gerät.“ und „Monat für Monat“ statt „alle zwölf Monate“ (die Monatstexte hängen an den Zahlen 1–9). Legungen: jede mit ihrem Zweck, weil jede an einem festen Thema hängt.
+4. **Zusammenspiel genau beschrieben, nicht größer.** „Was eure Muster einander schenken und wo sie sich reiben, und eine Frage an dich“ entspricht dem Inhalt (je Paar wenige Sätze). „Alle 36 Paare“ entfällt, dafür „Die andere Person braucht die App nicht“. Der Ausbau der Texte steht im Plan (§3) und sollte vor mehr Werbung kommen.
+5. **Neu genannt, weil es stimmt:** Mit Premium sind die Beziehungsmuster aller acht Archetypen lesbar (`ProfileDepth` zeigt sie in der Bibliothek).
+6. **Der eigene Archetyp steht in der Einleitung** („deines Profils „Sehende““, nach der Enthüllung „Zu „Sehende“ gehören …“), in Anführungszeichen wie auf der „Warum?“-Seite, weil die deutschen Namen ohne Artikel stehen. Ohne Archetyp die Fassung ohne Namen. Das ist die einzige Code-Änderung neben der Reihenfolge der „Öffnen“-Ziele.
+7. **Kaufsatz und Satz zum kostenlosen Umfang tauschen die Plätze im selben Panel.** Oben und in normaler Größe: „Einmaliger Kauf über Google Play. Kein Abo, keine Werbung, kein Tracking. Mit deinem Kauf trägst du ARCANA mit.“ Darunter klein: „Alles Kostenlose bleibt kostenlos …“. Alternative: den zweiten Satz unter den Knopf (verworfen für jetzt: ändert den Aufbau, steht als Option im Plan §2).
+8. **Nicht angefasst:** die Zeile unter einer fertigen Legung und die Premium-Legungen im Orakel (dort arbeitet `muster/orakel`, benachbarte Zeilen), der Store-Eintrag (eine Veröffentlichung), die Versionsnummer (kein neues Bundle).
+9. **Nachweis-Skript:** `scripts/edition-showcase.mjs` bekam den Schalter `--no-reading`. Sein letzter Abschnitt (Lebensbogen legen) passt seit dem Orakel in Schritten (0.8.1) nicht mehr und braucht eine eigene Anpassung; bis dahin lässt der Schalter ihn aus.
+
+**Geprüft:** `npm run check` grün (496 Tests, Oberflächentexte 1736 ohne Verstoß, Start-JS 151,0 kB, unverändert). Kaufseite, Variante nach der Enthüllung, Eintrag unter „Ich“, Hinweis auf „Heute“ und Zustand nach dem Kauf im Build mit Testladen: DE 412 px 874 Texte und EN 360 px 872 Texte, je 0 unter dem Mindestwert, knappster Wert 4,58:1 bei Mindestwert 4,5 (Menüpunkt „Ich“, unverändert). Kein waagerechter Überlauf, keine Konsolenfehler. E2E und Android: NOT RUN (nur Texte, die Kaufflächen sind im Browser-Build unsichtbar; der E2E-Test dazu prüft genau das und ist nicht berührt).
+
+**Wechsel kostet:** Texte in `src/i18n/screens.de.ts` und `screens.en.ts` (Block `edition`); Reihenfolge der Sätze im Panel: zwei Zeilen in `src/features/edition/Edition.tsx`.
+
+## S-111 · Papier-Klang für „Karte hinlegen“ (D-111)
+
+**Auftrag:** Variante A „Papier weich“ statt des bisherigen Klangs einbauen, je Karte kurz und gestaffelt (D-111). Selbst entschieden:
+
+1. **Rauschen statt Töne.** Der alte Klang hatte drei kurze Sinustöne (420, 840, 1500 Hz) mit 2 ms Anschlag; das ergab das „Tock“. Der neue besteht nur aus gefiltertem Rauschen: ein Gleiten von 5,2 auf 2,6 kHz mit feiner Körnung (der Pegel flattert alle 1,2 ms), nach 38 ms ein weiches Aufsetzen um 900 Hz. Im alten Klang lag ein Viertel der Energie in einem schmalen Band bei 850 Hz, im neuen höchstens 4 % in einem Band.
+2. **0,13 s statt 0,30 s.** Hörbar ist er rund 0,1 s. Bei 150 ms Abstand zwischen den Karten überlappt nichts mehr.
+3. **Staffelung:** erste Karte voll, zweite 72 %, dritte 58 %, ab der vierten 50 % (`layGain`). Die leicht wechselnde Tonhöhe je Karte bleibt.
+4. **Pegel der ersten Karte bleibt 0,6** wie in D-96 („hörbarer“). Die Hörprobe lief zuerst mit 0,45; eingebaut ist dieselbe Form bei 0,6.
+5. **Kein eigener Klang für große Legungen.** Vorgeschlagen war, ab fünf Karten auf ein einziges „Auffächern“ zu wechseln. Weil sich die kurzen Klänge nicht mehr überlappen, bleibt es auch beim Lebensbogen bei einem Klang je Karte. Alternative: ein Klang für das ganze Auslegen (verworfen: löst sich vom Bild der einzelnen Karte).
+6. **Der Takt bleibt.** Abstand und Startzeit des Auslegens gehören zum Orakel-Umbau (`muster/orakel`) und sind nicht berührt; geändert sind nur `src/platform/sound-synth.ts`, `sound.ts` und `feedback.ts`.
+
+**Geprüft:** `npm run check` grün (499 Tests, drei neue: der Klang endet vor der nächsten Karte, kein schmales Band sticht heraus, spätere Karten sind nie lauter). Gehört hat ihn der Eigentümer als Hörprobe im Browser; in der Android-App: NOT RUN.
+
+**Wechsel kostet:** Variante B oder C: die Werte im Block `lay` in `src/platform/sound-synth.ts` (Hörproben mit `scripts/sound-samples.mjs`); Staffelung: eine Zeile in `layGain`.

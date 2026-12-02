@@ -1,6 +1,6 @@
 // Visual evidence for the ARCANA Edition surfaces (V08.2, V08.4; E23).
 // Usage: node --experimental-strip-types scripts/edition-showcase.mjs <baseUrl> <outDir>
-//          [--locale de|en] [--width 412] [--height 915] [--contrast]
+//          [--locale de|en] [--width 412] [--height 915] [--contrast] [--no-reading]
 //
 // Needs a build with the test shop (`VITE_SHOP=test vite build --outDir dist-shop`), served by
 // `vite preview --outDir dist-shop`. The flow is real: questions, reveal, the one-time Edition
@@ -216,14 +216,18 @@ await go('/me/settings');
 await shot('15c-kartenruecken-wahl', '.backs');
 await page.locator('.backs__item').last().click();
 await page.waitForTimeout(400);
-await go('/oracle');
-await page.getByRole('radio', { name: L ? 'Lebensbogen' : 'Life arc', exact: true }).click();
-await shot('16-legung-lebensbogen');
-await page.locator('.oracle__draw').click();
-await page.waitForTimeout(800);
-if (await all.count()) await all.click();
-await page.waitForTimeout(1800);
-await shot('17-lebensbogen-gelegt');
+// --no-reading (0.9.1): stop before the Life arc reading. Its steps predate the oracle in steps
+// (0.8.1) and need their own update; the purchase page and the contents above do not depend on it.
+if (!rest.includes('--no-reading')) {
+  await go('/oracle');
+  await page.getByRole('radio', { name: L ? 'Lebensbogen' : 'Life arc', exact: true }).click();
+  await shot('16-legung-lebensbogen');
+  await page.locator('.oracle__draw').click();
+  await page.waitForTimeout(800);
+  if (await all.count()) await all.click();
+  await page.waitForTimeout(1800);
+  await shot('17-lebensbogen-gelegt');
+}
 notes.noOffersAfterPurchase = !(await page.locator('.edition-spreads, .edition-line, .edition-sample').count());
 
 await browser.close();
