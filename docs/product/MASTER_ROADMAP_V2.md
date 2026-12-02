@@ -353,14 +353,14 @@ Mondphase, Mondkalender, Deutung, Neumond-Intention, Vollmond-Reflexion, 12 Ritu
   - [x] Mond in der Tagesenergie-Zeile auf „Heute“ (A5, I7), höchstens zwei Einträge, tippbar zur Mondseite
   - [x] Teilen-Bild J6 mit Phase und Deutungssatz, ohne Notiz und ohne Intention
   - [x] Die Mondseite lädt als eigener Baustein; Start-JS bleibt ≤ 160 kB (150,9 kB; Mondseite 4,1 kB und Mondzeile auf „Heute“ 0,7 kB als eigene Bausteine)
-- [ ] Bulk 6 · Prüfen und ausliefern (6/8), geprüft 02.12.2026 (S-101, Gate QG-0.9.0 PASS mit Hinweisen in `docs/GATE_REPORTS.md`)
+- [ ] Bulk 6 · Prüfen und ausliefern (7/8), geprüft 02.12.2026 (S-101, Gate QG-0.9.0 PASS mit Hinweisen in `docs/GATE_REPORTS.md`)
   - [x] `npm run check`: 495 Unit-Tests, Inhalts-Gate 0 Fehler und 0 Warnungen, Start-JS 150,9 kB
   - [x] E2E voll: 83 bestanden, 89 bewusst übersprungen, 0 fehlgeschlagen
   - [x] Kontrast als Mindestwert DE 360 (1.486 Texte) und EN 412 (1.501 Texte): 0 darunter, nach fünf Halo-Korrekturen (darunter B-22)
   - [x] Leistung gegen `03abb3c` (§6): fünf Durchgänge, gleichauf mit v0.8.1; „Heute“ in einem Durchgang 36 ms über 1.250 ms (Streuung, v0.8.1 ebenso)
   - [x] Android-Emulator mit Android 16 und Android 14: randlose Anzeige ohne Text unter den Systemleisten, Mond, Mondseite, J6; Release-APK 15,0 MB ohne Internet-Berechtigung
   - [x] Version 0.9.0 (versionCode 20); Lizenzliste unverändert, weil keine neue Abhängigkeit; `ASSET_LICENSES.md` ergänzt; Store-Texte mit Mond in `docs/store/listing-next.json`
-  - [ ] Pull Request [#23](https://github.com/emfau88/Arcana/pull/23) (offen seit 02.12.2026), Freigabe des Eigentümers, Merge, Tag `v0.9.0`
+  - [x] Pull Request [#23](https://github.com/emfau88/Arcana/pull/23), Freigabe des Eigentümers (D-103), gemergt 02.12.2026 als `2b36628`, Tag `v0.9.0`; dazu „Zurück“ auf der Mondseite (D-102, S-102)
   - [ ] signiertes App Bundle und Einreichen bis etwa 28.12.2026
 
 **Beim Eigentümer währenddessen:** echter Kauftest von Premium (V08.6), Blick in die Live-App 0.8.1 auf dem Handy, Durchsicht der Store-Texte aus `docs/store/listing-next.json` (dazu der neue deutsche Eintrag).
