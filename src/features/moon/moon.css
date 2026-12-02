@@ -2,12 +2,23 @@
    Built from the shared panels, labels and buttons. */
 
 .moon {
+  position: relative;
   display: grid;
   gap: var(--s-4);
 }
 .moon-head {
   text-align: center;
   margin-bottom: 0;
+}
+/* The back link of the other Entdecken pages (owner, 02.12.2026). Above the head, as there, it
+   would push the eyebrow onto the crown of the gate; so it stands in the free sky at the top left,
+   out of the flow, and nothing else moves. */
+.moon > .detail__top {
+  position: absolute;
+  top: 0;
+  left: var(--s-4);
+  z-index: 2;
+  margin: 0;
 }
 
 /* --- A34: the moon in the opening of the gate. Same geometry as the painting (world.css):
@@ -308,7 +319,15 @@
 .moon-note {
   margin: 0;
   text-align: center;
-  color: var(--text-3);
+  /* On short screens the end of the page scrolls over the lit moon in the gate (320 px at 130 %
+     text: 2.0:1 before). Brighter grey plus a dense halo, as for free-standing small text on the
+     Entdecken pages and on "Ich" (D-49); the halo alone reached 3.1:1. */
+  color: var(--text-2);
+  text-shadow:
+    0 0 2px rgba(6, 8, 18, 0.95),
+    0 0 6px rgba(6, 8, 18, 0.9),
+    0 1px 12px rgba(6, 8, 18, 0.9),
+    0 0 20px rgba(6, 8, 18, 0.85);
 }
 .moon-note + .moon-note {
   margin-top: calc(-1 * var(--s-2));

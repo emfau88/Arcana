@@ -92,13 +92,13 @@ describe('moon page texts', () => {
 });
 
 /** Like the app: screens show only once the store has read its data. */
-function WhenReady({ today = false }: { today?: boolean }) {
+function WhenReady({ today = false, hash = '#/discover/moon' }: { today?: boolean; hash?: string }) {
   const { state } = useApp();
   if (state.status !== 'ready') return null;
-  return today ? <MoonPanel /> : <MoonPage parsed={parsePath('#/discover/moon')} />;
+  return today ? <MoonPanel /> : <MoonPage parsed={parsePath(hash)} />;
 }
 
-async function page(locale: Locale, at: Date, journal: JournalEntry[] = [], options: { shop?: Shop; today?: boolean } = {}) {
+async function page(locale: Locale, at: Date, journal: JournalEntry[] = [], options: { shop?: Shop; today?: boolean; hash?: string } = {}) {
   vi.useFakeTimers({ toFake: ['Date'], now: at });
   const factory = new IDBFactory();
   const repo = new IndexedDbRepository({ factory, name: `moon-${locale}` });
@@ -109,7 +109,7 @@ async function page(locale: Locale, at: Date, journal: JournalEntry[] = [], opti
   repo.close();
   render(
     <AppProvider repo={repo} clock={{ now: () => new Date() }} rng={seededRng(3)} shop={options.shop}>
-      <WhenReady today={options.today} />
+      <WhenReady today={options.today} hash={options.hash} />
     </AppProvider>,
   );
 }
@@ -188,7 +188,8 @@ describe('Neumond-Intention and Vollmond-Reflexion on the moon page (Bulk 4)', (
     expect(await screen.findByText(/^Seit dem Neumond am 9\. Dezember läuft ein neuer Zyklus\./)).toBeTruthy();
     next('Intention festhalten');
     next('Weiter');
-    next('Zurück');
+    // the step back inside the panel, not the back link of the page above
+    fireEvent.click(within(screen.getByRole('region', { name: moonDe.intention })).getByRole('button', { name: 'Zurück' }));
     next('Abbrechen');
     expect(screen.getByRole('button', { name: 'Intention festhalten' })).toBeTruthy();
   });
@@ -262,6 +263,20 @@ describe('moon rituals', () => {
     await page('de', new Date(2026, 11, 2, 12, 0));
     fireEvent.click(await screen.findByRole('button', { name: 'Mondphase teilen' }));
     expect(window.location.hash).toBe('#/share/moon/waning-crescent?from=/discover/moon');
+  });
+
+  it('has the back link of the other Entdecken pages, to where it was opened from', async () => {
+    // opened from "Heute": back leads there, and from the share card back to the moon page and on
+    await page('de', new Date(2026, 11, 2, 12, 0), [], { hash: '#/discover/moon?from=/today' });
+    fireEvent.click(await screen.findByRole('button', { name: 'Mondphase teilen' }));
+    expect(backTarget(parsePath(window.location.hash))).toBe('/discover/moon?from=/today');
+    fireEvent.click(screen.getByRole('button', { name: 'Zurück' }));
+    expect(window.location.hash).toBe('#/today');
+    cleanup();
+    // opened from the hub, in English
+    await page('en', new Date(2026, 11, 2, 12, 0), [], { hash: '#/discover/moon?from=/discover' });
+    fireEvent.click(await screen.findByRole('button', { name: 'Back' }));
+    expect(window.location.hash).toBe('#/discover');
   });
 });
 

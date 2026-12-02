@@ -5,7 +5,7 @@
  * Everything is calculated on the device (Meeus, S-96); nothing is stored. Its own chunk.
  */
 import { useMemo, useState } from 'react';
-import { navigate, type ParsedRoute } from '../../app/router.ts';
+import { navigate, originOf, type ParsedRoute } from '../../app/router.ts';
 import { useApp } from '../../app/store.tsx';
 import { useModules } from '../../app/useModules.ts';
 import { southernSky } from '../../domain/hemisphere.ts';
@@ -14,6 +14,7 @@ import type { Locale } from '../../domain/types.ts';
 import { fmt } from '../../i18n/index.ts';
 import { useMoonText, type MoonMessages } from '../../i18n/moon.ts';
 import { Flank } from '../../ui/Ornaments.tsx';
+import { DetailHeader } from '../grimoire/DetailShell.tsx';
 import { MoonDisc } from './MoonDisc.tsx';
 import { MoonJournal } from './MoonJournal.tsx';
 import { MoonRituals } from './MoonRituals.tsx';
@@ -42,7 +43,7 @@ const noonOf = (key: string) => {
   return new Date(y!, m! - 1, d!, 12);
 };
 
-export function MoonPage({ parsed: _parsed }: { parsed: ParsedRoute }) {
+export function MoonPage({ parsed }: { parsed: ParsedRoute }) {
   const { state, t, tx } = useApp();
   const mt = useMoonText();
   const { status, retry } = useModules(['moon']);
@@ -56,9 +57,13 @@ export function MoonPage({ parsed: _parsed }: { parsed: ParsedRoute }) {
   const [selected, setSelected] = useState(todayKey);
   const phaseText = (id: MoonPhaseId, part: string) => (ready ? tx('moon', `phase.${id}.${part}`) : '');
   const name = phaseText(now.phase, 'name');
+  // this page as the origin of the next one, so "back" from there returns here and on to where it came from
+  const self = originOf(parsed);
 
   return (
     <div className="screen moon">
+      {/* the back link of the other Entdecken pages (owner, 02.12.2026; the pattern of variant A had none, S-98) */}
+      <DetailHeader parsed={parsed} />
       <header className="screen-head moon-head">
         <Flank className="screen-head__flank">{mt.eyebrow}</Flank>
         <h1 className="sr-only" tabIndex={-1}>
@@ -110,15 +115,15 @@ export function MoonPage({ parsed: _parsed }: { parsed: ParsedRoute }) {
           <p>{phaseText(now.phase, 'meaning')}</p>
           <p className="moon-meaning__question">{phaseText(now.phase, 'question')}</p>
           {/* J6 (Bulk 5): the phase and the first sentence of its meaning, nothing personal */}
-          <button type="button" className="btn btn--ghost moon-meaning__share" onClick={() => navigate(`/share/moon/${now.phase}?from=/discover/moon`)}>
+          <button type="button" className="btn btn--ghost moon-meaning__share" onClick={() => navigate(`/share/moon/${now.phase}?from=${self}`)}>
             {mt.share}
           </button>
         </section>
       ) : null}
       <Calendar todayKey={todayKey} selected={selected} onSelect={setSelected} f={f} mt={mt} name={(id) => phaseText(id, 'name')} south={south} />
       {ready && selected !== todayKey ? <DayDetail dayKey={selected} f={f} mt={mt} text={phaseText} south={south} /> : null}
-      {ready ? <MoonJournal mt={mt} long={f.long} south={south} /> : null}
-      {ready ? <MoonRituals mt={mt} phase={now.phase} /> : null}
+      {ready ? <MoonJournal mt={mt} long={f.long} south={south} from={self} /> : null}
+      {ready ? <MoonRituals mt={mt} phase={now.phase} from={self} /> : null}
       {ready ? (
         <>
           <p className="small moon-note">{tx('moon', 'about.astronomy')}</p>

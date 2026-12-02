@@ -104,7 +104,8 @@ test('0.9.0: the moon on "Heute", the ritual of the phase and the moon phase as 
 
   // J6: the full moon with its name and the first sentence of its meaning, saved under a neutral name.
   await page.getByRole('button', { name: m.share }).click();
-  await expect(page).toHaveURL(/#\/share\/moon\/full\?from=\/discover\/moon$/);
+  // the moon page passes on where it came from, so back leads all the way to "Heute"
+  await expect(page).toHaveURL(/#\/share\/moon\/full\?from=%2Fdiscover%2Fmoon%3Ffrom%3D%2Ftoday$/);
   await expect(page.getByRole('heading', { level: 1, name: s.share.moonTitle })).toBeVisible();
   await expect(page.getByRole('link', { name: t.nav.discover })).toHaveAttribute('aria-current', 'page');
   const preview = page.locator('.share-page__preview img');
@@ -116,7 +117,11 @@ test('0.9.0: the moon on "Heute", the ritual of the phase and the moon phase as 
   await page.getByRole('button', { name: s.share.action, exact: true }).click();
   expect((await file).suggestedFilename()).toBe('arcana-moon-full-feed.png');
   await page.getByRole('button', { name: t.common.back }).click();
-  await expect(page).toHaveURL(/#\/discover\/moon$/);
+  await expect(page).toHaveURL(/#\/discover\/moon\?from=\/today$/);
+  // the back link of the moon page (owner, 02.12.2026), as on the other Entdecken pages
+  // (exact: at the full moon the panel offers "Zurückschauen" / "Look back")
+  await page.getByRole('button', { name: t.common.back, exact: true }).click();
+  await expect(page).toHaveURL(/#\/today$/);
 
   // A date is not a phase: the address cannot carry a day.
   await page.goto('./#/share/moon/2026-12-24');

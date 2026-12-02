@@ -20,7 +20,7 @@ const noonOf = (key: string) => {
   return new Date(y!, m! - 1, d!, 12);
 };
 
-export function MoonJournal({ mt, long, south }: { mt: MoonMessages; long: Long; south: boolean }) {
+export function MoonJournal({ mt, long, south, from }: { mt: MoonMessages; long: Long; south: boolean; from: string }) {
   const { state, tx } = useApp();
   const day = moonJournalDay(state.todayKey, state.journal);
   const [flow, setFlow] = useState<MoonWindow | null>(null);
@@ -51,7 +51,7 @@ export function MoonJournal({ mt, long, south }: { mt: MoonMessages; long: Long;
         <p className="moon-journal__caption">{mt.intentionYours}</p>
         <blockquote className="moon-journal__quote">{day.intention.text}</blockquote>
         <p className="small moon-journal__then">{justSaved === 'intention' ? fmt(tx('moon', 'flow.intention.close'), { date: full }) : fmt(mt.intentionThen, { date: full })}</p>
-        <JournalLink mt={mt} />
+        <JournalLink mt={mt} from={from} />
       </>
     );
   } else if (intentionWindow) {
@@ -69,7 +69,7 @@ export function MoonJournal({ mt, long, south }: { mt: MoonMessages; long: Long;
         <p className="moon-journal__caption">{mt.reflectionYours}</p>
         <blockquote className="moon-journal__quote">{day.reflection.text}</blockquote>
         <p className="small moon-journal__then">{justSaved === 'reflection' ? tx('moon', 'flow.reflection.close') : fmt(mt.nextCycle, { date: date(day.nextNewMoonKey) })}</p>
-        <JournalLink mt={mt} />
+        <JournalLink mt={mt} from={from} />
       </>
     );
   } else {
@@ -99,9 +99,9 @@ export function MoonJournal({ mt, long, south }: { mt: MoonMessages; long: Long;
   );
 }
 
-function JournalLink({ mt }: { mt: MoonMessages }) {
+function JournalLink({ mt, from }: { mt: MoonMessages; from: string }) {
   return (
-    <button type="button" className="text-link moon-journal__link" onClick={() => navigate('/grimoire/journal?from=/discover/moon')}>
+    <button type="button" className="text-link moon-journal__link" onClick={() => navigate(`/grimoire/journal?from=${from}`)}>
       {mt.toJournal} <span aria-hidden="true">›</span>
     </button>
   );

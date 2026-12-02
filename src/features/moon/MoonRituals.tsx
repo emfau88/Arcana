@@ -14,7 +14,7 @@ import type { MoonMessages } from '../../i18n/moon.ts';
 
 type Part = 'title' | 'body' | 'needs';
 
-export function MoonRituals({ mt, phase }: { mt: MoonMessages; phase: MoonPhaseId }) {
+export function MoonRituals({ mt, phase, from }: { mt: MoonMessages; phase: MoonPhaseId; from: string }) {
   const { state, tx, has, edition } = useApp();
   const premium = has('edition.rituals');
   const [all, setAll] = useState(false);
@@ -56,7 +56,7 @@ export function MoonRituals({ mt, phase }: { mt: MoonMessages; phase: MoonPhaseI
           {!premium && edition.canBuy ? (
             <p className="small moon-rituals__more">
               {mt.ritualsPremium}{' '}
-              <button type="button" className="text-link" onClick={() => navigate('/me/edition?from=/discover/moon')}>
+              <button type="button" className="text-link" onClick={() => navigate(`/me/edition?from=${from}`)}>
                 {mt.premiumOpen} <span aria-hidden="true">›</span>
               </button>
             </p>
