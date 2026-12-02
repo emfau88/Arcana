@@ -112,6 +112,7 @@ Nicht hier, sondern weiter beim Eigentümer: Veröffentlichung, Kosten, Billing,
 | S-104 | 02.12.2026 | Orakel-Muster Schritt 2: Erst fragen, dann zum Tisch | Auswahl als eigene Szene unter dem Titel, keine leeren Plätze; Kamera über `:has()` (Gemälde 1,18-fach, Mondfenster hinter dem Titel, gedämpft) und Fahrt zum Tisch beim Legen; Austeilen wartet auf die Kamera; Schrittüberschriften wie auf den anderen Screens ohne Kreise; Namen der Legungen in der Schmuckschrift; Farben auf gemeinsame Werte; Kopfzeile mit Halo und Hof; Positionen über dem Ringleuchten; Rückkehr zur Auswahl beginnt oben | D-105, S-103, S-58 |
 | S-105 | 02.12.2026 | Orakel-Muster: Android-Zurück und Premium-Zeilen (D-106) | Zurück vom Tisch zur Auswahl, solange keine Karte aufgedeckt ist; danach wartet die Legung und Zurück verlässt den Tab wie bisher; eine offene Frage schließt zuerst; nach dem Speichern zur Auswahl; „unberührt“ zählt auf der Legung selbst (behebt stilles Verwerfen nach dem Wiederherstellen); Premium-Zeilen mit durchgehendem Rahmen und goldenem Etikett | D-106, S-103, S-104 |
 | S-106 | 02.12.2026 | Gate, Version und Einreichen von 0.9.1 (D-107) | `main` mit 0.9.1 in den Muster-Branch gemergt, Doku beider Seiten behalten; Version 0.9.1 mit versionCode 21; Gate schlank (Kontrast nur geänderte Screens, Leistung drei Durchgänge, Android 16 und 14); Versionshinweise en-US selbst formuliert | D-107, S-101, S-93 |
+| S-107 | 02.12.2026 | Neues App-Icon: das Bild des Eigentümers unverändert (D-108) | ganzes Bild statt Ausschnitt; adaptiver Vordergrund mit dem Bild auf zwei Dritteln der Ebene, alles in der sicheren Zone; Rand setzt die Bildkante weich fort; Startbild unverändert aus derselben Ebene; eigenes Skript `scripts/export-icon.mjs`; Store-Icon mit dem Release getauscht; schlank geprüft | D-108, S-91 |
 | S-110 | 02.12.2026 | Kaufseite von Premium neu formuliert (D-110) | Titel „Mehr über dich und deine Beziehungen“; sieben Punkte nach Nutzen statt sechs nach Stückzahl; zweite Stimme unter Vorbehalt, Geburtsdatum genannt, Legungen mit Zweck; Archetyp-Name in der Einleitung; Kaufsatz vor dem Satz zum kostenlosen Umfang; Leseprobe und alles Sichtbare darüber hinaus nur im Plan | D-110, D-87, D-88, MONETIZATION_CONCEPT §2.3 |
 | S-111 | 02.12.2026 | Papier-Klang für „Karte hinlegen“ (D-111) | Rauschen statt Sinustöne: kurzes Gleiten mit feiner Körnung, dann weiches Aufsetzen; 0,13 s statt 0,30 s; Pegel der ersten Karte wie bisher (0,6), danach 72 %, 58 %, ab der vierten 50 %; kein eigener Klang für große Legungen | D-111, D-96 |
 
@@ -164,6 +165,7 @@ Was nach dem Alleingang auf jeden Fall angesehen werden sollte. Abgehakt wird er
 - [ ] **Orakel-Muster** (S-103, D-104, Branch `muster/orakel`, Nachweis `docs/evidence/muster-orakel/`, Übersicht `00-uebersicht-de-360.webp`): erst „Was beschäftigt dich?“, dann „Wie möchtest du hinschauen?“ mit den Fragen jeder Legung; die klassische Legung heißt „Überblick“; Premium-Legungen als gestrichelte Zeilen; beim Aufdecken der Kasten „Als Nächstes“ mit der Frage der Karte; Name und Zahl auf drei Karten, zwei Sterne ab vier Karten; die Karte auf „Heute“ bei 80 %. Übernehmen, ändern oder verwerfen?
 - [ ] **Orakel-Muster Schritt 2** (S-104, D-105, Branch `muster/orakel`, Nachweis `docs/evidence/muster-orakel/schritt2/`, Übersicht `00-uebersicht-de-360.webp`, Kamera unterwegs `05a-kamera-unterwegs-*.webp`): erst die Auswahl direkt unter dem Titel, ohne leere Kartenplätze, das Mondfenster hinter dem Titel; beim Legen fährt die Kamera hinunter zum Tisch und die Karten fallen, wenn sie ankommt; „Auswahl ändern“ fährt wieder hoch. Schrittüberschriften wie auf „Ich“ und „Entdecken“, Namen der Legungen in der Schmuckschrift. Übernehmen, ändern oder verwerfen?
 - [ ] **Orakel-Muster: Android-Zurück und Premium-Zeilen** (S-105, D-106, Nachweis `docs/evidence/muster-orakel/zurueck-premium/`, Android 16 in `android/`): Zurück vom Tisch führt zur Auswahl, solange keine Karte aufgedeckt ist; nach dem ersten Aufdecken wartet die Legung und Zurück führt wie bisher zu „Heute“. Premium-Zeilen mit durchgehendem Rahmen und leicht goldenem Etikett. Passt das so?
+- [ ] **Neues App-Icon** (S-107, D-108, Nachweis `docs/evidence/icon-v2/`): dein Bild unverändert im Launcher, in der App-Liste und im Kreis auf dem Startbild. Passt das so?
 
 ## S-01 · Ergänzungs-Archetyp
 
@@ -1682,6 +1684,21 @@ Die Texte schreibt der Agent im Auftrag des Eigentümers (D-62); wie bei der Rei
 **Geprüft:** siehe `docs/GATE_REPORTS.md` „QG-0.9.1“ und die Nachweise in `docs/evidence/muster-orakel/gate/`.
 
 **Wechsel kostet:** Version: vier Dateien (`package.json`, `package-lock.json`, `src/app/version.ts`, `android/app/build.gradle`).
+
+## S-107 · Neues App-Icon: das Bild des Eigentümers unverändert
+
+**Auftrag:** Der Eigentümer schickte ein Bild als besseres App-Icon und wollte es ohne Umbau verwenden (D-108). Selbst entschieden:
+
+1. **Das ganze Bild, kein Ausschnitt.** Mein erster Vorschlag war ein Ausschnitt ohne Schriftzug. Eine Vorschau in echter Größe (Kreis, Squircle, Store-Form) zeigte, dass das ganze Bild trägt: Monde, A, Bahn und Schriftzug bleiben sichtbar, nur dunkler Himmel in den Ecken fällt weg; erst bei 24 dp verschwimmt der Schriftzug. Alternative: Ausschnitt ohne Schriftzug (verworfen: Wunsch des Eigentümers).
+2. **Adaptiver Vordergrund: das Bild auf zwei Dritteln der Ebene,** genau der Teil, den jeder Launcher zeigt (72 von 108 dp). So liegt alles Wichtige in der sicheren Zone (66 dp): die Monde oben bei 21 % der Ebene (Grenze 19,4 %), die äußeren Buchstabenecken 29,8 % von der Mitte (Grenze 30,6 %). Der Rand außerhalb, nur sichtbar, wenn ein Launcher die Ebene bewegt, setzt die Bildkante weich fort. Die Hintergrund-Ebene bleibt, sie wird ganz verdeckt. Alternative: 72 % mit Ausblendrand wie beim ersten Icon (verworfen: die Monde lägen knapp außerhalb der sicheren Zone, die Buchstabenecken im Ausblendrand).
+3. **Startbild nicht eigens gestaltet.** Android 12+ zeigt wie bisher die Vordergrund-Ebene im Kreis auf dem Tintengrund, jetzt also das ganze Bild als runde Scheibe. Alternative: eigenes Startbild ohne Schriftzug (verworfen: wäre Umbau).
+4. **Eigenes Skript `scripts/export-icon.mjs`,** statt `scripts/export-b8.mjs` zu ändern: das alte braucht den Siegelbogen und bleibt der Nachweis für B8. Das Bild liegt wie die B8-Masters nur lokal (`store-out/masters/app-icon-v2.webp` im Worktree `PersonalOracle-Web-v071`), die Prüfsumme in `art/icon-v2/`.
+5. **Store-Icon 512 × 512 aus demselben Bild** (`store-icon-512-v2.png`, lokal), in der Play Console mit dem Release getauscht, damit Store und Startbildschirm gleich aussehen.
+6. **Schlank geprüft,** wie der Eigentümer es wollte: `npm run check` und ein Blick auf Android 16 (Startbildschirm, App-Liste, Startbild). Der helle Ring um das Icon im Dock ist die Markierung des Pixel-Launchers für vorgeschlagene Apps, nicht Teil des Icons. E2E, Android 14 und Leistung: NOT RUN.
+
+**Geprüft:** `npm run check` PASS; Android 16 im Emulator `Arcana_API36`, Screenshots in `docs/evidence/icon-v2/`.
+
+**Wechsel kostet:** die 17 Bilddateien aus `v0.9.0` zurückholen (`git checkout v0.9.0 -- android/app/src/main/res/mipmap-*dpi public/icons`), dazu das alte Store-Icon in der Play Console.
 
 ## S-110 · Kaufseite von Premium neu formuliert (D-110)
 
