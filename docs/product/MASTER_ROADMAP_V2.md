@@ -348,11 +348,11 @@ Mondphase, Mondkalender, Deutung, Neumond-Intention, Vollmond-Reflexion, 12 Ritu
   - [x] Intention ab dem Neumondtag, Reflexion ab dem Vollmond mit der Intention desselben Zyklus; wer einen Mond auslässt, verliert nichts und liest kein Druckwort (die Reflexion geht auch ohne Intention)
   - [x] Ein Mond-Eintrag zählt als Reisetag (B1); Tagebuchfilter „Mond“; das Kapitel „Mond“ im Grimoire erscheint mit dem ersten Mond-Eintrag (E6), als Kapitel VII vor der Reise, mit einer Vignette aus der Mondwelt A34
   - [x] Unit- und E2E-Tests: 13 neue Unit-Tests, 1 E2E-Test in DE und EN, 16 Screenshots in `docs/evidence/v09-mond/bulk4/`
-- [ ] Bulk 5 · Rituale, „Heute“ und Teilen (0/4)
-  - [ ] Zwölf Rituale; die sechs Premium-Rituale nur mit dem Recht `edition.*`, ohne Billing unsichtbar (keine Attrappen); Premium-Seite und Store-Text nennen sie
-  - [ ] Mond in der Tagesenergie-Zeile auf „Heute“ (A5, I7), höchstens zwei Einträge, tippbar zur Mondseite
-  - [ ] Teilen-Bild J6 mit Phase und Deutungssatz, ohne Notiz und ohne Intention
-  - [ ] Die Mondseite lädt als eigener Baustein; Start-JS bleibt ≤ 160 kB
+- [x] Bulk 5 · Rituale, „Heute“ und Teilen (4/4), erledigt 02.12.2026 (S-100)
+  - [x] Zwölf Rituale; die sechs Premium-Rituale nur mit dem Recht `edition.*`, ohne Billing unsichtbar (keine Attrappen); Premium-Seite und Store-Text nennen sie
+  - [x] Mond in der Tagesenergie-Zeile auf „Heute“ (A5, I7), höchstens zwei Einträge, tippbar zur Mondseite
+  - [x] Teilen-Bild J6 mit Phase und Deutungssatz, ohne Notiz und ohne Intention
+  - [x] Die Mondseite lädt als eigener Baustein; Start-JS bleibt ≤ 160 kB (150,9 kB; Mondseite 4,1 kB und Mondzeile auf „Heute“ 0,7 kB als eigene Bausteine)
 - [ ] Bulk 6 · Prüfen und ausliefern (0/8): [ ] `npm run check` · [ ] E2E · [ ] Kontrast als Mindestwert DE 360 und EN 412 · [ ] Leistung gegen `03abb3c` (§6) · [ ] Android-Emulator mit Android 16 und Android 14 (randlose Anzeige, Hinweis der Play Console) · [ ] Version 0.9.0 (versionCode 20), Lizenzliste, Store-Texte mit Mond · [ ] Pull Request, Freigabe des Eigentümers, Merge, Tag `v0.9.0` · [ ] signiertes App Bundle und Einreichen bis etwa 28.12.2026
 
 **Beim Eigentümer währenddessen:** echter Kauftest von Premium (V08.6), Blick in die Live-App 0.8.1 auf dem Handy, Durchsicht der Store-Texte aus `docs/store/listing-next.json` (dazu der neue deutsche Eintrag).
