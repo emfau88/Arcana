@@ -372,6 +372,13 @@ Mondphase, Mondkalender, Deutung, Neumond-Intention, Vollmond-Reflexion, 12 Ritu
 - [ ] Pull Request nach `main`, Freigabe des Eigentümers, Merge
 - [ ] Ausbau von Premium: Plan in `docs/product/PREMIUM_PLAN.md`, **nicht freigegeben**
 
+### 0.9.1 · Papier-Klang für „Karte hinlegen“ · Branch `feature/v091-sound-legen` (D-111, S-111)
+
+- [x] Variante A „Papier weich“ ersetzt den bisherigen Klang; je Karte kurz, spätere Karten leiser
+- [x] `npm run check` grün
+- [ ] Pull Request nach `main`, Freigabe des Eigentümers, Merge
+- [ ] Hörprobe in der Android-App (Eigentümer)
+
 ### Veröffentlichung (Google Play, ohne V-Nummer, nur auf Zuruf des Eigentümers, D-74)
 
 - [ ] Name und App-ID (E11), Play-Konto mit Händlerprofil (E15), geschlossener Test nur falls nötig (E17)

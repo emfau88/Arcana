@@ -109,6 +109,7 @@ Nicht hier, sondern weiter beim Eigentümer: Veröffentlichung, Kosten, Billing,
 | S-101 | 02.12.2026 | Prüfen und ausliefern (0.9.0 Bulk 6, QG-0.9.0) | Nachweis-Skript an Geburtsdatum in drei Feldern und Tastatur-Regel angepasst; fünf knappe Kontraste mit Halo und Zweitfarbe behoben (B-22); eigene Emulatoren Android 16 und 14 statt des vollen Pixel_7; Release-Kaltstart mit `am start -W`; Android-14-Artefakt `#root` nicht im Code umgangen; „Heute“ über der Grenze in einem von fünf Durchgängen als Streuung gewertet; Lizenzliste nicht neu erzeugt; Bildlizenzen B3, B4, B5, B8 nachgetragen | D-49, D-67, D-76, D-100, S-59, S-93, S-99 |
 | S-102 | 02.12.2026 | „Zurück“ auf der Mondseite (D-102) und der Erklärsatz am Seitenende | Knopf oben links außerhalb des Flusses statt über der Überschrift (sonst rutscht „Entdecken“ auf die Krone des Tors); Mondseite gibt ihre Herkunft an Teilen, Tagebuch und Premium weiter; Erklärsatz am Ende in Zweitfarbe mit dichtem Halo, weil er auf kurzen Bildschirmen über den Mond scrollt | D-49, D-101, D-102, S-98, S-101 |
 | S-110 | 02.12.2026 | Kaufseite von Premium neu formuliert (D-110) | Titel „Mehr über dich und deine Beziehungen“; sieben Punkte nach Nutzen statt sechs nach Stückzahl; zweite Stimme unter Vorbehalt, Geburtsdatum genannt, Legungen mit Zweck; Archetyp-Name in der Einleitung; Kaufsatz vor dem Satz zum kostenlosen Umfang; Leseprobe und alles Sichtbare darüber hinaus nur im Plan | D-110, D-87, D-88, MONETIZATION_CONCEPT §2.3 |
+| S-111 | 02.12.2026 | Papier-Klang für „Karte hinlegen“ (D-111) | Rauschen statt Sinustöne: kurzes Gleiten mit feiner Körnung, dann weiches Aufsetzen; 0,13 s statt 0,30 s; Pegel der ersten Karte wie bisher (0,6), danach 72 %, 58 %, ab der vierten 50 %; kein eigener Klang für große Legungen | D-111, D-96 |
 
 ## Nachprüfen (Prüfliste für den Eigentümer)
 
@@ -1625,3 +1626,18 @@ Die Texte schreibt der Agent im Auftrag des Eigentümers (D-62); wie bei der Rei
 **Geprüft:** `npm run check` grün (496 Tests, Oberflächentexte 1736 ohne Verstoß, Start-JS 151,0 kB, unverändert). Kaufseite, Variante nach der Enthüllung, Eintrag unter „Ich“, Hinweis auf „Heute“ und Zustand nach dem Kauf im Build mit Testladen: DE 412 px 874 Texte und EN 360 px 872 Texte, je 0 unter dem Mindestwert, knappster Wert 4,58:1 bei Mindestwert 4,5 (Menüpunkt „Ich“, unverändert). Kein waagerechter Überlauf, keine Konsolenfehler. E2E und Android: NOT RUN (nur Texte, die Kaufflächen sind im Browser-Build unsichtbar; der E2E-Test dazu prüft genau das und ist nicht berührt).
 
 **Wechsel kostet:** Texte in `src/i18n/screens.de.ts` und `screens.en.ts` (Block `edition`); Reihenfolge der Sätze im Panel: zwei Zeilen in `src/features/edition/Edition.tsx`.
+
+## S-111 · Papier-Klang für „Karte hinlegen“ (D-111)
+
+**Auftrag:** Variante A „Papier weich“ statt des bisherigen Klangs einbauen, je Karte kurz und gestaffelt (D-111). Selbst entschieden:
+
+1. **Rauschen statt Töne.** Der alte Klang hatte drei kurze Sinustöne (420, 840, 1500 Hz) mit 2 ms Anschlag; das ergab das „Tock“. Der neue besteht nur aus gefiltertem Rauschen: ein Gleiten von 5,2 auf 2,6 kHz mit feiner Körnung (der Pegel flattert alle 1,2 ms), nach 38 ms ein weiches Aufsetzen um 900 Hz. Im alten Klang lag ein Viertel der Energie in einem schmalen Band bei 850 Hz, im neuen höchstens 4 % in einem Band.
+2. **0,13 s statt 0,30 s.** Hörbar ist er rund 0,1 s. Bei 150 ms Abstand zwischen den Karten überlappt nichts mehr.
+3. **Staffelung:** erste Karte voll, zweite 72 %, dritte 58 %, ab der vierten 50 % (`layGain`). Die leicht wechselnde Tonhöhe je Karte bleibt.
+4. **Pegel der ersten Karte bleibt 0,6** wie in D-96 („hörbarer“). Die Hörprobe lief zuerst mit 0,45; eingebaut ist dieselbe Form bei 0,6.
+5. **Kein eigener Klang für große Legungen.** Vorgeschlagen war, ab fünf Karten auf ein einziges „Auffächern“ zu wechseln. Weil sich die kurzen Klänge nicht mehr überlappen, bleibt es auch beim Lebensbogen bei einem Klang je Karte. Alternative: ein Klang für das ganze Auslegen (verworfen: löst sich vom Bild der einzelnen Karte).
+6. **Der Takt bleibt.** Abstand und Startzeit des Auslegens gehören zum Orakel-Umbau (`muster/orakel`) und sind nicht berührt; geändert sind nur `src/platform/sound-synth.ts`, `sound.ts` und `feedback.ts`.
+
+**Geprüft:** `npm run check` grün (499 Tests, drei neue: der Klang endet vor der nächsten Karte, kein schmales Band sticht heraus, spätere Karten sind nie lauter). Gehört hat ihn der Eigentümer als Hörprobe im Browser; in der Android-App: NOT RUN.
+
+**Wechsel kostet:** Variante B oder C: die Werte im Block `lay` in `src/platform/sound-synth.ts` (Hörproben mit `scripts/sound-samples.mjs`); Staffelung: eine Zeile in `layGain`.
