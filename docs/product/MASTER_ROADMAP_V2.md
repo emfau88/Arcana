@@ -369,14 +369,14 @@ Mondphase, Mondkalender, Deutung, Neumond-Intention, Vollmond-Reflexion, 12 Ritu
 
 - [x] Kaufseite, Variante nach der Enthüllung, Eintrag unter „Ich“ und Hinweis auf „Heute“ neu formuliert, DE und EN
 - [x] `npm run check` grün, Screenshots und Kontrast der Kaufflächen (`docs/evidence/v091-premium/`)
-- [ ] Pull Request nach `main`, Freigabe des Eigentümers, Merge
+- [x] Pull Request [#25](https://github.com/emfau88/Arcana/pull/25), Freigabe des Eigentümers (D-112), gemergt 02.12.2026 als `c3bd02c`
 - [ ] Ausbau von Premium: Plan in `docs/product/PREMIUM_PLAN.md`, **nicht freigegeben**
 
 ### 0.9.1 · Papier-Klang für „Karte hinlegen“ · Branch `feature/v091-sound-legen` (D-111, S-111)
 
 - [x] Variante A „Papier weich“ ersetzt den bisherigen Klang; je Karte kurz, spätere Karten leiser
 - [x] `npm run check` grün
-- [ ] Pull Request nach `main`, Freigabe des Eigentümers, Merge
+- [x] Pull Request [#26](https://github.com/emfau88/Arcana/pull/26), Freigabe des Eigentümers (D-112), gemergt 02.12.2026 als `d72a926`
 - [ ] Hörprobe in der Android-App (Eigentümer)
 
 ### Veröffentlichung (Google Play, ohne V-Nummer, nur auf Zuruf des Eigentümers, D-74)

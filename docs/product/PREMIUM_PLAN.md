@@ -1,6 +1,6 @@
 # PREMIUM_PLAN · Kaufseite und Ausbau von ARCANA Premium
 
-**Stand:** 02.12.2026 · **Status:** Schritt 1 umgesetzt (Branch `feature/v091-premium-texte`), alles Weitere ist **Plan und nicht freigegeben** (D-110, S-110). Preis bleibt 4,99 € einmalig (D-91). Ergänzt `MONETIZATION_CONCEPT.md`; dessen Grundsätze M1–M8 gelten weiter.
+**Stand:** 02.12.2026 · **Status:** Schritt 1 umgesetzt und gemergt (#25, `c3bd02c`), alles Weitere ist **Plan und nicht freigegeben** (D-110, S-110). Preis bleibt 4,99 € einmalig (D-91). Ergänzt `MONETIZATION_CONCEPT.md`; dessen Grundsätze M1–M8 gelten weiter.
 
 `[x]` heißt: erledigt, geprüft und gepusht.
 
@@ -24,7 +24,7 @@ Die alte Kaufseite war ehrlich, las sich aber wie eine Inventarliste. Abgleich m
 - [x] „Kein Abo“ in der Einleitung; am Knopf „kein Abo, keine Werbung, kein Tracking“ vor dem Satz zum kostenlosen Umfang
 - [x] Variante nach der Enthüllung, Eintrag unter „Ich“ und Hinweis auf „Heute“ angepasst
 - [x] Nachweise: Check, Screenshots und Kontrast DE 412 und EN 360 (`docs/evidence/v091-premium/`)
-- [ ] Pull Request nach `main`, Merge nach Freigabe
+- [x] Pull Request [#25](https://github.com/emfau88/Arcana/pull/25), gemergt 02.12.2026 als `c3bd02c` (D-112)
 
 **Bewusst nicht angefasst:** Store-Eintrag („four more spreads“ steht dort noch, Änderung ist eine Veröffentlichung), die Zeile unter einer fertigen Legung und die Premium-Legungen im Orakel (dort arbeitet `muster/orakel`).
 
