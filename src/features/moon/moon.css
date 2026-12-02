@@ -1,0 +1,334 @@
+/* The moon page `#/discover/moon` in variant A "Mondtor" (D-101) and the moon in the gate.
+   Built from the shared panels, labels and buttons. */
+
+.moon {
+  position: relative;
+  display: grid;
+  gap: var(--s-4);
+}
+.moon-head {
+  text-align: center;
+  margin-bottom: 0;
+}
+/* The back link of the other Entdecken pages (owner, 02.12.2026). Above the head, as there, it
+   would push the eyebrow onto the crown of the gate; so it stands in the free sky at the top left,
+   out of the flow, and nothing else moves. */
+.moon > .detail__top {
+  position: absolute;
+  top: 0;
+  left: var(--s-4);
+  z-index: 2;
+  margin: 0;
+}
+
+/* --- A34: the moon in the opening of the gate. Same geometry as the painting (world.css):
+   width max(118cqw, 0.57 × screen height), anchored at the top; the opening's middle sits at
+   49.8 % / 35.2 % of the image, its clear sky a little higher. ------------------------------ */
+.world-gate-moon {
+  --img-w: max(118cqw, calc(0.57 * var(--world-h, 100cqh)));
+  position: absolute;
+  left: 50%;
+  top: calc(var(--img-w) * 1.5 * 0.338);
+  width: calc(var(--img-w) * 0.3);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  animation: gate-moon-in 1600ms var(--ease-out) both;
+}
+.world-gate-moon .moon-disc {
+  width: 100%;
+  height: 100%;
+}
+@keyframes gate-moon-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .world-gate-moon {
+    animation: none;
+  }
+}
+
+/* --- the gate is the stage ---------------------------------------------------------------- */
+.moon-stage {
+  /* leaves the gate free: the text starts just under its stone foot (≈ 56 % of the image) */
+  height: calc(0.84 * max(118vw, calc(0.57 * var(--world-h, 100vh))) - var(--safe-top) - 96px);
+}
+.moon-now {
+  text-align: center;
+}
+.moon-now .eyebrow {
+  margin: 0;
+  /* the date stands on the stone foot of the gate (0.9.0 Bulk 6: 3.68:1 without a halo) */
+  text-shadow:
+    0 0 2px rgba(6, 8, 18, 0.95),
+    0 0 6px rgba(6, 8, 18, 0.9),
+    0 1px 12px rgba(6, 8, 18, 0.9);
+}
+.moon-now__phase {
+  margin: var(--s-1) 0 0;
+  text-shadow: 0 2px 18px rgba(6, 8, 18, 0.9);
+}
+.moon-now__line {
+  margin: var(--s-1) 0 var(--s-4);
+  color: var(--text-1);
+  text-shadow: 0 1px 12px rgba(6, 8, 18, 0.95);
+}
+.moon-astro {
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-m);
+  background: linear-gradient(180deg, rgba(34, 26, 56, 0.86), rgba(16, 18, 40, 0.9));
+  border: 1px solid var(--surface-line);
+  text-align: left;
+}
+
+/* --- astronomy, kept apart from the meaning (L5) ----------------------------------------- */
+.moon-tag {
+  margin: 0 0 2px;
+  font-size: var(--fs-eyebrow);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mist-300);
+}
+.moon-tag--symbolic {
+  margin-top: var(--s-3);
+  color: var(--brass-300);
+}
+.moon-astro__lit {
+  margin: 0;
+  color: var(--text-1);
+}
+.moon-astro__next {
+  list-style: none;
+  margin: var(--s-1) 0 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+  font-size: var(--fs-small);
+  color: var(--text-2);
+}
+.moon-astro__next li {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.moon-meaning__keywords {
+  margin: 0 0 var(--s-2);
+  letter-spacing: 0.04em;
+  color: var(--brass-300);
+}
+.moon-meaning p,
+.moon-day p {
+  margin: 0 0 var(--s-2);
+}
+.moon-meaning__share {
+  display: flex;
+  margin: var(--s-3) auto 0;
+}
+.moon-meaning__question {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--fs-lead);
+  color: var(--text-1);
+}
+
+/* --- calendar ----------------------------------------------------------------------------- */
+.moon-cal__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  margin-bottom: var(--s-2);
+}
+.moon-cal__title {
+  margin: 0;
+  text-align: center;
+}
+.moon-cal__nav {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--brass-line);
+  background: transparent;
+  color: var(--brass-300);
+  font-size: 1.4rem;
+  line-height: 1;
+}
+.moon-cal__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+.moon-cal__wd {
+  text-align: center;
+  font-size: var(--fs-eyebrow);
+  letter-spacing: 0.08em;
+  color: var(--text-3);
+  padding-bottom: var(--s-1);
+}
+.moon-cal__day {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  min-height: 48px;
+  padding: 4px 0 6px;
+  border: 1px solid transparent;
+  border-radius: var(--r-s);
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-size: var(--fs-small);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.moon-cal__day.is-main {
+  color: var(--brass-200);
+}
+.moon-cal__day.is-main .moon-disc__rim {
+  stroke: var(--brass-200);
+  stroke-width: 6;
+  opacity: 1;
+}
+.moon-cal__day.is-today {
+  border-color: var(--brass-line-strong);
+  background: var(--brass-glow);
+  color: var(--text-1);
+}
+.moon-cal__day.is-selected:not(.is-today) {
+  border-color: var(--mist-400);
+}
+.moon-cal__legend {
+  margin: var(--s-2) 0 0;
+  text-align: center;
+  color: var(--text-3);
+}
+
+.moon-day__head {
+  display: flex;
+  gap: var(--s-3);
+  align-items: center;
+  margin-bottom: var(--s-1);
+}
+.moon-day__name {
+  margin: 0;
+}
+.moon-day__astro {
+  margin: 0;
+  color: var(--text-2);
+}
+
+/* --- Neumond-Intention and Vollmond-Reflexion (Bulk 4) ----------------------------------- */
+.moon-journal .panel__label {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+.moon-journal p {
+  margin: 0 0 var(--s-3);
+}
+.moon-journal .moon-journal__caption {
+  margin-bottom: var(--s-1);
+  font-size: var(--fs-small);
+  color: var(--text-2);
+}
+.moon-journal__quote {
+  margin: 0 0 var(--s-3);
+  padding-left: var(--s-3);
+  border-left: 2px solid var(--brass-line-strong);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--fs-lead);
+  color: var(--text-1);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.moon-journal__then {
+  color: var(--text-2);
+}
+.moon-journal__link {
+  padding: 0;
+}
+.moon-journal .moon-flow__step {
+  margin-bottom: var(--s-1);
+  color: var(--text-3);
+}
+.moon-flow__text:focus {
+  outline: none;
+}
+.moon-flow__actions {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-2);
+  margin-top: var(--s-3);
+}
+
+/* --- rituals (Bulk 5): the ritual for this phase, all rituals on request --------------------- */
+.moon-ritual__title {
+  margin: 0 0 var(--s-2);
+}
+.moon-ritual p {
+  margin: 0 0 var(--s-2);
+}
+.moon-ritual .moon-ritual__needs {
+  color: var(--text-3);
+}
+.moon-ritual > .text-link {
+  padding: 0;
+}
+.moon-rituals {
+  display: grid;
+  gap: var(--s-4);
+  margin-top: var(--s-3);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--surface-line);
+}
+.moon-rituals__label {
+  margin: 0 0 var(--s-2);
+}
+.moon-rituals__list {
+  display: grid;
+  gap: var(--s-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.moon-rituals__item p {
+  margin: 0 0 var(--s-1);
+}
+.moon-ritual .moon-rituals__title {
+  margin-bottom: 2px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-1);
+}
+.moon-rituals__more {
+  margin: 0;
+  text-align: center;
+}
+.moon-rituals__more .text-link {
+  display: inline;
+  min-height: 0;
+  padding: 0;
+}
+
+.moon-note {
+  margin: 0;
+  text-align: center;
+  /* On short screens the end of the page scrolls over the lit moon in the gate (320 px at 130 %
+     text: 2.0:1 before). Brighter grey plus a dense halo, as for free-standing small text on the
+     Entdecken pages and on "Ich" (D-49); the halo alone reached 3.1:1. */
+  color: var(--text-2);
+  text-shadow:
+    0 0 2px rgba(6, 8, 18, 0.95),
+    0 0 6px rgba(6, 8, 18, 0.9),
+    0 1px 12px rgba(6, 8, 18, 0.9),
+    0 0 20px rgba(6, 8, 18, 0.85);
+}
+.moon-note + .moon-note {
+  margin-top: calc(-1 * var(--s-2));
+}

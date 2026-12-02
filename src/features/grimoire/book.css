@@ -130,6 +130,11 @@
   color: var(--book-gold);
   letter-spacing: 0.06em;
 }
+/* With the chapter "Mond" (0.9.0) the book has eight chapters; "VIII" is about 40 px wide, so the
+   numeral column grows only then and the titles stay aligned (S-99). */
+.book__chapters--eight .book__num {
+  width: 2.55rem;
+}
 .book__count {
   font-size: var(--fs-small);
   color: var(--book-ink-2);
@@ -641,4 +646,30 @@
   font-weight: 600;
   line-height: 1.2;
   color: var(--gold-200);
+}
+/* B-22 (0.9.0 Bulk 6): the line under the title took the ink of the parchment pages (1.69:1 on the
+   dark panel); it reads in the secondary colour of the dark panels instead. */
+.book-starmap .book__count {
+  color: var(--text-2);
+}
+
+/* Moon chapter (0.9.0 Bulk 4): one panel per cycle, intention and reflection in the journal's hand. */
+.book-moon {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.book-moon__kind {
+  margin: var(--s-2) 0 2px;
+  color: var(--text-3);
+}
+.book-moon__text {
+  margin: 0;
+  padding-left: var(--s-3);
+  border-left: 1px solid var(--brass-line);
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: var(--text-1);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
 }

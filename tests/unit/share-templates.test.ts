@@ -9,6 +9,8 @@ import { texts as angelsDe } from '../../src/content/modules/angels.de.ts';
 import { texts as angelsEn } from '../../src/content/modules/angels.en.ts';
 import { texts as archetypesDe } from '../../src/content/modules/archetypes.de.ts';
 import { texts as archetypesEn } from '../../src/content/modules/archetypes.en.ts';
+import { texts as moonDe } from '../../src/content/modules/moon.de.ts';
+import { texts as moonEn } from '../../src/content/modules/moon.en.ts';
 import { texts as numbersDe } from '../../src/content/modules/numbers.de.ts';
 import { texts as numbersEn } from '../../src/content/modules/numbers.en.ts';
 import type { ModuleId } from '../../src/content/modules/registry.ts';
@@ -17,6 +19,7 @@ import { texts as symbolsEn } from '../../src/content/modules/symbols.en.ts';
 import { LEXICON_SYMBOL_IDS } from '../../src/content/symbols.ts';
 import { CURATED_SEQUENCES, lookupAngel } from '../../src/domain/angel.ts';
 import { dateFromKey, localDateKey } from '../../src/domain/clock.ts';
+import { MOON_PHASES } from '../../src/domain/moon.ts';
 import { numerology } from '../../src/domain/numerology.ts';
 import type { DailyRecord, JournalEntry, Locale, Reading } from '../../src/domain/types.ts';
 import { screensDe } from '../../src/i18n/screens.de.ts';
@@ -43,6 +46,7 @@ import {
   type DayCardShareModel,
   type ExLibrisShareModel,
   type JourneyShareModel,
+  type MoonShareModel,
   type NoPrivateFields,
   type ShareModel,
   type SignShareModel,
@@ -56,8 +60,8 @@ const measure: Measure = (text, font) => {
 };
 
 const TABLES: Record<Locale, Partial<Record<ModuleId, Readonly<Record<string, string>>>>> = {
-  de: { archetypes: archetypesDe, numbers: numbersDe, angels: angelsDe, symbols: symbolsDe },
-  en: { archetypes: archetypesEn, numbers: numbersEn, angels: angelsEn, symbols: symbolsEn },
+  de: { archetypes: archetypesDe, numbers: numbersDe, angels: angelsDe, symbols: symbolsDe, moon: moonDe },
+  en: { archetypes: archetypesEn, numbers: numbersEn, angels: angelsEn, symbols: symbolsEn, moon: moonEn },
 };
 
 /** Markers in every field the person writes or that is private; none may reach a share model. */
@@ -91,6 +95,8 @@ function state(locale: Locale, days = 12): BuildContext['state'] {
   const journal = [
     { id: 'j1', kind: 'free', dateKey: TODAY, text: `${MARK}-journal`, refs: {}, createdAt: `${TODAY}T10:00:00.000Z`, updatedAt: `${TODAY}T10:00:00.000Z` },
     { id: 'j2', kind: 'number-encounter', dateKey: TODAY, text: `${MARK}-encounter`, refs: { sequence: '111', place: `${MARK}-place` }, createdAt: `${TODAY}T11:00:00.000Z`, updatedAt: `${TODAY}T11:00:00.000Z` },
+    { id: 'j3', kind: 'moon-intention', dateKey: TODAY, text: `${MARK}-intention`, refs: { moonCycle: '2026-11-09' }, createdAt: `${TODAY}T12:00:00.000Z`, updatedAt: `${TODAY}T12:00:00.000Z` },
+    { id: 'j4', kind: 'moon-reflection', dateKey: TODAY, text: `${MARK}-reflection`, refs: { moonCycle: '2026-11-09' }, createdAt: `${TODAY}T13:00:00.000Z`, updatedAt: `${TODAY}T13:00:00.000Z` },
   ] as JournalEntry[];
   const readings = [{ id: 'r1', note: `${MARK}-reading-note`, createdAt: `${TODAY}T12:00:00.000Z`, dateKey: TODAY } as unknown as Reading];
   return {
@@ -115,7 +121,7 @@ const ctx = (locale: Locale, id = '', extra: Partial<BuildContext> = {}): BuildC
   ...extra,
 });
 
-const ID: Record<string, string> = { archetype: '', number: '', day: '', angel: '11:11', symbol: 'eye', journey: '', 'ex-libris': '' };
+const ID: Record<string, string> = { archetype: '', number: '', day: '', angel: '11:11', symbol: 'eye', journey: '', 'ex-libris': '', moon: 'waxing-crescent' };
 
 describe('share template table (V07.1, F-06)', () => {
   it('has an entry for every route template, and every entry builds a complete model', () => {
@@ -186,6 +192,16 @@ describe('share template table (V07.1, F-06)', () => {
     expect(TEMPLATES.number.build({ ...ctx('de'), state: { ...state('de'), personal: null } })).toBeNull();
   });
 
+  it('J6 (0.9.0): shares a moon phase by its name, never a date, and only the phase and its meaning', () => {
+    for (const phase of MOON_PHASES) expect(TEMPLATES.moon.invalidId(phase), phase).toBe(false);
+    for (const id of ['', '2026-12-24', 'blue-moon', 'Full']) expect(TEMPLATES.moon.invalidId(id), id).toBe(true);
+    const m = TEMPLATES.moon.build(ctx('de', 'full')) as MoonShareModel;
+    expect([m.name, m.label]).toEqual(['Vollmond', 'Mondphase · symbolische Deutung']);
+    expect(moonDe['phase.full.meaning']!.startsWith(m.meaning)).toBe(true);
+    expect((TEMPLATES.moon.build(ctx('en', 'full')) as MoonShareModel).name).toBe('Full Moon');
+    expect(TEMPLATES.moon.key(m)).toBe(`full|${m.south}|de`);
+  });
+
   it('shows the personal symbol only from journey day 10, and leaves rows without a fact out', () => {
     const early = { ...ctx('de'), state: state('de', 5) };
     const j = TEMPLATES.journey.build(early) as JourneyShareModel;
@@ -215,6 +231,18 @@ describe('share template table (V07.1, F-06)', () => {
         expect(m.includes(short)).toBe(true);
       }
     }
+    // J6 (0.9.0): every phase in both languages; its first sentence already names the tradition.
+    for (const [table, word] of [
+      [moonDe, /traditionell|steht\b.*\bfür/i],
+      [moonEn, /traditionally|stands for/i],
+    ] as const)
+      for (const phase of MOON_PHASES) {
+        const m = table[`phase.${phase}.meaning`]!;
+        const short = shortMeaning(m);
+        expect(short, short).toMatch(word);
+        expect(short.length, short).toBeLessThanOrEqual(200);
+        expect(m.includes(short), short).toBe(true);
+      }
     // The form of the number is not its meaning: the next sentence is taken (1234, 666).
     expect(shortMeaning(angelsDe['seq.1234.meaning']!)).toMatch(/^Traditionell steht sie für Fortschritt/);
     expect(shortMeaning(angelsEn['seq.666.meaning']!)).toMatch(/^Six stands for care/);
@@ -252,6 +280,23 @@ describe('share card layouts of V07.1 fit (J1, J3, J5)', () => {
           else expect(l.picture!.width).toBeLessThanOrEqual(SYMBOL_PICTURE_MAX);
         }
     }
+  });
+
+  it('J6 moon phase: all eight phases, both languages and formats, with the drawn moon and no question', () => {
+    for (const locale of ['de', 'en'] as const)
+      for (const phase of MOON_PHASES) {
+        const m = TEMPLATES.moon.build(ctx(locale, phase)) as MoonShareModel;
+        for (const format of formats) {
+          const l = layoutSignCard({ display: '', label: m.label, name: m.name, meaning: m.meaning, question: '' }, format, measure);
+          expect(fitsSign(l), `${phase} ${locale} ${format} ${l.scale}`).toBe(true);
+          expect(brandingShare(l)).toBeLessThanOrEqual(0.06);
+          expect(l.numeral).toBeNull();
+          expect(l.picture!.width).toBeLessThanOrEqual(SYMBOL_PICTURE_MAX);
+          expect(l.question.lines).toEqual([]);
+          // nothing below the meaning but the panel's own margin
+          expect(l.panel.y + l.panel.height - (l.meaning.box.y + l.meaning.box.height)).toBeLessThanOrEqual(60);
+        }
+      }
   });
 
   it('journey day and Ex Libris: early and late, with and without archetype, number and symbol', () => {

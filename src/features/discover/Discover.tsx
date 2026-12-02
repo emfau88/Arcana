@@ -1,6 +1,7 @@
 /**
- * The Discover tab (V06.1, V06.5; IA §2, PRODUCT_SYSTEMS G, H): hub with one search for three
- * worlds, numbers, angel numbers and the symbol lexicon, plus the voluntary birth date under "Ich".
+ * The Discover tab (V06.1, V06.5; IA §2, PRODUCT_SYSTEMS G, H, I): hub with one search for four
+ * worlds, numbers, angel numbers, the symbol lexicon and the moon (0.9.0, its page is a chunk of its
+ * own), plus the voluntary birth date under "Ich".
  * Knowledge is never locked: every page opens for everyone; texts load with their module.
  * Loaded as its own chunk, so "Heute" does not grow.
  */
@@ -13,6 +14,8 @@ import { LEXICON_SYMBOL_IDS, symbolSources, type LexiconSymbolId } from '../../c
 import { angelTextKeys, CURATED_SEQUENCES, encounterCounts, ENCOUNTER_NOTE_MAX, lookupAngel, parseAngelInput, PLACE_MAX, type AngelLookup } from '../../domain/angel.ts';
 import { dateFromKey } from '../../domain/clock.ts';
 import { searchDiscover } from '../../domain/discover-search.ts';
+import { southernSky } from '../../domain/hemisphere.ts';
+import { moonPhase } from '../../domain/moon.ts';
 import { CYCLE_NUMBERS, isPlausibleBirthDate, LIFE_NUMBERS, NUMBER_CARD, numerology, type LifeNumber, type NumberPath } from '../../domain/numerology.ts';
 import { deriveCollection } from '../../domain/oracle.ts';
 import type { CardId, FavoriteKind } from '../../domain/types.ts';
@@ -25,6 +28,7 @@ import { Medallion } from '../../ui/Medallion.tsx';
 import { Prose } from '../../ui/Prose.tsx';
 import { DetailHeader } from '../grimoire/DetailShell.tsx';
 import { ChallengeDeep, YearCourse } from '../edition/Edition.tsx';
+import { MoonDisc } from '../moon/MoonDisc.tsx';
 import './discover.css';
 
 const base = import.meta.env.BASE_URL;
@@ -175,14 +179,17 @@ function usePlaceholderFits(input: HTMLInputElement | null, text: string): boole
 }
 
 export function DiscoverHub({ parsed }: { parsed: ParsedRoute }) {
-  const { tx } = useApp();
+  const { state, tx } = useApp();
   const d = useDiscoverText();
   const { status } = useModules(['symbols']);
   const [query, setQuery] = useState('');
   const [searchInput, setSearchInput] = useState<HTMLInputElement | null>(null);
   const placeholderFits = usePlaceholderFits(searchInput, d.hub.searchPlaceholder);
-  const hits = useMemo(() => searchDiscover(query, (id) => (status === 'ready' ? tx('symbols', `symbol.${id}.name`) : '')), [query, status, tx]);
+  const hits = useMemo(() => searchDiscover(query, (id) => (status === 'ready' ? tx('symbols', `symbol.${id}.name`) : ''), d.hub.moonTerms), [query, status, tx, d]);
   const from = originOf(parsed);
+  const moon = useMemo(() => moonPhase(new Date()), [state.todayKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  const south = useMemo(() => southernSky(), []);
+  const moonEmblem = (size: number, detailed: boolean) => <MoonDisc fraction={moon.fractionNow} waxing={moon.waxingNow} size={size} detailed={detailed} south={south} />;
   const worlds: { path: string; title: string; body: string; emblem: ReactNode }[] = [
     { path: '/discover/numbers', title: d.hub.numbers, body: d.hub.numbersBody, emblem: <Medallion label="9" size="s" /> },
     { path: '/discover/angel', title: d.hub.angels, body: d.hub.angelsBody, emblem: <Medallion label="11:11" size="s" /> },
@@ -192,6 +199,7 @@ export function DiscoverHub({ parsed }: { parsed: ParsedRoute }) {
       body: d.hub.symbolsBody,
       emblem: <img className="discover-world__symbol" src={symbolSrc('star', true)} alt="" width={56} height={56} decoding="async" />,
     },
+    { path: '/discover/moon', title: d.hub.moon, body: d.hub.moonBody, emblem: moonEmblem(52, true) },
   ];
   const go = (path: string) => navigate(`${path}?from=${from}`);
 
@@ -224,6 +232,15 @@ export function DiscoverHub({ parsed }: { parsed: ParsedRoute }) {
           ) : (
             <ul className="discover-search__hits" aria-live="polite">
               {hits.map((h) => {
+                if (h.kind === 'moon')
+                  return (
+                    <li key="moon">
+                      <button type="button" className="discover-search__hit" onClick={() => go('/discover/moon')}>
+                        {moonEmblem(32, false)}
+                        <span>{d.hub.resultMoon}</span>
+                      </button>
+                    </li>
+                  );
                 const key = h.kind === 'number' ? `n${h.n}` : h.kind === 'angel' ? `a${h.display}` : `s${h.id}`;
                 const label =
                   h.kind === 'number'

@@ -1,0 +1,44 @@
+/* The moon on "Heute" (0.9.0 Bulk 5), as in the chosen muster (S-95). */
+.moon-row {
+  display: flex;
+  gap: var(--s-3);
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.moon-row .moon-disc {
+  flex: none;
+  margin: -10px;
+}
+.moon-row__text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.moon-row__label {
+  margin: 0;
+}
+.moon-row__line {
+  color: var(--text-1);
+}
+.moon-row__link {
+  color: var(--brass-300);
+}
+
+/* with a birth date: under the day number, on a line of its own, divided by a hairline */
+.day-energy--with-moon {
+  flex-wrap: wrap;
+}
+.day-energy--with-moon .moon-row {
+  flex-basis: 100%;
+  margin-top: var(--s-3);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--surface-line);
+}

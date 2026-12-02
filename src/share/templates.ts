@@ -17,7 +17,9 @@ import type { ContentPack } from '../content/schema.ts';
 import { isLexiconSymbolId } from '../content/symbols.ts';
 import { lookupAngel } from '../domain/angel.ts';
 import { dateFromKey } from '../domain/clock.ts';
+import { southernSky } from '../domain/hemisphere.ts';
 import { journeyStation } from '../domain/journey.ts';
+import { isMoonPhaseId } from '../domain/moon.ts';
 import { numerology } from '../domain/numerology.ts';
 import { journeyDayToday } from '../domain/progress.ts';
 import { PERSONAL_SYMBOL_DAY, personalSymbol } from '../domain/symbol-discovery.ts';
@@ -257,5 +259,25 @@ export const TEMPLATES: Readonly<Record<ShareTemplate, TemplateDef>> = {
     unavailable: (s) => s.exLibrisPrivacy,
     alt: (_m, s) => s.exLibrisPreviewAlt,
     key: (m) => `${m.day}|${m.archetype ?? ''}|${m.lifeNumber ?? ''}|${m.symbolId ?? ''}|${m.locale}`,
+  }),
+
+  moon: def<ModelOf<'moon'>>({
+    modules: ['moon'],
+    // The id is a phase, never a date: the picture stands for the phase (J6, 0.9.0 Bulk 5).
+    invalidId: (id) => !isMoonPhaseId(id),
+    build: ({ state, tx, s, id }) => {
+      if (!isMoonPhaseId(id)) return null;
+      const t = (part: string) => tx('moon', `phase.${id}.${part}`);
+      return { template: 'moon' as const, phase: id, south: southernSky(), locale: state.settings.locale, label: s.moonLabel, name: t('name'), meaning: shortMeaning(t('meaning')) };
+    },
+    render: (r, m, f) => r.renderMoonCard(m, f),
+    fileName: (m, f) => `arcana-moon-${m.phase}-${f}.png`,
+    shareTitle: (m) => m.name,
+    title: (s) => s.moonTitle,
+    subtitle: (m) => m.name,
+    privacy: (s) => s.moonPrivacy,
+    unavailable: (s) => s.moonPrivacy,
+    alt: (m, s) => fmt(s.moonPreviewAlt, { name: m.name }),
+    key: (m) => `${m.phase}|${m.south}|${m.locale}`,
   }),
 };

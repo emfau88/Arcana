@@ -235,3 +235,10 @@
     radial-gradient(130% 70% at 50% 42%, transparent 55%, rgba(6, 8, 18, 0.35) 100%),
     linear-gradient(180deg, rgba(6, 8, 18, 0.3) 0%, transparent 16%, transparent 50%, rgba(6, 8, 18, 0.12) 60%, rgba(6, 8, 18, 0.6) 84%, rgba(6, 8, 18, 0.9) 100%);
 }
+
+/* 0.9.0 (D-101): the moon gate (A34). The gate stays clear; the lake under the text is darkened. */
+.world-scene--moon.is-painted .world-scene__veil {
+  background:
+    radial-gradient(130% 70% at 50% 36%, transparent 55%, rgba(6, 8, 18, 0.35) 100%),
+    linear-gradient(180deg, rgba(6, 8, 18, 0.3) 0%, transparent 14%, transparent 44%, rgba(6, 8, 18, 0.45) 56%, rgba(6, 8, 18, 0.82) 72%, rgba(6, 8, 18, 0.94) 100%);
+}

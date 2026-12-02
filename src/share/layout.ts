@@ -508,6 +508,8 @@ function layoutSignAt(model: SignTexts, format: ShareFormat, measure: Measure, s
     const name = block(model.name, `600 ${size(s.name)}px ${CARD_FONTS.display}`, CARD_COLORS.name, size(s.name), textX, y, textW, 'center', measure, 1.12);
     y = bottom(name.box) + s.gap * 0.6;
     const meaning = block(model.meaning, `400 ${size(s.meaning)}px ${CARD_FONTS.body}`, CARD_COLORS.text, size(s.meaning), textX, y, textW, 'center', measure, 1.4);
+    // J6 has no question: then nothing follows the meaning
+    if (!model.question) return { blocks: [label, name, meaning, { ...meaning, lines: [], box: { ...meaning.box, height: 0 } }], end: bottom(meaning.box) };
     y = bottom(meaning.box) + s.gap * 0.8;
     const question = block(model.question, `italic 500 ${size(s.question)}px ${CARD_FONTS.display}`, CARD_COLORS.text, size(s.question), textX, y, textW, 'center', measure, 1.25);
     return { blocks: [label, name, meaning, question], end: bottom(question.box) };

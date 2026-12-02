@@ -39,7 +39,7 @@
 /* Contrast on A03 (S-58): the moonlit window behind the position names and the lit table top are
    brighter than the other rooms. The halo there is denser, and buttons and the saved note get the
    dark fill they have in the room of "Ich" (S-23), so every reading text reaches 4.5:1. */
-.stage--scene-oracle :is(.spread__pos, .stage-spread__pos, .spread__name, .oracle-stage__theme, .oracle-stage__tagline, .oracle__ethics, .oracle__controls p, .interpretation__intro) {
+.stage--scene-oracle :is(.spread__pos, .stage-spread__pos, .stage-spread__num, .spread__name, .oracle-stage__theme, .oracle-stage__tagline, .oracle__ethics, .oracle__controls p, .interpretation__intro) {
   text-shadow:
     0 0 2px rgba(6, 8, 18, 0.95),
     0 0 6px rgba(6, 8, 18, 0.85),
@@ -65,13 +65,15 @@
 /* Short labels sit right on the window light, the theme line on the lit floor: a soft dark pool under
    them, the halo of D-49 widened.
    Longer texts read in the body colour instead of grey (as on "Ich", S-23). */
-.stage--scene-oracle :is(.spread__pos, .stage-spread__pos, .spread__name, .oracle-stage__theme, .oracle-stage__tagline) {
+.stage--scene-oracle :is(.spread__pos, .stage-spread__pos, .stage-spread__num, .oracle-step__label, .spread__name, .oracle-stage__theme, .oracle-stage__tagline) {
   position: relative;
 }
 .stage--scene-oracle .oracle-stage__tagline {
   isolation: isolate;
 }
-.stage--scene-oracle :is(.spread__pos, .stage-spread__pos, .spread__name, .oracle-stage__theme, .oracle-stage__tagline)::before {
+/* 0.9.0 Bulk 6: the step labels and the numerals of the empty places stand on the window light as
+   well (3.88 and 4.26:1 at 360 px before). */
+.stage--scene-oracle :is(.spread__pos, .stage-spread__pos, .stage-spread__num, .oracle-step__label, .spread__name, .oracle-stage__theme, .oracle-stage__tagline)::before {
   content: '';
   position: absolute;
   inset: -6px -10px;

@@ -1,13 +1,13 @@
 /**
- * Search of the Discover hub (V06.1, IA §3 "Entdecken-Hub · Suchen"): one field for all three
+ * Search of the Discover hub (V06.1, IA §3 "Entdecken-Hub · Suchen"): one field for all four
  * worlds. Pure, so it is tested without a screen. Numbers and angel numbers are recognised from
- * the input itself; symbols by their name in the current language.
+ * the input itself; symbols by their name in the current language; the moon page by its words.
  */
 import { lookupAngel } from './angel.ts';
 import { LIFE_NUMBERS, type LifeNumber } from './numerology.ts';
 import { LEXICON_SYMBOL_IDS, type LexiconSymbolId } from '../content/symbols.ts';
 
-export type SearchHit = { kind: 'number'; n: LifeNumber } | { kind: 'angel'; display: string } | { kind: 'symbol'; id: LexiconSymbolId };
+export type SearchHit = { kind: 'number'; n: LifeNumber } | { kind: 'angel'; display: string } | { kind: 'symbol'; id: LexiconSymbolId } | { kind: 'moon' };
 
 /** Lower case without accents, so "Ahre" finds "Ähre" and "phonix" finds "Phönix". */
 export const fold = (s: string): string =>
@@ -20,7 +20,11 @@ export const fold = (s: string): string =>
 /** Symbols need at least two letters, so a single letter does not list half the lexicon. */
 const MIN_SYMBOL_QUERY = 2;
 
-export function searchDiscover(query: string, symbolName: (id: LexiconSymbolId) => string): SearchHit[] {
+/**
+ * `moonTerms`: words that lead to the moon page (0.9.0), comma separated in the current language;
+ * one hit however many of them match.
+ */
+export function searchDiscover(query: string, symbolName: (id: LexiconSymbolId) => string, moonTerms = ''): SearchHit[] {
   const q = query.trim();
   if (!q) return [];
   const hits: SearchHit[] = [];
@@ -31,6 +35,7 @@ export function searchDiscover(query: string, symbolName: (id: LexiconSymbolId) 
   const angel = lookupAngel(q);
   if (angel) hits.push({ kind: 'angel', display: angel.display });
   const f = fold(q);
+  if (f.length >= MIN_SYMBOL_QUERY && moonTerms.split(',').some((t) => fold(t).includes(f))) hits.push({ kind: 'moon' });
   if (f.length >= MIN_SYMBOL_QUERY) {
     for (const id of LEXICON_SYMBOL_IDS) {
       const name = symbolName(id);

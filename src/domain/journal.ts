@@ -141,8 +141,11 @@ export function queryJournal(index: JournalIndex, q: JournalQuery = {}): Journal
 
 /* ------------------------------------------------------------------ Writing and deleting */
 
-/** Kinds a person writes in V05.4. Study answers come from the card page (study.ts). */
-export type WritableKind = 'free' | 'reflection';
+/**
+ * Kinds a person writes: own entries (V05.4) and the moon entries of 0.9.0, which name their
+ * cycle in `refs.moonCycle`. Study answers come from the card page (study.ts).
+ */
+export type WritableKind = 'free' | 'reflection' | 'moon-intention' | 'moon-reflection';
 /** Same limit as the notes on a daily card or a reading. */
 export const ENTRY_MAX = 2000;
 
@@ -153,6 +156,7 @@ function cleanText(text: string): string {
 export function newJournalEntry(kind: WritableKind, text: string, refs: JournalRefs, now: Date, id: string): JournalEntry {
   const clean = cleanText(text);
   if (clean.length === 0) throw new Error('A journal entry needs text');
+  if ((kind === 'moon-intention' || kind === 'moon-reflection') && !refs.moonCycle) throw new Error('A moon entry needs its cycle');
   const at = now.toISOString();
   return { id, kind, dateKey: localDateKey(now), text: clean, refs, createdAt: at, updatedAt: at };
 }

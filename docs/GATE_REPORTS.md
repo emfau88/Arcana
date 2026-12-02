@@ -316,6 +316,47 @@ Bekannte offene Fehler: B-11, B-19, B-20 (Beobachtungen, unverändert). Geschmac
 
 Nachtrag 30.11.2026 (D-86): Der Eigentümer hat den Merge freigegeben. Alle vier GitHub-Checks waren grün, die Pages-Vorschau zeigt 0.7.2 (Lauf 46328586256). Offen bleibt die Frage, ob Aussagen über andere Menschen zu stark abgeschwächt wurden: 14 Stellen, davon 8 als unsicher markiert, in `docs/LEKTORAT_ABSCHWAECHUNG.md`.
 
+## QG-0.9.0 · Mond — PASS mit Hinweisen, Pull Request offen (S-101)
+
+Version 0.9.0 (versionCode 20) · Branch `feature/v09-mond` · Pull Request [#23](https://github.com/emfau88/Arcana/pull/23) · geprüft am 02.12.2026
+
+Umfang: Bulk 0 Designvorschlag (S-95, D-101), Bulk 1 Astronomie (S-96), Bulk 2 Texte `moon` (S-97), Bulk 3 Mondseite (S-98), Bulk 4 Neumond-Intention und Vollmond-Reflexion (S-99), Bulk 5 Rituale, Mond auf „Heute“ und Teilen J6 (S-100). Bulk 6 ist dieses Gate (S-101).
+
+| Prüfung | Ergebnis |
+|---|---|
+| `npm run check` | PASS: Typecheck, ESLint, Inhalts-Gate 0 Fehler und 0 Warnungen, 495 Unit-Tests in 57 Dateien, Build, Start-JS 150,9 kB (≤ 160; 0.8.1: 150,4) |
+| E2E | PASS: 83 bestanden, 89 bewusst übersprungen (je Projekt nur die vorgesehenen Tests), 0 fehlgeschlagen, auf dem Endstand mit allen Kontrast-Korrekturen; darin der Mond-Test in DE und EN mit Vergleichsbild des Teilen-Bildes J6 |
+| Kontrast als Mindestwert | PASS: DE 360 × 800 mit 1.486 Texten auf 46 Screens, EN 412 × 915 mit 1.501 Texten auf 46 Screens, je 0 unter dem Mindestwert, jeweils der schlechteste Wert über alle Scrollschritte (`docs/evidence/v09-mond/abschluss/contrast-summary.json`). Vorher behoben, alle mit dem Halo aus D-49, ohne andere Farben oder Flächen: Zeile unter dem Titel der Sternkarte im Grimoire 1,69:1 (**B-22**, seit 0.8.1 auch live), Schrittbeschriftung und Ziffern der leeren Plätze im Orakel 3,88 und 4,26:1 bei 360 px, Datum am Fuß des Mondtors 3,68:1 (neu in 0.9.0), Satz der Enthüllung aus „Ich“ 4,19:1 bei 412 px in EN |
+| Leistung gegen `03abb3c` | PASS mit Hinweis, siehe unten |
+| Android 16 (eigenes AVD, Pixel-7-Profil, 2 GB) | PASS: Kernablauf 13/13 (Erststart, Fragen, Archetyp, Tageskarte, Orakel, Grimoire, Neustart, Kaltstart im Flugmodus), Schrift 1,3 und 2,0 angesehen, Tippziele und Namen PASS. Kaltstart Debug im Median 1,65 s (≤ 3,0). Randlose Anzeige: nichts unter der Statusleiste (erste Überschrift bei 147 px, Leiste bis 136 px), Tab-Leiste über der Navigationsleiste. Mond auf „Heute“, Zeile öffnet die Mondseite, Mond in der Öffnung des Tors (50 %), Teilen-Bild J6 in 493 ms (≤ 1,5 s) |
+| Android 14 (eigenes AVD, WebView 113) | PASS mit Hinweis: Kernablauf 12/13; der eine FAIL ist ein Messartefakt: `#root` gilt in WebView 113 als anklickbar (React hängt seine Ereignisse dort an) und hat keinen Namen. Es ist kein Bedienelement; mit Android 16 tritt es nicht auf. Kaltstart Debug im Median 1,35 s. Randlose Anzeige wie Android 16, alle Mond-Prüfungen PASS, J6 in 882 ms |
+| Release-Build | PASS: APK 15,0 MB (15.016.650 Bytes, ≤ 25 MB), SHA-256 `9fde30680bc01825ec97615fcebfee43d73b2245574d9f1709a3a04cd22cfad3`, versionName 0.9.0, versionCode 20, nicht debuggbar, keine Internet-Berechtigung, `allowBackup=false`. Kaltstart mit `am start -W` (Activity gezeichnet) im Median 866 ms aus sechs Läufen (Android 16) |
+| Version und Lizenzen | Version 0.9.0 in `package.json`, `src/app/version.ts` und `build.gradle` (versionCode 20). Keine neue Abhängigkeit seit 0.8.1, darum `THIRD_PARTY_LICENSES.md` unverändert. `docs/ASSET_LICENSES.md` um die Bild-Bulks B3, B4, B5, B8 und die Mondwelt A34 ergänzt |
+| Store-Texte | vorbereitet in `docs/store/listing-next.json` (Mond und Rituale, Bulk 5); noch nicht hochgeladen |
+| Echtes Gerät, TalkBack mit Gesten | NOT RUN (Eigentümer, D-76) |
+| Echter Kauf mit Google Play | NOT RUN (V08.6, Eigentümer) |
+
+### Leistung gegen die Referenz `03abb3c` (§6)
+
+Fünf Durchgänge zu je zehn Läufen im Wechsel mit der Referenz und mit v0.8.1, normiert auf die Basiswerte der Referenz (`docs/visual/perf/v09-qg-ab-1.json` bis `-5.json`).
+
+| Durchgang | Erststart 0.9.0 | „Heute“ 0.9.0 | „Heute“ v0.8.1 | FCP / LCP „Heute“ 0.9.0 |
+|---|---|---|---|---|
+| 1 | 1.545 ms | **1.286 ms** (über 1.250) | 1.156 ms | 537 / 996 ms |
+| 2 | 1.556 ms | 1.141 ms | 1.102 ms | 562 / 963 ms |
+| 3 | 1.522 ms | 1.207 ms | **1.280 ms** (über 1.250) | 430 / 1.090 ms |
+| 4 | 1.538 ms | 1.168 ms | 1.187 ms | 559 / 1.014 ms |
+| 5 | 1.542 ms | 1.152 ms | 1.199 ms | 439 / 936 ms |
+| Grenze | ≤ 1.600 ms | ≤ 1.250 ms | | ≤ 900 / ≤ 1.400 ms |
+
+Über alle 50 Läufe zusammen: Erststart 1.543 ms (v0.8.1: 1.535), „Heute“ 1.161 ms (v0.8.1: 1.164). Schritt „Heute“ gegen v0.8.1 je Durchgang zwischen −5,8 % und +11,2 %, im Median −1,6 %. **Urteil:** PASS mit Hinweis. Ein Durchgang von fünf lag für 0.9.0 über der Grenze für „Heute“, ein anderer für die Live-Version 0.8.1; das ist Streuung der Messung, keine Verschlechterung. Die Mondzeile kann „Heute“ nicht verzögern: Sie lädt als eigener Baustein von 0,7 kB und erscheint im selben Schritt wie die Tageskarte, ohne Platzhalter.
+
+Einzelmessung (`docs/visual/perf/v09-qg-perf.json`): Übertragung Erststart 676 KB mit 320 KB Bildern, „Heute“ 846 KB mit 443 KB Bildern (≤ 900 / ≤ 600 KB); Enthüllung 56 fps, 1 Ruckler, schlechtester Frame 83 ms (≥ 50 fps, ≤ 2, ≤ 120 ms); Leerlauf 0 laufende Animationen. Start-JS 150,9 kB.
+
+Bekannte offene Fehler: B-11, B-19, B-20 (Beobachtungen, unverändert). B-21 und B-22 sind auf diesem Branch behoben und erreichen die Nutzer mit 0.9.0. Für den Eigentümer zum Ansehen: Zurück-Link auf der Mondseite (S-98), Vignette des Kapitels „Mond“ (S-99), Rituale, Mondzeile und Teilen-Bild J6 (S-100).
+
+Nachtrag 02.12.2026 (D-102, S-102): Auf Wunsch des Eigentümers hat die Mondseite oben ein „Zurück“ wie die anderen Entdecken-Seiten, oben links im Himmel, ohne dass sich etwas anderes verschiebt; die Mondseite gibt ihre Herkunft an Teilen, Tagebuch und Premium weiter. Dabei gefunden und behoben: Der Erklärsatz am Ende der Mondseite lag bei 320 px mit 130 % Schrift über dem hellen Mond bei 2,0:1 (jetzt Zweitfarbe und Halo). Voller Kontrast-Lauf bei 320 px mit 130 % Schrift über alle Screens (gegen den Dev-Server): 1.509 Texte, 0 unter dem Mindestwert. Derselbe Lauf meldete Fehler, die vom Dev-Server kommen (403 und eine React-Warnung nach einer Dateiänderung während des Laufs), und Texte außerhalb des Bildschirms auf zwei Mondschritten und auf „Ich“; auf dem gebauten Stand liegt dort nichts außerhalb (Stichprobe). Der Gegenlauf auf dem gebauten Stand wurde auf Wunsch des Eigentümers abgebrochen (NOT RUN). `npm run check` grün (496 Tests, Start-JS 151,0 kB), E2E voll 83 bestanden, 89 bewusst übersprungen, 0 fehlgeschlagen. Nachweise in `docs/evidence/v09-mond/zurueck/`.
+
 ## Nächstes Gate
 
-Kein weiteres Paket-Gate vor 1.0. QG-V07 ist freigegeben und gemergt (D-81, `cd12379`, Tag `v0.7.0`). Der Feinschliff 0.7.1 ist ebenfalls gemergt (D-84, `baf51fd`, Tag `v0.7.1`). Das Lektorat 0.7.2 (D-85) ist ebenfalls gemergt (D-86, `c8fd778`, Tag `v0.7.2`). Danach kommt nur auf Zuruf des Eigentümers der Schritt „Veröffentlichung“ (Name, App-ID, Google-Play-Konto, Store-Eintrag, Edition mit Play Billing; D-73, D-74). Dort wird die Version 1.0.0, mit eigener Prüfung des AAB mit endgültiger ID und Signatur. Jubiläen und der Meilenstein an Tag 50 kommen nach dem Release (D-76), danach 1.1 Mondphasen.
+Kein weiteres Paket-Gate vor 1.0. QG-V07 ist freigegeben und gemergt (D-81, `cd12379`, Tag `v0.7.0`). Der Feinschliff 0.7.1 ist ebenfalls gemergt (D-84, `baf51fd`, Tag `v0.7.1`). Das Lektorat 0.7.2 (D-85) ist ebenfalls gemergt (D-86, `c8fd778`, Tag `v0.7.2`). Danach kommt nur auf Zuruf des Eigentümers der Schritt „Veröffentlichung“ (Name, App-ID, Google-Play-Konto, Store-Eintrag, Edition mit Play Billing; D-73, D-74). Dort wird die Version 1.0.0, mit eigener Prüfung des AAB mit endgültiger ID und Signatur. Jubiläen und der Meilenstein an Tag 50 kommen nach dem Release (D-76), danach 1.1 Mondphasen. Stand 02.12.2026: 0.8.1 ist live, das Paket 0.9.0 Mond (im Plan „1.1 Mond“) hat sein Gate QG-0.9.0 oben; nach dem Merge folgen Tag `v0.9.0`, signiertes App Bundle und Einreichen nur mit Freigabe des Eigentümers.

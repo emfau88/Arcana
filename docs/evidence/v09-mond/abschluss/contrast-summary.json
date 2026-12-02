@@ -1,0 +1,108 @@
+{
+  "measuredAt": "2026-12-02",
+  "script": "scripts/evidence.mjs --contrast (p95 under each text, halos counted, D-49)",
+  "runs": {
+    "de-360": {
+      "texts": 1486,
+      "screens": 46,
+      "below": 0,
+      "moonScreens": [
+        "grimoire-mond",
+        "mond",
+        "mond-festgehalten",
+        "mond-rituale",
+        "mond-schritt-1",
+        "mond-schritt-3",
+        "teilen-mondphase"
+      ],
+      "closest": [
+        {
+          "screen": "mond",
+          "key": "span.moon-cal__num",
+          "text": "17",
+          "p95": 4.63,
+          "min": 4.5
+        },
+        {
+          "screen": "mond-schritt-1",
+          "key": "span.moon-cal__num",
+          "text": "17",
+          "p95": 4.63,
+          "min": 4.5
+        },
+        {
+          "screen": "mond-schritt-3",
+          "key": "span.moon-cal__num",
+          "text": "17",
+          "p95": 4.63,
+          "min": 4.5
+        },
+        {
+          "screen": "mond-festgehalten",
+          "key": "span.moon-cal__num",
+          "text": "17",
+          "p95": 4.63,
+          "min": 4.5
+        },
+        {
+          "screen": "mond-rituale",
+          "key": "span.moon-cal__num",
+          "text": "17",
+          "p95": 4.63,
+          "min": 4.5
+        }
+      ]
+    },
+    "en-412": {
+      "texts": 1501,
+      "screens": 46,
+      "below": 0,
+      "moonScreens": [
+        "grimoire-mond",
+        "mond",
+        "mond-festgehalten",
+        "mond-rituale",
+        "mond-schritt-1",
+        "mond-schritt-3",
+        "teilen-mondphase"
+      ],
+      "closest": [
+        {
+          "screen": "geburtsdatum",
+          "key": "span.tabbar__label",
+          "text": "Me",
+          "p95": 4.55,
+          "min": 4.5
+        },
+        {
+          "screen": "teilen-lebenszahl",
+          "key": "span.tabbar__label",
+          "text": "Me",
+          "p95": 4.56,
+          "min": 4.5
+        },
+        {
+          "screen": "profil",
+          "key": "span.tabbar__label",
+          "text": "Me",
+          "p95": 4.56,
+          "min": 4.5
+        },
+        {
+          "screen": "profil-zahlen",
+          "key": "span.tabbar__label",
+          "text": "Me",
+          "p95": 4.56,
+          "min": 4.5
+        },
+        {
+          "screen": "profil-archetyp-waehlen",
+          "key": "span.tabbar__label",
+          "text": "Me",
+          "p95": 4.56,
+          "min": 4.5
+        }
+      ]
+    }
+  }
+}

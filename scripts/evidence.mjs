@@ -83,6 +83,10 @@ async function shot(name, { long = false } = {}) {
     await page.setViewportSize({ width: vp.width, height: Math.min(vp.height + Math.max(0, extra), 8000) });
     await page.waitForTimeout(400);
     await page.screenshot({ path: file });
+    // The painting keeps the tallest height it has seen while the width stays the same (keyboard
+    // rule, D-97, src/platform/worldHeight.ts); a change of width lets it follow the real screen again.
+    await page.setViewportSize({ width: vp.width + 1, height: vp.height });
+    await page.waitForTimeout(100);
     await page.setViewportSize(vp);
     await page.waitForTimeout(200);
   } else {
@@ -206,7 +210,10 @@ await hash('#/discover/numbers?from=/discover');
 await shot('zahlen-einladung');
 await page.getByRole('button', { name: L ? 'Geburtsdatum eintragen' : 'Add date of birth' }).click();
 await settle(500);
-await page.getByLabel(L ? 'Geburtsdatum' : 'Date of birth', { exact: true }).fill('1990-07-14');
+// Since 0.8.1 day, month and year are typed into three fields (D-97).
+await page.locator('#birthdate-day').fill('14');
+await page.locator('#birthdate-month').fill('07');
+await page.locator('#birthdate-year').fill('1990');
 await page.getByRole('button', { name: L ? 'Speichern' : 'Save', exact: true }).click();
 await settle(600);
 await shot('geburtsdatum');
@@ -255,6 +262,36 @@ await hash('#/share/number?from=/me', 600);
 await page.waitForSelector('.share-page__preview img', { timeout: 8000 });
 await settle(300);
 await shot('teilen-lebenszahl');
+
+// 0.9.0: the moon page (whole scroll height: gate, astronomy, meaning, calendar, rituals), the step
+// of the cycle the day is in (intention or reflection, whichever the date opens), three steps and
+// the saved words, all rituals, the Grimoire chapter "Mond" and the share card J6.
+await hash('#/discover/moon?from=/discover', 1200);
+await page.waitForSelector('.moon-ritual', { timeout: 8000 });
+await shot('mond');
+await page.getByRole('button', { name: L ? /^(Intention festhalten|Zurückschauen)$/ : /^(Set an intention|Look back)$/ }).click();
+await settle(500);
+await shot('mond-schritt-1');
+await page.getByRole('button', { name: L ? 'Weiter' : 'Next', exact: true }).click();
+await page.getByRole('button', { name: L ? 'Weiter' : 'Next', exact: true }).click();
+await settle(400);
+await page.getByLabel(L ? /^Deine (Intention|Reflexion)$/ : /^Your (intention|reflection)$/).fill(L ? 'Ein ruhiger Satz für die Prüfung.' : 'A quiet sentence for the check.');
+await shot('mond-schritt-3');
+await page.getByRole('button', { name: L ? 'Festhalten' : 'Save', exact: true }).click();
+await settle(600);
+await shot('mond-festgehalten');
+await page.getByRole('button', { name: L ? /^Alle Rituale ansehen/ : /^See all rituals/ }).click();
+await settle(400);
+await page.locator('.moon-rituals').scrollIntoViewIfNeeded();
+await shot('mond-rituale');
+await page.getByRole('button', { name: L ? 'Mondphase teilen' : 'Share moon phase' }).click();
+await page.waitForSelector('.share-page__preview img', { timeout: 8000 });
+await settle(300);
+await shot('teilen-mondphase');
+await hash('#/grimoire', 900);
+await chapter(L ? 'Mond' : 'Moon').click();
+await settle(800);
+await shot('grimoire-mond');
 
 // V04: "Profil" became "Ich" / "Me" (#/me); language, motion and privacy moved to #/me/settings.
 await page.getByRole('link', { name: L ? 'Ich' : 'Me' }).click();

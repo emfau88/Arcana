@@ -1223,6 +1223,12 @@ h1[tabindex='-1']:focus {
   color: var(--text-2);
   text-shadow: 0 0 4px rgba(6, 8, 18, 0.9), 0 1px 10px rgba(6, 8, 18, 0.95), 0 0 18px rgba(6, 8, 18, 0.85);
 }
+/* Scrolled up, the sentence of the reveal passes the light column (0.9.0 Bulk 6: 4.19:1 at 412 px in
+   English, reveal opened from "Ich"); it gets the denser halo of the free-standing small text. The
+   element type outweighs `.screen-head h1` in the list above. */
+:is(.stage--scene-profile, .stage--scene-profile-calm) p.reveal__sentence {
+  text-shadow: 0 0 4px rgba(6, 8, 18, 0.9), 0 1px 10px rgba(6, 8, 18, 0.95), 0 0 18px rgba(6, 8, 18, 0.85);
+}
 /* Lighter gold for eyebrows and free-standing labels in the light column, as on the card of "Heute". */
 :is(.stage--scene-profile, .stage--scene-profile-calm, .stage--scene-welcome) :is(.flank__text, .panel__label:not(.panel .panel__label)) {
   color: var(--gold-200);

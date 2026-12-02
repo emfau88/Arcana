@@ -39,7 +39,7 @@ const seen = (k: string, d: number): SeenFlag => ({ key: k, seenAt: day(d).toISO
 describe('book chapters (V05.3)', () => {
   it('shows only built chapters, in book order, each with its own route', () => {
     // Symbols and numbers joined with their worlds in V06.6 (PRODUCT_SYSTEMS E).
-    expect(BOOK_CHAPTERS).toEqual(['cards', 'archetypes', 'symbols', 'journal', 'rituals', 'numbers', 'journey']);
+    expect(BOOK_CHAPTERS).toEqual(['cards', 'archetypes', 'symbols', 'journal', 'rituals', 'numbers', 'moon', 'journey']);
     for (const id of BOOK_CHAPTERS) expect(parsePath(`#${CHAPTER_PATH[id]}`).route.name).not.toBe('notfound');
   });
 });

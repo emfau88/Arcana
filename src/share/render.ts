@@ -23,7 +23,9 @@ import {
   type TextBlock,
 } from './layout.ts';
 import liningDigitsUrl from './arcana-lining-digits.woff2?url';
-import { SHARE_SIZE, type ArchetypeShareModel, type DayCardShareModel, type ExLibrisShareModel, type JourneyShareModel, type LifeNumberShareModel, type ShareFormat, type SignShareModel } from './model.ts';
+import { PHASE_LOOK } from '../features/moon/moon-shape.ts';
+import { moonPictureSrc } from './moon-picture.ts';
+import { SHARE_SIZE, type ArchetypeShareModel, type DayCardShareModel, type ExLibrisShareModel, type JourneyShareModel, type LifeNumberShareModel, type MoonShareModel, type ShareFormat, type SignShareModel } from './model.ts';
 
 /*
  * Lining digits for the share cards (V07.1): the ten digits of Cormorant Garamond with its lining
@@ -382,6 +384,13 @@ export function renderDayCard(model: DayCardShareModel, format: ShareFormat, can
 export function renderSignCard(model: SignShareModel, format: ShareFormat, canvas: HTMLCanvasElement = document.createElement('canvas')): Promise<RenderResult<SignCardLayout>> {
   const picture = model.template === 'symbol' ? symbolPictureSrc(model.signId as LexiconSymbolId) : null;
   return renderCard(format, canvas, picture, (m) => layoutSignCard(model, format, m), drawSignCard);
+}
+
+/** J6 moon phase: the moon drawn in the medallion, its name and the first sentence of its meaning. */
+export function renderMoonCard(model: MoonShareModel, format: ShareFormat, canvas: HTMLCanvasElement = document.createElement('canvas')): Promise<RenderResult<SignCardLayout>> {
+  const look = PHASE_LOOK[model.phase];
+  const texts = { display: '', label: model.label, name: model.name, meaning: model.meaning, question: '' };
+  return renderCard(format, canvas, moonPictureSrc(look.fraction, look.waxing, model.south), (m) => layoutSignCard(texts, format, m), drawSignCard);
 }
 
 /** J5 journey day or Ex Libris: the personal symbol in the medallion from journey day 10. */

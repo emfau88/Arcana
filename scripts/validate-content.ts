@@ -13,6 +13,8 @@ import { screensDe } from '../src/i18n/screens.de.ts';
 import { screensEn } from '../src/i18n/screens.en.ts';
 import { discoverDe } from '../src/i18n/discover.de.ts';
 import { discoverEn } from '../src/i18n/discover.en.ts';
+import { moonDe } from '../src/i18n/moon.de.ts';
+import { moonEn } from '../src/i18n/moon.en.ts';
 
 const root = join(import.meta.dirname, '..');
 const report = validateContent(CONTENT, 'p0');
@@ -46,7 +48,7 @@ for (const id of registeredModules()) {
 }
 
 // Interface texts (audit F-14): the same forbidden phrasing as the modules, with named exceptions.
-const ui = validateUiTexts({ de, en, screensDe, screensEn, discoverDe, discoverEn });
+const ui = validateUiTexts({ de, en, screensDe, screensEn, discoverDe, discoverEn, moonDe, moonEn });
 report.errors.push(...ui.errors);
 console.log(`  ${'interface texts'.padEnd(18)} ${''.padEnd(24)} ${String(ui.strings).padStart(4)} strings     ${ui.errors.length ? `${ui.errors.length} errors` : 'ok'}`);
 console.log('');

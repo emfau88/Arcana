@@ -5,7 +5,7 @@ import { warmImage } from './warm.ts';
  * World.tsx and its stylesheet, so src/app/head-start.ts can use them as the very first module
  * without changing the order of the stylesheets (QG-V07).
  */
-export type WorldScene = 'today' | 'calm' | 'welcome' | 'profile' | 'profile-calm' | 'starmap' | 'grimoire' | 'oracle' | 'discover' | 'discover-calm';
+export type WorldScene = 'today' | 'calm' | 'welcome' | 'profile' | 'profile-calm' | 'starmap' | 'grimoire' | 'oracle' | 'discover' | 'discover-calm' | 'moon';
 
 const base = import.meta.env.BASE_URL;
 /** Painted backgrounds by scene; filled when the assets from ASSET_REQUESTS.md arrive. */
@@ -27,6 +27,8 @@ export const WORLD_IMAGES: Partial<Record<WorldScene, { src: string; srcSmall: s
   // B4 (V06.5): A32 the hall of knowledge with the armillary sphere; dimmed behind the long pages.
   discover: { src: 'world/bg-discover.webp', srcSmall: 'world/bg-discover-720.webp' },
   'discover-calm': { src: 'world/bg-discover.webp', srcSmall: 'world/bg-discover-720.webp' },
+  // 0.9.0 (D-101): A34 the moon gate; the app draws today's phase into its opening.
+  moon: { src: 'world/bg-moon.webp', srcSmall: 'world/bg-moon-720.webp' },
 };
 export const SMALL_SCREEN = '(max-width: 520px)';
 

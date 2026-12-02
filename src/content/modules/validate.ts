@@ -13,6 +13,7 @@ import { numbersKeys } from './numbers-keys.ts';
 import { angelsKeys } from './angels-keys.ts';
 import { symbolsKeys } from './symbols-keys.ts';
 import { editionKeys } from './edition-keys.ts';
+import { moonKeys } from './moon-keys.ts';
 import { LEXICON_SYMBOL_IDS, SYMBOL_CARDS, symbolSources } from '../symbols.ts';
 import { ARCHETYPE_ORDER, LOCALES, type Locale } from '../../domain/types.ts';
 import { FORBIDDEN, PLACEHOLDER, sentences } from '../validate.ts';
@@ -32,6 +33,8 @@ export interface KeyRule {
   group?: string;
   /** Placeholders the text must contain, e.g. ['theme'] for `{theme}` (all others stay errors). */
   vars?: readonly string[];
+  /** The text must contain this per language, e.g. the marker of a traditional meaning (error otherwise). */
+  marker?: Readonly<Record<Locale, RegExp>>;
 }
 
 export interface ModuleRules {
@@ -175,6 +178,30 @@ export const FORBIDDEN_SYMBOL: readonly RegExp[] = [
   /\blucky charm/i,
   /\b(?:talisman|amulet)/i,
 ];
+
+/**
+ * The moon (CONTENT_MASTERPLAN §7): a phase has a traditional meaning, never an effect of the moon.
+ * Nothing heals, cleanses or charges; the moon causes nothing.
+ */
+export const FORBIDDEN_MOON: readonly RegExp[] = [
+  /(?:der )?Mond bewirkt/i,
+  /\bheil(?:t|en|end|sam)\b/i,
+  // cleansing or charging energy, also with words in between ("reinigt diese Nacht deine Energie")
+  /Energie[^.]{0,30}(?:reinig|auflad|lädt)/i,
+  /(?:reinig|lädt|auflad)\w*[^.]{0,30}Energie/i,
+  /Mondenergie/i,
+  /\bthe moon (?:causes|makes|brings)\b/i,
+  /\bheal(?:s|ing)?\b/i,
+  /\b(?:cleans|purif|charg)\w*[^.]{0,30}\benergy/i,
+  /\benergy[^.]{0,30}\b(?:cleans|purif|charg)/i,
+  /\bmoon energy\b/i,
+];
+
+/** A moon meaning names the tradition (CONTENT_MASTERPLAN §2 "Deutung markieren"). */
+export const TRADITION_MARKER: Readonly<Record<Locale, RegExp>> = {
+  de: /(?:\btraditionell|Überlieferung|\bTraditionen|\bgilt\b)/,
+  en: /\b(?:traditionally|tradition|traditions|is seen as)\b/i,
+};
 
 /** Every card a symbol points to exists, and every symbol can be found through at least one card (H6). */
 export function symbolRefs(pack: ContentPack): string[] {
@@ -327,6 +354,24 @@ export const MODULE_RULES: Partial<Record<ModuleId, ModuleRules>> = {
     ],
     forbidden: [...FORBIDDEN_SYMBOL, ...FORBIDDEN_ADDRESS, ...FORBIDDEN_SEMICOLON, ...FORBIDDEN_FUTURE],
   },
+  // 0.9.0 moon (CONTENT_MASTERPLAN §3: 8 phases × 5, flows 2 × 4, 12 rituals, explanation).
+  moon: {
+    required: () => moonKeys(),
+    rules: [
+      { pattern: /^phase\.[a-z-]+\.name$/, maxLen: 28 },
+      { pattern: /^phase\.[a-z-]+\.keywords$/, maxLen: 60 },
+      { pattern: /^phase\.[a-z-]+\.meaning$/, maxLen: 480, words: [40, 75], sentences: [3, 5], marker: TRADITION_MARKER, group: 'meaning' },
+      { pattern: /^phase\.[a-z-]+\.question$/, maxLen: 110, sentences: [1, 1], question: true, group: 'question' },
+      { pattern: /^phase\.[a-z-]+\.impulse$/, maxLen: 60, sentences: [1, 1], group: 'impulse' },
+      { pattern: /^about\.(?:astronomy|symbolic)$/, maxLen: 260, sentences: [2, 2] },
+      { pattern: /^flow\.intention\.close$/, maxLen: 200, sentences: [2, 2], vars: ['date'] },
+      { pattern: /^flow\.(?:intention|reflection)\.(?:[1-3]|1\.none|close)$/, maxLen: 220, sentences: [2, 3], group: 'flow' },
+      { pattern: /^ritual\.[a-z-]+\.title$/, maxLen: 32 },
+      { pattern: /^ritual\.[a-z-]+\.body$/, maxLen: 260, sentences: [3, 3], group: 'ritual' },
+      { pattern: /^ritual\.[a-z-]+\.needs$/, maxLen: 40 },
+    ],
+    forbidden: [...FORBIDDEN_MOON, ...FORBIDDEN_RITUAL, ...FORBIDDEN_ADDRESS, ...FORBIDDEN_SEMICOLON, ...FORBIDDEN_FUTURE, ...FORBIDDEN_PRESSURE, ...FORBIDDEN_OTHERS],
+  },
   // V08.1: Edition texts (profile depth, pairings). Part 1 of a relation and the lead of a pair are the free reading samples.
   edition: {
     required: () => editionKeys(),
@@ -414,6 +459,7 @@ export function validateModule(id: ModuleId, rules: ModuleRules | undefined, pac
         if (n < rule.words[0] || n > rule.words[1]) warnings.push(`${where}: ${n} words (expected ${rule.words.join('–')})`);
       }
       if (rule.question && !/\?\s*$/.test(v)) errors.push(`${where}: must be a question`);
+      if (rule.marker && !rule.marker[l].test(v)) errors.push(`${where}: does not name the tradition (${rule.marker[l]})`);
       if (rule.group) {
         const g = groups.get(rule.group) ?? new Map<string, number>();
         const o = opening(v);

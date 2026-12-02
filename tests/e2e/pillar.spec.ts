@@ -21,10 +21,12 @@ test('V06.6: invitations without a birth date, then the numbers on "Ich", "Heute
   await page.addInitScript(() => Object.defineProperty(navigator, 'canShare', { value: () => false, configurable: true }));
   await completeOnboarding(page, t);
 
-  // Without a birth date: no day energy on "Heute", invitations in the book and on "Ich".
+  // Without a birth date: no day number on "Heute" (since 0.9.0 the moon stands there alone),
+  // invitations in the book and on "Ich".
   await page.getByRole('button', { name: t.today.draw }).click();
   await expect(page.getByText(t.today.message, { exact: true })).toBeVisible();
-  await expect(page.locator('.day-energy')).toHaveCount(0);
+  await expect(page.locator('.day-energy--moon')).toBeVisible();
+  await expect(page.locator('.day-energy:not(.day-energy--moon)')).toHaveCount(0);
   await page.getByRole('link', { name: t.nav.grimoire }).click();
   await expect(page.locator('.book__chapter')).toHaveCount(7);
   await expect(page.getByRole('heading', { name: s.book.exLibris })).toBeVisible();

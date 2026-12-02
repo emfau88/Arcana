@@ -1,0 +1,8 @@
+{
+  "measuredAt": "2026-12-02",
+  "device": "Arcana_API36 (Android 16, Pixel 7 profile, 2 GB, cold-booted)",
+  "apk": { "file": "app-release.apk (local test key, S-59)", "bytes": 15016650, "sha256": "9fde30680bc01825ec97615fcebfee43d73b2245574d9f1709a3a04cd22cfad3", "versionCode": 20, "versionName": "0.9.0", "permissions": ["VIBRATE", "RECEIVE_BOOT_COMPLETED", "WAKE_LOCK", "POST_NOTIFICATIONS", "com.android.vending.BILLING", "ACCESS_NETWORK_STATE", "DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"], "internet": false, "allowBackup": false, "debuggable": false },
+  "method": "am start -W after force-stop, six runs; TotalTime = activity drawn (the release build writes no log lines, so the first app screen itself is not timed here)",
+  "totalTimeMs": [882, 851, 822, 910, 807, 949],
+  "medianMs": 866
+}
