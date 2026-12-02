@@ -51,6 +51,11 @@ export const MODULE_LOADERS: Partial<Record<ModuleId, Record<Locale, Loader>>> =
     de: () => import('./symbols.de.ts'),
     en: () => import('./symbols.en.ts'),
   },
+  // 0.9.0: the moon (phases, flows, rituals). Loaded by the moon page and the moon row on "Heute".
+  moon: {
+    de: () => import('./moon.de.ts'),
+    en: () => import('./moon.en.ts'),
+  },
   // V08.1: Edition texts. Loaded only where the Edition is shown (MONETIZATION_CONCEPT M6).
   edition: {
     de: () => import('./edition.de.ts'),
@@ -69,6 +74,7 @@ export const MODULE_VERSIONS: Partial<Record<ModuleId, string>> = {
   numbers: 'numbers-2026-11-30.1',
   angels: 'angels-2026-11-28.2',
   symbols: 'symbols-2026-11-28.2',
+  moon: 'moon-2026-12-02.1',
   edition: 'edition-2026-11-30.2',
 };
 
