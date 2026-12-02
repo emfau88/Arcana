@@ -327,11 +327,11 @@ Mondphase, Mondkalender, Deutung, Neumond-Intention, Vollmond-Reflexion, 12 Ritu
 - [x] Bulk 0 · Designvorschlag (2/2), erledigt 02.12.2026
   - [x] Muster als echte Screens auf dem Branch `muster/mond` (Weg aus S-42, wird nicht gemergt): Mondseite in zwei Varianten, Mond-Zeile auf „Heute“; Screenshots DE bei 360 × 804 in `docs/evidence/v09-mond/muster/` (S-95, Empfehlung A „Mondtor“)
   - [x] Wahl des Eigentümers: Variante A „Mondtor“ ohne Änderungen (D-101)
-- [ ] Bulk 1 · Astronomie (0/4)
-  - [ ] `src/domain/moon.ts`: `moonPhase(date, tz)` nach Meeus Kap. 47–49: acht Phasen, Beleuchtung in %, zunehmend oder abnehmend, nächster Neu- und Vollmond mit lokaler Uhrzeit; ohne Netz und ohne neues Paket
-  - [ ] Hauptphasen gelten für den lokalen Kalendertag, in den der genaue Zeitpunkt fällt; die Zwischenphasen füllen die Tage dazwischen (`CONTENT_MASTERPLAN.md` §6)
-  - [ ] Unit-Tests: Phasenzeiten gegen Meeus Beispiel 49.a und veröffentlichte Tabellen 2026/2027 auf ±10 min; Phasenname je lokalem Tag in UTC−10, UTC und UTC+14; Monats- und Jahreswechsel
-  - [ ] Ein Monatskalender rechnet in unter 5 ms
+- [x] Bulk 1 · Astronomie (4/4), erledigt 02.12.2026 (S-96)
+  - [x] `src/domain/moon.ts`: `moonPhase(date, tz)` nach Meeus Kap. 47–49: acht Phasen, Beleuchtung in %, zunehmend oder abnehmend, nächster Neu- und Vollmond mit lokaler Uhrzeit; ohne Netz und ohne neues Paket
+  - [x] Hauptphasen gelten für den lokalen Kalendertag, in den der genaue Zeitpunkt fällt; die Zwischenphasen füllen die Tage dazwischen (`CONTENT_MASTERPLAN.md` §6)
+  - [x] Unit-Tests: Phasenzeiten gegen Meeus Beispiel 49.a und veröffentlichte Tabellen 2026/2027 auf ±10 min; Phasenname je lokalem Tag in UTC−10, UTC und UTC+14; Monats- und Jahreswechsel (Meeus 49.a und 49.b genau; alle 99 Phasen der USNO-Tabelle höchstens 47 s daneben)
+  - [x] Ein Monatskalender rechnet in unter 5 ms (gemessen 0,13 ms im Median)
 - [ ] Bulk 2 · Texte `moon` DE und EN (0/4)
   - [ ] Acht Phasen mit je fünf Texten (Name, Schlagworte, Deutung, Frage, kleiner Impuls) und eine kurze Erklärung, was Astronomie und was Deutung ist
   - [ ] Abläufe Neumond-Intention und Vollmond-Reflexion (je drei Schritte und ein Abschluss)

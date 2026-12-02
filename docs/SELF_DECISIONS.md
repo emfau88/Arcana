@@ -101,6 +101,7 @@ Nicht hier, sondern weiter beim Eigentümer: Veröffentlichung, Kosten, Billing,
 | S-93 | 30.11.2026 | Einreichen von 0.8.1 bei Google Play | Bundle in zwei Teilen in die Seite geladen, dort zusammengesetzt und per Prüfsumme verglichen; Versionshinweise nur en-US, selbst formuliert; kein deutscher Store-Eintrag angelegt; Produktname vor dem Live-Gang der App geändert | D-98, D-97 |
 | S-94 | 02.12.2026 | Plan für das Mond-Paket | Versionsnummer 0.9.0; Branch vom Stand nach 0.8.1 mit den Doku-Nachträgen; Mond als vierte Welt in „Entdecken“ plus Zeile auf „Heute“; Designvorschlag als Muster-Branch mit zwei Varianten; Android 14 im Gate | D-100, D-57 |
 | S-95 | 02.12.2026 | Designvorschlag Mond (Muster) | Zwei Varianten der Mondseite, Empfehlung A „Mondtor“ (Mond in der Öffnung des gemalten Tors); Mond als SVG aus der Beleuchtung; Astronomie und Deutung getrennt; Mond-Zeile in der Tagesenergie auf „Heute“; Südhalbkugel offen für Bulk 3 | D-100, S-94, S-42 |
+| S-96 | 02.12.2026 | Mond-Astronomie (0.9.0 Bulk 1) | Zeitzone des Geräts statt eines `tz`-Parameters; Zyklus-Kennung = UTC-Datum des Neumonds; USNO-Tabelle als veröffentlichte Referenz; ΔT fest 69 s | D-100, D-101 |
 
 ## Nachprüfen (Prüfliste für den Eigentümer)
 
@@ -1488,3 +1489,11 @@ Texte und Fundstand: `docs/store/STORE_LISTING.md`.
 **Geprüft:** 13 Screenshots ohne Seitenfehler (`scripts/moon-muster-showcase.mjs`), Typecheck, Lint, `npm run check`. **Nicht geprüft:** Android, Englisch, Kontrast gemessen, Leistung; das folgt nach der Wahl in Bulk 3 und 6.
 
 **Wechsel kostet:** Variante, Größe und Stelle des Mondes lassen sich bis Bulk 3 ohne Aufwand ändern.
+
+## S-96 · Mond-Astronomie (0.9.0 Bulk 1)
+
+1. **Zeitzone des Geräts.** `moonPhase(date)` rechnet die Tage mit `localDateKey` wie jede andere Datumsregel der App (Audit F-08); der `tz` aus `INFORMATION_ARCHITECTURE.md` §5 ist damit die Zone des Geräts. Getestet wird wie dort, indem die Tests `TZ` wechseln (UTC−10, UTC, UTC+14, Berlin). Alternative: eigener `tz`-Parameter über `Intl` (verworfen: zweite Art, Tage zu bilden, langsam beim Formatieren, und der Tag des Mondes könnte vom Tag der Tageskarte abweichen).
+2. **Zyklus-Kennung für `refs.moonCycle`** = das UTC-Datum des Neumonds, der den Zyklus öffnet (z. B. `2026-12-09`). Sie ist auf jedem Gerät und nach einer Reise gleich, und eine Sicherung bleibt lesbar. Alternativen: lokales Datum des Neumondtags (verworfen: hängt an der Zone), Meeus-Nummer `k` (verworfen: für Menschen unlesbar).
+3. **Referenz für „veröffentlichte Tabellen“**: die Mondphasen 2026 und 2027 des U.S. Naval Observatory (Astronomical Applications API, UT auf die Minute), als Test-Fixture `tests/fixtures/usno-moon-phases-2026-2027.json`. Ergebnis: alle 99 Phasen in derselben Reihenfolge, höchstens 47 s daneben, im Mittel 19 s; dazu Meeus 49.a (Neumond Feb. 1977) und 49.b (letztes Viertel Jan. 2044) auf fünf Nachkommastellen der JDE.
+4. **ΔT fest 69 s.** Für 2026/2027 genügt das; für ferne Jahre wird die Uhrzeit um Sekunden bis Minuten ungenauer, der Tag praktisch nie. Alternative: ΔT-Polynom (verworfen: mehr Code ohne sichtbaren Nutzen im Kalender).
+5. **Ein Monat sucht die Hauptphasen einmal** und verteilt sie auf die Tage (0,13 ms im Median, Budget 5 ms). `moonDay` für einen einzelnen Tag nutzt dieselbe Regel; ein Test prüft für jeden Tag 2026 und 2027, dass beide gleich rechnen.
