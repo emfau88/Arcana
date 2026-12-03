@@ -11,6 +11,7 @@ import { ritualOfDay, RITUAL_FAMILIES, visibleRituals, type MoonRitual } from '.
 import type { MoonPhaseId } from '../../domain/moon.ts';
 import { fmt } from '../../i18n/index.ts';
 import type { MoonMessages } from '../../i18n/moon.ts';
+import { PremiumMark } from '../../ui/PremiumMark.tsx';
 
 type Part = 'title' | 'body' | 'needs';
 
@@ -45,7 +46,10 @@ export function MoonRituals({ mt, phase, from }: { mt: MoonMessages; phase: Moon
                   .filter((r) => r.family === family)
                   .map((r) => (
                     <li key={r.id} className="moon-rituals__item">
-                      <p className="moon-rituals__title">{text(r, 'title')}</p>
+                      <p className="moon-rituals__title">
+                        {text(r, 'title')}
+                        {r.premium ? <PremiumMark inline /> : null}
+                      </p>
                       <p className="small">{text(r, 'body')}</p>
                       <p className="small moon-ritual__needs">{fmt(mt.ritualNeeds, { needs: text(r, 'needs') })}</p>
                     </li>

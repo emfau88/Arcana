@@ -386,8 +386,10 @@ export const MODULE_RULES: Partial<Record<ModuleId, ModuleRules>> = {
       { pattern: /^ritual.[a-z]+.[1-3]$/, maxLen: 220, sentences: [1, 3] },
       { pattern: /^pair.[a-z]+.[a-z]+.title$/, maxLen: 40 },
       { pattern: /^pair.[a-z]+.[a-z]+.lead$/, maxLen: 240, sentences: [2, 2], group: 'pair-lead' },
-      { pattern: /^pair.[a-z]+.[a-z]+.gift$/, maxLen: 190, sentences: [1, 2], group: 'pair-gift' },
-      { pattern: /^pair.[a-z]+.[a-z]+.friction$/, maxLen: 200, sentences: [1, 2], group: 'pair-friction' },
+      // 0.9.3: gift and friction are paragraphs now, and each pair says what helps it.
+      { pattern: /^pair.[a-z]+.[a-z]+.gift$/, maxLen: 480, sentences: [3, 4], group: 'pair-gift' },
+      { pattern: /^pair.[a-z]+.[a-z]+.friction$/, maxLen: 480, sentences: [3, 4], group: 'pair-friction' },
+      { pattern: /^pair.[a-z]+.[a-z]+.help$/, maxLen: 300, sentences: [2, 3], group: 'pair-help' },
       { pattern: /^challengeDeep\.(?:[1-9]|11|22|33)$/, maxLen: 420, sentences: [3, 5] },
       { pattern: /^yearArc\.[1-9]$/, maxLen: 360, sentences: [2, 4] },
       { pattern: /^pair.[a-z]+.[a-z]+.question$/, maxLen: 140, sentences: [1, 1], question: true, group: 'pair-question' },

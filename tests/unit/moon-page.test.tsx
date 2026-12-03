@@ -256,7 +256,9 @@ describe('moon rituals', () => {
     panel = await screen.findByRole('region', { name: 'Ritual for this phase' });
     fireEvent.click(within(panel).getByRole('button', { name: /See all rituals/ }));
     expect(await within(panel).findAllByRole('listitem')).toHaveLength(12);
-    expect(within(panel).queryByText(/Premium/)).toBeNull();
+    // 0.9.3: no offer for owners; the six Premium rituals carry the quiet mark instead.
+    expect(within(panel).queryByText(/come with Premium/)).toBeNull();
+    expect(within(panel).getAllByText('Premium')).toHaveLength(6);
   });
 
   it('offers to share the phase of today, nothing else', async () => {

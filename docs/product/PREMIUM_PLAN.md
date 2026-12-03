@@ -1,6 +1,6 @@
 # PREMIUM_PLAN · Kaufseite und Ausbau von ARCANA Premium
 
-**Stand:** 02.12.2026 · **Status:** Schritt 1 umgesetzt (Branch `feature/v091-premium-texte`), alles Weitere ist **Plan und nicht freigegeben** (D-110, S-110). Preis bleibt 4,99 € einmalig (D-91). Ergänzt `MONETIZATION_CONCEPT.md`; dessen Grundsätze M1–M8 gelten weiter.
+**Stand:** 03.12.2026 · **Status:** Schritt 1 ist live (0.9.1). Die Schritte 2, 3 und 7 sind freigegeben und umgesetzt (D-117, S-115, Branch `feature/v093-premium-tiefe`, noch nicht gemergt). Alles Weitere ist **Plan und nicht freigegeben** (D-110, S-110). Preis bleibt 4,99 € einmalig (D-91). Ergänzt `MONETIZATION_CONCEPT.md`; dessen Grundsätze M1–M8 gelten weiter.
 
 `[x]` heißt: erledigt, geprüft und gepusht.
 
@@ -24,7 +24,7 @@ Die alte Kaufseite war ehrlich, las sich aber wie eine Inventarliste. Abgleich m
 - [x] „Kein Abo“ in der Einleitung; am Knopf „kein Abo, keine Werbung, kein Tracking“ vor dem Satz zum kostenlosen Umfang
 - [x] Variante nach der Enthüllung, Eintrag unter „Ich“ und Hinweis auf „Heute“ angepasst
 - [x] Nachweise: Check, Screenshots und Kontrast DE 412 und EN 360 (`docs/evidence/v091-premium/`)
-- [ ] Pull Request nach `main`, Merge nach Freigabe
+- [x] Pull Request nach `main`, Merge nach Freigabe (#25)
 
 **Bewusst nicht angefasst:** Store-Eintrag („four more spreads“ steht dort noch, Änderung ist eine Veröffentlichung), die Zeile unter einer fertigen Legung und die Premium-Legungen im Orakel (dort arbeitet `muster/orakel`).
 
@@ -32,18 +32,17 @@ Die alte Kaufseite war ehrlich, las sich aber wie eine Inventarliste. Abgleich m
 
 Zwei echte Sätze aus dem eigenen Beziehungsmuster direkt unter der Einleitung. Die Texte gibt es (`relation.<id>.1`), der Baustein auch (`edition-sample`).
 
-- [ ] Muster mit Screenshot zeigen (vorher und nachher), Freigabe abwarten
-- [ ] Einbau, ohne Archetyp entfällt die Probe
+- [x] Einbau, ohne Archetyp entfällt die Probe; nicht auf der einmaligen Seite nach der Enthüllung (S-115). Ohne vorheriges Muster, direkt beauftragt (D-117)
 - [ ] Option dazu: Satz zum kostenlosen Umfang unter den Knopf statt darüber
 
 ## 3 · Zusammenspiel vertiefen (Quick Win, nur Texte)
 
 Vor mehr Werbung für Premium fällig, weil die Kaufseite hier die größte Erwartung weckt.
 
-- [ ] Je Paar „schenkt“ und „reibt“ als Absatz (3–4 Sätze) statt einem Satz, 36 Paare, DE und EN
-- [ ] Neues Feld „Was euch hilft“ je Paar (2–3 Sätze), eigenes Panel am Ende der Paarseite
-- [ ] Längenregeln im Content-Gate anpassen, Verbotsliste „Aussagen über andere“ bleibt
-- [ ] Kaufseite: Punkt „Zusammenspiel“ nachziehen
+- [x] Je Paar „schenkt“ und „reibt“ als Absatz (3 Sätze) statt einem Satz, 36 Paare, DE und EN
+- [x] Neues Feld „Was euch hilft“ je Paar (2 Sätze), eigenes Panel vor der Frage
+- [x] Längenregeln im Content-Gate angepasst, Verbotsliste „Aussagen über andere“ bleibt
+- [x] Kaufseite: Punkt „Zusammenspiel“ nachgezogen
 - [ ] Für Käufer kostenlos, einmaliger Hinweis „Neu in Premium“
 
 ## 4 · Zwei Premium-Legungen ohne festes Thema (Quick Win)
@@ -74,10 +73,10 @@ Der einzige Premium-Teil, den man täglich spürt: ein zusätzlicher Satz je Kar
 
 Käufer sollen sehen, wofür sie bezahlt haben, ohne Preisschild-Gefühl.
 
-- [ ] Für Käufer: kleines Siegel in der Überschrift eines Premium-Panels, ohne Farbe und Banner; auf reinen Premium-Seiten einmal im Kopf
-- [ ] Nie in einer laufenden Legung oder einem Ritual, nur in der Auswahlliste
+- [x] Für Käufer: kleiner Stern mit „Premium“ in der Überschrift eines Premium-Panels, ohne Fläche und Banner; auf der Zusammenspiel-Seite einmal im Kopf
+- [x] Nie in einer laufenden Legung oder einem Ritual, nur in der Auswahlliste (Legungen, Mondrituale)
 - [ ] Bei neuen Inhalten einmalig „Neu in Premium: …“ über das vorhandene Hinweis-System
-- [ ] Muster mit Screenshot, Freigabe abwarten
+- [x] Ohne vorheriges Muster umgesetzt, direkt beauftragt (D-117); zu sehen im Pull Request
 
 ## 8 · Regeln für den Aufbau bei neuen Inhalten
 

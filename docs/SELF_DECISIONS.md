@@ -118,6 +118,7 @@ Nicht hier, sondern weiter beim Eigentümer: Veröffentlichung, Kosten, Billing,
 | S-112 | 02.12.2026 | Mond-Kachel unter „Entdecken“, Tageskarte größer und antippbar (D-114) | Kachel über der Suche statt in der Liste; nächster Neu- oder Vollmond als Datum, kein Countdown; Karte 0,96 statt 0,8 der Bühnengröße, nur ab 720 px Höhe; Tipp auf die aufgedeckte Karte öffnet die Kartenseite, ohne sichtbares Schild | D-114, S-95, S-103 |
 | S-113 | 02.12.2026 | Merge von #30 und Einreichen von 0.9.2 (D-115) | #30 mit rotem E2E gemergt (Fehler von mir), danach behoben: Test wählt „Ansehen“ genau; Version 0.9.2 mit versionCode 22 auf eigenem Branch `release/v092`; Check und E2E einmal ganz, sonst nichts; Versionshinweise en-US selbst formuliert | D-115, D-114, S-106, S-93 |
 | S-114 | 02.12.2026 | Alpha-Track in der Play Console (D-116) | Pausiert statt gelöscht, weil die Console für den eingebauten Alpha-Track kein Löschen anbietet; Prüfung von 0.9.2 dafür neu gestartet | D-116, D-115 |
+| S-115 | 03.12.2026 | Leseprobe, Kennzeichnung und vertieftes Zusammenspiel (D-117) | Zusammenspiel: bestehenden Satz behalten und um zwei ergänzt, neues Feld „Was euch hilft“; Leseprobe = Anfang des eigenen Beziehungsmusters, nicht direkt nach der Enthüllung; Kennzeichnung nur für Käufer, Stern und Wort ohne Fläche, an sieben Stellen; ohne vorheriges Muster umgesetzt; kein „Neu in Premium“-Hinweis; Versionsnummer nicht erhöht | D-117, D-110, S-110 |
 
 ## Nachprüfen (Prüfliste für den Eigentümer)
 
@@ -1773,3 +1774,19 @@ Die Texte schreibt der Agent im Auftrag des Eigentümers (D-62); wie bei der Rei
 2. **Prüfung von 0.9.2 neu gestartet.** Die Pause ist eine Änderung, die Google prüft. Sie zu senden, startet die laufende Prüfung neu; die lief erst seit wenigen Minuten, deshalb jetzt statt nach dem Live-Gang. Alternative: erst nach 0.9.2 senden (verworfen: bliebe als offener Handgriff liegen).
 
 **Stand:** beide Änderungen (Produktion 22 (0.9.2), Alpha pausieren) stehen unter „Änderungen, die überprüft werden“. Ergebnis offen.
+
+## S-115 · Leseprobe, Kennzeichnung und vertieftes Zusammenspiel (D-117)
+
+**Auftrag:** mit drei Punkten aus der Übersicht anfangen: Leseprobe auf der Kaufseite, Premium-Inhalte dezent kennzeichnen, „Zusammenspiel“ vertiefen (D-117). Selbst entschieden:
+
+1. **Zusammenspiel: ergänzt, nicht neu geschrieben.** Der bisherige Satz zu „Was es schenkt“ und „Wo es reibt“ bleibt als erster Satz; dazu kommen je zwei Sätze, die sagen, wer was beiträgt und woran man die Reibung im Alltag merkt. Neu ist je Paar „Was euch hilft“ (zwei Sätze, ein konkreter Vorschlag). 36 Paare, DE und EN, zusammen 432 neue Sätze. Alternative: alles neu schreiben (verworfen: die vorhandenen Sätze sind geprüft und gut).
+2. **Regeln der Texte unverändert streng:** keine Archetyp-Namen im Fließtext, keine Aussage darüber, was die andere Person denkt oder fühlt, keine Zukunftswörter. Die Texte sprechen von „Seiten“ und „Mustern“. Das Content-Gate verlangt jetzt 3–4 Sätze für die beiden Absätze und 2–3 für „Was euch hilft“.
+3. **Leseprobe = der Anfang des eigenen Beziehungsmusters** (`relation.<id>.1`), als Panel direkt unter der Einleitung der Kaufseite, mit der Zeile „So beginnt dein Beziehungsmuster. Mit Premium liest du es ganz.“ Ohne Archetyp entfällt sie. **Nicht auf der einmaligen Seite direkt nach der Enthüllung:** dort standen dieselben Sätze eine Seite vorher. Alternative: ein Stück aus dem Zusammenspiel (verworfen: braucht erst die Wahl einer zweiten Person).
+4. **Kennzeichnung nur für Käufer:** kleiner Stern und das Wort „Premium“ in Messing, ohne Fläche und ohne Rahmen (`src/ui/PremiumMark.tsx`). Stellen: Überschriften von Beziehungsmuster, Innere Spannungen, zweite Stimme vertieft, Ritualreihe und „Dein Jahr in Monaten“; einmal im Kopf der Zusammenspiel-Seite; in den Listen an den Premium-Legungen im Orakel und an den sechs Premium-Mondritualen. Nicht in einer laufenden Legung, nicht im Ritual des Tages. Nicht-Käufer sehen wie bisher „Leseprobe“ und „Weiter mit Premium“.
+5. **Ohne vorheriges Muster umgesetzt.** Der Plan sah für Leseprobe und Kennzeichnung erst ein Muster mit Freigabe vor. Der Eigentümer hat direkt beauftragt und will wenig Schleifen; beides besteht aus vorhandenen Bausteinen und ist klein. Gezeigt wird es im Pull Request, gemergt erst nach Freigabe.
+6. **Kein Hinweis „Neu in Premium“** für Bestandskäufer (stand im Plan). Es gibt bisher kaum Käufer; der Hinweis wäre Aufwand ohne Leser. Bleibt im Plan offen.
+7. **Versionsnummer nicht erhöht.** Das Paket heißt in der Doku 0.9.3; die Nummer in der App steigt erst mit dem nächsten Release.
+
+**Geprüft:** `npm run check` PASS (501 Tests, Content-Gate 0 Fehler, 0 Warnungen, Start-JS 151,4 kB bei Grenze 160). Ein Durchlauf im Browser mit Test-Shop, DE 412 × 915: Kaufseite mit Leseprobe, Profil und Zusammenspiel nach dem Kauf angesehen. **NOT RUN:** E2E lokal, EN und 320 px im Browser, Kontrast, Android.
+
+**Wechsel kostet:** Kennzeichnung entfernen: die Aufrufe von `PremiumMark` (acht Stellen); Leseprobe: ein Block in `EditionPage`; „Was euch hilft“: Feld `help` in beiden Sprachdateien und ein Panel.

@@ -32,6 +32,8 @@ export interface PairTexts {
   lead: string;
   gift: string;
   friction: string;
+  /** 0.9.3: what helps this pair, two or three sentences. */
+  help: string;
   question: string;
 }
 
@@ -40,7 +42,7 @@ export interface NumberTexts {
   yearArc: Readonly<Record<CycleNumber, string>>;
 }
 
-export const PAIR_PARTS = ['title', 'lead', 'gift', 'friction', 'question'] as const;
+export const PAIR_PARTS = ['title', 'lead', 'gift', 'friction', 'help', 'question'] as const;
 export type PairPart = (typeof PAIR_PARTS)[number];
 
 /** Stable id of an unordered pair: the archetype that comes first in ARCHETYPE_ORDER leads. */

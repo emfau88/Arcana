@@ -23,6 +23,7 @@ import { ConfirmDialog, Divider, useToast } from '../../ui/feedback.tsx';
 import { Flank } from '../../ui/Ornaments.tsx';
 import { IconCheck, IconEye, IconSparkle } from '../../ui/Icons.tsx';
 import { OracleCard } from '../../ui/OracleCard.tsx';
+import { PremiumMark } from '../../ui/PremiumMark.tsx';
 import './oracle-stage.css';
 import { useReducedMotion } from '../../app/motion.ts';
 import { laySeries, moment } from '../../platform/feedback.ts';
@@ -139,7 +140,10 @@ function OracleEntry({ initial }: { initial: Choice | null }) {
       }}
     >
       <span className="spread-row__name">{texts?.[`spread.${s.id}.name`]}</span>
-      <span className="spread-row__count">{cardCount(s)}</span>
+      <span className="spread-row__count">
+        {cardCount(s)}
+        {s.right === 'edition.spreads' ? <PremiumMark inline /> : null}
+      </span>
       <span className="spread-row__asks">{texts?.[`spread.${s.id}.asks`]}</span>
     </button>
   );

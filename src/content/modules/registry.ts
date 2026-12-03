@@ -75,7 +75,7 @@ export const MODULE_VERSIONS: Partial<Record<ModuleId, string>> = {
   angels: 'angels-2026-11-28.2',
   symbols: 'symbols-2026-11-28.2',
   moon: 'moon-2026-12-02.1',
-  edition: 'edition-2026-11-30.2',
+  edition: 'edition-2026-12-03.1',
 };
 
 /** Modules every start needs (onboarding, today). Loaded in parallel with the database. */
