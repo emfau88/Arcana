@@ -1,5 +1,7 @@
 # Store-Eintrag bei Google Play (Entwurf)
 
+> **Stand 03.12.2026, deutsche Bilder (D-119, S-117):** Der deutsche Eintrag hat sieben eigene Telefon-Screenshots (`01-today-de.png` bis `07-grimoire-de.png`, erzeugt mit `scripts/store-shots.mjs --locale de`), gespeichert, noch nicht zur Prüfung gesendet. Icon und Store-Grafik kommen weiter vom englischen Standard-Eintrag. Vorschau: `docs/store/preview/screenshots-row-de.webp`.
+
 > **Stand 03.12.2026 (D-118, S-116):** Die englische Beschreibung in der Console ist die Fassung aus `listing.json` von heute (2.917 Zeichen: Orakel in Schritten, Mond, Premium in den Worten der Kaufseite). Ein deutscher Eintrag (de-DE) ist angelegt, nur mit Texten (Name 30, Kurzbeschreibung 76, Beschreibung 3.002 Zeichen); die Bilder kommen vom englischen Standard-Eintrag. Beides ist zur Prüfung gesendet, Ergebnis offen. 0.9.2 ist live.
 
 > **Stand 01.12.2026 (D-99):** Die App-Kategorie ist „Lifestyle“ statt „Dating“, eingereicht mit 0.8.1 als Einreichung 26 („Wird überprüft“). Grund: Google hatte das Update wegen der Kinderschutz-Pflicht für Dating-Apps abgelehnt. Die englische Beschreibung in der Console ist die Fassung mit „Premium“ aus `listing.json` (1.756 Zeichen). **Seit 02.12.2026 ist 0.8.1 live**; der Entwurf `listing-next.json` (EN und neuer de-DE-Eintrag) kann nach der Durchsicht durch den Eigentümer eingereicht werden.
