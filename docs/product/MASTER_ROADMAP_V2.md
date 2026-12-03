@@ -389,6 +389,38 @@ Mondphase, Mondkalender, Deutung, Neumond-Intention, Vollmond-Reflexion, 12 Ritu
 - [x] Version 0.9.2 (versionCode 22) bei Google Play zur Prüfung eingereicht (D-115, S-113)
 - [ ] Prüfung bei Google bestanden, 0.9.2 live
 
+### 0.9.3 · Premium vertiefen · Branch `feature/v093-premium-tiefe` (D-117, S-115)
+
+- [x] Zusammenspiel: „schenkt“ und „reibt“ als Absatz, neu „Was euch hilft“, 36 Paare, DE und EN
+- [x] Leseprobe auf der Kaufseite (Anfang des eigenen Beziehungsmusters)
+- [x] Premium-Inhalte für Käufer dezent gekennzeichnet
+- [x] `npm run check` grün, Blick im Browser mit Test-Shop
+- [ ] Pull Request nach `main`, Freigabe des Eigentümers, Merge
+- [ ] Mit dem nächsten Release bei Google Play einreichen
+
+### Kompakter Check vom 03.12.2026: was für Qualität und Käufe noch fehlt (D-117, nicht freigegeben)
+
+Zuerst, wirkt direkt auf Käufe:
+
+- [ ] Echter Kauf einmal getestet (Eigentümer, Lizenztester in der Play Console; ein Agent kauft nicht)
+- [ ] Händlerstatus in der Play Console erklärt (Eigentümer, Frist 1. Februar)
+- [ ] Store-Text an die Kaufseite angepasst („four more spreads“ steht dort noch)
+- [ ] Deutscher Store-Eintrag angelegt (Text liegt in `docs/store/listing.json`)
+- [ ] Store-Bilder erneuert (Mond-Kachel, größere Tageskarte, neues Orakel)
+
+Danach, macht Premium überzeugender (`PREMIUM_PLAN.md`):
+
+- [ ] Zwei Premium-Legungen ohne festes Thema (§4)
+- [ ] Tageskarte durch den eigenen Archetyp (§5)
+
+Qualität absichern:
+
+- [ ] 0.9.2 nach dem Live-Gang einmal im Emulator durchgeklickt
+- [ ] Papier-Klang in der Android-App angehört (Eigentümer)
+- [ ] Bitte um eine Bewertung an einem guten Moment, selten und ohne Druck (braucht ein Muster)
+
+Bewusst nicht jetzt: Preisstufen und Abo, neue große Inhalte.
+
 ### Veröffentlichung (Google Play, ohne V-Nummer, nur auf Zuruf des Eigentümers, D-74)
 
 - [ ] Name und App-ID (E11), Play-Konto mit Händlerprofil (E15), geschlossener Test nur falls nötig (E17)
