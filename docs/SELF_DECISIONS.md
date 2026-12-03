@@ -119,6 +119,7 @@ Nicht hier, sondern weiter beim Eigentümer: Veröffentlichung, Kosten, Billing,
 | S-113 | 02.12.2026 | Merge von #30 und Einreichen von 0.9.2 (D-115) | #30 mit rotem E2E gemergt (Fehler von mir), danach behoben: Test wählt „Ansehen“ genau; Version 0.9.2 mit versionCode 22 auf eigenem Branch `release/v092`; Check und E2E einmal ganz, sonst nichts; Versionshinweise en-US selbst formuliert | D-115, D-114, S-106, S-93 |
 | S-114 | 02.12.2026 | Alpha-Track in der Play Console (D-116) | Pausiert statt gelöscht, weil die Console für den eingebauten Alpha-Track kein Löschen anbietet; Prüfung von 0.9.2 dafür neu gestartet | D-116, D-115 |
 | S-115 | 03.12.2026 | Leseprobe, Kennzeichnung und vertieftes Zusammenspiel (D-117) | Zusammenspiel: bestehenden Satz behalten und um zwei ergänzt, neues Feld „Was euch hilft“; Leseprobe = Anfang des eigenen Beziehungsmusters, nicht direkt nach der Enthüllung; Kennzeichnung nur für Käufer, Stern und Wort ohne Fläche, an sieben Stellen; ohne vorheriges Muster umgesetzt; kein „Neu in Premium“-Hinweis; Versionsnummer nicht erhöht | D-117, D-110, S-110 |
+| S-116 | 03.12.2026 | Store-Text und deutscher Store-Eintrag (D-118) | Grundlage ist die ausführlichere Fassung aus `listing-next.json` (Orakel in Schritten, Mond), nicht die ältere; Premium-Absatz in den Worten der Kaufseite; „Thema wählen“ vor „Legung wählen“; „Was euch hilft“ noch nicht im Store; deutscher Eintrag nur mit Texten, Bilder kommen vom englischen | D-118, D-110, S-93 |
 
 ## Nachprüfen (Prüfliste für den Eigentümer)
 
@@ -1790,3 +1791,18 @@ Die Texte schreibt der Agent im Auftrag des Eigentümers (D-62); wie bei der Rei
 **Geprüft:** `npm run check` PASS (501 Tests, Content-Gate 0 Fehler, 0 Warnungen, Start-JS 151,4 kB bei Grenze 160). Ein Durchlauf im Browser mit Test-Shop, DE 412 × 915: Kaufseite mit Leseprobe, Profil und Zusammenspiel nach dem Kauf angesehen. **NOT RUN:** E2E lokal, EN und 320 px im Browser, Kontrast, Android.
 
 **Wechsel kostet:** Kennzeichnung entfernen: die Aufrufe von `PremiumMark` (acht Stellen); Leseprobe: ein Block in `EditionPage`; „Was euch hilft“: Feld `help` in beiden Sprachdateien und ein Panel.
+
+## S-116 · Store-Text und deutscher Store-Eintrag (D-118)
+
+**Auftrag:** den Store-Text anpassen („four more spreads“), den deutschen Store-Eintrag anlegen, den deutschen Text dabei aktualisieren und alles bei Google einreichen (D-118). Selbst entschieden:
+
+1. **Grundlage ist `listing-next.json`, nicht die ältere Fassung.** In der Console stand die Beschreibung aus `listing.json` (1.756 Zeichen), ohne Orakel in Schritten, Sternenkarte, Erinnerung, Klänge und Mond. Der Entwurf vom 30.11. und 02.12. enthält das alles und beschreibt die App, wie sie mit 0.9.2 live ist. Alternative: nur den einen Satz in der alten Fassung tauschen (verworfen: der Mond, die größte Neuerung, fehlte dann weiter, und der Eigentümer hat ausdrücklich auf nötige Aktualisierung hingewiesen).
+2. **Premium-Absatz in den Worten der Kaufseite** (D-110): sechs Punkte nach Nutzen, die vier Legungen mit ihrem Zweck statt „vier weitere Legungen“, am Ende „Du kaufst einmal und behältst es. Kein Abo.“
+3. **„Thema wählen“ steht vor „Legung wählen“**, wie in der App seit 0.9.1.
+4. **„Was euch hilft“ steht noch nicht im Store.** Das vertiefte Zusammenspiel (#32) ist gemergt, aber nicht in einer veröffentlichten Version. Der Store verspricht nur, was die Live-App hat.
+5. **Deutscher Eintrag (de-DE) nur mit Texten:** Name „Arcana: Tarot & Orakel täglich“ (30 von 30), Kurzbeschreibung (76 von 80), Beschreibung (3.002 von 4.000). Eigene Bilder hat er nicht; Google zeigt dann die des englischen Standard-Eintrags. Deutsche Screenshots wären ein eigener Schritt (Store-Bilder erneuern, in der Roadmap).
+6. **`listing.json` ist jetzt die Fassung, die in der Console steht**; `listing-next.json` bleibt als Vorlage liegen und ist als übernommen markiert.
+
+**Stand:** beide Änderungen (de-DE neu, en-US Beschreibung) sind am 03.12.2026 zur Prüfung gesendet. 0.9.2 (22) war zu diesem Zeitpunkt live, eine laufende Prüfung gab es nicht. Ergebnis offen.
+
+**Nicht geprüft:** wie der deutsche Eintrag im Play Store aussieht (erst nach der Prüfung sichtbar).
