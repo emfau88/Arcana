@@ -460,6 +460,24 @@ a {
 .panel__label svg {
   flex: none;
 }
+/* 0.9.3: the quiet Premium mark (ui/PremiumMark.tsx). In a panel label it sits at the right edge. */
+.premium-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  font-family: var(--font-body, inherit);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: none;
+  white-space: nowrap;
+  color: var(--brass-300);
+}
+.premium-mark--inline {
+  margin-left: 8px;
+  vertical-align: middle;
+}
 .panel-stack {
   display: grid;
   gap: var(--s-3);

@@ -25,6 +25,7 @@ import { useScreenText } from '../../i18n/screens.ts';
 import { useToast } from '../../ui/feedback.tsx';
 import { Medallion } from '../../ui/Medallion.tsx';
 import { Flank, StarGlyph } from '../../ui/Ornaments.tsx';
+import { PremiumMark } from '../../ui/PremiumMark.tsx';
 import { Sigil } from '../../ui/Sigil.tsx';
 import { DetailHeader, NotFound } from '../grimoire/DetailShell.tsx';
 import './edition.css';
@@ -98,7 +99,7 @@ function Contents({ linked }: { linked: boolean }) {
 }
 
 export function EditionPage({ parsed, first }: { parsed: ParsedRoute; first: boolean }) {
-  const { actions, edition, state, pack } = useApp();
+  const { actions, edition, state, pack, tx } = useApp();
   const s = useScreenText();
   const toast = useToast();
   // The offer names the own archetype where there is one; an open profile reads the plain lead.
@@ -109,6 +110,10 @@ export function EditionPage({ parsed, first }: { parsed: ParsedRoute; first: boo
   const { buy, busy } = useBuy(first ? toToday : undefined);
   const [restoring, setRestoring] = useState(false);
   const offered = edition.canBuy;
+  // 0.9.3 (PREMIUM_PLAN §2): the beginning of the own relationship pattern as a reading sample.
+  // Not right after the reveal (K2): the same sentences stood on the page before.
+  const sampled = offered && !edition.owned && !first && Boolean(own);
+  const sample = useModules(sampled ? ['edition'] : []).status === 'ready' && sampled;
 
   // K2 is shown once: the flag is set when the page appears, whatever the person does next.
   useEffect(() => {
@@ -146,6 +151,15 @@ export function EditionPage({ parsed, first }: { parsed: ParsedRoute; first: boo
         <p className="lead edition-page__lead">{edition.owned ? s.edition.ownedLead : offerLead}</p>
       </header>
       <div className="panel-stack">
+        {sample && own ? (
+          <section className="panel edition-sample" aria-labelledby="ed-sample">
+            <h2 id="ed-sample" className="panel__label">
+              {s.edition.sample} · {s.edition.relation}
+            </h2>
+            <p>{tx('edition', `relation.${own}.1`)}</p>
+            <p className="small">{s.edition.sampleRest}</p>
+          </section>
+        ) : null}
         <Contents linked={edition.owned} />
         {edition.owned ? null : (
           <section className="panel edition-page__terms">
@@ -249,6 +263,7 @@ export function ProfileDepth({ id, from }: { id: ArchetypeId; from: string }) {
         <h2 id={`${uid}-rel`} className="panel__label">
           {s.edition.relation}
           {mark}
+          {full ? <PremiumMark /> : null}
         </h2>
         <p>{m(`relation.${id}.1`)}</p>
         {full ? <p>{m(`relation.${id}.2`)}</p> : null}
@@ -257,6 +272,7 @@ export function ProfileDepth({ id, from }: { id: ArchetypeId; from: string }) {
         <h2 id={`${uid}-ten`} className="panel__label">
           {s.edition.tensions}
           {mark}
+          {full ? <PremiumMark /> : null}
         </h2>
         <p>{m(`tension.${id}.1`)}</p>
         {full ? <p>{m(`tension.${id}.2`)}</p> : <EditionLink from={from}>{s.edition.continues}</EditionLink>}
@@ -265,6 +281,7 @@ export function ProfileDepth({ id, from }: { id: ArchetypeId; from: string }) {
         <section className="panel edition-depth" aria-labelledby={`${uid}-sec`}>
           <h2 id={`${uid}-sec`} className="panel__label">
             {s.edition.complementDeep}
+            <PremiumMark />
           </h2>
           <p className="eyebrow">{getArchetype(pack, second).name[state.settings.locale]}</p>
           <p>{m(`complementDeep.${second}`)}</p>
@@ -274,6 +291,7 @@ export function ProfileDepth({ id, from }: { id: ArchetypeId; from: string }) {
         <section className="panel edition-depth" aria-labelledby={`${uid}-rit`}>
           <h2 id={`${uid}-rit`} className="panel__label">
             {s.edition.rituals}
+            <PremiumMark />
           </h2>
           <ol className="edition-steps">
             {[1, 2, 3].map((n) => (
@@ -381,6 +399,11 @@ export function PairingPage({ parsed, other }: { parsed: ParsedRoute; other: str
             {s.edition.pairingEyebrow}
           </h1>
         )}
+        {full ? (
+          <p className="pairing__mark">
+            <PremiumMark inline />
+          </p>
+        ) : null}
       </header>
       {status === 'loading' ? (
         <p className="small" role="status">
@@ -414,6 +437,12 @@ export function PairingPage({ parsed, other }: { parsed: ParsedRoute; other: str
                   {s.edition.friction}
                 </h2>
                 <p>{m('friction')}</p>
+              </section>
+              <section className="panel" aria-labelledby="pair-help">
+                <h2 id="pair-help" className="panel__label">
+                  {s.edition.help}
+                </h2>
+                <p>{m('help')}</p>
               </section>
               <section className="panel" aria-labelledby="pair-question">
                 <h2 id="pair-question" className="panel__label">
@@ -496,6 +525,7 @@ export function YearCourse({ birthDate, todayKey, from }: { birthDate: string; t
     <section className="panel edition-year" aria-labelledby="ed-year">
       <h2 id="ed-year" className="panel__label">
         {fmt(s.edition.yearTitle, { year })}
+        {full ? <PremiumMark /> : null}
       </h2>
       {full ? <p>{tx('edition', `yearArc.${py}`)}</p> : null}
       <ol className="edition-year__months">

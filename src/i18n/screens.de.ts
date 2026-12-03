@@ -15,7 +15,7 @@ export const screensDe = {
     includes: 'Das ist enthalten',
     items: [
       { title: 'Dein Beziehungsmuster', body: 'Wie du Nähe lebst, was du gibst und wo es schwierig wird. Die Muster der anderen sieben Archetypen liest du ebenfalls.' },
-      { title: 'Zusammenspiel mit einem anderen Menschen', body: 'Wähle den Archetyp eines Menschen, der dir wichtig ist. Du liest, was eure Muster einander schenken und wo sie sich reiben, und bekommst eine Frage an dich. Die andere Person braucht die App nicht.' },
+      { title: 'Zusammenspiel mit einem anderen Menschen', body: 'Wähle den Archetyp eines Menschen, der dir wichtig ist. Du liest ausführlich, was eure Muster einander schenken, wo sie sich reiben und was euch hilft, und bekommst eine Frage an dich. Die andere Person braucht die App nicht.' },
       { title: 'Deine inneren Spannungen', body: 'Zwei Stellen, an denen es in dir in verschiedene Richtungen zieht. Dazu eine Ritualreihe in drei Schritten und, wenn dein Profil eine zweite Stimme hat, ihre Vertiefung.' },
       { title: 'Vier Legungen für große Fragen', body: 'Zwei Wege für eine Entscheidung. Verbindung für eine Beziehung, aus deiner Sicht. Innerer Konflikt, wenn zwei Seiten in dir ziehen. Lebensbogen mit sieben Karten für den großen Überblick.' },
       { title: 'Dein Jahr in Zahlen', body: 'Dein persönliches Jahr als Ganzes und Monat für Monat, dazu die Herausforderungen der Lebenszahlen ausführlich. Für dein Jahr braucht es dein Geburtsdatum. Es bleibt auf deinem Gerät.' },
@@ -44,6 +44,8 @@ export const screensDe = {
     goto: 'Öffnen',
     teaserTitle: 'Dein Profil geht tiefer',
     sample: 'Leseprobe',
+    /** 0.9.3: under the reading sample on the Premium page. */
+    sampleRest: 'So beginnt dein Beziehungsmuster. Mit Premium liest du es ganz.',
     continues: 'Weiter mit Premium',
     relation: 'Beziehungsmuster',
     tensions: 'Innere Spannungen',
@@ -62,6 +64,7 @@ export const screensDe = {
     pairingSame: 'Derselbe Archetyp wie du',
     gift: 'Was es schenkt',
     friction: 'Wo es reibt',
+    help: 'Was euch hilft',
     question: 'Eine Frage an dich',
     /** Oracle sample (S-103): the mark on a Premium spread in the list of spreads. */
     spreadTag: 'Premium',

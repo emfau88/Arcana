@@ -125,6 +125,13 @@
 .pairing__join {
   color: var(--brass-400);
 }
+.pairing__mark {
+  margin: var(--s-2) 0 0;
+  text-align: center;
+}
+.pairing__mark .premium-mark--inline {
+  margin-left: 0;
+}
 .pairing__symbolic {
   margin-top: var(--s-5);
   text-align: center;
