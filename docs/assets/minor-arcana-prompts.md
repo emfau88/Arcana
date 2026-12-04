@@ -311,6 +311,21 @@ In den Master-Prompt übernommen: Kartenzeile wörtlich umsetzen, Lichtfamilie e
 
 **Offen:** die Freigabe der Stilprobe und der Hofkarten ohne Figuren durch den Eigentümer (E24); Empfehlung: ja.
 
+## Stand der Kelche (04.12.2026)
+
+**Alle 14 Kelch-Karten liegen als PNG-Master vor** (1024 × 1536) in `%USERPROFILE%DocumentsARCANA-Assetsminor-masterscups`, mit Rahmen angesehen: `docs/evidence/b9-kelche/kelche-14-im-rahmen.webp`.
+
+Der Agent des Eigentümers (Codex mit der Bilderzeugung von ChatGPT) hat 20 Bilder erzeugt, sie aber vor seinem Nutzungslimit nicht mehr abgelegt. Sie lagen unbenannt in `%USERPROFILE%.codexgenerated_images`. Zugeordnet, nachgezählt und unter den Kartennamen in den Zielordner **kopiert** (die Originale bleiben, wo sie sind).
+
+- **Anzahl der Kelche:** bei allen 14 richtig. Von der Zehn gab es einen ersten Versuch mit zwölf Kelchen; genommen ist der zweite mit zehn.
+- **Bei sieben Karten gab es zwei Fassungen.** Genommen ist jeweils die spätere, in der die Kelche weiter vom Rand weg stehen (Fünf, Sechs, Sieben, Neun, Zehn, Königin). Ausnahme: beim Ritter die erste, weil der Kelch dort erkennbar groß ist (mit einem Vollmond, den die Kartenzeile nicht nennt). Die nicht genommenen Fassungen liegen in `cups_varianten`.
+- **Derselbe Kelch auf 13 Karten** (der Pokal von „Mäßigkeit“). Nur das Ass zeigt eine weite flache Schale.
+- **Lichtfamilien eingehalten:** Fünf und Acht sind dunkel, Vier, Sieben und die drei Hofkarten in der Dämmerung, kein Sonnenuntergang als Standard.
+- **Kein Mensch, kein Text.** Auf der Drei ragt oben links Laub mit Früchten in die Ecke; das verdeckt der Rahmen.
+- **Klein dargestellt** sind die Kelche auf Sechs, Sieben, Neun und Zehn. In Kartengröße zählbar, in einer Legung auf dem Handy nicht; dort steht der Name unter der Karte.
+
+**Offen:** Durchsicht durch den Eigentümer; ob das Ass mit dem Pokal der anderen Karten neu erzeugt werden soll (Empfehlung: lassen). Es fehlen noch 39 Bilder: je 13 Stäbe, Schwerter und Münzen.
+
 ## Hinweise
 
 - **Hofkarten ohne Figuren:** Bube = der Gegenstand selbst an einem Ort des Aufbruchs, Ritter = ein Pferd ohne Reiter, Königin = ein leerer Sitz in der Natur, König = ein Thron. Ob das trägt, zeigt die Stilprobe (`card-wands-knight`); gefällt es nicht, wird das System geändert, bevor die übrigen 15 Hofkarten entstehen.

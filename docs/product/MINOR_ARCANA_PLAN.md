@@ -51,7 +51,7 @@ Bis Stufe 3 gilt für die Kleinen: Auf „Heute“ steht statt der Linse je Kart
 
 - [x] Stilprobe: vier Karten (`card-cups-01`, `card-swords-03`, `card-coins-10`, `card-wands-knight`), als Master geliefert am 04.12.2026 und mit Rahmen geprüft (`docs/evidence/b9-stilprobe/`)
 - [ ] Stilprobe geprüft gegen Deck v2 (Kontaktbogen neben den 22 Karten), Freigabe; Hofkarten-System bestätigt (E24)
-- [ ] Kelche (14)
+- [x] Kelche (14): als Master geliefert am 04.12.2026, nachgezählt und mit Rahmen angesehen (`docs/evidence/b9-kelche/`); Durchsicht durch den Eigentümer offen
 - [ ] Stäbe (14)
 - [ ] Schwerter (14)
 - [ ] Münzen (14)
