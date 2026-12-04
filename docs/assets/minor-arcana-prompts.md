@@ -298,18 +298,18 @@ CARD card-coins-king · LIGHT. A broad stone throne overgrown with grapevines st
 
 ## Stand der Stilprobe (04.12.2026)
 
-Zwei Runden, je im Chat gezeigt und mit Rahmen neben Deck v2 gelegt: `docs/evidence/b9-stilprobe/vergleich-3-von-4.webp` (Runde 1), `vergleich-runde-2.webp` und `coins-10-runde-2-oben.webp` (Runde 2).
+**Alle vier Karten liegen als PNG-Master vor** (1024 × 1536) in `%USERPROFILE%DocumentsARCANA-Assetsminor-masters<farbe>`, geprüft mit Rahmen: `docs/evidence/b9-stilprobe/stilprobe-master-im-rahmen.webp`. Die Runden davor: `vergleich-3-von-4.webp`, `vergleich-runde-2.webp`, `coins-10-runde-2-oben.webp`.
 
-| Karte | Stil | Inhalt | Urteil |
-|---|---|---|---|
-| `card-cups-01` | passt (derselbe Kelch wie auf „Mäßigkeit“) | ein Lichtstrahl statt fünf Wasserfäden | **angenommen** (Runde 1) |
-| `card-swords-03` | passt, wirklich dunkel | Herz aus rotem Glas, drei Schwerter, Regen; alles in der Schutzzone | **angenommen** (Runde 2; Runde 1 ohne Herz und Regen) |
-| `card-wands-knight` | passt (neben „Die Kraft“) | Pferd ohne Reiter, Satteldecke, ein Stab mit Knospen; auf dem Sattel feine Prägung, die wie Zeichen aussieht, in Kartengröße nicht lesbar | **angenommen** (Runde 2); das System der Hofkarten trägt |
-| `card-coins-10` | passt, Hunde und Hof sind da | **neun** Münzen statt zehn; der Bogen reicht bis an den oberen Rand, das Medaillon verdeckt die oberste Münze, die Rahmenlinien schneiden die äußeren | **neu erzeugen** mit der geänderten Kartenzeile (fünf links, fünf rechts, Bogen tiefer und schmaler) |
+| Karte | Befund am Master | Urteil |
+|---|---|---|
+| `card-cups-01` | neu erzeugt: fünf Wasserfäden, eine Seerose, stiller Teich, wie in der Kartenzeile; ruhiger und etwas blasser als die drei anderen. Das Gefäß ist eine weite flache Schale mit Iris-Relief, nicht der Pokal von „Mäßigkeit“ | **passt** als Ass; **nicht** als Vorlage für den Kelch der übrigen 13 Karten (dafür gilt „Mäßigkeit“) |
+| `card-swords-03` | Herz aus rotem Glas, drei Schwerter, Regen, wirklich dunkel | **passt** |
+| `card-wands-knight` | Pferd ohne Reiter, Satteldecke, ein Stab mit Knospen | **passt**; das System der Hofkarten trägt |
+| `card-coins-10` | zehn Münzen (fünf links, fünf rechts), Bogen unter dem Medaillon, alle Münzen innerhalb der Rahmenlinien; die Pfeiler reichen bis an den Rand, das stört nicht | **passt**, kein schmalerer Bogen nötig |
 
-In den Master-Prompt übernommen: Kartenzeile wörtlich umsetzen, Lichtfamilie einhalten (kein Sonnenuntergang als Standard), Gegenstände in echter Größe (Runde 1); Rahmenregel mit Medaillon, Plakette und Rändern (Runde 2). Der Kelch folgt der Karte „Mäßigkeit“.
+In den Master-Prompt übernommen: Kartenzeile wörtlich umsetzen, Lichtfamilie einhalten, Gegenstände in echter Größe (Runde 1); Rahmenregel (Runde 2).
 
-**Empfehlung zu E24:** Hofkarten ohne Figuren so bauen wie in den Kartenzeilen. Entscheidung beim Eigentümer.
+**Offen:** die Freigabe der Stilprobe und der Hofkarten ohne Figuren durch den Eigentümer (E24); Empfehlung: ja.
 
 ## Hinweise
 
