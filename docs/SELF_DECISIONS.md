@@ -121,6 +121,7 @@ Nicht hier, sondern weiter beim Eigentümer: Veröffentlichung, Kosten, Billing,
 | S-115 | 03.12.2026 | Leseprobe, Kennzeichnung und vertieftes Zusammenspiel (D-117) | Zusammenspiel: bestehenden Satz behalten und um zwei ergänzt, neues Feld „Was euch hilft“; Leseprobe = Anfang des eigenen Beziehungsmusters, nicht direkt nach der Enthüllung; Kennzeichnung nur für Käufer, Stern und Wort ohne Fläche, an sieben Stellen; ohne vorheriges Muster umgesetzt; kein „Neu in Premium“-Hinweis; Versionsnummer nicht erhöht | D-117, D-110, S-110 |
 | S-116 | 03.12.2026 | Store-Text und deutscher Store-Eintrag (D-118) | Grundlage ist die ausführlichere Fassung aus `listing-next.json` (Orakel in Schritten, Mond), nicht die ältere; Premium-Absatz in den Worten der Kaufseite; „Thema wählen“ vor „Legung wählen“; „Was euch hilft“ noch nicht im Store; deutscher Eintrag nur mit Texten, Bilder kommen vom englischen | D-118, D-110, S-93 |
 | S-117 | 03.12.2026 | Deutsche Store-Bilder (D-119) | Sieben Telefon-Screenshots aus der aktuellen App statt sechs, neu ist der Mond; Icon und Store-Grafik bleiben die gemeinsamen (Grafik mit englischem Text, deutsche Fassung offen); im deutschen Eintrag gespeichert und nach eigener Freigabe zur Prüfung gesendet; englische Bilder unverändert | D-119, S-116 |
+| S-118 | 04.12.2026 | Englische Store-Bilder neu (D-120) | Dieselben sieben Motive wie im deutschen Eintrag, aus dem Stand von `main`; im englischen Eintrag gespeichert und nach eigener Freigabe zur Prüfung gesendet; die sechs alten Bilder bleiben in der Asset-Bibliothek | D-120, S-117 |
 
 ## Nachprüfen (Prüfliste für den Eigentümer)
 
@@ -1821,3 +1822,15 @@ Die Texte schreibt der Agent im Auftrag des Eigentümers (D-62); wie bei der Rei
 **Gefunden, nicht geändert:** In der Console steht die Erklärung zu KI-Assets auf „Assets als mit KI erstellt oder bearbeitet kennzeichnen“. Festgehalten war „nicht kennzeichnen“ (D-90). Wer das wann umgestellt hat, ist aus der Doku nicht zu sehen; ich habe die Auswahl nicht angefasst.
 
 **Geprüft:** die sieben Bilder als Reihe angesehen; Namen und Reihenfolge im deutschen Eintrag über den Seitentext gelesen (01 bis 07), „gespeichert“ bestätigt. **Nicht geprüft:** die Console per Bildschirmfoto (ließ sich nicht abfotografieren), der Auftritt im Play Store (erst nach der Prüfung sichtbar).
+
+## S-118 · Englische Store-Bilder neu (D-120)
+
+**Auftrag:** die englischen Store-Bilder neu erstellen, hochladen und vorher und nachher zeigen (D-120). Selbst entschieden:
+
+1. **Dieselben sieben Motive wie im deutschen Eintrag** (S-117): Tageskarte, Archetyp, Botschaft, Orakel, Mond, Zahlen, Grimoire. Alle aus dem Stand von `main`, mit Mond-Kachel, größerer Tageskarte und Orakel in Schritten.
+2. **Vorher und nachher als ein Bild** an den Eigentümer geschickt (oben die sechs Bilder aus dem Store, unten die sieben neuen).
+3. **Gespeichert, nicht zur Prüfung gesendet.** In „Veröffentlichung – Übersicht“ liegt eine Änderung bereit („Englisch – en-US, Screenshots für Telefon ändern“). Das Senden wartet auf das Wort des Eigentümers. **Nachtrag 04.12.2026:** Der Eigentümer hat das Einreichen freigegeben („Ja, einreichen“); die Änderung ist gesendet, Status „Änderungen, die überprüft werden“, Ergebnis offen.
+4. **Dateinamen in der Console:** die neuen heißen `…-en-v2.png`, damit sie neben den alten unterscheidbar sind. Das Archetyp-Bild ist bytegleich mit dem alten, die Console führt es deshalb weiter als `02-archetype-en.png`. Die alten Bilder bleiben in der Asset-Bibliothek, sind aber aus dem Eintrag entfernt.
+5. **KI-Kennzeichnung nicht angefasst** (steht weiter auf „kennzeichnen“, siehe S-117).
+
+**Geprüft:** Vorher-Nachher-Bild angesehen; Namen und Reihenfolge im englischen Eintrag über den Seitentext gelesen (01 bis 07), „gespeichert“ bestätigt. **Nicht geprüft:** die Console per Bildschirmfoto, der Auftritt im Play Store.
