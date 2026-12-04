@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-04",
+  "build": {
+    "version": "0.9.3",
+    "versionCode": 23,
+    "package": "com.energycrafted.mirror",
+    "bundle": "android/app/build/outputs/bundle/release/app-release.aab (not in the repo)",
+    "bundleBytes": 14854753,
+    "bundleSha256": "94bff7d7367834a15a89709e93f4434a164e4ff436e347bab837ba1670fa904e",
+    "signerCertSha256": "01121c3b27d470c653954933a84bf176de35cce8bfea8ee1ba61abfadd739a36",
+    "targetSdk": 36,
+    "permissions": ["VIBRATE", "RECEIVE_BOOT_COMPLETED", "WAKE_LOCK", "POST_NOTIFICATIONS", "com.android.vending.BILLING", "ACCESS_NETWORK_STATE"],
+    "internetPermission": false
+  },
+  "emulator": {
+    "avd": "Arcana_API36 (Android 16, 2 GB RAM, 1080x2400, cold boot, Gradle daemon stopped)",
+    "why": "The Pixel_7 AVD had 4 % free storage and refused the install; it still holds the old app. Same image and hardware profile."
+  },
+  "clickThrough": {
+    "status": "PASS",
+    "steps": [
+      "fresh install of the signed package (same key and code as the bundle)",
+      "welcome, seven questions, theme, reveal of the archetype",
+      "no Premium page and no offer (not installed from Google Play, so no shop)",
+      "card of the day revealed, message, lens, moon, reflection and mini ritual present",
+      "settings: 'Version 0.9.3', no row 'Rate Arcana' (shown only when installed from Google Play)",
+      "cold start: 'Heute' fully visible 2.5 s after the start command",
+      "no crash and no console error in logcat"
+    ]
+  },
+  "coldStartMs": {
+    "method": "am force-stop, then am start -W (TotalTime), six runs after the first start",
+    "runs": [1974, 1594, 933, 856, 780, 752],
+    "firstStartAfterInstall": 5854,
+    "limit": 3000,
+    "status": "PASS"
+  },
+  "notRun": [
+    "rating dialog of Google Play (needs an install from Google Play)",
+    "purchase in the signed build (needs Google Play and a licence tester)",
+    "local E2E (CI on #38: check and e2e green before the merge)",
+    "contrast, 320 px, Android 14"
+  ]
+}
