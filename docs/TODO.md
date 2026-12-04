@@ -17,14 +17,15 @@ Ohne diese Punkte lohnt keine Reichweite.
 - [x] **Echter Kauf getestet** (E, 04.12.2026: „ein Testkauf hat geklappt“)
 - [ ] **Rest des Kauftests** (E): Wiederherstellen nach Neuinstallation, Erstattung, Start ohne Netz nach dem Kauf. Je ein Satz zum Ergebnis genügt
 - [ ] **Händlerstatus in der Play Console** prüfen und erklären (E, Frist 1. Februar 2027). Im Store-Eintrag stehen Name und Anschrift schon; in der Console nachsehen, ob die Erklärung damit erledigt ist
-- [ ] **0.9.3 ausliefern** (A baut, E gibt frei): Premium-Vertiefung ist gemergt, aber nicht live. Neu dabei: gestaffelter Roll-out (20 % → 100 %) und das signierte Bundle einmal im Emulator durchklicken, bevor es eingereicht wird
+- [ ] **0.9.3 ausliefern** (A baut, E gibt frei): Premium-Vertiefung ist gemergt, aber nicht live; Bewertungsbitte und Premium täglich liegen fertig auf `feature/v093-bewertung-heute` (D-123). Neu dabei: gestaffelter Roll-out (20 % → 100 %) und das signierte Bundle einmal im Emulator durchklicken, bevor es eingereicht wird
 - [ ] **„Neuerungen“ auf Deutsch** im deutschen Store-Eintrag (A), mit 0.9.3; heute steht dort englischer Text
-- [ ] **Bewertungsbitte** (A, braucht ein Muster und eine Freigabe): der Bewertungsdialog von Google Play direkt in der App
-  - Moment: nach etwas Gelungenem, frühestens ab Reisetag 5, z. B. nach einer gespeicherten Legung oder einem Meilenstein; nie in der ersten Sitzung, nie vor oder während einer Legung
+- [x] **Bewertungsbitte** gebaut (A, 04.12.2026, D-123, S-121): der Bewertungsdialog von Google Play direkt in der App
+  - [ ] Den Dialog im internen Test bei Google Play ansehen (E): er erscheint nur, wenn die App aus Google Play installiert ist
+  - Moment: nach etwas Gelungenem, frühestens ab Reisetag 5: nach einer gespeicherten Legung, einem geteilten Bild oder einem geschlossenen Meilenstein; nie in der ersten Sitzung, nie vor oder während einer Legung
   - Höchstens einmal je 60 Tage; Google begrenzt die Anzeige zusätzlich selbst
   - Keine Vorfrage wie „Gefällt dir die App?“ (Google verbietet das Vorsortieren)
   - Neue Abhängigkeit: die Review-Bibliothek von Google Play (kein Laufzeitdienst, keine Kosten); im Web und ohne Play Store unsichtbar
-  - Dazu ein ruhiger Eintrag „Arcana bewerten“ unter Ich › Einstellungen
+  - Dazu ein ruhiger Eintrag „Arcana bewerten“ unter Ich › Einstellungen › „Über diese Version“
 - [ ] **Store-Tags** in der Play Console prüfen und setzen (E oder A mit Freigabe), siehe „Einordnung als Tarot-App“ unten
 - [ ] **Ergebnis der Store-Prüfungen** vom 03. und 04.12. nachsehen (deutsche und englische Bilder, deutsche Grafik, Texte)
 - [ ] **KI-Kennzeichnung** entscheiden (E): Der englische Eintrag zeigt „AI“, festgehalten war „nicht kennzeichnen“ (D-90). Empfehlung: gekennzeichnet lassen, es ist wahr und vermeidet Ärger mit Google
@@ -34,9 +35,10 @@ Ohne diese Punkte lohnt keine Reichweite.
 
 Reihenfolge nach Wirkung auf Käufe.
 
-- [ ] **Premium täglich spürbar** (`docs/product/PREMIUM_PLAN.md` §5): „Tageskarte durch den eigenen Archetyp“, 176 Sätze je Sprache, Panel unter der Botschaft auf „Heute“, ohne Premium eine Leseprobe an höchstens einem Tag je Woche
-  - Zu klären im Muster: Die kostenlose Linse je Archetyp und Karte gibt es schon. Premium muss sich klar unterscheiden, Vorschlag: nicht noch eine Sichtweise, sondern „Dein Schritt heute“, ein konkreter kleiner Schritt je Karte und Archetyp
-  - Startzeit und Layout von „Heute“ gegen die festen Obergrenzen messen
+- [x] **Premium täglich spürbar** gebaut (A, 04.12.2026, D-123, S-121; `docs/product/PREMIUM_PLAN.md` §5): „Dein Schatten in dieser Karte“, zwei Sätze je Karte und Archetyp (176 je Sprache), Panel auf „Heute“ nach Reflexion und Mini-Ritual; ohne Premium eine Leseprobe an Reisetag 9 und danach alle sieben Reisetage
+  - Entschieden: nicht „Dein Schritt heute“, weil Linse und Mini-Ritual schon zu etwas einladen; der Schatten benennt die Stolperstelle und eine Gegenbewegung
+  - [ ] Durchsicht der Texte und des Panels durch den Eigentümer (`docs/evidence/v093-schatten/`)
+  - [ ] Startzeit von „Heute“ auf dem Emulator gegen die festen Obergrenzen messen (vor dem Einreichen; die Bundle-Grenzen sind eingehalten)
 - [ ] **Zwei Premium-Legungen ohne festes Thema** (`PREMIUM_PLAN.md` §4), damit Premium bei jedem Thema etwas bringt
 - [ ] **Zweites Kaufprodukt: Zusatzdeck „Sternenwerkstatt“** (Bilder liegen seit 27.11. im Lieferordner, Bulk B7, 23 Dateien)
   - [ ] Bilder prüfen, exportieren, Kontaktbogen (A)

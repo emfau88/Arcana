@@ -65,9 +65,10 @@ Jeder Kaufmoment steht **nach** einem erlebten Wert, nie davor. Alle Flächen f�
 | K7 | nach einer **abgeschlossenen** Free-Legung | eine Zeile unter dem Ergebnis: „Mehr Legungen in der Edition“ | erste Legung |
 | K8 | Hinweis auf „Heute“ (A6) | je einmal an Reisetag 8 und 12, am Ende der Tagesseite, nur wenn kein anderer Hinweis spricht. Die Tage 1 bis 7 tragen je einen Meilenstein, darum nicht 3 und 7 (S-86) | Reisetag 8 |
 | K9 | Ich › „ARCANA Edition“ | die Edition-Seite, dazu „Käufe wiederherstellen“ | immer |
+| K10 | „Heute“, Ende der Tagesseite (seit 0.9.3, D-123) | Leseprobe „Dein Schatten in dieser Karte“: der echte Text des Tages für die eigene Karte und den eigenen Archetyp, mit „Premium ansehen“ und „Schließen“. An Reisetag 9 und danach alle sieben Reisetage, nur wenn kein anderer Hinweis spricht | Reisetag 9 |
 | Nie | zwischen Kartenziehen und Botschaft, in einer laufenden Legung, im Ritual, im Meilenstein-Moment, im Rückblick, in der Sicherung | – | – |
 
-**Regeln für alle Kaufmomente:** ein Tipp schließt sie; kein Schloss-Symbol auf Inhalten, die frei sind; höchstens ein automatisches Angebot pro Tag (K2 und K8 zählen, K1 und K3 bis K7 stehen nur still an ihrem Ort); nach dem Kauf verschwinden alle Angebote. Die erste Sitzung bleibt bei ≤ 90 s bis zur Karte: K1 blockiert nichts, K2 kostet mit „Später“ einen Tipp (gemessen wird der Weg mit „Später“).
+**Regeln für alle Kaufmomente:** ein Tipp schließt sie; kein Schloss-Symbol auf Inhalten, die frei sind; höchstens ein automatisches Angebot pro Tag (K2, K8 und K10 zählen, K1 und K3 bis K7 stehen nur still an ihrem Ort); nach dem Kauf verschwinden alle Angebote. Die erste Sitzung bleibt bei ≤ 90 s bis zur Karte: K1 blockiert nichts, K2 kostet mit „Später“ einen Tipp (gemessen wird der Weg mit „Später“).
 
 **Nach einem Kauf:** ein kurzer Dank, das Edition-Siegel erscheint im Ex Libris, der Kartenrücken der Edition ist wählbar, der Hinweis (A6) zeigt am nächsten Tag die neuen Inhalte.
 
