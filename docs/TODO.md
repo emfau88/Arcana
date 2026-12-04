@@ -40,12 +40,16 @@ Reihenfolge nach Wirkung auf Käufe.
   - [ ] Durchsicht der Texte und des Panels durch den Eigentümer (`docs/evidence/v093-schatten/`)
   - [ ] Startzeit von „Heute“ auf dem Emulator gegen die festen Obergrenzen messen (vor dem Einreichen; die Bundle-Grenzen sind eingehalten)
 - [ ] **Zwei Premium-Legungen ohne festes Thema** (`PREMIUM_PLAN.md` §4), damit Premium bei jedem Thema etwas bringt
-- [ ] **Zweites Kaufprodukt: Zusatzdeck „Sternenwerkstatt“** (Bilder liegen seit 27.11. im Lieferordner, Bulk B7, 23 Dateien)
-  - [ ] Bilder prüfen, exportieren, Kontaktbogen (A)
+- [ ] **Zweites Kaufprodukt: Zusatzdeck „Sternenwerkstatt“** (Bulk B7, 23 Dateien in `%USERPROFILE%\Pictures\Arcana\B7-Sternenwerkstatt`). **Entschieden am 04.12.2026 (D-124): nach 0.9.3 als eigenes Update auf einem eigenen Branch**, damit die Bewertungsbitte nicht auf den Kauftest wartet
+  - [x] Bilder angesehen (A, 04.12.2026, nur geprüft): 22 Karten und ein Rücken, alle 1024 × 1536, einheitlicher Stil (Messinginstrumente auf einer Werkbank, keine Menschen, keine Schrift); probeweise im Rahmen passen alle 22. Rund 3,5 MB mehr in der App
+  - [ ] Bilder exportieren, Kontaktbogen ins Repo, Eintrag in `docs/ASSET_LICENSES.md` (A)
+  - [ ] **Neu gefunden:** je Karte beschreiben zwei Texte das Bild des Standarddecks („Was das Bild zeigt“ und Kartenstudium Teil 1). Für das Zusatzdeck 44 neue Texte je Sprache schreiben, gegen die Bilder
+  - [ ] Symbol-Lexikon bleibt beim Standarddeck (es verweist auf Dinge in dessen Bildern); dort dazuschreiben
   - [ ] Preis und Name festlegen (E; Konzept: 2,99–3,99 € einmalig), Produkt in der Play Console anlegen (E oder A mit Freigabe)
   - [ ] Kauf-Plugin auf mehrere Produkte erweitern (heute fest auf `arcana_edition`); das Recht `deck.<id>` gibt es schon
-  - [ ] Deckwahl in den Einstellungen mit Vorschau, Kaufseite des Decks als Muster; ehrlich: reine Ästhetik, gleiche Texte, 22 Karten
-  - [ ] Kauftest mit Lizenztester (E)
+  - [ ] Deckwahl in den Einstellungen nach dem Muster der Kartenrücken, der Rücken des Decks als wählbarer Kartenrücken, Kaufseite des Decks als Muster; ehrlich: reine Ästhetik, 22 Karten, mit den Kleinen Arkana liegt es später gemischt neben dem Standarddeck
+  - [ ] Kauftest mit Lizenztester (E), vor dem Ausliefern: Premium kaufen, Premium wiederherstellen, Deck kaufen. Der Kauf-Code wird angefasst, ein Agent kann keinen Kauf testen
+  - Gibt es das Produkt bei Google nicht, zeigt die App kein Angebot; der Code kann also vor dem Produkt in der App sein
 - [ ] **Version 1.0.0** (A baut, E gibt frei): „0.9“ wirkt wie eine Beta. Mit gestaffeltem Roll-out
 - [ ] **Icon als Store-Experiment** (E entscheidet): das jetzige gegen eine Variante im gemalten Stil der Karten, in der Play Console gemessen statt geschätzt
 - [ ] **Kurzes Store-Video** (optional, 15–30 s): Karte aufdecken, Orakel, Mond
