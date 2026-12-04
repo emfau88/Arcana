@@ -127,6 +127,36 @@ Arcana bietet symbolische Perspektiven zur Selbstreflexion. Die App sagt keine Z
 Verfügbar auf Deutsch und Englisch.
 ```
 
+## Neuerungen 0.9.3 (vorbereitet am 04.12.2026, noch nicht in der Play Console)
+
+Zum ersten Mal in beiden Sprachen; bis 0.9.2 standen die Hinweise nur auf Englisch im Eintrag. Grenze bei Google Play: 500 Zeichen je Sprache (Deutsch 414, Englisch 370).
+
+Deutsch (de-DE):
+
+```
+Neu in 0.9.3
+
+• Premium: „Dein Schatten in der Tageskarte“. Jeden Tag zwei Sätze unter deiner Tageskarte, passend zu deinem Archetyp.
+• Premium: Das Zusammenspiel mit einem anderen Menschen ist ausführlicher, mit einem neuen Teil dazu, was euch hilft.
+• Auf der Premium-Seite liest du jetzt eine echte Leseprobe.
+• In den Einstellungen kannst du Arcana bei Google Play bewerten.
+
+Alles Kostenlose bleibt kostenlos.
+```
+
+Englisch (en-US):
+
+```
+New in 0.9.3
+
+• Premium: “Your shadow in the card of the day”. Two sentences under your daily card, every day, matched to your archetype.
+• Premium: the pairing with another person goes deeper, with a new part on what helps you both.
+• The Premium page now shows a real reading sample.
+• You can rate Arcana on Google Play from the settings.
+
+Everything free stays free.
+```
+
 ## Noch offen im Store-Eintrag
 
 - App-Symbol 512 × 512 (wartet auf A35) und Store-Grafik (A18, geliefert)
