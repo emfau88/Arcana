@@ -8,6 +8,7 @@ import { useEffect, useState } from 'react';
 import type { ParsedRoute, ShareTemplate } from '../../app/router.ts';
 import { useApp } from '../../app/store.tsx';
 import { useModules } from '../../app/useModules.ts';
+import { useRatingAsk } from '../../app/useRatingAsk.ts';
 import { useScreenText } from '../../i18n/screens.ts';
 import { isComplete, SHARE_SIZE, type ShareFormat } from '../../share/model.ts';
 import { TEMPLATES } from '../../share/templates.ts';
@@ -37,6 +38,7 @@ export function SharePreview({ template, id, parsed }: { template: ShareTemplate
   const { t, pack, state, tx } = useApp();
   const s = useScreenText().share;
   const toast = useToast();
+  const askForRating = useRatingAsk();
   const def = TEMPLATES[template];
   const { status } = useModules(def.modules);
   const [format, setFormat] = useState<ShareFormat>('story');
@@ -89,6 +91,8 @@ export function SharePreview({ template, id, parsed }: { template: ShareTemplate
       const { shareImage } = await import('../../share/share.ts');
       const outcome = await shareImage(current.blob, def.fileName(model, format), `${t.common.appName} · ${def.shareTitle(model, s)}`);
       if (outcome === 'downloaded') toast(s.downloaded);
+      // 0.9.3: after a picture was handed on, the rating request may follow.
+      else if (outcome === 'shared') askForRating();
     } catch {
       toast(s.failed, 'error');
     } finally {

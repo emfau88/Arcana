@@ -17,14 +17,15 @@ Ohne diese Punkte lohnt keine Reichweite.
 - [x] **Echter Kauf getestet** (E, 04.12.2026: „ein Testkauf hat geklappt“)
 - [ ] **Rest des Kauftests** (E): Wiederherstellen nach Neuinstallation, Erstattung, Start ohne Netz nach dem Kauf. Je ein Satz zum Ergebnis genügt
 - [ ] **Händlerstatus in der Play Console** prüfen und erklären (E, Frist 1. Februar 2027). Im Store-Eintrag stehen Name und Anschrift schon; in der Console nachsehen, ob die Erklärung damit erledigt ist
-- [ ] **0.9.3 ausliefern** (A baut, E gibt frei): Premium-Vertiefung ist gemergt, aber nicht live. Neu dabei: gestaffelter Roll-out (20 % → 100 %) und das signierte Bundle einmal im Emulator durchklicken, bevor es eingereicht wird
+- [ ] **0.9.3 ausliefern** (A baut, E gibt frei): Premium-Vertiefung ist gemergt, aber nicht live; Bewertungsbitte und Premium täglich liegen fertig auf `feature/v093-bewertung-heute` (D-123). Neu dabei: gestaffelter Roll-out (20 % → 100 %) und das signierte Bundle einmal im Emulator durchklicken, bevor es eingereicht wird
 - [ ] **„Neuerungen“ auf Deutsch** im deutschen Store-Eintrag (A), mit 0.9.3; heute steht dort englischer Text
-- [ ] **Bewertungsbitte** (A, braucht ein Muster und eine Freigabe): der Bewertungsdialog von Google Play direkt in der App
-  - Moment: nach etwas Gelungenem, frühestens ab Reisetag 5, z. B. nach einer gespeicherten Legung oder einem Meilenstein; nie in der ersten Sitzung, nie vor oder während einer Legung
+- [x] **Bewertungsbitte** gebaut (A, 04.12.2026, D-123, S-121): der Bewertungsdialog von Google Play direkt in der App
+  - [ ] Den Dialog im internen Test bei Google Play ansehen (E): er erscheint nur, wenn die App aus Google Play installiert ist
+  - Moment: nach etwas Gelungenem, frühestens ab Reisetag 5: nach einer gespeicherten Legung, einem geteilten Bild oder einem geschlossenen Meilenstein; nie in der ersten Sitzung, nie vor oder während einer Legung
   - Höchstens einmal je 60 Tage; Google begrenzt die Anzeige zusätzlich selbst
   - Keine Vorfrage wie „Gefällt dir die App?“ (Google verbietet das Vorsortieren)
   - Neue Abhängigkeit: die Review-Bibliothek von Google Play (kein Laufzeitdienst, keine Kosten); im Web und ohne Play Store unsichtbar
-  - Dazu ein ruhiger Eintrag „Arcana bewerten“ unter Ich › Einstellungen
+  - Dazu ein ruhiger Eintrag „Arcana bewerten“ unter Ich › Einstellungen › „Über diese Version“
 - [ ] **Store-Tags** in der Play Console prüfen und setzen (E oder A mit Freigabe), siehe „Einordnung als Tarot-App“ unten
 - [ ] **Ergebnis der Store-Prüfungen** vom 03. und 04.12. nachsehen (deutsche und englische Bilder, deutsche Grafik, Texte)
 - [ ] **KI-Kennzeichnung** entscheiden (E): Der englische Eintrag zeigt „AI“, festgehalten war „nicht kennzeichnen“ (D-90). Empfehlung: gekennzeichnet lassen, es ist wahr und vermeidet Ärger mit Google
@@ -34,16 +35,21 @@ Ohne diese Punkte lohnt keine Reichweite.
 
 Reihenfolge nach Wirkung auf Käufe.
 
-- [ ] **Premium täglich spürbar** (`docs/product/PREMIUM_PLAN.md` §5): „Tageskarte durch den eigenen Archetyp“, 176 Sätze je Sprache, Panel unter der Botschaft auf „Heute“, ohne Premium eine Leseprobe an höchstens einem Tag je Woche
-  - Zu klären im Muster: Die kostenlose Linse je Archetyp und Karte gibt es schon. Premium muss sich klar unterscheiden, Vorschlag: nicht noch eine Sichtweise, sondern „Dein Schritt heute“, ein konkreter kleiner Schritt je Karte und Archetyp
-  - Startzeit und Layout von „Heute“ gegen die festen Obergrenzen messen
+- [x] **Premium täglich spürbar** gebaut (A, 04.12.2026, D-123, S-121; `docs/product/PREMIUM_PLAN.md` §5): „Dein Schatten in dieser Karte“, zwei Sätze je Karte und Archetyp (176 je Sprache), Panel auf „Heute“ nach Reflexion und Mini-Ritual; ohne Premium eine Leseprobe an Reisetag 9 und danach alle sieben Reisetage
+  - Entschieden: nicht „Dein Schritt heute“, weil Linse und Mini-Ritual schon zu etwas einladen; der Schatten benennt die Stolperstelle und eine Gegenbewegung
+  - [ ] Durchsicht der Texte und des Panels durch den Eigentümer (`docs/evidence/v093-schatten/`)
+  - [ ] Startzeit von „Heute“ auf dem Emulator gegen die festen Obergrenzen messen (vor dem Einreichen; die Bundle-Grenzen sind eingehalten)
 - [ ] **Zwei Premium-Legungen ohne festes Thema** (`PREMIUM_PLAN.md` §4), damit Premium bei jedem Thema etwas bringt
-- [ ] **Zweites Kaufprodukt: Zusatzdeck „Sternenwerkstatt“** (Bilder liegen seit 27.11. im Lieferordner, Bulk B7, 23 Dateien)
-  - [ ] Bilder prüfen, exportieren, Kontaktbogen (A)
+- [ ] **Zweites Kaufprodukt: Zusatzdeck „Sternenwerkstatt“** (Bulk B7, 23 Dateien in `%USERPROFILE%\Pictures\Arcana\B7-Sternenwerkstatt`). **Entschieden am 04.12.2026 (D-124): nach 0.9.3 als eigenes Update auf einem eigenen Branch**, damit die Bewertungsbitte nicht auf den Kauftest wartet
+  - [x] Bilder angesehen (A, 04.12.2026, nur geprüft): 22 Karten und ein Rücken, alle 1024 × 1536, einheitlicher Stil (Messinginstrumente auf einer Werkbank, keine Menschen, keine Schrift); probeweise im Rahmen passen alle 22. Rund 3,5 MB mehr in der App
+  - [ ] Bilder exportieren, Kontaktbogen ins Repo, Eintrag in `docs/ASSET_LICENSES.md` (A)
+  - [ ] **Neu gefunden:** je Karte beschreiben zwei Texte das Bild des Standarddecks („Was das Bild zeigt“ und Kartenstudium Teil 1). Für das Zusatzdeck 44 neue Texte je Sprache schreiben, gegen die Bilder
+  - [ ] Symbol-Lexikon bleibt beim Standarddeck (es verweist auf Dinge in dessen Bildern); dort dazuschreiben
   - [ ] Preis und Name festlegen (E; Konzept: 2,99–3,99 € einmalig), Produkt in der Play Console anlegen (E oder A mit Freigabe)
   - [ ] Kauf-Plugin auf mehrere Produkte erweitern (heute fest auf `arcana_edition`); das Recht `deck.<id>` gibt es schon
-  - [ ] Deckwahl in den Einstellungen mit Vorschau, Kaufseite des Decks als Muster; ehrlich: reine Ästhetik, gleiche Texte, 22 Karten
-  - [ ] Kauftest mit Lizenztester (E)
+  - [ ] Deckwahl in den Einstellungen nach dem Muster der Kartenrücken, der Rücken des Decks als wählbarer Kartenrücken, Kaufseite des Decks als Muster; ehrlich: reine Ästhetik, 22 Karten, mit den Kleinen Arkana liegt es später gemischt neben dem Standarddeck
+  - [ ] Kauftest mit Lizenztester (E), vor dem Ausliefern: Premium kaufen, Premium wiederherstellen, Deck kaufen. Der Kauf-Code wird angefasst, ein Agent kann keinen Kauf testen
+  - Gibt es das Produkt bei Google nicht, zeigt die App kein Angebot; der Code kann also vor dem Produkt in der App sein
 - [ ] **Version 1.0.0** (A baut, E gibt frei): „0.9“ wirkt wie eine Beta. Mit gestaffeltem Roll-out
 - [ ] **Icon als Store-Experiment** (E entscheidet): das jetzige gegen eine Variante im gemalten Stil der Karten, in der Play Console gemessen statt geschätzt
 - [ ] **Kurzes Store-Video** (optional, 15–30 s): Karte aufdecken, Orakel, Mond

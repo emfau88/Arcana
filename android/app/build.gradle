@@ -68,6 +68,8 @@ dependencies {
     implementation project(':capacitor-android')
     // V08.3: Google Play Billing for the one-time purchase of the Edition (no other service, no server).
     implementation "com.android.billingclient:billing:$billingVersion"
+    // 0.9.3: the rating dialog of Google Play inside the app (runs through the Play Store app, no service of its own).
+    implementation "com.google.android.play:review:$playReviewVersion"
     testImplementation "junit:junit:$junitVersion"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"

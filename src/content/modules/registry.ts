@@ -8,7 +8,7 @@
  */
 import type { Locale } from '../../domain/types.ts';
 
-export type ModuleId = 'identity' | 'archetypes' | 'chapters' | 'journey' | 'cards-deep' | 'spreads' | 'numbers' | 'angels' | 'symbols' | 'moon' | 'edition';
+export type ModuleId = 'identity' | 'archetypes' | 'chapters' | 'journey' | 'cards-deep' | 'spreads' | 'numbers' | 'angels' | 'symbols' | 'moon' | 'edition' | 'shadow';
 export type TextTable = Readonly<Record<string, string>>;
 
 type Loader = () => Promise<{ texts: TextTable }>;
@@ -61,6 +61,11 @@ export const MODULE_LOADERS: Partial<Record<ModuleId, Record<Locale, Loader>>> =
     de: () => import('./edition.de.ts'),
     en: () => import('./edition.en.ts'),
   },
+  // 0.9.3: the shadow of the daily card per archetype × card (Premium). Loaded by its panel on "Heute".
+  shadow: {
+    de: () => import('./shadow.de.ts'),
+    en: () => import('./shadow.en.ts'),
+  },
 };
 
 /** Module versions, stored nowhere but reported by the content gate and the build. */
@@ -76,6 +81,7 @@ export const MODULE_VERSIONS: Partial<Record<ModuleId, string>> = {
   symbols: 'symbols-2026-11-28.2',
   moon: 'moon-2026-12-02.1',
   edition: 'edition-2026-12-03.1',
+  shadow: 'shadow-2026-12-04.1',
 };
 
 /** Modules every start needs (onboarding, today). Loaded in parallel with the database. */

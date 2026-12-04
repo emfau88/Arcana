@@ -396,6 +396,12 @@ export const MODULE_RULES: Partial<Record<ModuleId, ModuleRules>> = {
     ],
     forbidden: [...FORBIDDEN_RITUAL, ...FORBIDDEN_ADDRESS, ...FORBIDDEN_SEMICOLON, ...FORBIDDEN_FUTURE, ...FORBIDDEN_OTHERS],
   },
+  // 0.9.3: the shadow of the daily card (Premium): where the card catches the archetype, then a small counter-move.
+  shadow: {
+    required: (pack) => ARCHETYPE_ORDER.flatMap((a) => pack.cards.map((c) => `shadow.${a}.${c.id}`)),
+    rules: [{ pattern: /^shadow\.[a-z]+\.major-\d{2}-[a-z-]+$/, maxLen: 240, sentences: [2, 2], words: [14, 36], group: 'shadow' }],
+    forbidden: [...FORBIDDEN_RITUAL, ...FORBIDDEN_ADDRESS, ...FORBIDDEN_SEMICOLON, ...FORBIDDEN_FUTURE, ...FORBIDDEN_PRESSURE, ...FORBIDDEN_OTHERS],
+  },
 };
 
 export interface ModuleReport {

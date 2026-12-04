@@ -33,7 +33,7 @@ import './edition.css';
 export { EDITION_FIRST_KEY };
 
 /** Where each part of the Edition lives, in the order of `edition.items`. */
-const ITEM_PATHS = ['/me', '/me/pairing', '/me', '/oracle', '/discover/numbers', '/discover/moon', '/me/settings'] as const;
+const ITEM_PATHS = ['/me', '/me/pairing', '/today', '/me', '/oracle', '/discover/numbers', '/discover/moon', '/me/settings'] as const;
 
 function useBuy(onBought?: () => void) {
   const { edition } = useApp();

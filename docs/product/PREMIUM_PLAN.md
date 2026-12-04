@@ -1,6 +1,6 @@
 # PREMIUM_PLAN · Kaufseite und Ausbau von ARCANA Premium
 
-**Stand:** 03.12.2026 · **Status:** Schritt 1 ist live (0.9.1). Die Schritte 2, 3 und 7 sind freigegeben und umgesetzt (D-117, S-115, Branch `feature/v093-premium-tiefe`, noch nicht gemergt). Alles Weitere ist **Plan und nicht freigegeben** (D-110, S-110). Preis bleibt 4,99 € einmalig (D-91). Ergänzt `MONETIZATION_CONCEPT.md`; dessen Grundsätze M1–M8 gelten weiter.
+**Stand:** 03.12.2026 · **Status:** Schritt 1 ist live (0.9.1). Die Schritte 2, 3 und 7 sind freigegeben und umgesetzt (D-117, S-115, Branch `feature/v093-premium-tiefe`, noch nicht gemergt). Schritt 5 ist am 04.12.2026 beauftragt und gebaut (D-123, S-121, Branch `feature/v093-bewertung-heute`, noch nicht gemergt). Alles Weitere ist **Plan und nicht freigegeben** (D-110, S-110). Preis bleibt 4,99 € einmalig (D-91). Ergänzt `MONETIZATION_CONCEPT.md`; dessen Grundsätze M1–M8 gelten weiter.
 
 `[x]` heißt: erledigt, geprüft und gepusht.
 
@@ -56,12 +56,13 @@ Damit Premium bei jedem Thema etwas bringt. Technik und Rollen gibt es schon.
 
 ## 5 · Tageskarte durch den eigenen Archetyp (eigenes kleines Paket)
 
-Der einzige Premium-Teil, den man täglich spürt: ein zusätzlicher Satz je Karte und Archetyp.
+Der einzige Premium-Teil, den man täglich spürt. Gebaut als **„Dein Schatten in dieser Karte“**: zwei Sätze je Karte und Archetyp, zuerst wo die Tageskarte einen im eigenen Muster erwischt, dann eine kleine Gegenbewegung für heute (S-121). Die kostenlose Linse lädt ein, der Schatten benennt die Stolperstelle.
 
-- [ ] 22 Karten × 8 Archetypen = 176 Sätze je Sprache, eigenes Modul, bei Bedarf geladen
-- [ ] Ein Panel **unter** der Botschaft auf „Heute“, nie davor; ohne Premium eine Leseprobe an höchstens einem Tag je Woche
-- [ ] Startzeit und Layout von „Heute“ gegen die festen Obergrenzen messen
-- [ ] Muster mit Screenshot, Freigabe abwarten
+- [x] 22 Karten × 8 Archetypen = 176 Texte je Sprache, eigenes Modul `shadow`, bei Bedarf geladen
+- [x] Ein Panel auf „Heute“ nach Reflexion und Mini-Ritual, nie vor der Botschaft; ohne Premium eine Leseprobe an Reisetag 9 und danach alle sieben Reisetage (K10 in `MONETIZATION_CONCEPT.md` §2.3), nie neben einem anderen Hinweis
+- [x] Kaufseite: neuer Punkt „Dein Schatten in der Tageskarte“
+- [ ] Startzeit von „Heute“ auf dem Emulator gegen die festen Obergrenzen messen (Bundle-Grenzen eingehalten: Start-JS 152,1 von 160 kB)
+- [x] Ohne vorheriges Muster umgesetzt, direkt beauftragt (D-123); Screenshots in `docs/evidence/v093-schatten/`, Durchsicht durch den Eigentümer offen
 
 ## 6 · Später, je ein eigenes Paket
 

@@ -1,6 +1,6 @@
 # Lizenzen von Drittanbietern
 
-Erzeugt mit `node scripts/licenses.mjs` am 2026-11-30 (V07.5, D-77). Nicht von Hand ändern, sondern neu erzeugen.
+Erzeugt mit `node scripts/licenses.mjs` am 2026-12-04 (V07.5, D-77). Nicht von Hand ändern, sondern neu erzeugen.
 
 Die App enthält nur diese fremden Teile. Bilder, Texte, Icons und Sigillen sind eigene Werke oder stehen mit ihrer Herkunft in `docs/ASSET_LICENSES.md`. Werkzeuge, die nur beim Bauen und Testen laufen (Vite, TypeScript, Vitest, Playwright und andere), landen nicht in der App und stehen hier nicht.
 
@@ -83,6 +83,8 @@ Lizenzangaben aus der POM-Datei jeder Bibliothek im lokalen Gradle-Cache. Fehlt 
 | com.google.android.gms:play-services-location | 19.0.0 | Android Software Development Kit License (https://developer.android.com/studio/terms.html) | POM nicht im Cache, Lizenz der Gruppe |
 | com.google.android.gms:play-services-places-placereport | 17.0.0 | Android Software Development Kit License (https://developer.android.com/studio/terms.html) | POM nicht im Cache, Lizenz der Gruppe |
 | com.google.android.gms:play-services-tasks | 18.2.0 | Android Software Development Kit License (https://developer.android.com/studio/terms.html) | POM nicht im Cache, Lizenz der Gruppe |
+| com.google.android.play:core-common | 2.0.4 | Play Core Software Development Kit Terms of Service (https://developer.android.com/guide/playcore/license) | POM nicht im Cache, Lizenz der Gruppe |
+| com.google.android.play:review | 2.0.2 | Play Core Software Development Kit Terms of Service (https://developer.android.com/guide/playcore/license) | POM nicht im Cache, Lizenz der Gruppe |
 | com.google.firebase:firebase-encoders | 17.0.0 | Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0.txt) | POM nicht im Cache, Lizenz der Gruppe |
 | com.google.firebase:firebase-encoders-json | 18.0.0 | Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0.txt) | POM nicht im Cache, Lizenz der Gruppe |
 | com.google.firebase:firebase-encoders-proto | 16.0.0 | Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0.txt) | POM nicht im Cache, Lizenz der Gruppe |
