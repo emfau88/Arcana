@@ -35,10 +35,16 @@ Original illustrated oracle card artwork, portrait 2:3, "night observatory" aest
 A single flat edge-to-edge painting for a fine press oracle book. Matte gouache and translucent ink glazes on fine-grained cotton paper, planes of atmospheric color with selectively sharp hand-painted edges and very fine aged-brass highlights. Detail stays concentrated on the main silhouette. Portrait 2:3 master, ideally 1440 by 2160. All important objects fit inside the central 84% of the width, between 15% and 81% of the height. Continue quiet scenery to the edges and leave breathing room at the top and bottom. Original composition. Unmarked objects and surfaces; no glyphs, calligraphy, decorative borders, corner ornaments, plaques, watermark, signature or religious insignia. No human figures, hands, faces, statues of people or silhouettes of people. Animals only when the brief names them.
 
 THE FOUR SUIT OBJECTS (always drawn the same way, as on the attached Magician card):
-- CUP: a shallow brass-gold goblet with a plain round bowl and a slender stem.
+- CUP: the brass-gold goblet of the attached Temperance card: round bowl, short stem, a faint iris relief. The same goblet on every Cups card.
 - WAND: a slim straight wooden staff with a few fresh green leaf buds near the top.
 - SWORD: a short straight steel sword with a plain blade and a simple brass cross-guard.
 - COIN: a round gold coin stamped only with one simple five-pointed star.
+
+FOLLOW THE BRIEF: paint the scene exactly as the brief describes it. Keep the described arrangement of the suit objects and every object the brief names. Do not add buildings, fountains, extra flowers or other props the brief does not name, and do not frame the corners with foliage. One focal motif, large quiet areas of sky, water or ground.
+
+LIGHT RULE: use the light family the brief names. Do not put a setting sun on the horizon unless the brief asks for it. SHADOW cards are truly dark, with large near-black areas and one small warm light.
+
+SCALE RULE: suit objects have their real-world size in the scene and rest on or in something (ground, stone, wall, branch) unless the brief says they float or fly.
 
 COUNTING RULE: when a brief says "exactly N", paint exactly N of that object, each one fully visible and clearly separate, arranged as described so they can be counted at a glance. No extra copies in the background, in reflections or as ornaments.
 
@@ -183,7 +189,7 @@ CARD card-swords-02 · TWILIGHT. Exactly two swords are crossed in a balanced X,
 ```
 
 ```text
-CARD card-swords-03 · SHADOW. Exactly three swords pierce one heart made of deep red glass that hangs in the air, the middle sword straight, the other two slanting in from left and right. Grey rain clouds and fine falling rain behind. Sorrow stated plainly.
+CARD card-swords-03 · SHADOW. One heart of deep red glass, as large as the sword hilts are wide, hangs in the air in the centre of the picture. Exactly three swords pass through it, points down: the middle sword straight, the other two slanting in from upper left and upper right, so the three blades cross inside the heart. Behind it heavy grey rain clouds and fine falling rain, no landscape, no sun. Sorrow stated plainly and calmly.
 ```
 
 ```text
@@ -269,7 +275,7 @@ CARD card-coins-09 · LIGHT. A walled garden heavy with ripe grapes. Exactly nin
 ```
 
 ```text
-CARD card-coins-10 · LIGHT. An old stone gateway opens onto a family courtyard with a tower. Exactly ten coins are set in one row along the curve of the arch. Two white dogs lie on the paving in the gateway. Late light, lasting wealth and belonging.
+CARD card-coins-10 · LIGHT. An old stone gateway seen from the front opens onto a family courtyard with a tower. Exactly ten coins are inlaid in the stones of the arch itself, one coin per stone, in a single row that follows the curve of the arch; each coin is no wider than one arch stone. No coins float. Two white dogs lie on the paving in the gateway. Late light, lasting wealth and belonging.
 ```
 
 ```text
@@ -287,6 +293,19 @@ CARD card-coins-queen · LIGHT. An empty garden seat stands under a bower of cli
 ```text
 CARD card-coins-king · LIGHT. A broad stone throne overgrown with grapevines stands in a garden before a distant castle. On the seat rest exactly one coin and a short sceptre topped with a small orb. Late-summer light, generous security.
 ```
+
+## Stand der Stilprobe (04.12.2026)
+
+Drei von vier Bildern liegen vor (im Chat gezeigt), mit Rahmen neben Deck v2 gelegt: `docs/evidence/b9-stilprobe/vergleich-3-von-4.webp`.
+
+| Karte | Stil | Inhalt | Urteil |
+|---|---|---|---|
+| `card-cups-01` | passt (derselbe Kelch wie auf „Mäßigkeit“) | ein Lichtstrahl statt fünf Wasserfäden | **annehmen** |
+| `card-swords-03` | passt | Herz und Regen fehlen, die Karte liest sich ruhig statt traurig; Dämmerung statt der dunklen Lichtfamilie | **neu erzeugen** |
+| `card-coins-10` | passt, aber das vollste Bild | Anzahl stimmt (10); Münzen schweben als großer Ring statt im Torbogen zu sitzen, Hunde fehlen | **noch ein Versuch**, sonst annehmbar |
+| `card-wands-knight` | – | – | **fehlt noch** (entscheidet über die Hofkarten) |
+
+Daraus in den Master-Prompt übernommen: Kartenzeile wörtlich umsetzen, Lichtfamilie einhalten (kein Sonnenuntergang als Standard), Gegenstände in echter Größe. Der Kelch folgt jetzt der Karte „Mäßigkeit“.
 
 ## Hinweise
 
