@@ -12,6 +12,7 @@ import { BACKUP_HINT_EVERY, backupHintKey, journeyDaysSinceBackup } from '../../
 import { BUILD_FEATURES, hintForToday, levelUpsToday } from '../../domain/hints.ts';
 import { journeyDayToday } from '../../domain/progress.ts';
 import { EDITION_HINT_DAYS, editionHintKey } from '../../domain/shop.ts';
+import { isShadowSampleDay, shadowSampleDue } from '../../domain/shadow.ts';
 import { reminderOfferDue } from '../../domain/reminder.ts';
 import { reminderSupported } from '../../platform/native.ts';
 import { milestoneMoment } from '../../domain/unlocks.ts';
@@ -34,11 +35,14 @@ const MoonPanel = lazy(() => import('../moon/MoonToday.tsx').then((m) => ({ defa
 const BackupHint = lazy(() => import('./BackupHint.tsx').then((m) => ({ default: m.BackupHint })));
 const ReminderOffer = lazy(() => import('./ReminderOffer.tsx').then((m) => ({ default: m.ReminderOffer })));
 const EditionHint = lazy(() => import('./EditionHint.tsx').then((m) => ({ default: m.EditionHint })));
+/** 0.9.3: the shadow of the daily card (Premium) and its weekly reading sample; one chunk, fetched only where shown. */
+const DailyShadow = lazy(() => import('./DailyShadow.tsx').then((m) => ({ default: m.DailyShadow })));
+const DailyShadowSample = lazy(() => import('./DailyShadow.tsx').then((m) => ({ default: m.DailyShadowSample })));
 
 type Phase = 'hidden' | 'drawing' | 'flipping' | 'shown';
 
 export function Today() {
-  const { t, pack, state, actions, today, edition } = useApp();
+  const { t, pack, state, actions, today, edition, has } = useApp();
   const toast = useToast();
   const reduced = useReducedMotion();
   const locale = state.settings.locale;
@@ -180,7 +184,8 @@ export function Today() {
     const due = revealed && backupReminder !== false && journeyDaysSinceBackup(facts) >= BACKUP_HINT_EVERY;
     const offerOpen = revealed && reminder === undefined && reminderSupported();
     const editionOpen = revealed && canBuyEdition && EDITION_HINT_DAYS.includes(journeyDayToday(facts, todayKey));
-    if (!due && !offerOpen && !editionOpen && !(revealed && withBirthDate)) return { other: false, backup: null, offer: false, edition: null };
+    const sampleOpen = revealed && canBuyEdition && isShadowSampleDay(journeyDayToday(facts, todayKey));
+    if (!due && !offerOpen && !editionOpen && !sampleOpen && !(revealed && withBirthDate)) return { other: false, backup: null, offer: false, edition: null, sample: false };
     const journeyDay = journeyDayToday(facts, todayKey);
     // The backup hint yields to what "Heute" shows of the day: the milestone moment (incl. worlds).
     const milestone = hintForToday({ journeyDay, features: BUILD_FEATURES }) !== null;
@@ -189,7 +194,9 @@ export function Today() {
     const other = milestone || (withBirthDate && hintForToday({ journeyDay, features: BUILD_FEATURES, levelUps: levelUpsToday(facts, todayKey) }) !== null);
     // K8 (V08): the quiet Edition hint yields to the other panels of the day (its days carry no milestone).
     const edition = editionOpen ? editionHintKey({ canBuy: true, revealed, journeyDay, seen, todayKey, otherHint: milestone || backup !== null || offer }) : null;
-    return { other, backup, offer, edition };
+    // K10 (0.9.3): the weekly reading sample of the daily shadow, under the same rule as the hint.
+    const sample = sampleOpen && shadowSampleDue({ canBuy: true, revealed, journeyDay, seen, todayKey, otherHint: milestone || backup !== null || offer });
+    return { other, backup, offer, edition, sample };
   }, [revealed, withBirthDate, dailies, readings, journal, events, seen, todayKey, backupReminder, reminder, canBuyEdition]);
 
   /** "Continue your journey": the next content is the full message of the day. */
@@ -322,7 +329,7 @@ export function Today() {
                 ) : null}
                 {state.personal?.birthDate ? (
                   <Suspense fallback={null}>
-                    <DayEnergy cardOrder={today.content.cardOrder} otherHint={hints.other || hints.backup !== null || hints.offer || hints.edition !== null} />
+                    <DayEnergy cardOrder={today.content.cardOrder} otherHint={hints.other || hints.backup !== null || hints.offer || hints.edition !== null || hints.sample} />
                   </Suspense>
                 ) : (
                   <Suspense fallback={null}>
@@ -343,6 +350,12 @@ export function Today() {
                     <p>{today.content.ritual}</p>
                   </section>
                 </div>
+                {/* 0.9.3: for people who own Premium, after the whole free reading of the day. */}
+                {lensArchetype && has('edition.identity') ? (
+                  <Suspense fallback={null}>
+                    <DailyShadow archetypeId={lensArchetype} cardId={today.cardId} complement={lensArchetype !== today.archetypeId} />
+                  </Suspense>
+                ) : null}
                 <section className="panel today__collected">
                   <span className="today__check" aria-hidden="true">
                     <IconCheck size={18} />
@@ -369,6 +382,12 @@ export function Today() {
                 {!moment && hints.edition ? (
                   <Suspense fallback={null}>
                     <EditionHint hintKey={hints.edition} />
+                  </Suspense>
+                ) : null}
+                {/* K10 (0.9.3): one journey day per week, the shadow of the day as a reading sample. */}
+                {!moment && hints.sample && lensArchetype ? (
+                  <Suspense fallback={null}>
+                    <DailyShadowSample archetypeId={lensArchetype} cardId={today.cardId} complement={lensArchetype !== today.archetypeId} />
                   </Suspense>
                 ) : null}
               </div>

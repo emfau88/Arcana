@@ -11,6 +11,7 @@ export const screensEn: ScreenMessages = {
     items: [
       { title: 'Your relationship pattern', body: 'How you live closeness, what you give and where it gets difficult. You can read the patterns of the other seven archetypes as well.' },
       { title: 'Pairing with another person', body: 'Choose the archetype of someone who matters to you. You read in detail what your two patterns give each other, where they rub and what helps you both, and you get a question for yourself. The other person does not need the app.' },
+      { title: 'Your shadow in the card of the day', body: 'Two sentences under your card of the day, every day: where it catches you in your pattern and what helps then. Written separately for each of the 22 cards and each archetype.' },
       { title: 'Your inner tensions', body: 'Two places where something in you pulls in different directions. Plus a ritual series in three steps and, if your profile has a second voice, that voice in depth.' },
       { title: 'Four spreads for big questions', body: 'Two ways for a decision. Connection for a relationship, from your side. Inner conflict when two sides in you pull. Life arc with seven cards for the wide view.' },
       { title: 'Your year in numbers', body: 'Your personal year as a whole and month by month, plus the challenges of the life path numbers in full. Your year needs your birth date. It stays on your device.' },
@@ -41,6 +42,9 @@ export const screensEn: ScreenMessages = {
     sample: 'Reading sample',
     sampleRest: 'This is how your relationship pattern begins. With Premium you read all of it.',
     continues: 'Continue with Premium',
+    shadow: 'Your shadow in this card',
+    shadowComplement: 'The shadow of your second voice',
+    shadowRest: 'With Premium you read this every day, matched to your card of the day.',
     relation: 'Relationship pattern',
     tensions: 'Inner tensions',
     complementDeep: 'Your second voice, in depth',
@@ -431,14 +435,14 @@ export const screensEn: ScreenMessages = {
     deleteTitle: 'Deleting',
     delete: '“Delete all local data” under Me › Settings removes everything. Uninstalling or clearing the site data removes the data too. A copy exists only in a backup file you created yourself.',
   },
-  licenses: {
-    title: 'Licences',
-    row: 'Licences',
-    rowHint: 'Software and fonts by others',
   rating: {
     row: 'Rate Arcana',
     rowHint: 'Opens the listing on Google Play',
   },
+  licenses: {
+    title: 'Licences',
+    row: 'Licences',
+    rowHint: 'Software and fonts by others',
     intro: 'ARCANA contains software and fonts by others that are under free licences. Here they are with their licence texts.',
     ownTitle: 'Own works',
     own: 'Texts, icons, sigils and vector graphics are ARCANA’s own works. The images of the cards, worlds, portraits and symbols were made for ARCANA with OpenAI’s image generator.',

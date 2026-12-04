@@ -16,6 +16,7 @@ export const screensDe = {
     items: [
       { title: 'Dein Beziehungsmuster', body: 'Wie du Nähe lebst, was du gibst und wo es schwierig wird. Die Muster der anderen sieben Archetypen liest du ebenfalls.' },
       { title: 'Zusammenspiel mit einem anderen Menschen', body: 'Wähle den Archetyp eines Menschen, der dir wichtig ist. Du liest ausführlich, was eure Muster einander schenken, wo sie sich reiben und was euch hilft, und bekommst eine Frage an dich. Die andere Person braucht die App nicht.' },
+      { title: 'Dein Schatten in der Tageskarte', body: 'Jeden Tag zwei Sätze unter deiner Tageskarte: wo sie dich in deinem Muster erwischt und was dir dann hilft. Für jede der 22 Karten und jeden Archetyp eigens geschrieben.' },
       { title: 'Deine inneren Spannungen', body: 'Zwei Stellen, an denen es in dir in verschiedene Richtungen zieht. Dazu eine Ritualreihe in drei Schritten und, wenn dein Profil eine zweite Stimme hat, ihre Vertiefung.' },
       { title: 'Vier Legungen für große Fragen', body: 'Zwei Wege für eine Entscheidung. Verbindung für eine Beziehung, aus deiner Sicht. Innerer Konflikt, wenn zwei Seiten in dir ziehen. Lebensbogen mit sieben Karten für den großen Überblick.' },
       { title: 'Dein Jahr in Zahlen', body: 'Dein persönliches Jahr als Ganzes und Monat für Monat, dazu die Herausforderungen der Lebenszahlen ausführlich. Für dein Jahr braucht es dein Geburtsdatum. Es bleibt auf deinem Gerät.' },
@@ -47,6 +48,10 @@ export const screensDe = {
     /** 0.9.3: under the reading sample on the Premium page. */
     sampleRest: 'So beginnt dein Beziehungsmuster. Mit Premium liest du es ganz.',
     continues: 'Weiter mit Premium',
+    /** 0.9.3: the shadow of the daily card on "Heute" (PREMIUM_PLAN §5). */
+    shadow: 'Dein Schatten in dieser Karte',
+    shadowComplement: 'Der Schatten deiner zweiten Stimme',
+    shadowRest: 'Mit Premium liest du das jeden Tag, passend zu deiner Tageskarte.',
     relation: 'Beziehungsmuster',
     tensions: 'Innere Spannungen',
     complementDeep: 'Deine zweite Stimme, vertieft',
@@ -445,16 +450,16 @@ export const screensDe = {
     deleteTitle: 'Löschen',
     delete: '„Alle lokalen Daten löschen“ unter Ich › Einstellungen entfernt alles. Auch eine Deinstallation oder das Löschen der Website-Daten entfernt die Daten. Eine Kopie gibt es nur in einer Sicherungsdatei, die du selbst erstellt hast.',
   },
-  licenses: {
-    title: 'Lizenzen',
-    row: 'Lizenzen',
-    rowHint: 'Software und Schriften anderer',
-    intro: 'ARCANA enthält Software und Schriften anderer, die unter freien Lizenzen stehen. Hier stehen sie mit ihren Lizenztexten.',
   /* 0.9.3: the store entry for a rating, only in the Android app from Google Play. */
   rating: {
     row: 'Arcana bewerten',
     rowHint: 'Öffnet den Eintrag bei Google Play',
   },
+  licenses: {
+    title: 'Lizenzen',
+    row: 'Lizenzen',
+    rowHint: 'Software und Schriften anderer',
+    intro: 'ARCANA enthält Software und Schriften anderer, die unter freien Lizenzen stehen. Hier stehen sie mit ihren Lizenztexten.',
     ownTitle: 'Eigene Werke',
     own: 'Texte, Icons, Sigillen und Vektorgrafiken sind eigene Werke von ARCANA. Die Bilder der Karten, Welten, Porträts und Symbole entstanden für ARCANA mit dem Bildgenerator von OpenAI.',
     fontsTitle: 'Schriften',
