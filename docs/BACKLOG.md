@@ -4,6 +4,8 @@ Offene Einzelpunkte. Umfang und Reihenfolge kommen seit 26.11.2026 aus der Produ
 
 > **Seit 26.11.2026 gilt die Produktvision V2.** Neue Funktionen, Pakete und ihre Reihenfolge stehen in `docs/product/MASTER_ROADMAP_V2.md` (Bulks mit „Fertig, wenn“). Diese Liste führt nur noch offene Einzelpunkte aus G2/G3 und dem Design-Feinschliff; sie werden in den passenden Bulk übernommen (G3-Härtung → V07.5, IndexedDB-Upgrade → V03.1, Grimoire-Hervorhebung → V05.3, Fragebogen → V04.1).
 
+> **Seit 04.12.2026:** Was als Nächstes dran ist, steht nach Dringlichkeit in `docs/TODO.md` (D-122). Diese Datei bleibt die Sammlung der Einzelpunkte.
+
 ## G2 (erledigt)
 
 - [x] S06: 19 Karten (Illustration + DE/EN-Texte), 4 Themen, 126 neue Karte×Thema-Botschaften. Validator-Stufe `p0` grün.

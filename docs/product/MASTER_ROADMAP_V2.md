@@ -302,9 +302,10 @@ Grundlage: `MONETIZATION_CONCEPT.md` §1 (M5 bis M7 neu), §2.2, §2.3 und §8; 
   - [x] Leistung gegen §6 (alle Obergrenzen eingehalten, Schritt gegen v0.7.2 höchstens +1,3 %) und Android-Emulator (Kernablauf 12/12, Kaltstart ≤ 3,0 s, APK 16,0 MB). Hinweis: Kaltstart 0,1 bis 0,5 s langsamer als 0.7.0
   - [x] Datenschutztext (Abschnitt „Kauf der Edition“) und Lizenzliste (Kaufbibliothek und was sie mitbringt) angepasst
   - [x] Version 0.8.0, Pull Request [#18](https://github.com/emfau88/Arcana/pull/18) auf Zuruf des Eigentümers gemergt als `3494086`, Tag `v0.8.0`; #17 kam mit
-- [ ] V08.6 Echter Kauftest (im Schritt „Veröffentlichung“, 0/3)
+- [ ] V08.6 Echter Kauftest (im Schritt „Veröffentlichung“, 2/4)
   - [x] Produkt `arcana_edition` in der Play Console angelegt und aktiv (4,99 €, D-91); App-Bundle 18 liegt bei Google zur Prüfung für die Produktion (D-90), nicht im internen Test
-  - [ ] Kauf, Wiederherstellen, Erstattung und Offline-Start mit Lizenztestern geprüft (Eigentümer; nie echtes Geld durch den Agenten)
+  - [x] Kauf getestet (Eigentümer 04.12.2026: „ein Testkauf hat geklappt“, D-122)
+  - [ ] Wiederherstellen, Erstattung und Offline-Start geprüft (Eigentümer; nie echtes Geld durch den Agenten)
   - [ ] Erst danach öffentlicher Release
 
 **Beim Eigentümer vor oder während V08:** E21 Preis, E22 Umfang zum Start, E23 Durchsicht der Kaufflächen, E15 Zahlungsprofil, öffentliche Kontaktadresse und Steuer.
@@ -400,9 +401,11 @@ Mondphase, Mondkalender, Deutung, Neumond-Intention, Vollmond-Reflexion, 12 Ritu
 
 ### Kompakter Check vom 03.12.2026: was für Qualität und Käufe noch fehlt (D-117, nicht freigegeben)
 
+> **Seit 04.12.2026 fortgeführt in `docs/TODO.md`** (D-122, S-120): eine Liste nach Dringlichkeit in fünf Stufen, mit Bewertungsbitte, „Premium täglich spürbar“, dem Zusatzdeck als zweitem Kaufprodukt, 1.0.0, Reichweite und den Kleinen Arkana (`docs/product/MINOR_ARCANA_PLAN.md`). Die Punkte hier bleiben als Stand vom 03.12. stehen.
+
 Zuerst, wirkt direkt auf Käufe:
 
-- [ ] Echter Kauf einmal getestet (Eigentümer, Lizenztester in der Play Console; ein Agent kauft nicht)
+- [x] Echter Kauf einmal getestet (Eigentümer 04.12.2026, D-122); Wiederherstellen, Erstattung und Offline-Start stehen in `docs/TODO.md` Stufe A
 - [ ] Händlerstatus in der Play Console erklärt (Eigentümer, Frist 1. Februar)
 - [x] Store-Text an die Kaufseite angepasst, zur Prüfung gesendet am 03.12.2026 (D-118, S-116)
 - [x] Deutscher Store-Eintrag angelegt (nur Texte), zur Prüfung gesendet am 03.12.2026 (D-118, S-116)
