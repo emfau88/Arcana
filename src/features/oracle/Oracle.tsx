@@ -15,6 +15,10 @@ import { factsOf, useApp } from '../../app/store.tsx';
 import { useModules } from '../../app/useModules.ts';
 import { useRatingAsk } from '../../app/useRatingAsk.ts';
 import { findCard, getTheme, resolveTheme } from '../../content/index.ts';
+import { cardFace } from '../../content/cards-any.ts';
+import { isMinorId } from '../../content/minor.ts';
+import { CardNumeral, StoredCardNumeral } from '../../ui/SuitGlyph.tsx';
+import { whenIdle } from '../../ui/warm.ts';
 import { composeDraft, isFullyRevealed } from '../../domain/oracle.ts';
 import { journeyDayToday } from '../../domain/progress.ts';
 import { availableSpreads, CLASSIC_SPREAD, getSpread, SPREADS, spreadsForTheme, type SpreadDef, type SpreadId } from '../../domain/spreads.ts';
@@ -89,6 +93,8 @@ function OracleEntry({ initial }: { initial: Choice | null }) {
   // offline without it, the classic three cards are offered as before.
   const { status } = useModules(['spreads']);
   const texts = status === 'ready' ? state.modules.spreads : undefined;
+  // KA2: the texts of the minor arcana load while the person chooses, so the deck of 78 is ready.
+  useEffect(() => whenIdle(() => void actions.preloadMinors().catch(() => undefined), 1500), [actions]);
   const facts = factsOf(state);
   const offered = texts ? availableSpreads({ has, journeyDay: journeyDayToday(facts, state.todayKey), facts }) : [];
   // Only spreads that can be read in the chosen theme, best fit first: the theme never jumps.
@@ -261,7 +267,13 @@ function DraftReading({
   }, [deal, reduced, startHidden]);
   const next = draft.revealed.findIndex((r) => !r);
   const allUp = isFullyRevealed(draft);
-  const content = allUp ? composeDraft(pack, draft, locale, { spreads: state.modules.spreads, deep: state.modules['cards-deep'] }) : null;
+  // A draft with minors (also one restored after a restart) waits for their texts before it is read.
+  const withMinors = draft.cardIds.some(isMinorId);
+  useEffect(() => {
+    if (withMinors) void actions.preloadMinors().catch(() => undefined);
+  }, [withMinors, actions]);
+  const textsReady = draft.cardIds.every((id) => findCard(pack, id));
+  const content = allUp && textsReady ? composeDraft(pack, draft, locale, { spreads: state.modules.spreads, deep: state.modules['cards-deep'] }) : null;
   // Position names of spreads other than the classic one come from the module (V05.2).
   const labels =
     draft.spreadId && draft.spreadId !== CLASSIC_SPREAD ? draft.cardIds.map((_, i) => state.modules.spreads?.[`pos.${draft.spreadId}.${i + 1}.label`] ?? '') : undefined;
@@ -512,7 +524,7 @@ export function Spread({
   return (
     <ol className={`spread${deal ? ' spread--deal' : ''}`} data-n={cardIds.length} style={stageStyle(cardIds.length)}>
       {cardIds.map((cardId, idx) => {
-        const card = findCard(pack, cardId) ?? null;
+        const card = cardFace(pack, cardId) ?? null;
         const up = revealed[idx] === true;
         const posLabel = labels?.[idx] ?? pack.positionLabels[POSITIONS[idx] ?? 'situation'][locale];
         const title = card ? card.title[locale] : '';
@@ -535,7 +547,7 @@ export function Spread({
               {up && card ? (
                 <>
                   <span className="spread__num">
-                    {toRoman(card.order)}
+                    <CardNumeral card={card} />
                     {/* The numeral stands on its own line; without this TalkBack read "VIThe Lovers" (QG-V05). */}
                     <span className="sr-only">, </span>
                   </span>{' '}
@@ -566,10 +578,13 @@ export function Interpretation({ content }: { content: ReadingContent }) {
           <ul className="past-cards__list">
             {content.past.cards.map((c) => (
               <li key={c.cardId} className="past-cards__item">
-                <OracleCard card={findCard(pack, c.cardId) ?? null} locale={locale} faceUp size="mini" label={c.cardTitle} />
+                <OracleCard card={cardFace(pack, c.cardId) ?? null} locale={locale} faceUp size="mini" label={c.cardTitle} />
                 <div>
                   <p className="past-cards__title">
-                    <span className="past-cards__num">{toRoman(c.cardOrder)}</span> {c.cardTitle}
+                    <span className="past-cards__num">
+                      <StoredCardNumeral id={c.cardId} order={c.cardOrder} />
+                    </span>{' '}
+                    {c.cardTitle}
                   </p>
                   <p className="small italic-serif past-cards__essence">{c.essence}</p>
                 </div>
@@ -580,7 +595,7 @@ export function Interpretation({ content }: { content: ReadingContent }) {
       ) : null}
       <ol className="panel-stack interpretation__positions">
         {content.positions.map((pos, i) => {
-          const card = findCard(pack, pos.cardId) ?? null;
+          const card = cardFace(pack, pos.cardId) ?? null;
           return (
             <li key={pos.position} className={`panel interpretation__pos rise rise-${i + 1}`}>
               <OracleCard card={card} locale={locale} faceUp size="mini" label={pos.cardTitle} />

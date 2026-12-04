@@ -1,4 +1,4 @@
-import { getArchetype, getCard, getTheme, resolveTheme } from '../content/index.ts';
+import { drawableIds, getArchetype, getCard, getTheme, resolveTheme } from '../content/index.ts';
 import type { ContentPack } from '../content/schema.ts';
 import { localDateKey, type Clock } from './clock.ts';
 import { LENS_VARIANT, lensSourceForDay } from './lens.ts';
@@ -154,11 +154,8 @@ export function createDailyRecord(input: DailyInput): DailyRecord {
 /* ---------------------------------------------------------------- Reading */
 
 export function createDraft(pack: ContentPack, themeId: ThemeId, clock: Clock, rng: Rng): ReadingDraft {
-  const ids = drawWithoutReplacement(
-    pack.cards.map((c) => c.id),
-    3,
-    rng,
-  );
+  // KA4: from the majors and every minor whose texts are loaded.
+  const ids = drawWithoutReplacement(drawableIds(pack), 3, rng);
   const [a, b, c] = ids;
   if (!a || !b || !c) throw new Error('A reading needs at least three cards');
   return {

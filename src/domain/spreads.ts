@@ -6,7 +6,7 @@
  * intro, a label and a question per position), so a new spread needs no new card texts.
  * The classic three cards keep their composition from 0.2 (`composeReading`), unchanged.
  */
-import { getCard, getTheme, resolveTheme } from '../content/index.ts';
+import { drawableIds, getCard, getTheme, resolveTheme } from '../content/index.ts';
 import type { TextTable } from '../content/modules/registry.ts';
 import type { ContentPack } from '../content/schema.ts';
 import type { Right } from './entitlements.ts';
@@ -141,7 +141,8 @@ export function spreadsForTheme(spreads: readonly SpreadDef[], theme: ThemeId): 
  * drawn from the cards not met in the period, or from all but the thread when every card was met.
  */
 export function drawSpread(pack: ContentPack, spread: SpreadDef, rng: Rng, facts?: Facts): { cardIds: CardId[]; revealed: boolean[]; past?: CardId[] } {
-  const ids = pack.cards.map((c) => c.id);
+  // KA4: the majors and every minor whose texts are loaded; without them, the majors alone.
+  const ids = drawableIds(pack);
   if (!spread.review) {
     const cardIds = drawWithoutReplacement(ids, spread.roles.length, rng);
     if (cardIds.length !== spread.roles.length) throw new Error(`The deck has too few cards for ${spread.id}`);
@@ -167,10 +168,15 @@ export interface SpreadTexts {
 
 const CORE_ROLES: readonly RoleId[] = POSITIONS;
 
-/** Text of a card in a role: R1–R3 from core, R4–R8 from cards-deep. Throws when it is missing. */
+/**
+ * Text of a card in a role: R1–R3 from core, R4–R8 from cards-deep; a minor brings all eight with
+ * its module (KA2). Throws when it is missing.
+ */
 export function roleText(pack: ContentPack, deep: TextTable | undefined, role: RoleId, cardId: CardId, locale: Locale): string {
   const card = getCard(pack, cardId);
   if (CORE_ROLES.includes(role)) return card.positions[role as PositionId][locale];
+  const own = card.roles?.[role]?.[locale];
+  if (own) return own;
   const text = deep?.[`role.${role}.${cardId}`];
   if (!text) throw new Error(`Missing role.${role}.${cardId} (${locale})`);
   return text;

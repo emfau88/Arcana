@@ -110,6 +110,35 @@
   font-size: calc(3cqw / var(--text-zoom, 1));
   letter-spacing: 0;
 }
+/* Minor arcana (E25, KA1): number and suit sign side by side in the medallion; a court card shows
+   only the sign. Same colour and glow as the Roman numerals of the majors. */
+.ocard__num--minor {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6cqw;
+  font-size: calc(4.6cqw / var(--text-zoom, 1));
+  letter-spacing: 0;
+}
+.ocard__suit {
+  width: 3.6cqw;
+  height: 3.6cqw;
+  filter: drop-shadow(0 0 2px rgba(239, 217, 164, 0.45));
+}
+.ocard__num--minor.is-court .ocard__suit {
+  width: 5.4cqw;
+  height: 5.4cqw;
+}
+.ocard__seal-suit {
+  position: absolute;
+  left: 50%;
+  top: 6.67%;
+  width: 9.4%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  color: #e9cf92;
+  filter: drop-shadow(0 0 2px rgba(239, 217, 164, 0.55));
+  pointer-events: none;
+}
 .ocard__title {
   top: 89.33%;
   max-width: 58%;
@@ -252,4 +281,18 @@
     opacity: 1;
     transform: scale(1.08);
   }
+}
+
+/* Sign of a suit beside text (KA1): as tall as the letters, in the colour of the text around it. */
+:where(.suit-glyph) {
+  display: inline-block;
+  width: 0.95em;
+  height: 0.95em;
+  vertical-align: -0.12em;
+  flex: none;
+}
+.card-numeral {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.18em;
 }

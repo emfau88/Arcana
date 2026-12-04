@@ -1,9 +1,10 @@
 import { createContext, useContext } from 'react';
 import { cardSrc } from '../content/assets.ts';
-import type { CardContent } from '../content/schema.ts';
+import type { CardFace } from '../content/schema.ts';
 import type { CardBackId } from '../domain/cardbacks.ts';
 import type { Locale } from '../domain/types.ts';
 import { toRoman } from '../i18n/index.ts';
+import { SuitGlyph } from './SuitGlyph.tsx';
 import './card.css';
 
 const base = import.meta.env.BASE_URL;
@@ -28,7 +29,8 @@ export function titleFit(title: string): 'm' | 'l' | 'xl' | undefined {
 }
 
 export interface OracleCardProps {
-  card: CardContent | null;
+  /** Any of the 78 cards (a minor needs no text module to be shown). */
+  card: CardFace | null;
   locale: Locale;
   faceUp: boolean;
   size: CardSize;
@@ -97,16 +99,29 @@ export function OracleCard({
             />
             {inscription ? (
               <>
-                <span className="ocard__num" data-len={Math.min(toRoman(card.order).length, 5)} aria-hidden="true">
-                  {toRoman(card.order)}
-                </span>
+                {card.suit ? (
+                  // E25 (KA1): a minor shows its number with the sign of its suit, a court card only the sign.
+                  <span className={`ocard__num ocard__num--minor${(card.rank ?? card.order) > 10 ? ' is-court' : ''}`} aria-hidden="true">
+                    {(card.rank ?? card.order) <= 10 ? <span className="ocard__rank">{card.rank ?? card.order}</span> : null}
+                    <SuitGlyph suit={card.suit} className="ocard__suit" />
+                  </span>
+                ) : (
+                  <span className="ocard__num" data-len={Math.min(toRoman(card.order).length, 5)} aria-hidden="true">
+                    {toRoman(card.order)}
+                  </span>
+                )}
                 <span className="ocard__title" data-fit={titleFit(card.title[locale])} aria-hidden="true">
                   {card.title[locale]}
                 </span>
               </>
             ) : (
               <>
-                <span className="ocard__seal" aria-hidden="true" />
+                {card.suit ? (
+                  // Small sizes: the sign of the suit takes the place of the star seal (E25, KA1).
+                  <SuitGlyph suit={card.suit} className="ocard__seal-suit" />
+                ) : (
+                  <span className="ocard__seal" aria-hidden="true" />
+                )}
                 <span className="ocard__mark" aria-hidden="true" />
               </>
             )}

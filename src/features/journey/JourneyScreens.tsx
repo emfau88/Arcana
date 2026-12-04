@@ -3,11 +3,12 @@
  * reached milestones, the weekly and monthly reviews and the archetype chapters, plus the
  * milestone moment shown once on "Today". Texts come from the modules `journey` and `chapters`.
  */
+import { cardFace } from '../../content/cards-any.ts';
 import { useEffect, useState } from 'react';
 import { navigate, originOf, type ParsedRoute } from '../../app/router.ts';
 import { factsOf, useApp } from '../../app/store.tsx';
 import { useModules } from '../../app/useModules.ts';
-import { findCard, getArchetype, getTheme } from '../../content/index.ts';
+import { getArchetype, getTheme } from '../../content/index.ts';
 import { CHAPTERS, chapterKey, type ChapterId } from '../../content/modules/chapter-keys.ts';
 import { Prose } from '../../ui/Prose.tsx';
 import { dateFromKey } from '../../domain/clock.ts';
@@ -358,7 +359,7 @@ export function ReviewDetail({ kind, index, parsed }: { kind: ReviewKind; index:
   const review = buildReview(facts, pack, kind, index);
   const sentences = reviewSentences(review, {
     theme: (id) => getTheme(pack, id).label[locale],
-    card: (id) => findCard(pack, id)?.title[locale] ?? '',
+    card: (id) => cardFace(pack, id)?.title[locale] ?? '',
   });
   const first = review.dateKeys[0];
   const last = review.dateKeys[review.dateKeys.length - 1];
@@ -403,7 +404,7 @@ export function ReviewDetail({ kind, index, parsed }: { kind: ReviewKind; index:
           </h2>
           <ul className="review-page__cards">
             {review.cards.map((c) => {
-              const card = findCard(pack, c.cardId);
+              const card = cardFace(pack, c.cardId);
               return (
                 <li key={c.dateKey}>
                   <button type="button" className="collection__link" onClick={() => navigate(`/grimoire/day/${c.dateKey}?from=${originOf(parsed)}`)}>

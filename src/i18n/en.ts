@@ -229,6 +229,11 @@ export const en: Messages = {
     screenAction: 'Go to “Today”',
     staleBody: 'An updated version of the app is running in another window. Reload to continue. Nothing has been deleted.',
   },
+  minor: {
+    suits: { cups: 'Cups', wands: 'Wands', swords: 'Swords', coins: 'Pentacles' },
+    ranks: ['Ace', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Page', 'Knight', 'Queen', 'King'],
+    title: '{rank} of {suit}',
+  },
   languages: { de: 'Deutsch', en: 'English' },
   languageNames: { de: 'German', en: 'English' },
 };

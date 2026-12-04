@@ -1,4 +1,5 @@
 import type { ContentPack } from '../../content/schema.ts';
+import { MINOR_CARDS } from '../../content/minor.ts';
 import { SPREADS } from '../../domain/spreads.ts';
 import {
   ROLES,
@@ -34,7 +35,12 @@ import {
  * Format since V03.1; the screens to create and restore came with V07.3.
  */
 export const BACKUP_FORMAT = 'arcana-backup';
-export const BACKUP_FORMAT_VERSION = 1;
+/**
+ * 2 since the minor arcana (KA2, MINOR_ARCANA_PLAN §3.11): a file may name the 56 minors, so an
+ * older app has to refuse it as "newer" instead of skipping those entries as unreadable. The
+ * layout is unchanged, so files of format 1 stay readable.
+ */
+export const BACKUP_FORMAT_VERSION = 2;
 
 /**
  * Largest file a restore reads (audit F-01). A thousand days and a thousand readings come to about
@@ -44,7 +50,8 @@ export const MAX_BACKUP_BYTES = 20 * 1024 * 1024;
 
 export interface BackupFile {
   format: typeof BACKUP_FORMAT;
-  formatVersion: typeof BACKUP_FORMAT_VERSION;
+  /** 1 or 2 when read; a new file is always written as the current version. */
+  formatVersion: number;
   /** IndexedDB schema at the time of the backup. */
   schemaVersion: number;
   appVersion: string;
@@ -125,7 +132,7 @@ export type ParsedBackup =
   | { ok: false; problem: BackupProblem };
 
 /**
- * What a restored record may name (audit F-01): the deck, its cards and the spreads of this app.
+ * What a restored record may name (audit F-01): the deck, its 78 cards and the spreads of this app.
  * A record naming anything else could not be shown and is skipped like an unreadable one.
  */
 export interface RestoreCatalog {
@@ -135,7 +142,8 @@ export interface RestoreCatalog {
 }
 
 export function restoreCatalog(pack: Pick<ContentPack, 'deckId' | 'cards'>): RestoreCatalog {
-  return { deckId: pack.deckId, cardIds: new Set(pack.cards.map((c) => c.id)), spreadIds: new Set(SPREADS.map((s) => s.id)) };
+  const cardIds = new Set([...pack.cards.map((c) => c.id), ...MINOR_CARDS.map((c) => c.id)]);
+  return { deckId: pack.deckId, cardIds, spreadIds: new Set(SPREADS.map((s) => s.id)) };
 }
 
 export interface ParseOptions {

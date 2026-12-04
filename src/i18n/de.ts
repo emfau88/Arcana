@@ -235,6 +235,12 @@ export const de = {
     screenAction: 'Zu „Heute“',
     staleBody: 'In einem anderen Fenster läuft eine aktualisierte Version der App. Lade neu, um weiterzumachen. Es wurde nichts gelöscht.',
   },
+  /** Names of the minor arcana (KA2): the title is built from rank and suit, never stored as a text of its own. */
+  minor: {
+    suits: { cups: 'Kelche', wands: 'Stäbe', swords: 'Schwerter', coins: 'Münzen' },
+    ranks: ['Ass', 'Zwei', 'Drei', 'Vier', 'Fünf', 'Sechs', 'Sieben', 'Acht', 'Neun', 'Zehn', 'Bube', 'Ritter', 'Königin', 'König'],
+    title: '{rank} der {suit}',
+  },
   /** Each language in its own name, for the language switch. */
   languages: { de: 'Deutsch', en: 'English' },
   /** Language names inside a sentence of this language (“Gespeichert auf Englisch”, 0.7.1). */

@@ -1,3 +1,5 @@
+import { cardFace, storedCardLabel } from '../../content/cards-any.ts';
+import { StoredCardNumeral } from '../../ui/SuitGlyph.tsx';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { navigate, type ParsedRoute } from '../../app/router.ts';
 import { factsOf, useApp } from '../../app/store.tsx';
@@ -95,7 +97,7 @@ export function DayDetail({ dateKey, parsed }: { dateKey: string; parsed: Parsed
   const locale = state.settings.locale;
   const record = state.dailies.find((d) => d.dateKey === dateKey);
   if (!record) return <NotFound parsed={parsed} />;
-  const card = findCard(pack, record.cardId) ?? null;
+  const card = cardFace(pack, record.cardId) ?? null;
   const c = record.content;
   return (
     <div className="screen detail">
@@ -108,10 +110,12 @@ export function DayDetail({ dateKey, parsed }: { dateKey: string; parsed: Parsed
       </header>
       <div className="card-stage is-revealed">
         <span className="card-stage__aura" aria-hidden="true" />
-        <OracleCard card={card} locale={record.locale} faceUp size="hero" label={`${toRoman(c.cardOrder)} · ${c.cardTitle}`} />
+        <OracleCard card={card} locale={record.locale} faceUp size="hero" label={storedCardLabel(record.cardId, c.cardOrder, c.cardTitle)} />
       </div>
       <div className="today__title">
-        <p className="today__numeral">{toRoman(c.cardOrder)}</p>
+        <p className="today__numeral">
+          <StoredCardNumeral id={record.cardId} order={c.cardOrder} />
+        </p>
         <h1 className="display h1" tabIndex={-1}>
           {c.cardTitle}
         </h1>

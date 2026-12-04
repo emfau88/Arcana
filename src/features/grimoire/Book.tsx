@@ -5,12 +5,13 @@
  * from V04.
  * Everything shown is derived from stored facts. Loaded as its own chunk.
  */
+import { cardFace } from '../../content/cards-any.ts';
 import { memo, useEffect, useMemo, useRef, useState, type JSX } from 'react';
 import { RING_RADII, STARMAP_VIEW, starMapModel } from '../../domain/starmap.ts';
 import { navigate, type BookPage, type ParsedRoute } from '../../app/router.ts';
 import { factsOf, useApp } from '../../app/store.tsx';
 import { useModules } from '../../app/useModules.ts';
-import { findCard, getArchetype } from '../../content/index.ts';
+import { getArchetype } from '../../content/index.ts';
 import { LEXICON_SYMBOL_IDS, type LexiconSymbolId } from '../../content/symbols.ts';
 import { encounterCounts, lookupAngel } from '../../domain/angel.ts';
 import { BOOK_OPENED, bookChapters, CHAPTER_PATH, metRituals, newCardLevels, type BookChapterId } from '../../domain/book.ts';
@@ -501,7 +502,7 @@ const JournalRow = memo(function JournalRow({
   const locale = state.settings.locale;
   const from = '/grimoire/journal';
   const date = formatDate(dateFromKey(item.dateKey), locale);
-  const cards = item.cardIds.map((id) => findCard(pack, id)).filter((c) => c !== undefined);
+  const cards = item.cardIds.map((id) => cardFace(pack, id)).filter((c) => c !== undefined);
   const titles = cards.map((c) => c!.title[locale]).join(' · ');
   let eyebrow: string;
   let title: string;
@@ -601,7 +602,7 @@ function RitualsChapter() {
       ) : (
         <ul className="ritual-list">
           {rituals.map((r) => {
-            const card = findCard(pack, r.cardId);
+            const card = cardFace(pack, r.cardId);
             const doneToday = r.doneKeys.includes(today);
             const times = r.doneKeys.length;
             return (
@@ -673,7 +674,7 @@ function SymbolsChapter() {
                   <img src={symbolThumb(id)} alt="" width={48} height={48} loading="lazy" decoding="async" />
                   <span className="book-symbols__text">
                     <span className="book-symbols__name">{name(id)}</span>
-                    <span className="small">{via.via === 'personal' ? s.viaPersonal : fmt(s.viaCard, { card: findCard(pack, via.cardId)?.title[locale] ?? '' })}</span>
+                    <span className="small">{via.via === 'personal' ? s.viaPersonal : fmt(s.viaCard, { card: cardFace(pack, via.cardId)?.title[locale] ?? '' })}</span>
                   </span>
                 </button>
               </li>

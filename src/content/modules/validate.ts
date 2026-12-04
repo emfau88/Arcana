@@ -14,6 +14,8 @@ import { angelsKeys } from './angels-keys.ts';
 import { symbolsKeys } from './symbols-keys.ts';
 import { editionKeys } from './edition-keys.ts';
 import { moonKeys } from './moon-keys.ts';
+import { minorDailyKeys, minorKeys, minorShadowKeys } from './minor-keys.ts';
+import { MINOR_SUITS, type MinorSuit } from '../minor.ts';
 import { LEXICON_SYMBOL_IDS, SYMBOL_CARDS, symbolSources } from '../symbols.ts';
 import { ARCHETYPE_ORDER, LOCALES, type Locale } from '../../domain/types.ts';
 import { FORBIDDEN, PLACEHOLDER, sentences } from '../validate.ts';
@@ -35,6 +37,10 @@ export interface KeyRule {
   vars?: readonly string[];
   /** The text must contain this per language, e.g. the marker of a traditional meaning (error otherwise). */
   marker?: Readonly<Record<Locale, RegExp>>;
+  /** Exactly this many parts joined by " · " (key words, error otherwise). */
+  parts?: number;
+  /** Phrasing forbidden for this kind of key only (error), e.g. people in a picture text. */
+  forbidden?: readonly RegExp[];
 }
 
 export interface ModuleRules {
@@ -214,7 +220,54 @@ export function symbolRefs(pack: ContentPack): string[] {
   return errors;
 }
 
+/**
+ * "What the picture shows" describes this deck's painting, and no card of the deck shows a person
+ * (MINOR_ARCANA_PLAN §8.1): no word for a person, a face or a hand. Absence is said with the thing
+ * itself ("an empty seat", "a horse without rider"), so rider/Reiter stays allowed.
+ */
+export const FORBIDDEN_PEOPLE: readonly RegExp[] = [
+  /\b(?:Frau|Frauen|Mann|Männer|Mensch|Menschen|Person|Personen|Gestalt|Figur|Gesicht|Hand|Hände|Kind|Kinder)\b/,
+  /\b(?:woman|women|man|men|person|people|figure|face|faces|hand|hands|child|children)\b/i,
+];
+
 const CARD = 'major-\\d{2}-[a-z-]+';
+const MINOR_CARD = '(?:cups|wands|swords|coins)-(?:0[1-9]|10|page|knight|queen|king)';
+const minor = (prefix: string) => new RegExp(`^${prefix}\\.${MINOR_CARD}$`);
+
+/** Stage 1 of one suit (KA3): lengths as for the majors (essence, R1–R3 in core; R4–R8 and the picture as in cards-deep). */
+function minorRules(suit: MinorSuit): ModuleRules {
+  return {
+    required: () => minorKeys(suit),
+    rules: [
+      { pattern: minor('essence'), maxLen: 90, sentences: [1, 1] },
+      { pattern: minor('keywords'), maxLen: 48, parts: 3 },
+      { pattern: minor('role\\.(?:situation|challenge|impulse)'), maxLen: 120, sentences: [1, 2], group: 'role' },
+      { pattern: minor('role\\.(?:light|shadow|root|possibility|bridge)'), maxLen: 200, sentences: [1, 2], group: 'role' },
+      { pattern: minor('image'), maxLen: 340, sentences: [2, 3], forbidden: FORBIDDEN_PEOPLE },
+    ],
+    forbidden: [...FORBIDDEN_ADDRESS, ...FORBIDDEN_SEMICOLON, ...FORBIDDEN_FUTURE, ...FORBIDDEN_OTHERS],
+  };
+}
+
+/** Stage 2 of one suit (KA6): theme message, reflection and ritual, as for the majors in core. */
+function minorDailyRules(suit: MinorSuit): ModuleRules {
+  return {
+    required: () => minorDailyKeys(suit),
+    rules: [
+      { pattern: minor('theme\\.(?:love|career|change|balance|creativity|self)'), maxLen: 340, sentences: [2, 4], group: 'theme' },
+      { pattern: minor('reflection'), maxLen: 110, sentences: [1, 1], question: true },
+      { pattern: minor('ritual'), maxLen: 200, sentences: [1, 2] },
+    ],
+    forbidden: [...FORBIDDEN_RITUAL, ...FORBIDDEN_ADDRESS, ...FORBIDDEN_SEMICOLON, ...FORBIDDEN_FUTURE, ...FORBIDDEN_OTHERS],
+  };
+}
+
+const MINOR_RULES = Object.fromEntries(
+  MINOR_SUITS.flatMap((suit) => [
+    [`minor-${suit}`, minorRules(suit)],
+    [`minor-daily-${suit}`, minorDailyRules(suit)],
+  ]),
+) as Partial<Record<ModuleId, ModuleRules>>;
 const deep = (prefix: string) => new RegExp(`^${prefix}\\.${CARD}$`);
 const num = (part: string) => new RegExp(`^number\\.(?:[1-9]|11|22|33)\\.${part}$`);
 
@@ -396,6 +449,13 @@ export const MODULE_RULES: Partial<Record<ModuleId, ModuleRules>> = {
     ],
     forbidden: [...FORBIDDEN_RITUAL, ...FORBIDDEN_ADDRESS, ...FORBIDDEN_SEMICOLON, ...FORBIDDEN_FUTURE, ...FORBIDDEN_OTHERS],
   },
+  ...MINOR_RULES,
+  // KA8: the shadow of a minor as the card of the day (Premium), written like the 176 of the majors.
+  'minor-shadow': {
+    required: () => minorShadowKeys(),
+    rules: [{ pattern: minor('shadow\\.[a-z]+'), maxLen: 240, sentences: [2, 2], words: [14, 36], group: 'shadow' }],
+    forbidden: [...FORBIDDEN_RITUAL, ...FORBIDDEN_ADDRESS, ...FORBIDDEN_SEMICOLON, ...FORBIDDEN_FUTURE, ...FORBIDDEN_PRESSURE, ...FORBIDDEN_OTHERS],
+  },
   // 0.9.3: the shadow of the daily card (Premium): where the card catches the archetype, then a small counter-move.
   shadow: {
     required: (pack) => ARCHETYPE_ORDER.flatMap((a) => pack.cards.map((c) => `shadow.${a}.${c.id}`)),
@@ -471,6 +531,11 @@ export function validateModule(id: ModuleId, rules: ModuleRules | undefined, pac
       }
       if (rule.question && !/\?\s*$/.test(v)) errors.push(`${where}: must be a question`);
       if (rule.marker && !rule.marker[l].test(v)) errors.push(`${where}: does not name the tradition (${rule.marker[l]})`);
+      for (const f of rule.forbidden ?? []) if (f.test(v)) errors.push(`${where}: forbidden phrasing ${f}`);
+      if (rule.parts !== undefined) {
+        const parts = v.split(' · ');
+        if (parts.length !== rule.parts || parts.some((x) => x.trim().length === 0)) errors.push(`${where}: expected ${rule.parts} parts joined by " · "`);
+      }
       if (rule.group) {
         const g = groups.get(rule.group) ?? new Map<string, number>();
         const o = opening(v);

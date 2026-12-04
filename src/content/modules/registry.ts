@@ -8,7 +8,23 @@
  */
 import type { Locale } from '../../domain/types.ts';
 
-export type ModuleId = 'identity' | 'archetypes' | 'chapters' | 'journey' | 'cards-deep' | 'spreads' | 'numbers' | 'angels' | 'symbols' | 'moon' | 'edition' | 'shadow';
+export type ModuleId =
+  | 'identity'
+  | 'archetypes'
+  | 'chapters'
+  | 'journey'
+  | 'cards-deep'
+  | 'spreads'
+  | 'numbers'
+  | 'angels'
+  | 'symbols'
+  | 'moon'
+  | 'edition'
+  | 'shadow'
+  // Minor arcana (KA2): stage 1 and stage 2 per suit, the Premium shadow for all 56.
+  | `minor-${'cups' | 'wands' | 'swords' | 'coins'}`
+  | `minor-daily-${'cups' | 'wands' | 'swords' | 'coins'}`
+  | 'minor-shadow';
 export type TextTable = Readonly<Record<string, string>>;
 
 type Loader = () => Promise<{ texts: TextTable }>;
