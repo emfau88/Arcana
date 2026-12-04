@@ -397,7 +397,7 @@ Mondphase, Mondkalender, Deutung, Neumond-Intention, Vollmond-Reflexion, 12 Ritu
 - [x] Premium-Inhalte für Käufer dezent gekennzeichnet
 - [x] `npm run check` grün, Blick im Browser mit Test-Shop
 - [x] Pull Request nach `main`, Freigabe des Eigentümers, Merge (#32 für die Vertiefung; #38 für Bewertungsbitte und Premium täglich, D-125)
-- [ ] Mit dem nächsten Release bei Google Play einreichen: 0.9.3 (versionCode 23) liegt signiert bereit auf `release/v093` (S-122), Hochladen wartet auf die Freigabe
+- [x] Mit dem nächsten Release bei Google Play einreichen: 0.9.3 (versionCode 23) am 04.12.2026 eingereicht, Produktion, Roll-out 100 % (D-126, S-123)
 
 ### Kompakter Check vom 03.12.2026: was für Qualität und Käufe noch fehlt (D-117, nicht freigegeben)
 

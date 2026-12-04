@@ -127,7 +127,7 @@ Arcana bietet symbolische Perspektiven zur Selbstreflexion. Die App sagt keine Z
 Verfügbar auf Deutsch und Englisch.
 ```
 
-## Neuerungen 0.9.3 (vorbereitet am 04.12.2026, noch nicht in der Play Console)
+## Neuerungen 0.9.3 (am 04.12.2026 mit dem Release 23 in der Play Console eingetragen)
 
 Zum ersten Mal in beiden Sprachen; bis 0.9.2 standen die Hinweise nur auf Englisch im Eintrag. Grenze bei Google Play: 500 Zeichen je Sprache (Deutsch 414, Englisch 370).
 

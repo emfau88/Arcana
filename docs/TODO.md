@@ -17,8 +17,8 @@ Ohne diese Punkte lohnt keine Reichweite.
 - [x] **Echter Kauf getestet** (E, 04.12.2026: „ein Testkauf hat geklappt“)
 - [ ] **Rest des Kauftests** (E): Wiederherstellen nach Neuinstallation, Erstattung, Start ohne Netz nach dem Kauf. Je ein Satz zum Ergebnis genügt
 - [ ] **Händlerstatus in der Play Console** prüfen und erklären (E, Frist 1. Februar 2027). Im Store-Eintrag stehen Name und Anschrift schon; in der Console nachsehen, ob die Erklärung damit erledigt ist
-- [ ] **0.9.3 ausliefern** (A baut, E gibt frei): alles dafür ist gemergt (#37, #38, D-125). Version 0.9.3 (versionCode 23) liegt auf `release/v093`, das signierte Bundle ist gebaut und im Emulator durchgeklickt (S-122). **Fehlt nur noch die Freigabe zum Hochladen.** Neu dabei: gestaffelter Roll-out (20 % → 100 %) und das signierte Bundle einmal im Emulator durchklicken, bevor es eingereicht wird
-- [ ] **„Neuerungen“ auf Deutsch** im deutschen Store-Eintrag (A), mit 0.9.3; heute steht dort englischer Text; der Text ist geschrieben (`docs/store/STORE_LISTING.md`, Abschnitt „Neuerungen 0.9.3“) und kommt beim Hochladen in die Play Console
+- [x] **0.9.3 eingereicht** (04.12.2026, D-126, S-123): Produktion, Roll-out 100 % auf Wunsch des Eigentümers statt gestaffelt; signiertes Bundle vorher im Emulator durchgeklickt (S-122). Offen: Ergebnis der Prüfung durch Google
+- [x] **„Neuerungen“ auf Deutsch** im deutschen Store-Eintrag (A, 04.12.2026): mit 0.9.3 auf Deutsch und Englisch eingetragen (`docs/store/STORE_LISTING.md`, Abschnitt „Neuerungen 0.9.3“)
 - [x] **Bewertungsbitte** gebaut (A, 04.12.2026, D-123, S-121): der Bewertungsdialog von Google Play direkt in der App
   - [ ] Den Dialog im internen Test bei Google Play ansehen (E): er erscheint nur, wenn die App aus Google Play installiert ist
   - Moment: nach etwas Gelungenem, frühestens ab Reisetag 5: nach einer gespeicherten Legung, einem geteilten Bild oder einem geschlossenen Meilenstein; nie in der ersten Sitzung, nie vor oder während einer Legung

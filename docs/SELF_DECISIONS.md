@@ -126,6 +126,7 @@ Nicht hier, sondern weiter beim Eigentümer: Veröffentlichung, Kosten, Billing,
 | S-120 | 04.12.2026 | Aufgabenliste, Kleine Arkana, Karten-Prompt (D-122) | Eine eigene Liste `docs/TODO.md` in fünf Stufen statt weiterer Abschnitte in der Roadmap; Kleine Arkana kostenlos, alle vier Farben in einem Release, in drei Ausbaustufen, Tageskarte bleibt zunächst bei den Großen; Hofkarten ohne Figuren; Stilprobe mit vier Karten vor den übrigen 52; zweites Kaufprodukt ist das gelieferte Zusatzdeck | D-122 |
 | S-121 | 04.12.2026 | Bewertungsbitte und Premium täglich (D-123) | Premium täglich ist „Dein Schatten in dieser Karte“ statt „Dein Schritt heute“; Panel für Käufer nach Reflexion und Mini-Ritual; Leseprobe an Reisetag 9 und danach alle sieben Tage; Bewertungsbitte nach gespeicherter Legung, geteiltem Bild oder geschlossenem Meilenstein, ab Reisetag 5, höchstens alle 60 Tage, nur bei Installation aus Google Play | D-123 |
 | S-122 | 04.12.2026 | Merge von #37 und #38, 0.9.3 vorbereitet (D-125) | #38 erst nach grünem E2E gemergt; Version auf eigenem Branch `release/v093`; „Neuerungen“ in beiden Sprachen selbst formuliert; Durchklick auf `Arcana_API36` statt `Pixel_7` (Speicher voll, alte App darauf nicht angefasst); Startzeit per `am start -W`; sonst keine weiteren Messungen | D-125, D-123, S-113 |
+| S-123 | 04.12.2026 | Einreichen von 0.9.3 bei Google Play (D-126) | Laufende Prüfung der deutschen Store-Grafik neu gestartet, damit 0.9.3 sofort mitgeht; Warnung zur fehlenden Offenlegungsdatei hingenommen wie bei den Versionen davor; Release-Name wie vorgeschlagen; Merge von #39 und Tag als Teil der Freigabe gelesen | D-126, S-122, S-113 |
 
 ## Nachprüfen (Prüfliste für den Eigentümer)
 
@@ -1901,3 +1902,15 @@ Die Texte schreibt der Agent im Auftrag des Eigentümers (D-62); wie bei der Rei
 7. **Schlank, wie beauftragt (D-123):** kein lokaler E2E-Lauf (in der CI von #38 grün), kein Kontrast, kein Android 14, kein 320 px.
 
 **Geprüft:** `npm run check` PASS auf `release/v093`; Bundle 14,9 MB, Kennung `com.energycrafted.mirror`, Version 0.9.3 (23), Ziel-SDK 36, Rechte unverändert und ohne INTERNET, signiert mit dem alten Upload-Schlüssel; Durchklick PASS (Fragen, Enthüllung, Tageskarte, Einstellungen mit „Version 0.9.3“, kein Kaufangebot und keine Zeile „Arcana bewerten“ ohne Google Play); Kaltstart 752 bis 1.974 ms, Grenze 3.000 ms, PASS; öffentliche Vorschau nach beiden Merges neu gebaut und erreichbar. Nachweis: `docs/evidence/v093-release/`. **NOT RUN:** Bewertungsdialog von Google Play und Kauf im signierten Build (beides braucht eine Installation aus Google Play), lokaler E2E-Lauf, Kontrast, Android 14, 320 px.
+
+## S-123 · Einreichen von 0.9.3 bei Google Play (D-126)
+
+**Auftrag:** 0.9.3 als Live-Update einreichen, Roll-out 100 % (D-126). Selbst entschieden:
+
+1. **Die laufende Prüfung wurde neu gestartet.** In der Play Console lief seit heute die Prüfung der deutschen Store-Grafik. Beim Senden fragte die Console, ob diese Prüfung abgebrochen und mit dem Release zusammen neu gestartet werden soll. Ich habe zugestimmt: so geht 0.9.3 sofort in die Prüfung, die Grafik wartet dafür etwas länger. Alternative: das Ende der laufenden Prüfung abwarten und erst dann senden (verworfen, der Auftrag war, jetzt einzureichen; die Grafik ist nicht eilig).
+2. **Warnung „keine Offenlegungsdatei“ hingenommen.** Sie steht bei jedem Bundle dieser App (der Code wird nicht verschleiert) und hindert die Prüfung nicht. Alternative: R8 einschalten (verworfen, eigene Änderung am Build mit eigenem Risiko).
+3. **Release-Name „23 (0.9.3)“** wie von der Console vorgeschlagen, wie bei den Versionen davor.
+4. **Bundle in zwei Teilen in die Seite geladen** und dort zusammengesetzt, Größe und SHA-256 in der Seite mit der Datei verglichen (wie S-93).
+5. **Merge von #39 und Tag `v0.9.3` als Teil der Freigabe gelesen.** Meine Frage nannte beides als nächsten Schritt nach dem Einreichen; die Antwort hat dem Vorgehen zugestimmt und nur Ziel und Roll-out geändert. Alternative: für den Merge noch einmal eigens fragen (verworfen, #39 enthält nur Versionsnummer, Store-Text und Doku zu genau dem eingereichten Stand).
+
+**Geprüft:** Die Console zeigt nach dem Hochladen „23 (0.9.3)“, API-Level 24 oder höher, Ziel-SDK 36; Versionshinweise für 2 von 2 Sprachen; Roll-out 100,0 % in allen Zielländern; unter „Änderungen, die überprüft werden“ stehen „Produktion · 23 (0.9.3) · Vollständigen Roll-out starten“ und die deutsche Store-Grafik. Die verwaltete Veröffentlichung ist aus: nach bestandener Prüfung geht 0.9.3 von selbst live. **Offen:** Ergebnis der Prüfung durch Google. **NOT RUN:** Bewertungsdialog und Kauf in der Version aus Google Play (erst möglich, wenn 0.9.3 live ist).
