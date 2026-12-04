@@ -431,6 +431,7 @@ Bewusst nicht jetzt: Preisstufen und Abo, neue große Inhalte.
 - [ ] Upload-Schlüssel und App-Bundle mit der finalen ID
 - [ ] Store-Eintrag (G4, E18): Name, Icon, Store-Texte DE/EN, Screenshots, Store-Grafik A18, Datenschutzerklärung, Inhaltsbewertung, Data-Safety-Angaben
 - [ ] Echter Kauftest der Edition im internen Test (V08.6, D-87); die Edition selbst entsteht vorher im Paket V08
+- [ ] KI-Kennzeichnung im Store-Eintrag („ⓘ AI“ an den Screenshots): der Eigentümer möchte sie entfernen (04.12.2026, D-127). Erst wenn 0.9.3 live ist: Wortlaut der Erklärung in der Play Console lesen, dann entscheiden und auf Zuruf umstellen; Einzelheiten in `docs/TODO.md`, Stufe A
 - [ ] Öffentlicher Release, Version und Tag `v1.0.0`
 
 ### Nach dem Release
@@ -448,6 +449,7 @@ Bewusst nicht jetzt: Preisstufen und Abo, neue große Inhalte.
 - [ ] B5 · Store-Grafik, Kartenrücken (nach QG-V06)
 - [ ] B6 · Mondwelt (nach 1.0)
 - [ ] B7 · erstes Premium-Deck (nach Entscheidung)
+- [ ] B9 · Kleine Arkana, 56 Karten (`docs/product/MINOR_ARCANA_PLAN.md`): 43 als Master geliefert und geprüft (Kelche, Stäbe, Schwerter; Stand 04.12.2026, D-127, S-124), es fehlen 13 Münzen; nichts exportiert, nichts eingebaut
 
 ## 1 · Reihenfolge und Begründung
 

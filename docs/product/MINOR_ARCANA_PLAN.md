@@ -52,9 +52,9 @@ Bis Stufe 3 gilt für die Kleinen: Auf „Heute“ steht statt der Linse je Kart
 - [x] Stilprobe: vier Karten (`card-cups-01`, `card-swords-03`, `card-coins-10`, `card-wands-knight`), als Master geliefert am 04.12.2026 und mit Rahmen geprüft (`docs/evidence/b9-stilprobe/`)
 - [ ] Stilprobe geprüft gegen Deck v2 (Kontaktbogen neben den 22 Karten), Freigabe; Hofkarten-System bestätigt (E24)
 - [x] Kelche (14): als Master geliefert am 04.12.2026, nachgezählt und mit Rahmen angesehen (`docs/evidence/b9-kelche/`); Durchsicht durch den Eigentümer offen
-- [ ] Stäbe (14)
-- [ ] Schwerter (14)
-- [ ] Münzen (14)
+- [x] Stäbe (14): als Master geliefert am 04.12.2026, nachgezählt und mit Rahmen angesehen (`docs/evidence/b9-staebe/`, Befund in `docs/assets/minor-arcana-prompts.md`); Durchsicht durch den Eigentümer offen
+- [x] Schwerter (14): als Master geliefert am 04.12.2026, nachgezählt und mit Rahmen angesehen (`docs/evidence/b9-schwerter/`); Durchsicht durch den Eigentümer offen
+- [ ] Münzen (14): die Zehn liegt vor (Stilprobe), 13 fehlen, laut Eigentümer in Arbeit
 - [ ] Export als WebP mit Rahmen, Kontaktbogen aller 78, Eintrag in `docs/ASSET_LICENSES.md`
 
 ### Stufe 1 · Legungen mit 78 Karten (1.1)

@@ -1,6 +1,6 @@
 # TODO · Aufgabenliste nach Dringlichkeit
 
-**Stand:** 04.12.2026 · **Live:** 0.9.2 bei Google Play · **Auf `main`, noch nicht ausgeliefert:** Premium-Vertiefung (#32).
+**Stand:** 04.12.2026 · **Live:** 0.9.2 bei Google Play · **Bei Google in Prüfung:** 0.9.3 (Produktion, Roll-out 100 %; auf `main` als #39, Merge `de88f58`, Tag `v0.9.3`).
 
 Diese Liste ist die **eine geordnete Arbeitsliste** aus dem Audit vom 04.12.2026 (D-122, S-120). Sie sagt, was als Nächstes dran ist und warum. Einzelheiten stehen in den verlinkten Plänen; die Checklisten je Paket bleiben in `docs/product/MASTER_ROADMAP_V2.md` §0.1.
 
@@ -28,7 +28,11 @@ Ohne diese Punkte lohnt keine Reichweite.
   - Dazu ein ruhiger Eintrag „Arcana bewerten“ unter Ich › Einstellungen › „Über diese Version“
 - [ ] **Store-Tags** in der Play Console prüfen und setzen (E oder A mit Freigabe), siehe „Einordnung als Tarot-App“ unten
 - [ ] **Ergebnis der Store-Prüfungen** vom 03. und 04.12. nachsehen (deutsche und englische Bilder, deutsche Grafik, Texte)
-- [ ] **KI-Kennzeichnung** entscheiden (E): Der englische Eintrag zeigt „AI“, festgehalten war „nicht kennzeichnen“ (D-90). Empfehlung: gekennzeichnet lassen, es ist wahr und vermeidet Ärger mit Google
+- [ ] **KI-Kennzeichnung im Store-Eintrag** (E entscheidet, A setzt um; vermerkt am 04.12.2026, D-127). Der Eigentümer möchte sie wieder los sein
+  - Wo sie steht: ein kleines „ⓘ AI“ unten rechts an den Screenshots im Store-Eintrag, auch in der großen Ansicht eines Screenshots; nicht am Namen, am Icon oder in der Beschreibung. Angesehen am 04.12. im englischen Eintrag im Browser; deutscher Eintrag, Suchergebnisse und Play-Store-App auf dem Handy nicht angesehen
+  - Woher: die Erklärung zu den Bildern des Eintrags in der Play Console steht auf „Assets als mit KI erstellt oder bearbeitet kennzeichnen“ (gesehen am 03.12., S-117). Am 30.11. stand sie auf Anweisung des Eigentümers auf „nicht kennzeichnen“ (D-90); mit dem Store-Icon am 02.12. wurde sie umgestellt (D-108)
+  - [ ] **Erst wenn 0.9.3 live ist** (jede Änderung am Eintrag startet die laufende Prüfung neu): die Stelle in der Console wiederfinden und den genauen Wortlaut der Erklärung lesen. Am 04.12. war sie auf der Bearbeiten-Seite des Eintrags nicht zu finden; vermutlich erscheint sie erst beim Speichern oder Senden von Bildern
+  - [ ] Dann entscheiden (E) und auf Zuruf umstellen, speichern, zur Prüfung senden (A). Abzuwägen: Die Karten in den Screenshots sind mit KI erzeugt; eine Angabe, die Google für falsch hält, kann zur Ablehnung des Eintrags führen. Wie stark die Kennzeichnung Installationen kostet, ist nicht gemessen
 - [ ] **Aufräumen** (A): Doku-Pull-Requests #27 und #33 schließen oder mergen; `PROJECT_STATUS.md` oben bereinigen (Kopf nennt 0.9.1, „Orte“ nennt 0.7.2)
 
 ## Stufe B · Vor der Reichweite (Ziel: 1.0.0 live vor dem Neumond am 07.01.2027)
@@ -38,7 +42,7 @@ Reihenfolge nach Wirkung auf Käufe.
 - [x] **Premium täglich spürbar** gebaut (A, 04.12.2026, D-123, S-121; `docs/product/PREMIUM_PLAN.md` §5): „Dein Schatten in dieser Karte“, zwei Sätze je Karte und Archetyp (176 je Sprache), Panel auf „Heute“ nach Reflexion und Mini-Ritual; ohne Premium eine Leseprobe an Reisetag 9 und danach alle sieben Reisetage
   - Entschieden: nicht „Dein Schritt heute“, weil Linse und Mini-Ritual schon zu etwas einladen; der Schatten benennt die Stolperstelle und eine Gegenbewegung
   - [ ] Durchsicht der Texte und des Panels durch den Eigentümer (`docs/evidence/v093-schatten/`)
-  - [ ] Startzeit von „Heute“ auf dem Emulator gegen die festen Obergrenzen messen (vor dem Einreichen; die Bundle-Grenzen sind eingehalten)
+  - [x] Kaltstart des signierten Builds vor dem Einreichen gemessen (04.12.2026, S-122: 752 bis 1.974 ms über sechs Starts, Grenze 3.000 ms). Die Messung von „Heute“ in der WebView gegen 1.250 ms: NOT RUN
 - [ ] **Zwei Premium-Legungen ohne festes Thema** (`PREMIUM_PLAN.md` §4), damit Premium bei jedem Thema etwas bringt
 - [ ] **Zweites Kaufprodukt: Zusatzdeck „Sternenwerkstatt“** (Bulk B7, 23 Dateien in `%USERPROFILE%\Pictures\Arcana\B7-Sternenwerkstatt`). **Entschieden am 04.12.2026 (D-124): nach 0.9.3 als eigenes Update auf einem eigenen Branch**, damit die Bewertungsbitte nicht auf den Kauftest wartet
   - [x] Bilder angesehen (A, 04.12.2026, nur geprüft): 22 Karten und ein Rücken, alle 1024 × 1536, einheitlicher Stil (Messinginstrumente auf einer Werkbank, keine Menschen, keine Schrift); probeweise im Rahmen passen alle 22. Rund 3,5 MB mehr in der App
@@ -65,9 +69,16 @@ Reihenfolge nach Wirkung auf Käufe.
 
 Plan: `docs/product/MINOR_ARCANA_PLAN.md`. Prompts: `docs/assets/minor-arcana-prompts.md`.
 
-- [ ] **Stilprobe** mit vier Karten erzeugen (E, ChatGPT)
-- [ ] Stilprobe prüfen und freigeben, Hofkarten ohne Figuren bestätigen (E mit A)
-- [ ] Die übrigen 52 Bilder in vier Lieferungen (E): Kelche, Stäbe, Schwerter, Münzen
+- [x] **Stilprobe** mit vier Karten erzeugt und mit Rahmen geprüft (04.12.2026, `docs/evidence/b9-stilprobe/`)
+- [ ] Stilprobe und Hofkarten ohne Figuren freigeben (E, E24); Empfehlung: ja. Mit den 43 gelieferten Karten ist das System schon durchgehend so umgesetzt
+- [ ] Die übrigen 52 Bilder in vier Lieferungen (E): **43 von 56 liegen vor** (Stand 04.12.2026, D-127, S-124)
+  - [x] Kelche (14): geliefert, nachgezählt, mit Rahmen angesehen (`docs/evidence/b9-kelche/`)
+  - [x] Stäbe (14): geliefert, nachgezählt, mit Rahmen angesehen (`docs/evidence/b9-staebe/`); verwendbar, keine Karte muss neu
+  - [x] Schwerter (14): geliefert, nachgezählt, mit Rahmen angesehen (`docs/evidence/b9-schwerter/`); verwendbar, keine Karte muss neu
+  - [ ] Münzen (14): nur die Zehn liegt vor, 13 fehlen (laut Eigentümer in Arbeit)
+  - Befund je Karte und die kleinen Abweichungen: `docs/assets/minor-arcana-prompts.md`, Abschnitte „Stand der …“
+- [ ] Durchsicht der gelieferten Karten durch den Eigentümer (die drei Kontaktbögen genügen)
+- [ ] Export als WebP mit Rahmen, Kontaktbogen aller 78, Eintrag in `docs/ASSET_LICENSES.md` (A, wenn die Münzen da sind; **noch nichts exportiert oder eingebaut**)
 - [ ] **Stufe 1** · alle 78 Karten im Orakel und im Grimoire (1.1, 5–6 Sitzungen)
 - [ ] Store-Eintrag: „78 Tarotkarten“, „Kleine Arkana“
 - [ ] **Stufe 2** · Tageskarte wahlweise aus 78 (1.1.x)
@@ -84,7 +95,7 @@ Plan: `docs/product/MINOR_ARCANA_PLAN.md`. Prompts: `docs/assets/minor-arcana-pr
 
 ## Feste Regeln ab jetzt (aus dem Audit)
 
-- Jeder Release geht **gestaffelt** live und das **signierte Bundle** wird vorher einmal im Emulator durchgeklickt.
+- Jeder Release geht **gestaffelt** live und das **signierte Bundle** wird vorher einmal im Emulator durchgeklickt. Ausnahme: 0.9.3 ging auf Wunsch des Eigentümers mit 100 % hinaus (D-126).
 - Kein Merge mit rotem E2E.
 - „NOT RUN“ bei Android und Kontrast ist für reine Text- und Doku-Änderungen in Ordnung, nicht für Releases.
 
