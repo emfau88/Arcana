@@ -399,6 +399,22 @@ Mondphase, Mondkalender, Deutung, Neumond-Intention, Vollmond-Reflexion, 12 Ritu
 - [x] Pull Request nach `main`, Freigabe des Eigentümers, Merge (#32 für die Vertiefung; #38 für Bewertungsbitte und Premium täglich, D-125)
 - [x] Mit dem nächsten Release bei Google Play einreichen: 0.9.3 (versionCode 23) am 04.12.2026 eingereicht, Produktion, Roll-out 100 % (D-126, S-123)
 
+### Kleine Arkana · Stufe 1 und 2 · Branch `feature/ka-kleine-arkana` (D-128, S-125)
+
+Plan mit „Fertig, wenn“ je Bulk: `docs/product/MINOR_ARCANA_PLAN.md` §5. Freigegeben zum Bauen auf dem Branch; kein Upload, kein Merge, keine Version ohne eigenen Zuruf.
+
+- [ ] KA0 · Bilder exportieren (56 Karten, Kontaktbogen aller 78, Lizenzen)
+- [ ] KA1 · Muster: Medaillon und Abschnitte im Grimoire (E25)
+- [ ] KA2 · Fundament: Liste der Kleinen, Nachschlagen, Module, Content-Gate, Sicherung Format 2
+- [ ] KA3 · Texte Stufe 1 (728 je Sprache)
+- [ ] KA4 · Orakel zieht aus 78
+- [ ] KA5 · Grimoire, Kartenseite, Suche
+- [ ] KA6 · Texte Stufe 2 (448 je Sprache)
+- [ ] KA7 · Tageskarte aus 78 (Einstellung)
+- [ ] KA8 · Premium: Schatten für die Kleinen (448 je Sprache)
+- [ ] KA9 · Gate und Übergabe (Pull Request, nicht gemergt)
+- Später, eigenes Paket: Stufe 3 (Vertiefung der Kleinen). Für später vermerkt: Menschen auf den Karten (E28), umgekehrte Karten (E29), Keltisches Kreuz (E30), `MINOR_ARCANA_PLAN.md` §8
+
 ### Kompakter Check vom 03.12.2026: was für Qualität und Käufe noch fehlt (D-117, nicht freigegeben)
 
 > **Seit 04.12.2026 fortgeführt in `docs/TODO.md`** (D-122, S-120): eine Liste nach Dringlichkeit in fünf Stufen, mit Bewertungsbitte, „Premium täglich spürbar“, dem Zusatzdeck als zweitem Kaufprodukt, 1.0.0, Reichweite und den Kleinen Arkana (`docs/product/MINOR_ARCANA_PLAN.md`). Die Punkte hier bleiben als Stand vom 03.12. stehen.
@@ -431,6 +447,7 @@ Bewusst nicht jetzt: Preisstufen und Abo, neue große Inhalte.
 - [ ] Upload-Schlüssel und App-Bundle mit der finalen ID
 - [ ] Store-Eintrag (G4, E18): Name, Icon, Store-Texte DE/EN, Screenshots, Store-Grafik A18, Datenschutzerklärung, Inhaltsbewertung, Data-Safety-Angaben
 - [ ] Echter Kauftest der Edition im internen Test (V08.6, D-87); die Edition selbst entsteht vorher im Paket V08
+- [ ] KI-Kennzeichnung im Store-Eintrag („ⓘ AI“ an den Screenshots): der Eigentümer möchte sie entfernen (04.12.2026, D-127). Erst wenn 0.9.3 live ist: Wortlaut der Erklärung in der Play Console lesen, dann entscheiden und auf Zuruf umstellen; Einzelheiten in `docs/TODO.md`, Stufe A
 - [ ] Öffentlicher Release, Version und Tag `v1.0.0`
 
 ### Nach dem Release
@@ -448,6 +465,7 @@ Bewusst nicht jetzt: Preisstufen und Abo, neue große Inhalte.
 - [ ] B5 · Store-Grafik, Kartenrücken (nach QG-V06)
 - [ ] B6 · Mondwelt (nach 1.0)
 - [ ] B7 · erstes Premium-Deck (nach Entscheidung)
+- [ ] B9 · Kleine Arkana, 56 Karten: alle 56 als Master geliefert und geprüft (05.12.2026, D-127, D-128); Export und Einbau im Paket „Kleine Arkana“
 
 ## 1 · Reihenfolge und Begründung
 
@@ -639,7 +657,7 @@ Angefordert wird **immer nur der nächste Bulk**; eingebaut, geprüft und ins Re
 | Enthüllung und Übergänge | 56 fps, 1 Ruckler | ≥ 50 fps, ≤ 2 Ruckler über 50 ms, schlechtester Frame ≤ 120 ms | – |
 | Leerlauf | 0 | 0 laufende Animationen 12 s nach der Enthüllung | – |
 | Android-Kaltstart (Emulator, ruhiger Rechner) | 2,4 s | ≤ 3,0 s | – |
-| Android-APK | 8,1 MB (V03), 12,6 MB (0.4.1) | ≤ 25 MB | – |
+| Android-APK | 8,1 MB (V03), 12,6 MB (0.4.1), 15,0 MB (0.9.3) | keine feste Grenze mehr (Eigentümer 05.12.2026, D-128; bis dahin ≤ 25 MB); wird je Gate gemessen und berichtet | – |
 
 Regeln:
 

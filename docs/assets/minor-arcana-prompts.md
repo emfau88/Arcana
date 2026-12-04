@@ -1,6 +1,6 @@
 # ARCANA · Prompts für die 56 Karten der Kleinen Arkana (Bulk B9)
 
-**Stand:** 04.12.2026 · **Status:** Vorlage für den Eigentümer, noch nichts erzeugt (D-122, S-120). Einbau: `docs/product/MINOR_ARCANA_PLAN.md`.
+**Stand:** 05.12.2026 · **Status:** **alle 56 Bilder liegen als Master vor und sind geprüft** (D-127, D-128, S-124, S-125). Keine Karte muss neu erzeugt werden. Noch nichts in die App eingebaut. Einbau: `docs/product/MINOR_ARCANA_PLAN.md`.
 
 Die 56 Karten sollen aussehen wie die 22 vorhandenen (Deck v2, `docs/assets/deck-overview-v2.webp`): gemalt, ruhig, **ohne Menschen und Gesichter**, ohne Text und Zahlen im Bild. Stilblock und Lichtfamilien sind wörtlich aus `docs/assets/card-prompts.md` übernommen.
 
@@ -298,7 +298,7 @@ CARD card-coins-king · LIGHT. A broad stone throne overgrown with grapevines st
 
 ## Stand der Stilprobe (04.12.2026)
 
-**Alle vier Karten liegen als PNG-Master vor** (1024 × 1536) in `%USERPROFILE%DocumentsARCANA-Assetsminor-masters<farbe>`, geprüft mit Rahmen: `docs/evidence/b9-stilprobe/stilprobe-master-im-rahmen.webp`. Die Runden davor: `vergleich-3-von-4.webp`, `vergleich-runde-2.webp`, `coins-10-runde-2-oben.webp`.
+**Alle vier Karten liegen als PNG-Master vor** (1024 × 1536) in `%USERPROFILE%\Documents\ARCANA-Assets\minor-masters\<farbe>`, geprüft mit Rahmen: `docs/evidence/b9-stilprobe/stilprobe-master-im-rahmen.webp`. Die Runden davor: `vergleich-3-von-4.webp`, `vergleich-runde-2.webp`, `coins-10-runde-2-oben.webp`.
 
 | Karte | Befund am Master | Urteil |
 |---|---|---|
@@ -313,18 +313,62 @@ In den Master-Prompt übernommen: Kartenzeile wörtlich umsetzen, Lichtfamilie e
 
 ## Stand der Kelche (04.12.2026)
 
-**Alle 14 Kelch-Karten liegen als PNG-Master vor** (1024 × 1536) in `%USERPROFILE%DocumentsARCANA-Assetsminor-masterscups`, mit Rahmen angesehen: `docs/evidence/b9-kelche/kelche-14-im-rahmen.webp`.
+**Alle 14 Kelch-Karten liegen als PNG-Master vor** (1024 × 1536) in `%USERPROFILE%\Documents\ARCANA-Assets\minor-masters\cups`, mit Rahmen angesehen: `docs/evidence/b9-kelche/kelche-14-im-rahmen.webp`.
 
-Der Agent des Eigentümers (Codex mit der Bilderzeugung von ChatGPT) hat 20 Bilder erzeugt, sie aber vor seinem Nutzungslimit nicht mehr abgelegt. Sie lagen unbenannt in `%USERPROFILE%.codexgenerated_images`. Zugeordnet, nachgezählt und unter den Kartennamen in den Zielordner **kopiert** (die Originale bleiben, wo sie sind).
+Der Agent des Eigentümers (Codex mit der Bilderzeugung von ChatGPT) hat 20 Bilder erzeugt, sie aber vor seinem Nutzungslimit nicht mehr abgelegt. Sie lagen unbenannt in `%USERPROFILE%\.codex\generated_images`. Zugeordnet, nachgezählt und unter den Kartennamen in den Zielordner **kopiert** (die Originale bleiben, wo sie sind).
 
 - **Anzahl der Kelche:** bei allen 14 richtig. Von der Zehn gab es einen ersten Versuch mit zwölf Kelchen; genommen ist der zweite mit zehn.
-- **Bei sieben Karten gab es zwei Fassungen.** Genommen ist jeweils die spätere, in der die Kelche weiter vom Rand weg stehen (Fünf, Sechs, Sieben, Neun, Zehn, Königin). Ausnahme: beim Ritter die erste, weil der Kelch dort erkennbar groß ist (mit einem Vollmond, den die Kartenzeile nicht nennt). Die nicht genommenen Fassungen liegen in `cups_varianten`.
+- **Bei sieben Karten gab es zwei Fassungen.** Genommen ist jeweils die spätere, in der die Kelche weiter vom Rand weg stehen (Fünf, Sechs, Sieben, Neun, Zehn, Königin). Ausnahme: beim Ritter die erste, weil der Kelch dort erkennbar groß ist (mit einem Vollmond, den die Kartenzeile nicht nennt). Die nicht genommenen Fassungen liegen in `cups\_varianten`.
 - **Derselbe Kelch auf 13 Karten** (der Pokal von „Mäßigkeit“). Nur das Ass zeigt eine weite flache Schale.
 - **Lichtfamilien eingehalten:** Fünf und Acht sind dunkel, Vier, Sieben und die drei Hofkarten in der Dämmerung, kein Sonnenuntergang als Standard.
 - **Kein Mensch, kein Text.** Auf der Drei ragt oben links Laub mit Früchten in die Ecke; das verdeckt der Rahmen.
 - **Klein dargestellt** sind die Kelche auf Sechs, Sieben, Neun und Zehn. In Kartengröße zählbar, in einer Legung auf dem Handy nicht; dort steht der Name unter der Karte.
 
-**Offen:** Durchsicht durch den Eigentümer; ob das Ass mit dem Pokal der anderen Karten neu erzeugt werden soll (Empfehlung: lassen). Es fehlen noch 39 Bilder: je 13 Stäbe, Schwerter und Münzen.
+**Offen:** Durchsicht durch den Eigentümer; ob das Ass mit dem Pokal der anderen Karten neu erzeugt werden soll (Empfehlung: lassen).
+
+## Stand der Stäbe und Schwerter (04.12.2026, D-127, S-124)
+
+**Alle 14 Stab-Karten und alle 14 Schwert-Karten liegen als PNG-Master vor**, vom Eigentümer unter den Kartennamen abgelegt in `%USERPROFILE%\Documents\ARCANA-Assets\minor-masters\wands` und `…\swords`. Nur geprüft, nichts eingebaut. Mit Rahmen angesehen: `docs/evidence/b9-staebe/staebe-14-im-rahmen.webp`, `docs/evidence/b9-schwerter/schwerter-14-im-rahmen.webp`.
+
+**Technisch (alle 28):** PNG, 1024 × 1536, RGB ohne Transparenz, 2,1 bis 2,9 MB, richtige Dateinamen, keine Dublette (SHA-256 verglichen), keine Signatur und kein Wasserzeichen in den Ecken.
+
+**Inhalt (alle 28 einzeln im Rahmen angesehen, sechs Karten in der Vergrößerung nachgezählt):**
+
+- **Anzahl der Gegenstände:** bei allen 28 richtig, auch bei Stäbe 5, 7, 8 und 10 und Schwerter 6 und 7.
+- **Kein Mensch, kein Gesicht, kein Text.** Tiere nur, wo die Kartenzeile sie nennt (Pferde, Katze, Salamander, Vögel).
+- **Gegenstände einheitlich:** der Stab mit grünen Knospen auf allen 14 Karten; das Schwert auf allen 14 mit rundem Messingknauf, umwickeltem Griff und Messing-Parierstange.
+- **Rahmen:** Medaillon und Titelplakette verdecken bei keiner Karte etwas Wichtiges.
+- **Stil:** passt zum Deck v2 und zu den Kelchen (nebeneinander in Legungsgröße verglichen).
+
+**Kleine Abweichungen, keine davon ein Grund zum Neu-Erzeugen:**
+
+| Karte | Befund | Urteil |
+|---|---|---|
+| `card-wands-10` | Als SHADOW bestellt, gemalt ist eine Abenddämmerung (2 % fast schwarze Fläche, die übrigen dunklen Karten haben 27 bis 77 %). Die Stäbe sind dicker als auf den anderen Karten, eher Rundhölzer | verwendbar; die dunkelste Karte der Stäbe bleibt sie |
+| `card-swords-queen` | Als TWILIGHT bestellt, gemalt ist ein heller Morgenhimmel („clear pale sky“ steht in der Kartenzeile). Die einzige helle Karte der Schwerter | verwendbar, passt zur Bedeutung |
+| `card-swords-knight` | Das Pferd ist klein im Bild (rund die Hälfte der Breite), viel kleiner als bei Stäben und Kelchen; das Schwert am Sattel ist in Legungsgröße kaum zu sehen | verwendbar; wer die drei Ritter gleich groß will, erzeugt diesen neu |
+| `card-swords-04` | Das Fenster sitzt am linken Rand, die Rahmenlinien laufen darüber | verwendbar |
+| `card-wands-04` | Die Bänder links reichen bis unter den Rahmen | verwendbar |
+| `card-swords-06`, `card-swords-08` | Schwerter klein dargestellt; in Kartengröße zählbar, in einer Legung auf dem Handy nicht (wie Kelche 6, 7, 9, 10). Dort steht der Name unter der Karte | verwendbar |
+| Stäbe insgesamt | Elf der 14 Karten haben denselben pfirsich-violetten Himmel; in Legungsgröße unterscheiden sie sich vor allem durch die Anordnung der Stäbe | verwendbar, die Farbe ist dadurch gut erkennbar |
+
+**Offen:** Durchsicht durch den Eigentümer.
+
+## Stand der Münzen (05.12.2026, D-128, S-125)
+
+**Alle 14 Münz-Karten liegen als PNG-Master vor** in `%USERPROFILE%\Documents\ARCANA-Assets\minor-masters\coins`. Nur geprüft, nichts eingebaut. Mit Rahmen angesehen: `docs/evidence/b9-muenzen/muenzen-14-im-rahmen.webp`. Die vier Hofkarten lagen zuerst unbenannt im Ordner des Bildgenerators; der Agent des Eigentümers hat sie abgelegt, die abgelegten Dateien sind dieselben, die ich dort geprüft habe (SHA-256 verglichen).
+
+- **Technisch:** PNG, 1024 × 1536, RGB, richtige Namen, keine Dublette unter allen 56.
+- **Anzahl der Münzen:** bei allen 14 richtig (Sieben, Acht und Neun gezählt: sieben im Weinstock; sechs am Pfosten, eine auf der Bank, eine am Fuß; sechs links und drei rechts).
+- **Kein Mensch, kein Text.** Tiere wie bestellt: Falke, Hunde, Pferd, Kaninchen.
+- **Die Münze ist überall dieselbe:** Gold mit einem fünfzackigen Stern.
+- **Lichtfamilien eingehalten:** die Fünf ist wirklich dunkel (45 % fast schwarze Fläche), Vier und Ritter in der Dämmerung.
+- **Rahmen:** Medaillon und Titelplakette verdecken nichts Wichtiges.
+- **Kleine Abweichungen, kein Grund zum Neu-Erzeugen:** die Waage der Sechs hängt an einem Ast mit Weinlaub statt an einem Balken; beim Ritter ist die Münze auf dem Sattel in Legungsgröße kaum zu sehen; von der Acht gibt es eine frühere Fassung im Ordner des Bildgenerators, abgelegt ist die spätere, in der der Pfosten weiter vom Rand steht.
+
+## Gesamturteil über alle 56 (05.12.2026)
+
+Alle 56 Karten sind verwendbar. **Ändern muss man keine.** Wer möchte, erzeugt eine neu: den Ritter der Schwerter (das Pferd ist deutlich kleiner als bei den drei anderen Rittern). Bewusst gelassen: das Ass der Kelche (flache Schale statt Pokal), Stäbe 10 (Dämmerung statt dunkel), Königin der Schwerter (hell statt Dämmerung).
 
 ## Hinweise
 
