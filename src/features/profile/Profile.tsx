@@ -1,4 +1,4 @@
-import { useContext, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { navigate, type ParsedRoute } from '../../app/router.ts';
 import { factsOf, useApp } from '../../app/store.tsx';
 import { useModules } from '../../app/useModules.ts';
@@ -28,6 +28,7 @@ import { moment, setSoundsEnabled } from '../../platform/feedback.ts';
 import { hapticsSupported, pulse, setHapticsEnabled } from '../../platform/haptics.ts';
 import { onRadioGroupKey } from '../../ui/radiogroup.ts';
 import { reminderSupported } from '../../platform/native.ts';
+import { openStorePage, ratingAvailable } from '../../platform/rating.ts';
 import { DailyReminder } from './DailyReminder.tsx';
 
 export { APP_VERSION };
@@ -264,6 +265,17 @@ export function Settings({ parsed }: { parsed: ParsedRoute }) {
   const guard = useGuard();
   const locale = state.settings.locale;
   const [confirm, setConfirm] = useState(false);
+  // 0.9.3: "Rate ARCANA" exists only in the Android app installed from Google Play.
+  const [canRate, setCanRate] = useState(false);
+  useEffect(() => {
+    let live = true;
+    void ratingAvailable().then((ok) => {
+      if (live) setCanRate(ok);
+    });
+    return () => {
+      live = false;
+    };
+  }, []);
 
   const wipe = async () => {
     setConfirm(false);
@@ -449,6 +461,15 @@ export function Settings({ parsed }: { parsed: ParsedRoute }) {
           <p className="small">{t.profile.aboutBody}</p>
           <p className="small">{t.profile.aboutNote}</p>
         </div>
+        {canRate ? (
+          <button type="button" className="row-link" onClick={() => void openStorePage()}>
+            <span className="row-link__text">
+              <span>{s.rating.row}</span>
+              <span className="small">{s.rating.rowHint}</span>
+            </span>
+            <span aria-hidden="true">›</span>
+          </button>
+        ) : null}
         <button type="button" className="row-link" onClick={() => navigate('/me/licenses')}>
           <span className="row-link__text">
             <span>{s.licenses.row}</span>

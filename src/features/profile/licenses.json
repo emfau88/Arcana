@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30",
+ "generated": "2026-12-04",
  "web": [
   {
    "name": "@capacitor/android",
@@ -370,6 +370,16 @@
    "id": "com.google.android.gms:play-services-tasks",
    "version": "18.2.0",
    "license": "Android Software Development Kit License"
+  },
+  {
+   "id": "com.google.android.play:core-common",
+   "version": "2.0.4",
+   "license": "Play Core Software Development Kit Terms of Service"
+  },
+  {
+   "id": "com.google.android.play:review",
+   "version": "2.0.2",
+   "license": "Play Core Software Development Kit Terms of Service"
   },
   {
    "id": "com.google.firebase:firebase-encoders",

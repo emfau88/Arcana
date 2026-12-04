@@ -88,6 +88,8 @@ const KNOWN = {
   // published by Google: the SDK license for Play libraries, Apache 2.0 for the open-source parts).
   'com.android.billingclient:billing': ANDROID_SDK,
   'com.google.android.gms:*': ANDROID_SDK,
+  // 0.9.3, the rating dialog of Google Play (Play In-App Review) and its common part.
+  'com.google.android.play:*': { name: 'Play Core Software Development Kit Terms of Service', url: 'https://developer.android.com/guide/playcore/license' },
   'com.google.android.datatransport:*': APACHE,
   'com.google.firebase:firebase-encoders*': APACHE,
   'javax.inject:javax.inject': APACHE,

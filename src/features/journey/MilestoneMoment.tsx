@@ -3,6 +3,7 @@ import { moment } from '../../platform/feedback.ts';
 import { navigate } from '../../app/router.ts';
 import { useApp } from '../../app/store.tsx';
 import { useModules } from '../../app/useModules.ts';
+import { useRatingAsk } from '../../app/useRatingAsk.ts';
 import { milestoneTextKey } from '../../domain/journey.ts';
 import { isCardBackId } from '../../domain/cardbacks.ts';
 import { milestoneAt, type Reward } from '../../domain/progress.ts';
@@ -52,6 +53,7 @@ export function onlyNewThings(rewards: ReadonlyArray<Reward>): boolean {
 export function MilestoneMoment({ milestone, rewards }: { milestone: { day: number; key: string }; rewards: Reward[] }) {
   const { t, tx, actions } = useApp();
   useModules(['journey']);
+  const askForRating = useRatingAsk();
   // 0.8.1: a milestone is felt and heard once when it appears.
   useEffect(() => {
     moment('milestone');
@@ -95,7 +97,8 @@ export function MilestoneMoment({ milestone, rewards }: { milestone: { day: numb
         <button type="button" className="btn btn--ghost" onClick={() => close(() => navigate(target))}>
           {t.milestone.view}
         </button>
-        <button type="button" className="btn btn--quiet" onClick={() => close()}>
+        {/* 0.9.3: a milestone taken in is a good moment for the rating request (from journey day 5). */}
+        <button type="button" className="btn btn--quiet" onClick={() => close(askForRating)}>
           {t.milestone.dismiss}
         </button>
       </div>

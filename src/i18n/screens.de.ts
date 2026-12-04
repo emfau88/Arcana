@@ -450,6 +450,11 @@ export const screensDe = {
     row: 'Lizenzen',
     rowHint: 'Software und Schriften anderer',
     intro: 'ARCANA enthält Software und Schriften anderer, die unter freien Lizenzen stehen. Hier stehen sie mit ihren Lizenztexten.',
+  /* 0.9.3: the store entry for a rating, only in the Android app from Google Play. */
+  rating: {
+    row: 'Arcana bewerten',
+    rowHint: 'Öffnet den Eintrag bei Google Play',
+  },
     ownTitle: 'Eigene Werke',
     own: 'Texte, Icons, Sigillen und Vektorgrafiken sind eigene Werke von ARCANA. Die Bilder der Karten, Welten, Porträts und Symbole entstanden für ARCANA mit dem Bildgenerator von OpenAI.',
     fontsTitle: 'Schriften',

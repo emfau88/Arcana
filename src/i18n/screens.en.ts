@@ -435,6 +435,10 @@ export const screensEn: ScreenMessages = {
     title: 'Licences',
     row: 'Licences',
     rowHint: 'Software and fonts by others',
+  rating: {
+    row: 'Rate Arcana',
+    rowHint: 'Opens the listing on Google Play',
+  },
     intro: 'ARCANA contains software and fonts by others that are under free licences. Here they are with their licence texts.',
     ownTitle: 'Own works',
     own: 'Texts, icons, sigils and vector graphics are ARCANA’s own works. The images of the cards, worlds, portraits and symbols were made for ARCANA with OpenAI’s image generator.',

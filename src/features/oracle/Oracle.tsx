@@ -13,6 +13,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { navigate, onSceneBack } from '../../app/router.ts';
 import { factsOf, useApp } from '../../app/store.tsx';
 import { useModules } from '../../app/useModules.ts';
+import { useRatingAsk } from '../../app/useRatingAsk.ts';
 import { findCard, getTheme, resolveTheme } from '../../content/index.ts';
 import { composeDraft, isFullyRevealed } from '../../domain/oracle.ts';
 import { journeyDayToday } from '../../domain/progress.ts';
@@ -233,6 +234,7 @@ function DraftReading({
 }) {
   const { t, pack, state, actions } = useApp();
   const toast = useToast();
+  const askForRating = useRatingAsk();
   const locale = state.settings.locale;
   // The names and questions of the spread, also for a draft restored after a restart.
   useModules(['spreads']);
@@ -312,6 +314,8 @@ function DraftReading({
     try {
       const reading = await actions.saveReading();
       onSaved(reading.id);
+      // 0.9.3: a saved reading is a good moment for the rating request (never before or inside one).
+      askForRating();
     } catch {
       toast(t.errors.writeFailed, 'error');
       setSaving(false);
