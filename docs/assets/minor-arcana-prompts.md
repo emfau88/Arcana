@@ -44,6 +44,8 @@ FOLLOW THE BRIEF: paint the scene exactly as the brief describes it. Keep the de
 
 LIGHT RULE: use the light family the brief names. Do not put a setting sun on the horizon unless the brief asks for it. SHADOW cards are truly dark, with large near-black areas and one small warm light.
 
+FRAME RULE: a card frame is added later. A round medallion covers the top centre and a title plaque covers the bottom centre, and frame lines run along all four edges. So nothing that matters may sit in the top 15%, the bottom 19% or the outer 8% on either side: arches, treetops and the heads of objects end below the top 15%.
+
 SCALE RULE: suit objects have their real-world size in the scene and rest on or in something (ground, stone, wall, branch) unless the brief says they float or fly.
 
 COUNTING RULE: when a brief says "exactly N", paint exactly N of that object, each one fully visible and clearly separate, arranged as described so they can be counted at a glance. No extra copies in the background, in reflections or as ornaments.
@@ -275,7 +277,7 @@ CARD card-coins-09 · LIGHT. A walled garden heavy with ripe grapes. Exactly nin
 ```
 
 ```text
-CARD card-coins-10 · LIGHT. An old stone gateway seen from the front opens onto a family courtyard with a tower. Exactly ten coins are inlaid in the stones of the arch itself, one coin per stone, in a single row that follows the curve of the arch; each coin is no wider than one arch stone. No coins float. Two white dogs lie on the paving in the gateway. Late light, lasting wealth and belonging.
+CARD card-coins-10 · LIGHT. An old stone gateway seen from the front opens onto a family courtyard with a tower. The arch is built of exactly ten wedge-shaped stones, five on the left half and five on the right half, with a plain joint and no stone at the very top. Exactly ten coins are inlaid in the arch, one coin in each stone: five on the left, five on the right. The whole arch, pillars included, sits inside the central 80% of the width, and its highest point lies clearly below the top fifth of the picture, with open sky above it. No coins float. Two white dogs lie on the paving in the gateway. Late light, lasting wealth and belonging.
 ```
 
 ```text
@@ -296,16 +298,18 @@ CARD card-coins-king · LIGHT. A broad stone throne overgrown with grapevines st
 
 ## Stand der Stilprobe (04.12.2026)
 
-Drei von vier Bildern liegen vor (im Chat gezeigt), mit Rahmen neben Deck v2 gelegt: `docs/evidence/b9-stilprobe/vergleich-3-von-4.webp`.
+Zwei Runden, je im Chat gezeigt und mit Rahmen neben Deck v2 gelegt: `docs/evidence/b9-stilprobe/vergleich-3-von-4.webp` (Runde 1), `vergleich-runde-2.webp` und `coins-10-runde-2-oben.webp` (Runde 2).
 
 | Karte | Stil | Inhalt | Urteil |
 |---|---|---|---|
-| `card-cups-01` | passt (derselbe Kelch wie auf „Mäßigkeit“) | ein Lichtstrahl statt fünf Wasserfäden | **annehmen** |
-| `card-swords-03` | passt | Herz und Regen fehlen, die Karte liest sich ruhig statt traurig; Dämmerung statt der dunklen Lichtfamilie | **neu erzeugen** |
-| `card-coins-10` | passt, aber das vollste Bild | Anzahl stimmt (10); Münzen schweben als großer Ring statt im Torbogen zu sitzen, Hunde fehlen | **noch ein Versuch**, sonst annehmbar |
-| `card-wands-knight` | – | – | **fehlt noch** (entscheidet über die Hofkarten) |
+| `card-cups-01` | passt (derselbe Kelch wie auf „Mäßigkeit“) | ein Lichtstrahl statt fünf Wasserfäden | **angenommen** (Runde 1) |
+| `card-swords-03` | passt, wirklich dunkel | Herz aus rotem Glas, drei Schwerter, Regen; alles in der Schutzzone | **angenommen** (Runde 2; Runde 1 ohne Herz und Regen) |
+| `card-wands-knight` | passt (neben „Die Kraft“) | Pferd ohne Reiter, Satteldecke, ein Stab mit Knospen; auf dem Sattel feine Prägung, die wie Zeichen aussieht, in Kartengröße nicht lesbar | **angenommen** (Runde 2); das System der Hofkarten trägt |
+| `card-coins-10` | passt, Hunde und Hof sind da | **neun** Münzen statt zehn; der Bogen reicht bis an den oberen Rand, das Medaillon verdeckt die oberste Münze, die Rahmenlinien schneiden die äußeren | **neu erzeugen** mit der geänderten Kartenzeile (fünf links, fünf rechts, Bogen tiefer und schmaler) |
 
-Daraus in den Master-Prompt übernommen: Kartenzeile wörtlich umsetzen, Lichtfamilie einhalten (kein Sonnenuntergang als Standard), Gegenstände in echter Größe. Der Kelch folgt jetzt der Karte „Mäßigkeit“.
+In den Master-Prompt übernommen: Kartenzeile wörtlich umsetzen, Lichtfamilie einhalten (kein Sonnenuntergang als Standard), Gegenstände in echter Größe (Runde 1); Rahmenregel mit Medaillon, Plakette und Rändern (Runde 2). Der Kelch folgt der Karte „Mäßigkeit“.
+
+**Empfehlung zu E24:** Hofkarten ohne Figuren so bauen wie in den Kartenzeilen. Entscheidung beim Eigentümer.
 
 ## Hinweise
 
