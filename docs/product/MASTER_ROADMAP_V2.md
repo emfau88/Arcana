@@ -407,7 +407,7 @@ Zuerst, wirkt direkt auf Käufe:
 - [x] Store-Text an die Kaufseite angepasst, zur Prüfung gesendet am 03.12.2026 (D-118, S-116)
 - [x] Deutscher Store-Eintrag angelegt (nur Texte), zur Prüfung gesendet am 03.12.2026 (D-118, S-116)
 - [ ] Prüfung der Store-Einträge bei Google bestanden
-- [ ] Store-Bilder erneuert (Mond-Kachel, größere Tageskarte, neues Orakel): deutsche Bilder erstellt und am 03.12.2026 zur Prüfung gesendet (D-119, S-117), Ergebnis offen; englische Bilder erstellt und am 04.12.2026 zur Prüfung gesendet (D-120, S-118), Ergebnis offen; deutsche Store-Grafik offen
+- [ ] Store-Bilder erneuert (Mond-Kachel, größere Tageskarte, neues Orakel): deutsche Bilder erstellt und am 03.12.2026 zur Prüfung gesendet (D-119, S-117), Ergebnis offen; englische Bilder erstellt und am 04.12.2026 zur Prüfung gesendet (D-120, S-118), Ergebnis offen; deutsche Store-Grafik erstellt und am 04.12.2026 im deutschen Eintrag gespeichert (D-121, S-119), Einreichen offen
 
 Danach, macht Premium überzeugender (`PREMIUM_PLAN.md`):
 

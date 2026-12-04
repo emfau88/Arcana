@@ -2,6 +2,8 @@
 
 > **Stand 04.12.2026, englische Bilder (D-120, S-118):** Der englische Eintrag hat sieben neue Telefon-Screenshots (in der Console `01-today-en-v2.png` bis `07-grimoire-en-v2.png`, das Archetyp-Bild unverändert als `02-archetype-en.png`), am 04.12.2026 zur Prüfung gesendet, Ergebnis offen. Vorschau: `docs/store/preview/screenshots-row-en.webp`.
 
+> **Stand 04.12.2026, deutsche Store-Grafik (D-121, S-119):** Der deutsche Eintrag hat eine eigene Vorstellungsgrafik mit deutschem Text (`store-feature-1024x500-v2-de.png`, erzeugt mit `scripts/store-feature-de.mjs` aus der gelieferten Grafik), gespeichert, noch nicht zur Prüfung gesendet. Das Icon kommt weiter vom englischen Standard-Eintrag.
+>
 > **Stand 03.12.2026, deutsche Bilder (D-119, S-117):** Der deutsche Eintrag hat sieben eigene Telefon-Screenshots (`01-today-de.png` bis `07-grimoire-de.png`, erzeugt mit `scripts/store-shots.mjs --locale de`), am 03.12.2026 zur Prüfung gesendet, Ergebnis offen. Icon und Store-Grafik kommen weiter vom englischen Standard-Eintrag. Vorschau: `docs/store/preview/screenshots-row-de.webp`.
 
 > **Stand 03.12.2026 (D-118, S-116):** Die englische Beschreibung in der Console ist die Fassung aus `listing.json` von heute (2.917 Zeichen: Orakel in Schritten, Mond, Premium in den Worten der Kaufseite). Ein deutscher Eintrag (de-DE) ist angelegt, nur mit Texten (Name 30, Kurzbeschreibung 76, Beschreibung 3.002 Zeichen); die Bilder kommen vom englischen Standard-Eintrag. Beides ist zur Prüfung gesendet, Ergebnis offen. 0.9.2 ist live.

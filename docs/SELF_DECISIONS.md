@@ -122,6 +122,7 @@ Nicht hier, sondern weiter beim Eigentümer: Veröffentlichung, Kosten, Billing,
 | S-116 | 03.12.2026 | Store-Text und deutscher Store-Eintrag (D-118) | Grundlage ist die ausführlichere Fassung aus `listing-next.json` (Orakel in Schritten, Mond), nicht die ältere; Premium-Absatz in den Worten der Kaufseite; „Thema wählen“ vor „Legung wählen“; „Was euch hilft“ noch nicht im Store; deutscher Eintrag nur mit Texten, Bilder kommen vom englischen | D-118, D-110, S-93 |
 | S-117 | 03.12.2026 | Deutsche Store-Bilder (D-119) | Sieben Telefon-Screenshots aus der aktuellen App statt sechs, neu ist der Mond; Icon und Store-Grafik bleiben die gemeinsamen (Grafik mit englischem Text, deutsche Fassung offen); im deutschen Eintrag gespeichert und nach eigener Freigabe zur Prüfung gesendet; englische Bilder unverändert | D-119, S-116 |
 | S-118 | 04.12.2026 | Englische Store-Bilder neu (D-120) | Dieselben sieben Motive wie im deutschen Eintrag, aus dem Stand von `main`; im englischen Eintrag gespeichert und nach eigener Freigabe zur Prüfung gesendet; die sechs alten Bilder bleiben in der Asset-Bibliothek | D-120, S-117 |
+| S-119 | 04.12.2026 | Deutsche Store-Grafik (D-121) | Aus der gelieferten Grafik gebaut statt ein neues Bild anzufordern: nur die Textpixel übermalt, deutscher Text in Palatino gesetzt; „Guidance“ als „Orientierung“; im deutschen Eintrag gespeichert, nicht eingereicht | D-121, S-117 |
 
 ## Nachprüfen (Prüfliste für den Eigentümer)
 
@@ -1834,3 +1835,15 @@ Die Texte schreibt der Agent im Auftrag des Eigentümers (D-62); wie bei der Rei
 5. **KI-Kennzeichnung nicht angefasst** (steht weiter auf „kennzeichnen“, siehe S-117).
 
 **Geprüft:** Vorher-Nachher-Bild angesehen; Namen und Reihenfolge im englischen Eintrag über den Seitentext gelesen (01 bis 07), „gespeichert“ bestätigt. **Nicht geprüft:** die Console per Bildschirmfoto, der Auftritt im Play Store.
+
+## S-119 · Deutsche Store-Grafik (D-121)
+
+**Auftrag:** die Store-Grafik für den deutschen Eintrag („dann mach das mit der store-grafik bitte“, D-121). Die gelieferte Grafik trägt englischen Text im Bild. Selbst entschieden:
+
+1. **Aus der vorhandenen Grafik gebaut, kein neues Bild angefordert.** `scripts/store-feature-de.mjs` ersetzt nur die hellen Textpixel (samt Schein) durch die Umgebung, das Gemälde zwischen den Buchstaben bleibt. Alternative: ein neues Bild ohne Text vom Eigentümer (verworfen: dauert länger, und das Ergebnis hier ist sauber; ein erster Versuch mit flächigem Übermalen zeigte sichtbare Rechtecke und ist verworfen).
+2. **Text:** „Entdecke, was die Karten zeigen.“, „Tägliches Tarot · Persönliche Archetypen“, „Einsicht“, „Orientierung“, „Wachstum“. „Guidance“ ist „Orientierung“, nicht „Führung“ (die App führt niemanden und sagt nichts voraus). Schriftzug ARCANA und Symbole unverändert.
+3. **Schrift Palatino** (auf dem Rechner vorhanden, der Schrift im Original ähnlich, nicht dieselbe). Alternative: eine Schrift nachladen (verworfen: kein Gewinn für ein Bild dieser Größe).
+4. **Im deutschen Eintrag gespeichert, nicht eingereicht.** Der Eigentümer hat das Hochladen freigegeben („Ja, hochladen“); das Senden zur Prüfung wartet auf sein Wort. In „Veröffentlichung – Übersicht“ steht dafür 1 Änderung bereit.
+5. **Datei** außerhalb des Repos wie die anderen Store-Dateien: `store-out/store-feature-1024x500-v2-de.png`. KI-Kennzeichnung nicht angefasst (siehe S-117).
+
+**Geprüft:** Bild angesehen (mit und ohne Text); im deutschen Eintrag über den Seitentext gelesen: Vorstellungsgrafik „1 von 1“, `store-feature-1024x500-v2-de.png`, 1024x500, „Änderung gespeichert“. Dabei gesehen: „Zuletzt veröffentlicht am 4. Dezember 2026“, eine laufende Prüfung stand nicht mehr da. **Nicht geprüft:** der Auftritt im Play Store.
