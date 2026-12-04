@@ -1,6 +1,6 @@
 # Store-Eintrag bei Google Play (Entwurf)
 
-> **Stand 04.12.2026, englische Bilder (D-120, S-118):** Der englische Eintrag hat sieben neue Telefon-Screenshots (in der Console `01-today-en-v2.png` bis `07-grimoire-en-v2.png`, das Archetyp-Bild unverändert als `02-archetype-en.png`), gespeichert, noch nicht zur Prüfung gesendet. Vorschau: `docs/store/preview/screenshots-row-en.webp`.
+> **Stand 04.12.2026, englische Bilder (D-120, S-118):** Der englische Eintrag hat sieben neue Telefon-Screenshots (in der Console `01-today-en-v2.png` bis `07-grimoire-en-v2.png`, das Archetyp-Bild unverändert als `02-archetype-en.png`), am 04.12.2026 zur Prüfung gesendet, Ergebnis offen. Vorschau: `docs/store/preview/screenshots-row-en.webp`.
 
 > **Stand 03.12.2026, deutsche Bilder (D-119, S-117):** Der deutsche Eintrag hat sieben eigene Telefon-Screenshots (`01-today-de.png` bis `07-grimoire-de.png`, erzeugt mit `scripts/store-shots.mjs --locale de`), am 03.12.2026 zur Prüfung gesendet, Ergebnis offen. Icon und Store-Grafik kommen weiter vom englischen Standard-Eintrag. Vorschau: `docs/store/preview/screenshots-row-de.webp`.
 
