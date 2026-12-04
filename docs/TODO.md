@@ -1,6 +1,6 @@
 # TODO · Aufgabenliste nach Dringlichkeit
 
-**Stand:** 04.12.2026 · **Live:** 0.9.2 bei Google Play · **Bei Google in Prüfung:** 0.9.3 (Produktion, Roll-out 100 %; auf `main` als #39, Merge `de88f58`, Tag `v0.9.3`).
+**Stand:** 05.12.2026 · **Live:** 0.9.2 bei Google Play · **Bei Google in Prüfung:** 0.9.3 (Produktion, Roll-out 100 %; auf `main` als #39, Merge `de88f58`, Tag `v0.9.3`).
 
 Diese Liste ist die **eine geordnete Arbeitsliste** aus dem Audit vom 04.12.2026 (D-122, S-120). Sie sagt, was als Nächstes dran ist und warum. Einzelheiten stehen in den verlinkten Plänen; die Checklisten je Paket bleiben in `docs/product/MASTER_ROADMAP_V2.md` §0.1.
 
@@ -65,24 +65,24 @@ Reihenfolge nach Wirkung auf Käufe.
 - [ ] **Anlässe nutzen**: Neumond 07.01.2027 (Mond-Funktion), danach jeder Neu- und Vollmond
 - [ ] **Nach 300–500 Installationen** über bezahlte Werbung und den Preis (Test mit 6,99–7,99 €) entscheiden. Vorher nicht: Bei 4,99 € einmalig trägt eine bezahlte Installation sich rechnerisch nicht
 
-## Stufe D · Kleine Arkana (läuft parallel, beginnt mit den Bildern)
+## Stufe D · Kleine Arkana (Stufe 1 und 2 zum Bauen freigegeben am 05.12.2026, D-128)
 
-Plan: `docs/product/MINOR_ARCANA_PLAN.md`. Prompts: `docs/assets/minor-arcana-prompts.md`.
+Plan mit Bulks KA0 bis KA9: `docs/product/MINOR_ARCANA_PLAN.md`. Prompts und Befund der Bilder: `docs/assets/minor-arcana-prompts.md`. Gebaut wird auf `feature/ka-kleine-arkana`; **nichts wird bei Google hochgeladen, nichts gemergt**.
 
 - [x] **Stilprobe** mit vier Karten erzeugt und mit Rahmen geprüft (04.12.2026, `docs/evidence/b9-stilprobe/`)
 - [ ] Stilprobe und Hofkarten ohne Figuren freigeben (E, E24); Empfehlung: ja. Mit den 43 gelieferten Karten ist das System schon durchgehend so umgesetzt
-- [ ] Die übrigen 52 Bilder in vier Lieferungen (E): **43 von 56 liegen vor** (Stand 04.12.2026, D-127, S-124)
+- [x] Die übrigen 52 Bilder in vier Lieferungen (E): **alle 56 liegen vor und sind geprüft** (05.12.2026, D-127, D-128, S-124, S-125); keine Karte muss neu
   - [x] Kelche (14): geliefert, nachgezählt, mit Rahmen angesehen (`docs/evidence/b9-kelche/`)
   - [x] Stäbe (14): geliefert, nachgezählt, mit Rahmen angesehen (`docs/evidence/b9-staebe/`); verwendbar, keine Karte muss neu
   - [x] Schwerter (14): geliefert, nachgezählt, mit Rahmen angesehen (`docs/evidence/b9-schwerter/`); verwendbar, keine Karte muss neu
-  - [ ] Münzen (14): nur die Zehn liegt vor, 13 fehlen (laut Eigentümer in Arbeit)
+  - [x] Münzen (14): geliefert, nachgezählt, mit Rahmen angesehen (`docs/evidence/b9-muenzen/`)
   - Befund je Karte und die kleinen Abweichungen: `docs/assets/minor-arcana-prompts.md`, Abschnitte „Stand der …“
-- [ ] Durchsicht der gelieferten Karten durch den Eigentümer (die drei Kontaktbögen genügen)
-- [ ] Export als WebP mit Rahmen, Kontaktbogen aller 78, Eintrag in `docs/ASSET_LICENSES.md` (A, wenn die Münzen da sind; **noch nichts exportiert oder eingebaut**)
-- [ ] **Stufe 1** · alle 78 Karten im Orakel und im Grimoire (1.1, 5–6 Sitzungen)
-- [ ] Store-Eintrag: „78 Tarotkarten“, „Kleine Arkana“
-- [ ] **Stufe 2** · Tageskarte wahlweise aus 78 (1.1.x)
-- [ ] **Stufe 3** · Vertiefung und Linsen für die Kleinen (1.2)
+- [ ] Durchsicht der gelieferten Karten durch den Eigentümer (die vier Kontaktbögen genügen); wahlweise den Ritter der Schwerter neu erzeugen
+- [ ] **Stufe 1** · alle 78 Karten im Orakel und im Grimoire (Bulks KA0 bis KA5)
+- [ ] **Stufe 2** · Tageskarte wahlweise aus 78, Premium-Schatten für die Kleinen (Bulks KA6 bis KA8), direkt nach Stufe 1
+- [ ] Gate und Pull Request (KA9); danach auf Zuruf: Durchsicht von Medaillon und Texten (E), Version, Upload, Store-Eintrag „78 Tarotkarten“
+- [ ] **Stufe 3** · Vertiefung und Linsen für die Kleinen (später, eigenes Paket)
+- Für später vermerkt, nicht beschlossen (`MINOR_ARCANA_PLAN.md` §8): **Menschen auf den Karten** (E28; träfe vor allem die 16 Hofkarten und 28 Karten, deren Bedeutung klassisch an einer Figur hängt), **umgekehrte Karten** als Einstellung (E29), **Keltisches Kreuz** (E30), Tageskarte standardmäßig aus 78 nach Stufe 3
 
 ## Stufe E · Danach, nach Zahlen
 

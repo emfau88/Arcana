@@ -1,6 +1,6 @@
 # ARCANA · Prompts für die 56 Karten der Kleinen Arkana (Bulk B9)
 
-**Stand:** 04.12.2026 · **Status:** 43 von 56 Bildern liegen als Master vor und sind geprüft: Kelche, Stäbe und Schwerter vollständig, von den Münzen nur die Zehn aus der Stilprobe (D-127, S-124). Noch nichts in die App eingebaut. Einbau: `docs/product/MINOR_ARCANA_PLAN.md`.
+**Stand:** 05.12.2026 · **Status:** **alle 56 Bilder liegen als Master vor und sind geprüft** (D-127, D-128, S-124, S-125). Keine Karte muss neu erzeugt werden. Noch nichts in die App eingebaut. Einbau: `docs/product/MINOR_ARCANA_PLAN.md`.
 
 Die 56 Karten sollen aussehen wie die 22 vorhandenen (Deck v2, `docs/assets/deck-overview-v2.webp`): gemalt, ruhig, **ohne Menschen und Gesichter**, ohne Text und Zahlen im Bild. Stilblock und Lichtfamilien sind wörtlich aus `docs/assets/card-prompts.md` übernommen.
 
@@ -352,7 +352,23 @@ Der Agent des Eigentümers (Codex mit der Bilderzeugung von ChatGPT) hat 20 Bild
 | `card-swords-06`, `card-swords-08` | Schwerter klein dargestellt; in Kartengröße zählbar, in einer Legung auf dem Handy nicht (wie Kelche 6, 7, 9, 10). Dort steht der Name unter der Karte | verwendbar |
 | Stäbe insgesamt | Elf der 14 Karten haben denselben pfirsich-violetten Himmel; in Legungsgröße unterscheiden sie sich vor allem durch die Anordnung der Stäbe | verwendbar, die Farbe ist dadurch gut erkennbar |
 
-**Offen:** Durchsicht durch den Eigentümer. **Es fehlen noch 13 Bilder: die Münzen außer der Zehn** (laut Eigentümer in Arbeit).
+**Offen:** Durchsicht durch den Eigentümer.
+
+## Stand der Münzen (05.12.2026, D-128, S-125)
+
+**Alle 14 Münz-Karten liegen als PNG-Master vor** in `%USERPROFILE%\Documents\ARCANA-Assets\minor-masters\coins`. Nur geprüft, nichts eingebaut. Mit Rahmen angesehen: `docs/evidence/b9-muenzen/muenzen-14-im-rahmen.webp`. Die vier Hofkarten lagen zuerst unbenannt im Ordner des Bildgenerators; der Agent des Eigentümers hat sie abgelegt, die abgelegten Dateien sind dieselben, die ich dort geprüft habe (SHA-256 verglichen).
+
+- **Technisch:** PNG, 1024 × 1536, RGB, richtige Namen, keine Dublette unter allen 56.
+- **Anzahl der Münzen:** bei allen 14 richtig (Sieben, Acht und Neun gezählt: sieben im Weinstock; sechs am Pfosten, eine auf der Bank, eine am Fuß; sechs links und drei rechts).
+- **Kein Mensch, kein Text.** Tiere wie bestellt: Falke, Hunde, Pferd, Kaninchen.
+- **Die Münze ist überall dieselbe:** Gold mit einem fünfzackigen Stern.
+- **Lichtfamilien eingehalten:** die Fünf ist wirklich dunkel (45 % fast schwarze Fläche), Vier und Ritter in der Dämmerung.
+- **Rahmen:** Medaillon und Titelplakette verdecken nichts Wichtiges.
+- **Kleine Abweichungen, kein Grund zum Neu-Erzeugen:** die Waage der Sechs hängt an einem Ast mit Weinlaub statt an einem Balken; beim Ritter ist die Münze auf dem Sattel in Legungsgröße kaum zu sehen; von der Acht gibt es eine frühere Fassung im Ordner des Bildgenerators, abgelegt ist die spätere, in der der Pfosten weiter vom Rand steht.
+
+## Gesamturteil über alle 56 (05.12.2026)
+
+Alle 56 Karten sind verwendbar. **Ändern muss man keine.** Wer möchte, erzeugt eine neu: den Ritter der Schwerter (das Pferd ist deutlich kleiner als bei den drei anderen Rittern). Bewusst gelassen: das Ass der Kelche (flache Schale statt Pokal), Stäbe 10 (Dämmerung statt dunkel), Königin der Schwerter (hell statt Dämmerung).
 
 ## Hinweise
 
