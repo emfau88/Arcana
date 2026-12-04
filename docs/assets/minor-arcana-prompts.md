@@ -8,7 +8,7 @@ Die 56 Karten sollen aussehen wie die 22 vorhandenen (Deck v2, `docs/assets/deck
 
 1. **Zuerst die Stilprobe, nicht alle 56.** Vier Karten: `card-cups-01`, `card-swords-03`, `card-coins-10`, `card-wands-knight`. Sie decken ein Ass, eine dunkle Karte, eine Karte mit vielen Gegenständen und eine Hofkarte ab. Erst wenn die vier zum Deck passen, den Rest erzeugen.
 2. **Ein neuer Chat je Farbe** (14 Bilder). In langen Chats driftet der Stil.
-3. Im neuen Chat **drei Referenzbilder anhängen**, aus `%USERPROFILE%\Documents\ARCANA-Assets\deck-v2-masters`: `card-magician.png` (zeigt die vier Gegenstände), `card-star.png` (Dämmerung), `card-temperance.png` (Licht). Dann den **Master-Prompt** unten einfügen.
+3. Im neuen Chat **drei Referenzbilder anhängen**, aus `%USERPROFILE%\Documents\ARCANA-Assets\deck-v2-masters\png`: `card-magician.png` (zeigt die vier Gegenstände), `card-star.png` (Dämmerung), `card-temperance.png` (Licht). Dann den **Master-Prompt** unten einfügen.
 4. Danach je Nachricht **eine Kartenzeile** einfügen (`CARD card-cups-01 …`). ChatGPT erzeugt ein Bild je Nachricht.
 5. Jedes Bild gegen die **Abnahme** unten prüfen. Stimmt die Anzahl nicht: „Regenerate. There must be exactly N <Gegenstand>, arranged as described.“
 6. Speichern als **PNG mit genau dem Namen der Karte** (`card-cups-01.png`), Hochformat 1024 × 1536 oder größer, in einen Ordner je Farbe. Mir den Pfad nennen; Export, Rahmen und Prüfung übernehme ich.
