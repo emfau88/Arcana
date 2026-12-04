@@ -1,4 +1,4 @@
-// Store screenshots for Google Play (step "Veröffentlichung"): six phone screens of the real app,
+// Store screenshots for Google Play (step "Veröffentlichung"): seven phone screens of the real app,
 // each set into a 1080 × 1920 panel with a short caption, plus a preview page of the listing.
 // Usage: node --experimental-strip-types scripts/store-shots.mjs <baseUrl> <outDir> [--locale en|de]
 //          [--icon <png>] [--feature <png>]
@@ -80,6 +80,8 @@ const all = page.getByRole('button', { name: t.oracle.revealAll });
 if (await all.count()) await all.click();
 await page.waitForTimeout(1600);
 await grab('oracle');
+await go('/discover/moon');
+await grab('moon');
 await go('/me/birthdate');
 await page.locator('#birthdate-day').fill('12');
 await page.locator('#birthdate-month').fill('04');
@@ -96,7 +98,7 @@ await grab('grimoire');
 const fontDisplay = (await readFile('node_modules/@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-normal.woff2')).toString('base64');
 const fontBody = (await readFile('node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2')).toString('base64');
 const fonts = `@font-face{font-family:D;src:url(data:font/woff2;base64,${fontDisplay});font-weight:300 700}@font-face{font-family:B;src:url(data:font/woff2;base64,${fontBody});font-weight:200 800}`;
-const ORDER = ['today', 'archetype', 'message', 'oracle', 'numbers', 'grimoire'];
+const ORDER = ['today', 'archetype', 'message', 'oracle', 'moon', 'numbers', 'grimoire'];
 
 const panelCtx = await browser.newContext({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
 const panel = await panelCtx.newPage();

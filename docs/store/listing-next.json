@@ -1,5 +1,5 @@
 {
-  "_note": "Draft of 30.11.2026 for the time after 0.8.1 is live. NOT in the Play Console, not submitted. Replaces the texts in listing.json once the owner has read it; captions stay as in listing.json. de would be a new store listing (de-DE), en-US replaces the live one.",
+  "_note": "Taken over on 03.12.2026 (D-118, S-116): listing.json now holds these texts with the Premium paragraph in the words of the purchase page and the oracle steps in the order of the app; that version is in the Play Console (en-US and the new de-DE). This file stays as the draft it was.",
   "en": {
     "name": "Arcana: Daily Tarot & Oracle",
     "short": "Daily tarot card reading, numerology & angel numbers. Private, no account.",

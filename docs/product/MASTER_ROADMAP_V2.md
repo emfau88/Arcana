@@ -387,7 +387,7 @@ Mondphase, Mondkalender, Deutung, Neumond-Intention, Vollmond-Reflexion, 12 Ritu
 - [x] Pull Request nach `main`, Freigabe des Eigentümers, Merge (#30, D-115)
 - [x] E2E nach dem Merge wieder grün (S-113)
 - [x] Version 0.9.2 (versionCode 22) bei Google Play zur Prüfung eingereicht (D-115, S-113)
-- [ ] Prüfung bei Google bestanden, 0.9.2 live
+- [x] Prüfung bei Google bestanden, 0.9.2 live (gesehen am 03.12.2026)
 
 ### 0.9.3 · Premium vertiefen · Branch `feature/v093-premium-tiefe` (D-117, S-115)
 
@@ -404,9 +404,10 @@ Zuerst, wirkt direkt auf Käufe:
 
 - [ ] Echter Kauf einmal getestet (Eigentümer, Lizenztester in der Play Console; ein Agent kauft nicht)
 - [ ] Händlerstatus in der Play Console erklärt (Eigentümer, Frist 1. Februar)
-- [ ] Store-Text an die Kaufseite angepasst („four more spreads“ steht dort noch)
-- [ ] Deutscher Store-Eintrag angelegt (Text liegt in `docs/store/listing.json`)
-- [ ] Store-Bilder erneuert (Mond-Kachel, größere Tageskarte, neues Orakel)
+- [x] Store-Text an die Kaufseite angepasst, zur Prüfung gesendet am 03.12.2026 (D-118, S-116)
+- [x] Deutscher Store-Eintrag angelegt (nur Texte), zur Prüfung gesendet am 03.12.2026 (D-118, S-116)
+- [ ] Prüfung der Store-Einträge bei Google bestanden
+- [ ] Store-Bilder erneuert (Mond-Kachel, größere Tageskarte, neues Orakel): deutsche Bilder erstellt und am 03.12.2026 zur Prüfung gesendet (D-119, S-117), Ergebnis offen; englische Bilder und deutsche Store-Grafik offen
 
 Danach, macht Premium überzeugender (`PREMIUM_PLAN.md`):
 
