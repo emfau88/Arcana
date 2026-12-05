@@ -3,6 +3,7 @@
  * Pure functions over stored facts. Nothing here is stored: journey day, card levels and
  * milestones are recomputed on demand, so rule updates apply retroactively and nothing drifts.
  */
+import { isMinorId } from '../content/minor.ts';
 import { isValidDateKey, localDateKey } from './clock.ts';
 import { POSITIONS, type ActivityEvent, type CardId, type DailyRecord, type JournalEntry, type Reading, type ThemeId } from './types.ts';
 
@@ -125,6 +126,9 @@ export type CardLevel = 0 | 1 | 2 | 3 | 4;
 /** PROGRESSION_DESIGN §4. Every condition is monotonic, so a level never drops. */
 export function cardLevel(e: CardEncounters | undefined): CardLevel {
   if (!e) return 0;
+  // Minor arcana (KA5): discovered, nothing more. Levels 2–4 come with stage 3 (cards study, depth),
+  // so until then no minor shows a level, opens a layer or counts above "discovered".
+  if (isMinorId(e.cardId)) return e.days.size >= 1 ? 1 : 0;
   const level3 = e.days.size >= 4 || e.themes.size >= 3 || e.studied.part2;
   if (level3 && e.reflections >= 1) return 4;
   if (level3) return 3;

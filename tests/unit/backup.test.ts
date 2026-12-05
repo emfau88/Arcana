@@ -83,7 +83,7 @@ describe('backup format', () => {
     const snap = await repo.loadAll();
     const file = createBackup(snap, opts);
     expect(parseBackup(JSON.stringify({ ...file, schemaVersion: SCHEMA_VERSION + 1 }))).toEqual({ ok: false, problem: 'newer' });
-    expect(parseBackup(JSON.stringify({ ...file, formatVersion: 2 }))).toEqual({ ok: false, problem: 'newer' });
+    expect(parseBackup(JSON.stringify({ ...file, formatVersion: 3 }))).toEqual({ ok: false, problem: 'newer' });
     expect(await repo.loadAll()).toStrictEqual(snap);
     repo.close();
   });

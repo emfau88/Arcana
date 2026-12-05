@@ -1,4 +1,4 @@
-import { getArchetype, getCard, getTheme, resolveTheme } from '../content/index.ts';
+import { drawableIds, getArchetype, getCard, getTheme, resolveTheme } from '../content/index.ts';
 import type { ContentPack } from '../content/schema.ts';
 import { localDateKey, type Clock } from './clock.ts';
 import { LENS_VARIANT, lensSourceForDay } from './lens.ts';
@@ -24,9 +24,12 @@ import {
 /**
  * Pick today's card. Avoids repeating the most recent card when the deck allows it,
  * so consecutive days never show the same card twice in a row.
+ * KA7: from every card of the pack it is given. The store hands over the majors alone, or with the
+ * setting "all 78" the majors plus every minor whose texts are loaded; majors come first, so a pack
+ * without minors draws exactly as before.
  */
 export function drawDailyCardId(pack: ContentPack, previousCardId: CardId | null, rng: Rng): CardId {
-  const ids = pack.cards.map((c) => c.id);
+  const ids = drawableIds(pack);
   const pool = ids.length > 1 && previousCardId ? ids.filter((id) => id !== previousCardId) : ids;
   const [picked] = drawWithoutReplacement(pool, 1, rng);
   if (!picked) throw new Error('Deck is empty');
@@ -154,11 +157,8 @@ export function createDailyRecord(input: DailyInput): DailyRecord {
 /* ---------------------------------------------------------------- Reading */
 
 export function createDraft(pack: ContentPack, themeId: ThemeId, clock: Clock, rng: Rng): ReadingDraft {
-  const ids = drawWithoutReplacement(
-    pack.cards.map((c) => c.id),
-    3,
-    rng,
-  );
+  // KA4: from the majors and every minor whose texts are loaded.
+  const ids = drawWithoutReplacement(drawableIds(pack), 3, rng);
   const [a, b, c] = ids;
   if (!a || !b || !c) throw new Error('A reading needs at least three cards');
   return {

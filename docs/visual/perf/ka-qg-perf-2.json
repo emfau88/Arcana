@@ -1,0 +1,150 @@
+{
+  "measuredAt": "2026-12-05T02:17:40.947Z",
+  "baseUrl": "http://127.0.0.1:5191/",
+  "conditions": {
+    "viewport": "412x915@2",
+    "cpu": "4x",
+    "net": "40ms/10Mbit",
+    "cache": "disabled",
+    "runs": 5
+  },
+  "scenarios": {
+    "first-launch": {
+      "ready": {
+        "median": 1024,
+        "runs": [
+          1198,
+          1043,
+          869,
+          1024,
+          907
+        ]
+      },
+      "fcp": {
+        "median": 532,
+        "runs": [
+          700,
+          544,
+          512,
+          532,
+          524
+        ]
+      },
+      "lcp": {
+        "median": 824,
+        "runs": [
+          700,
+          880,
+          824,
+          856,
+          792
+        ]
+      },
+      "kb": {
+        "median": 684,
+        "runs": [
+          684,
+          684,
+          684,
+          684,
+          684
+        ]
+      },
+      "imgKb": {
+        "median": 320,
+        "runs": [
+          320,
+          320,
+          320,
+          320,
+          320
+        ]
+      }
+    },
+    "today": {
+      "ready": {
+        "median": 1204,
+        "runs": [
+          1190,
+          1269,
+          1204,
+          1158,
+          1230
+        ]
+      },
+      "fcp": {
+        "median": 528,
+        "runs": [
+          564,
+          528,
+          524,
+          516,
+          528
+        ]
+      },
+      "lcp": {
+        "median": 1092,
+        "runs": [
+          1748,
+          1108,
+          1092,
+          1048,
+          1076
+        ]
+      },
+      "kb": {
+        "median": 691,
+        "runs": [
+          750,
+          691,
+          691,
+          691,
+          691
+        ]
+      },
+      "imgKb": {
+        "median": 279,
+        "runs": [
+          347,
+          279,
+          279,
+          279,
+          279
+        ]
+      }
+    },
+    "reveal": {
+      "fps": {
+        "median": 52,
+        "runs": [
+          52
+        ]
+      },
+      "worstFrameMs": {
+        "median": 133,
+        "runs": [
+          133
+        ]
+      },
+      "jank": {
+        "median": 2,
+        "runs": [
+          2
+        ]
+      }
+    },
+    "idle": {
+      "runningAnimations": {
+        "median": 0,
+        "runs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "card": "Der Tod"
+}

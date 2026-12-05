@@ -1,9 +1,11 @@
-import { createContext, useContext } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 import { cardSrc } from '../content/assets.ts';
-import type { CardContent } from '../content/schema.ts';
+import { msUntilNextLocalDay } from '../domain/clock.ts';
+import type { CardFace } from '../content/schema.ts';
 import type { CardBackId } from '../domain/cardbacks.ts';
 import type { Locale } from '../domain/types.ts';
 import { toRoman } from '../i18n/index.ts';
+import { SuitGlyph } from './SuitGlyph.tsx';
 import './card.css';
 
 const base = import.meta.env.BASE_URL;
@@ -28,7 +30,8 @@ export function titleFit(title: string): 'm' | 'l' | 'xl' | undefined {
 }
 
 export interface OracleCardProps {
-  card: CardContent | null;
+  /** Any of the 78 cards (a minor needs no text module to be shown). */
+  card: CardFace | null;
   locale: Locale;
   faceUp: boolean;
   size: CardSize;
@@ -61,6 +64,27 @@ export function OracleCard({
 }: OracleCardProps) {
   const thumb = size === 'grid' || size === 'mini' || size === 'spread';
   const back = useContext(CardBackContext);
+  // QG-KA: the back is behind the card while it lies face up (backface-visibility), so its picture
+  // is loaded only once the card has lain face down during this mount. A card that only ever shows
+  // its face (journal, grimoire, today's card after the reveal) never loads it.
+  const [backShown, setBackShown] = useState(!faceUp);
+  if (!faceUp && !backShown) setBackShown(true);
+  // A card of the day that lies face up turns face down again on a new day (at midnight, or on the
+  // return from the background). Its back is fetched before that can happen: a minute before
+  // midnight and when the app goes into the background, so the turn never shows an empty back.
+  useEffect(() => {
+    if (backShown || size !== 'hero') return;
+    const show = () => setBackShown(true);
+    const timer = window.setTimeout(show, Math.max(0, msUntilNextLocalDay(new Date()) - 60_000));
+    const onHidden = () => {
+      if (document.visibilityState === 'hidden') show();
+    };
+    document.addEventListener('visibilitychange', onHidden);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener('visibilitychange', onHidden);
+    };
+  }, [backShown, size]);
   const cls = [
     'ocard',
     `ocard--${size}`,
@@ -75,14 +99,16 @@ export function OracleCard({
   const inner = (
     <span className="ocard__inner">
       <span className="ocard__face ocard__back">
-        <img
-          src={backSrc(back, thumb)}
-          alt=""
-          draggable={false}
-          decoding="async"
-          loading={size === 'hero' ? 'eager' : 'lazy'}
-          fetchPriority={size === 'hero' && !faceUp ? 'high' : undefined}
-        />
+        {backShown ? (
+          <img
+            src={backSrc(back, thumb)}
+            alt=""
+            draggable={false}
+            decoding="async"
+            loading={size === 'hero' ? 'eager' : 'lazy'}
+            fetchPriority={size === 'hero' && !faceUp ? 'high' : undefined}
+          />
+        ) : null}
       </span>
       <span className="ocard__face ocard__front">
         {card ? (
@@ -97,16 +123,29 @@ export function OracleCard({
             />
             {inscription ? (
               <>
-                <span className="ocard__num" data-len={Math.min(toRoman(card.order).length, 5)} aria-hidden="true">
-                  {toRoman(card.order)}
-                </span>
+                {card.suit ? (
+                  // E25 (KA1): a minor shows its number with the sign of its suit, a court card only the sign.
+                  <span className={`ocard__num ocard__num--minor${(card.rank ?? card.order) > 10 ? ' is-court' : ''}`} aria-hidden="true">
+                    {(card.rank ?? card.order) <= 10 ? <span className="ocard__rank">{card.rank ?? card.order}</span> : null}
+                    <SuitGlyph suit={card.suit} className="ocard__suit" />
+                  </span>
+                ) : (
+                  <span className="ocard__num" data-len={Math.min(toRoman(card.order).length, 5)} aria-hidden="true">
+                    {toRoman(card.order)}
+                  </span>
+                )}
                 <span className="ocard__title" data-fit={titleFit(card.title[locale])} aria-hidden="true">
                   {card.title[locale]}
                 </span>
               </>
             ) : (
               <>
-                <span className="ocard__seal" aria-hidden="true" />
+                {card.suit ? (
+                  // Small sizes: the sign of the suit takes the place of the star seal (E25, KA1).
+                  <SuitGlyph suit={card.suit} className="ocard__seal-suit" />
+                ) : (
+                  <span className="ocard__seal" aria-hidden="true" />
+                )}
                 <span className="ocard__mark" aria-hidden="true" />
               </>
             )}

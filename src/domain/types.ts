@@ -44,6 +44,15 @@ export const DEEP_ROLE_IDS = ['light', 'shadow', 'root', 'possibility', 'bridge'
 export type RoleId = PositionId | (typeof DEEP_ROLE_IDS)[number];
 export const ROLES: readonly RoleId[] = [...POSITIONS, ...DEEP_ROLE_IDS];
 
+/**
+ * The four suits of the minor arcana and the rank slugs of a suit (KA2): ace (01) to ten, then page,
+ * knight, queen, king. Here and not in `content/minor.ts` because the minors' text modules need them
+ * too: they then share only this small module with the start, not the interface texts (QG-KA).
+ */
+export const MINOR_SUITS = ['cups', 'wands', 'swords', 'coins'] as const;
+export type MinorSuit = (typeof MINOR_SUITS)[number];
+export const MINOR_RANK_SLUGS = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', 'page', 'knight', 'queen', 'king'] as const;
+
 export type CardId = string;
 export type QuestionId = string;
 export type AnswerId = string;
@@ -92,7 +101,16 @@ export interface Settings {
    * up (the offer on "Heute" may still come once); `on: false` = switched off, the time is kept.
    */
   reminder?: ReminderSetting;
+  /**
+   * Where the daily card comes from (KA7, E26): the 22 major arcana or all 78 cards. Missing = the
+   * majors, for existing and new installs alike. A change applies from the next daily card on;
+   * stored days stay as they are (D-09).
+   */
+  dailyDeck?: DailyDeck;
 }
+
+/** The deck of the daily card (KA7). */
+export type DailyDeck = 'major' | 'all';
 
 /** The person's choice for the daily reminder (V07.2). */
 export interface ReminderSetting {

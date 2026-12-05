@@ -139,7 +139,7 @@ test('a broken, foreign or newer file changes nothing and says why', async ({ pa
   await expect(page.getByRole('alert')).toHaveText(b.problem['not-json']);
   await pick('{"format":"anderes"}');
   await expect(page.getByRole('alert')).toHaveText(b.problem['not-backup']);
-  await pick(JSON.stringify({ format: 'arcana-backup', formatVersion: 2, schemaVersion: 2, appVersion: '9.0.0', createdAt: '2030-01-01T00:00:00.000Z', includesPersonal: false, stores: { kv: {} } }));
+  await pick(JSON.stringify({ format: 'arcana-backup', formatVersion: 3, schemaVersion: 2, appVersion: '9.0.0', createdAt: '2030-01-01T00:00:00.000Z', includesPersonal: false, stores: { kv: {} } }));
   await expect(page.getByRole('alert')).toHaveText(b.problem.newer);
   await pick(JSON.stringify({ format: 'arcana-backup', formatVersion: 1, schemaVersion: 2, appVersion: '0.7.0', createdAt: 'x', includesPersonal: false, stores: { kv: {}, daily: {} } }));
   await expect(page.getByRole('alert')).toHaveText(b.problem.invalid);

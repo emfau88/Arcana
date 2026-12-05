@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { navigate } from '../../app/router.ts';
 import { useApp } from '../../app/store.tsx';
 import { useModules } from '../../app/useModules.ts';
+import { isMinorId } from '../../content/minor.ts';
 import { shadowKey } from '../../domain/shadow.ts';
 import type { ArchetypeId, CardId } from '../../domain/types.ts';
 import { useScreenText } from '../../i18n/screens.ts';
@@ -19,9 +20,11 @@ interface Props {
 function useShadowText({ archetypeId, cardId, complement }: Props): { title: string; text: string } | null {
   const { tx } = useApp();
   const s = useScreenText().edition;
-  const { status } = useModules(['shadow']);
+  // KA8: a minor as daily card has its own table, with the same key per archetype × card.
+  const module = isMinorId(cardId) ? 'minor-shadow' : 'shadow';
+  const { status } = useModules([module]);
   if (status !== 'ready') return null;
-  return { title: complement ? s.shadowComplement : s.shadow, text: tx('shadow', shadowKey(archetypeId, cardId)) };
+  return { title: complement ? s.shadowComplement : s.shadow, text: tx(module, shadowKey(archetypeId, cardId)) };
 }
 
 /**

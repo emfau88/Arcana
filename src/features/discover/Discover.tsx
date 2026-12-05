@@ -9,7 +9,10 @@ import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } 
 import { navigate, originOf, type ParsedRoute } from '../../app/router.ts';
 import { useApp } from '../../app/store.tsx';
 import { useModules, type ModuleStatus } from '../../app/useModules.ts';
+import { cardSrc } from '../../content/assets.ts';
+import { cardFace } from '../../content/cards-any.ts';
 import { findCard, getArchetype } from '../../content/index.ts';
+import { MINOR_CARDS, type MinorSuit } from '../../content/minor.ts';
 import { LEXICON_SYMBOL_IDS, symbolSources, type LexiconSymbolId } from '../../content/symbols.ts';
 import { angelTextKeys, CURATED_SEQUENCES, encounterCounts, ENCOUNTER_NOTE_MAX, lookupAngel, parseAngelInput, PLACE_MAX, type AngelLookup } from '../../domain/angel.ts';
 import { dateFromKey } from '../../domain/clock.ts';
@@ -179,7 +182,8 @@ function usePlaceholderFits(input: HTMLInputElement | null, text: string): boole
 }
 
 export function DiscoverHub({ parsed }: { parsed: ParsedRoute }) {
-  const { state, tx } = useApp();
+  const { pack, state, tx } = useApp();
+  const locale = state.settings.locale;
   const d = useDiscoverText();
   const { status } = useModules(['symbols']);
   // 0.9.2 (D-114): the moon is the first, large tile; its phase name and line come from the module `moon`.
@@ -187,7 +191,13 @@ export function DiscoverHub({ parsed }: { parsed: ParsedRoute }) {
   const [query, setQuery] = useState('');
   const [searchInput, setSearchInput] = useState<HTMLInputElement | null>(null);
   const placeholderFits = usePlaceholderFits(searchInput, d.hub.searchPlaceholder);
-  const hits = useMemo(() => searchDiscover(query, (id) => (status === 'ready' ? tx('symbols', `symbol.${id}.name`) : ''), d.hub.moonTerms), [query, status, tx, d]);
+  // KA5: card names of all 78 in either language; a hit opens the card page once the card was met.
+  const faces = useMemo(() => [...pack.cards, ...MINOR_CARDS], [pack.cards]);
+  const met = useMemo(() => deriveCollection(state.dailies, state.readings), [state.dailies, state.readings]);
+  const hits = useMemo(
+    () => searchDiscover(query, (id) => (status === 'ready' ? tx('symbols', `symbol.${id}.name`) : ''), d.hub.moonTerms, faces),
+    [query, status, tx, d, faces],
+  );
   const from = originOf(parsed);
   const moon = useMemo(() => moonPhase(new Date()), [state.todayKey]); // eslint-disable-line react-hooks/exhaustive-deps
   const south = useMemo(() => southernSky(), []);
@@ -257,6 +267,26 @@ export function DiscoverHub({ parsed }: { parsed: ParsedRoute }) {
                       </button>
                     </li>
                   );
+                if (h.kind === 'card') {
+                  const face = cardFace(pack, h.id);
+                  if (!face) return null;
+                  const thumb = <img className="discover-search__card" src={cardSrc(face.assetId, true)} alt="" width={26} height={40} />;
+                  return (
+                    <li key={`c${h.id}`}>
+                      {met.has(h.id) ? (
+                        <button type="button" className="discover-search__hit" onClick={() => go(`/grimoire/card/${h.id}`)}>
+                          {thumb}
+                          <span>{`${face.title[locale]} · ${d.hub.resultCard}`}</span>
+                        </button>
+                      ) : (
+                        <span className="discover-search__hit discover-search__hit--static">
+                          {thumb}
+                          <span>{`${face.title[locale]} · ${d.hub.resultCardWaiting}`}</span>
+                        </span>
+                      )}
+                    </li>
+                  );
+                }
                 const key = h.kind === 'number' ? `n${h.n}` : h.kind === 'angel' ? `a${h.display}` : `s${h.id}`;
                 const label =
                   h.kind === 'number'
@@ -780,8 +810,11 @@ export function SymbolPage({ id, parsed }: { id: string; parsed: ParsedRoute }) 
   return <SymbolBody id={id} parsed={parsed} />;
 }
 
+/** KA5: three lexicon symbols name a suit of the minor arcana (the coin has no lexicon entry). */
+const SUIT_OF_SYMBOL: Partial<Record<LexiconSymbolId, MinorSuit>> = { chalice: 'cups', staff: 'wands', sword: 'swords' };
+
 function SymbolBody({ id, parsed }: { id: LexiconSymbolId; parsed: ParsedRoute }) {
-  const { pack, state, tx } = useApp();
+  const { pack, state, tx, t } = useApp();
   const d = useDiscoverText();
   const { status, retry } = useModules(['symbols']);
   const ready = status === 'ready';
@@ -817,6 +850,7 @@ function SymbolBody({ id, parsed }: { id: LexiconSymbolId; parsed: ParsedRoute }
           <Section id="sy-cards" label={d.symbol.inCards}>
             {src.via === 'archetype' ? <p className="small">{fmt(names.length > 1 ? d.symbol.viaArchetypes : d.symbol.viaArchetype, { names: nameList })}</p> : null}
             <CardRow cards={src.cards} from={self} />
+            {SUIT_OF_SYMBOL[id] ? <p className="small discover__suit-line">{fmt(d.symbol.suitLine, { suit: t.minor.suits[SUIT_OF_SYMBOL[id]!] })}</p> : null}
           </Section>
         </div>
       ) : null}

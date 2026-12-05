@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, useState, type ReactNode } from 'react';
 import { CONTENT } from '../content/index.ts';
 import { deepCard } from '../content/modules/cards-deep-keys.ts';
+import { MINOR_MODULES, withMinors } from '../content/modules/minor-keys.ts';
 import { loadModules, ModuleLoadError, STARTUP_MODULES, text, type LoadedModules, type ModuleId } from '../content/modules/registry.ts';
 import type { ContentPack } from '../content/schema.ts';
 import { PROFILE_VERSION, QUESTIONNAIRE_VERSION, scoreArchetype } from '../domain/archetypes.ts';
@@ -41,6 +42,7 @@ import type {
   ReadingDraft,
   ReminderSetting,
   SeenFlag,
+  DailyDeck,
   Settings,
   ThemeId,
 } from '../domain/types.ts';
@@ -172,6 +174,11 @@ export interface AppActions {
   ensureModules(): Promise<void>;
   /** Loads further content modules of the current locale on demand (screens that need them). */
   loadModules(ids: readonly ModuleId[]): Promise<void>;
+  /**
+   * Loads the texts of the minor arcana in the background (KA2, oracle screen). Best effort: a suit
+   * whose module cannot load stays out of the draw, the majors are always there.
+   */
+  preloadMinors(): Promise<void>;
   setPending(answers: Answers, theme: ThemeId | null): void;
   completeOnboarding(answers: Answers, themeId: ThemeId): Promise<Profile>;
   skipOnboarding(): Promise<void>;
@@ -232,6 +239,8 @@ export interface AppActions {
   setHaptics(on: boolean): Promise<void>;
   /** Sounds on or off (0.8.1). */
   setSounds(on: boolean): Promise<void>;
+  /** Daily card from the majors or from all 78 cards (KA7); applies from the next daily card. */
+  setDailyDeck(deck: DailyDeck): Promise<void>;
   /** Saves the daily reminder choice (V07.2); the planning follows it (`useReminderSync`). */
   setReminder(reminder: ReminderSetting): Promise<void>;
 }
@@ -426,6 +435,23 @@ export function AppProvider({ children, repo: repoProp, clock = systemClock, rng
     [repo],
   );
 
+  /**
+   * Minor arcana (KA2, MINOR_ARCANA_PLAN §3.6): the stage 1 and stage 2 modules of every suit, each
+   * on its own; one that cannot load leaves its suit out. Returns the pack to draw from: the majors
+   * plus every minor whose two modules are there, in the current language.
+   */
+  const minorPack = useCallback(async (): Promise<ContentPack> => {
+    const locale = stateRef.current.settings.locale;
+    const have = stateRef.current.modules;
+    const missing = MINOR_MODULES.filter((id) => !have[id]);
+    if (missing.length === 0) return withMinors(pack, have);
+    const fresh: LoadedModules = Object.assign({}, ...(await Promise.all(missing.map((id) => loadModules([id], locale).catch(() => ({}))))));
+    // A language switch while loading drops the tables: texts of a record are in its own language.
+    if (stateRef.current.settings.locale !== locale) return withMinors(pack, stateRef.current.modules);
+    if (Object.keys(fresh).length > 0) dispatch({ type: 'modules', modules: fresh, locale });
+    return withMinors(pack, { ...stateRef.current.modules, ...fresh });
+  }, [pack]);
+
   /** Texts of a spread in the current locale (V05.2): modules spreads and cards-deep, loaded on first use. */
   const loadSpreadTexts = useCallback(async (): Promise<SpreadTexts> => {
     const locale = stateRef.current.settings.locale;
@@ -449,6 +475,9 @@ export function AppProvider({ children, repo: repoProp, clock = systemClock, rng
         const missing = ids.filter((id) => !stateRef.current.modules[id]);
         if (missing.length === 0) return;
         dispatch({ type: 'modules', modules: await loadModules(missing, locale), locale });
+      },
+      async preloadMinors() {
+        await minorPack();
       },
       setPending: (answers, theme) => dispatch({ type: 'pending', answers, theme }),
 
@@ -535,7 +564,13 @@ export function AppProvider({ children, repo: repoProp, clock = systemClock, rng
           // (cards-deep). Each that cannot load falls back on its own: general lens, core texts.
           const locale = stateRef.current.settings.locale;
           const missing = (['identity', 'cards-deep'] as const).filter((id) => !stateRef.current.modules[id]);
-          const fresh: LoadedModules = Object.assign({}, ...(await Promise.all(missing.map((id) => loadModules([id], locale).catch(() => ({}))))));
+          // KA7: with "all 78" the minors' texts load alongside; a suit that cannot load is left out.
+          const allCards = stateRef.current.settings.dailyDeck === 'all';
+          const [loaded, minorDeck] = await Promise.all([
+            Promise.all(missing.map((id) => loadModules([id], locale).catch(() => ({})))),
+            allCards ? minorPack() : Promise.resolve(pack),
+          ]);
+          const fresh: LoadedModules = Object.assign({}, ...loaded);
           if (Object.keys(fresh).length > 0) dispatch({ type: 'modules', modules: fresh, locale });
           const s = stateRef.current;
           const existing = s.dailies.find((d) => d.dateKey === key);
@@ -546,7 +581,8 @@ export function AppProvider({ children, repo: repoProp, clock = systemClock, rng
           const deep = same ? (s.modules['cards-deep'] ?? fresh['cards-deep']) : undefined;
           const facts = factsOf(s);
           const record = createDailyRecord({
-            pack,
+            // The minors' texts are in the language of the record, or the majors alone are drawn.
+            pack: same && stateRef.current.settings.dailyDeck === 'all' ? minorDeck : pack,
             clock: { now: () => now },
             rng,
             themeId: s.profile?.themeId ?? pack.defaultTheme,
@@ -584,8 +620,10 @@ export function AppProvider({ children, repo: repoProp, clock = systemClock, rng
         busy.current = true;
         try {
           if (spreadId !== CLASSIC_SPREAD) await loadSpreadTexts();
+          // KA4: the deck of 78, minus any suit whose texts cannot load (then the majors alone).
+          const deck = await minorPack();
           const s = stateRef.current;
-          const draft = createSpreadDraft(pack, spreadId, themeId, clock, rng, factsOf(s));
+          const draft = createSpreadDraft(deck, spreadId, themeId, clock, rng, factsOf(s));
           await repo.putDraft(draft);
           dispatch({ type: 'draft', draft });
           return draft;
@@ -615,7 +653,9 @@ export function AppProvider({ children, repo: repoProp, clock = systemClock, rng
         const d = stateRef.current.draft;
         if (!d) throw new Error('No reading to save');
         const texts = d.spreadId && d.spreadId !== CLASSIC_SPREAD ? await loadSpreadTexts() : {};
-        const reading = finalizeReading(pack, d, stateRef.current.settings.locale, clock, texts);
+        // A draft with minors needs their texts in the language of the reading (also after a restart).
+        const deck = await minorPack();
+        const reading = finalizeReading(deck, d, stateRef.current.settings.locale, clock, texts);
         const stored = await repo.saveReading(reading);
         dispatch({ type: 'reading', reading: stored });
         dispatch({ type: 'draft', draft: null });
@@ -757,6 +797,7 @@ export function AppProvider({ children, repo: repoProp, clock = systemClock, rng
 
       setBackupReminder: (on) => persistSettings({ ...stateRef.current.settings, backupReminder: on }),
       setHaptics: (on) => persistSettings({ ...stateRef.current.settings, haptics: on }),
+      setDailyDeck: (dailyDeck) => persistSettings({ ...stateRef.current.settings, dailyDeck }),
       setSounds: (on) => persistSettings({ ...stateRef.current.settings, sounds: on }),
 
       async setReminder(reminder) {
@@ -764,7 +805,7 @@ export function AppProvider({ children, repo: repoProp, clock = systemClock, rng
         await persistSettings({ ...stateRef.current.settings, reminder: { on: reminder.on, time: reminder.time } });
       },
     }),
-    [repo, clock, rng, pack, persistSettings, loadSpreadTexts],
+    [repo, clock, rng, pack, persistSettings, loadSpreadTexts, minorPack],
   );
 
   const t = MESSAGES[state.settings.locale];
@@ -788,7 +829,9 @@ export function AppProvider({ children, repo: repoProp, clock = systemClock, rng
     }),
     [shop, shopState, takeShopAnswer],
   );
-  const value = useMemo(() => ({ state, actions, pack, t, tx, has, edition, today }), [state, actions, pack, t, tx, has, edition, today]);
+  // The screens see the minors whose texts are loaded in the current language (KA2).
+  const viewPack = useMemo(() => withMinors(pack, state.modules), [pack, state.modules]);
+  const value = useMemo(() => ({ state, actions, pack: viewPack, t, tx, has, edition, today }), [state, actions, viewPack, t, tx, has, edition, today]);
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 }
 

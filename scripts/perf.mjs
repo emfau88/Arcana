@@ -11,6 +11,12 @@
 //   today         returning user (onboarding done) → "Heute" with covered card
 //   reveal        tap "Karte enthüllen" → frames rendered during 1.5 s of reveal
 //   idle          12 s after the reveal: running animations (should become 0)
+//
+// Options for a chosen daily card (QG-KA), so the transfer does not hang on the card drawn:
+//   --card-at <r>   the reveal draws with random values at r in [0, 1): the card at index floor(r × n)
+//                   of the pool (22 majors, or 78 cards with --all-cards: majors, then cups, wands,
+//                   swords, coins). E.g. 0.159 = the Empress of 22, 0.6218 = the Queen of Wands of 78.
+//   --all-cards     sets "Daily card from: all 78 cards" in the settings before the reveal.
 import { chromium } from '@playwright/test';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
@@ -22,6 +28,8 @@ const opt = (name, def) => {
 };
 const runs = Number(opt('runs', '5'));
 const out = opt('out', '');
+const cardAt = opt('card-at', '');
+const allCards = rest.includes('--all-cards');
 
 const NET = { offline: false, latency: 40, downloadThroughput: (10e6 / 8), uploadThroughput: (5e6 / 8) };
 const median = (xs) => {
@@ -70,7 +78,7 @@ async function paintMetrics(page) {
   });
 }
 
-const results = { conditions: { viewport: '412x915@2', cpu: '4x', net: '40ms/10Mbit', cache: 'disabled', runs }, scenarios: {} };
+const results = { conditions: { viewport: '412x915@2', cpu: '4x', net: '40ms/10Mbit', cache: 'disabled', runs, ...(cardAt ? { cardAt: Number(cardAt), allCards } : {}) }, scenarios: {} };
 
 // ── first-launch ────────────────────────────────────────────────────────────
 {
@@ -93,6 +101,20 @@ const results = { conditions: { viewport: '412x915@2', cpu: '4x', net: '40ms/10M
 // ── returning user: onboarding once, then N cold loads of "Heute" ───────────
 {
   const ctx = await newContext();
+  if (cardAt) {
+    // Random values at the chosen point once `__drawAt` is set, slightly apart so new ids stay distinct.
+    await ctx.addInitScript(() => {
+      let k = 0;
+      const own = crypto.getRandomValues.bind(crypto);
+      crypto.getRandomValues = (a) => {
+        if (window.__drawAt !== undefined && a instanceof Uint32Array && a.length === 1) {
+          a[0] = Math.floor(window.__drawAt * 0x1_0000_0000) + (k++ % 4096) * 97;
+          return a;
+        }
+        return own(a);
+      };
+    });
+  }
   const setup = await ctx.newPage();
   await setup.goto(baseUrl);
   await setup.getByRole('button', { name: /^(Begin|Beginnen|Discover my archetype|Meinen Archetyp entdecken)$/ }).click();
@@ -106,6 +128,12 @@ const results = { conditions: { viewport: '412x915@2', cpu: '4x', net: '40ms/10M
   await setup.waitForSelector('.archetype__name');
   await setup.getByRole('button', { name: 'Zur Tageskarte' }).click();
   await setup.waitForSelector('.today__cta');
+  if (allCards) {
+    await setup.goto(`${baseUrl}#/me/settings`);
+    await setup.getByRole('radio', { name: 'Alle 78 Karten' }).click();
+    await setup.waitForSelector('[role="radio"][aria-checked="true"]:has-text("Alle 78 Karten")');
+    await setup.waitForTimeout(500);
+  }
   await setup.close();
 
   const rows = [];
@@ -126,6 +154,7 @@ const results = { conditions: { viewport: '412x915@2', cpu: '4x', net: '40ms/10M
     // while the daily card is still covered, i.e. on the first run of the day.
     const cta = page.getByRole('button', { name: 'Karte enthüllen' });
     if (await cta.count()) {
+      if (cardAt) await page.evaluate((r) => (window.__drawAt = r), Number(cardAt));
       await page.evaluate(() => {
         window.__frames = [];
         const tick = (t) => {
@@ -145,6 +174,7 @@ const results = { conditions: { viewport: '412x915@2', cpu: '4x', net: '40ms/10M
         }),
       );
     }
+    results.card ??= (await page.locator('#today-card-title').textContent().catch(() => null))?.trim() ?? null;
     await page.waitForTimeout(12000);
     idle.push({ runningAnimations: await page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').length) });
     await page.close();

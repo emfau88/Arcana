@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { CONTENT } from '../../src/content/index.ts';
+import { MINOR_CARDS } from '../../src/content/minor.ts';
 import { fmt } from '../../src/i18n/index.ts';
 import { completeOnboarding, guard, pastDays, putDaily, readProfile, screens, ui } from './helpers.ts';
 
@@ -35,10 +36,15 @@ test('V05.3: every saved entry is reachable in at most three taps', async ({ pag
   await page.getByRole('link', { name: t.nav.today }).click();
   await page.getByRole('link', { name: t.nav.grimoire }).click();
   await page.getByRole('button', { name: new RegExp(`^[IVX]+ ${s.chapters.cards}`) }).click();
-  await expect(page.getByText(fmt(s.cardsCount, { n: 3, total: CONTENT.cards.length }), { exact: true })).toBeVisible();
+  // KA5: the count runs over all 78 cards, in five sections (major arcana and the four suits).
+  const total = CONTENT.cards.length + MINOR_CARDS.length;
+  await expect(page.getByText(fmt(s.cardsCount, { n: 3, total }), { exact: true })).toBeVisible();
+  await expect(page.locator('.collection-section')).toHaveCount(5);
+  await expect(page.getByText(fmt(s.sectionCount, { n: 3, total: CONTENT.cards.length }), { exact: true })).toBeVisible();
+  await expect(page.getByText(s.sectionEmpty, { exact: true })).toHaveCount(4);
   // Design plan point 7: only what is discovered is shown, the rest is one quiet line.
   await expect(page.locator('.collection__item')).toHaveCount(3);
-  await expect(page.getByText(fmt(s.waiting, { n: CONTENT.cards.length - 3 }), { exact: true })).toBeVisible();
+  await expect(page.getByText(fmt(s.waiting, { n: total - 3 }), { exact: true })).toBeVisible();
   const card = CONTENT.cards.find((c) => c.id === days[0]!.cardId)!;
   const locale = info.project.name.includes('-en-') ? 'en' : 'de';
   await page.getByRole('button', { name: new RegExp(card.title[locale]) }).click();

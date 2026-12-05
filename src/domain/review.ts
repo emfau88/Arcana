@@ -7,6 +7,7 @@
  * Sentences come from building blocks in the content module `journey` (`review.*`), picked
  * deterministically from the review index. Same data, same review; nothing is stored.
  */
+import { MINOR_CARDS } from '../content/minor.ts';
 import type { ContentPack } from '../content/schema.ts';
 import { journeyDayKeys, readingDateKey, REVIEW_SPAN, type Facts, type ReviewKind } from './progress.ts';
 
@@ -71,7 +72,7 @@ export function buildReview(facts: Facts, pack: ContentPack, kind: ReviewKind, i
   let best: { n: number; last: string } | null = null;
   for (const [t, v] of themeCount) if (!best || v.n > best.n || (v.n === best.n && v.last > best.last)) [themeId, best] = [t, v];
 
-  const toneOf = new Map(pack.cards.map((c) => [c.id, c.tone]));
+  const toneOf = new Map([...pack.cards, ...MINOR_CARDS].map((c) => [c.id, c.tone]));
   const tones: Record<Tone, number> = { light: 0, twilight: 0, shadow: 0 };
   for (const d of dailies) {
     const t = toneOf.get(d.cardId);

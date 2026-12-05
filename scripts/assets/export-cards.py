@@ -1,8 +1,10 @@
 """Export ARCANA WebP pairs from external, unframed <assetId>.png masters.
 
 Usage: python scripts/assets/export-cards.py MASTER_DIR [assetId ...]
+       python scripts/assets/export-cards.py --minor MINOR_MASTER_DIR
 Requires the project's Node.js, Python 3, and Pillow 10.1+ with WebP support.
-A full export also regenerates docs/assets/deck-overview-v2.webp.
+A full export of the majors regenerates docs/assets/deck-overview-v2.webp; an export of the
+56 minors (masters in <suit>/<assetId>.png, KA0) regenerates docs/assets/deck-overview-78.webp.
 """
 
 import argparse
@@ -20,7 +22,18 @@ FRAME = ROOT / "docs" / "assets" / "card-frame-template.png"
 # Dark halo under the frame lines for bright paintings (rendered by `npm run art`).
 HALO = ROOT / "docs" / "assets" / "card-frame-halo.png"
 LIGHT_FRAMES = {"card-fool", "card-magician", "card-empress", "card-lovers", "card-strength",
-                "card-temperance", "card-sun", "card-judgement", "card-world"}
+                "card-temperance", "card-sun", "card-judgement", "card-world",
+                # Minor arcana (KA0, S-126): every master whose mean luminance under the frame
+                # lines is 100 or more (the majors above lie at 114 to 159, the others at 90 or less).
+                "card-cups-01", "card-cups-02", "card-cups-03", "card-cups-06", "card-cups-09",
+                "card-cups-10", "card-cups-page", "card-cups-queen",
+                "card-wands-01", "card-wands-02", "card-wands-03", "card-wands-04", "card-wands-05",
+                "card-wands-06", "card-wands-08", "card-wands-09", "card-wands-page",
+                "card-wands-knight", "card-wands-queen", "card-wands-king",
+                "card-swords-queen",
+                "card-coins-01", "card-coins-02", "card-coins-03", "card-coins-06", "card-coins-07",
+                "card-coins-08", "card-coins-09", "card-coins-10", "card-coins-page",
+                "card-coins-queen", "card-coins-king"}
 FULL = (720, 1080)
 THUMB = (240, 360)
 LANCZOS = Image.Resampling.LANCZOS
@@ -45,14 +58,27 @@ def read_deck():
         import { toRoman } from './src/i18n/index.ts';
         console.log(JSON.stringify(DECK.map(card => [card.assetId, toRoman(card.order)])));
     """
+    return [*node_json(query), ("card-back", "–")]
+
+
+def read_minors():
+    # The 56 minors of core (src/content/minor.ts): asset id and a short caption.
+    query = """
+        import { MINOR_CARDS } from './src/content/minor.ts';
+        console.log(JSON.stringify(MINOR_CARDS.map(card => [card.assetId, card.title.en])));
+    """
+    return node_json(query)
+
+
+def node_json(query):
     result = subprocess.check_output(
         ["node", "--experimental-strip-types", "--no-warnings", "--input-type=module", "-e", query],
         cwd=ROOT, text=True, encoding="utf-8",
     )
-    return [*json.loads(result), ("card-back", "–")]
+    return json.loads(result)
 
 
-def write_overview(deck):
+def write_overview(deck, name="deck-overview-v2.webp"):
     width, height = THUMB
     columns, gap, caption = 6, 14, 32
     rows = (len(deck) + columns - 1) // columns
@@ -69,8 +95,30 @@ def write_overview(deck):
             sheet.paste(thumbnail, (x, y))
         pen.text((x + width // 2, y + height + caption // 2),
                  f"{numeral} · {asset_id}", font=font, anchor="mm", fill="#EFD9A4")
-    path = ROOT / "docs" / "assets" / "deck-overview-v2.webp"
+    path = ROOT / "docs" / "assets" / name
     path.write_bytes(webp(sheet, quality=90))
+    print(path.relative_to(ROOT))
+
+
+def write_overview_78(majors, minors):
+    # All 78 in one frame (KA0): two rows of eleven majors, then one row of fourteen per suit.
+    width, height, gap, caption, columns = 140, 210, 10, 24, 14
+    rows = [majors[:11], majors[11:22], *[minors[i:i + 14] for i in range(0, len(minors), 14)]]
+    sheet = Image.new("RGB", (columns * (width + gap) + gap,
+                              len(rows) * (height + caption + gap) + gap), "#100D1C")
+    pen = ImageDraw.Draw(sheet)
+    font = ImageFont.truetype(str(ROOT / "node_modules/@fontsource-variable/manrope/files"
+                                 / "manrope-latin-wght-normal.woff2"), size=11)
+    font.set_variation_by_axes([500])
+    for r, row in enumerate(rows):
+        for c, (asset_id, label) in enumerate(row):
+            x = gap + c * (width + gap)
+            y = gap + r * (height + caption + gap)
+            with Image.open(CARDS / "thumbs" / f"{asset_id}.webp") as thumbnail:
+                sheet.paste(thumbnail.resize((width, height), LANCZOS), (x, y))
+            pen.text((x + width // 2, y + height + caption // 2), label, font=font, anchor="mm", fill="#EFD9A4")
+    path = ROOT / "docs" / "assets" / "deck-overview-78.webp"
+    path.write_bytes(webp(sheet, quality=82))
     print(path.relative_to(ROOT))
 
 
@@ -153,10 +201,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("masters", type=Path)
     parser.add_argument("cards", nargs="*", help="asset IDs, default: every card in the deck")
+    parser.add_argument("--minor", action="store_true", help="export the 56 minor arcana (masters in <suit>/)")
     args = parser.parse_args()
     deck = read_deck()
-    known_ids = [card_id for card_id, _ in deck]
-    card_ids = args.cards or known_ids
+    minors = read_minors()
+    known_ids = [card_id for card_id, _ in deck] + [card_id for card_id, _ in minors]
+    minor_ids = [card_id for card_id, _ in minors]
+    card_ids = args.cards or (minor_ids if args.minor else [card_id for card_id, _ in deck])
     unknown = set(card_ids).difference(known_ids)
     if unknown:
         parser.error(f"Unknown card IDs: {', '.join(sorted(unknown))}")
@@ -170,7 +221,10 @@ def main():
 
     outputs = {}
     for asset_id in card_ids:
-        with Image.open(args.masters / f"{asset_id}.png") as source:
+        master_path = args.masters / f"{asset_id}.png"
+        if not master_path.exists() and asset_id in minor_ids:
+            master_path = args.masters / asset_id.split("-")[1] / f"{asset_id}.png"
+        with Image.open(master_path) as source:
             w, h = source.size
             if w < 1024 or h < 1536 or 3 * w != 2 * h:
                 raise ValueError(f"{asset_id}: expected a 2:3 master of at least 1024 x 1536")
@@ -185,8 +239,11 @@ def main():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
         print(f"{len(data):7,d} B  {path.relative_to(ROOT)}")
-    if set(card_ids) == set(known_ids):
+    if set(card_ids) == {card_id for card_id, _ in deck}:
         write_overview(deck)
+    if set(minor_ids) <= set(card_ids):
+        # All 78 in the same frame (KA0): majors in deck order, then the four suits.
+        write_overview_78([(i, f"{n} · {i[5:]}") for i, n in deck[:-1]], [(i, i[5:]) for i, _ in minors])
 
 
 if __name__ == "__main__":

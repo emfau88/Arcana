@@ -179,6 +179,10 @@ export const de = {
     hapticsOn: 'An',
     hapticsOff: 'Aus',
     sounds: 'Klänge',
+    dailyDeck: 'Tageskarte aus',
+    dailyDeckMajor: 'Große Arkana',
+    dailyDeckAll: 'Alle 78 Karten',
+    dailyDeckNote: 'Gilt ab deiner nächsten Tageskarte. Die heutige bleibt, wie sie ist.',
     cardBack: 'Kartenrücken',
     cardBackBody: 'Für deine verdeckten Karten auf „Heute“ und im Orakel.',
     cardBackMore: 'Weitere Rücken kommen auf deiner Reise dazu.',
@@ -193,7 +197,7 @@ export const de = {
     deleted: 'Alle lokalen Daten wurden gelöscht.',
     about: 'Über diese Version',
     version: 'Version {v} · Inhalte {c}',
-    aboutBody: '22 Karten, sechs Lebensthemen, acht Archetypen. Alles läuft lokal auf diesem Gerät.',
+    aboutBody: '78 Karten, sechs Lebensthemen, acht Archetypen. Alles läuft lokal auf diesem Gerät.',
     /** The one place of this note in the app (owner, 30.11.2026, D-92). */
     aboutNote:
       'Arcana bietet symbolische Perspektiven zur Selbstreflexion, keine Vorhersage. Die Karten sprechen nicht für andere Menschen und ersetzen keine verlässlichen Informationen oder professionelle Hilfe.',
@@ -234,6 +238,12 @@ export const de = {
     screenBody: 'Beim Anzeigen ist ein Fehler aufgetreten. Deine Daten sind unverändert. Von „Heute“ aus geht es weiter.',
     screenAction: 'Zu „Heute“',
     staleBody: 'In einem anderen Fenster läuft eine aktualisierte Version der App. Lade neu, um weiterzumachen. Es wurde nichts gelöscht.',
+  },
+  /** Names of the minor arcana (KA2): the title is built from rank and suit, never stored as a text of its own. */
+  minor: {
+    suits: { cups: 'Kelche', wands: 'Stäbe', swords: 'Schwerter', coins: 'Münzen' },
+    ranks: ['Ass', 'Zwei', 'Drei', 'Vier', 'Fünf', 'Sechs', 'Sieben', 'Acht', 'Neun', 'Zehn', 'Bube', 'Ritter', 'Königin', 'König'],
+    title: '{rank} der {suit}',
   },
   /** Each language in its own name, for the language switch. */
   languages: { de: 'Deutsch', en: 'English' },

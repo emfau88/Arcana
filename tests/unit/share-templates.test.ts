@@ -9,6 +9,9 @@ import { texts as angelsDe } from '../../src/content/modules/angels.de.ts';
 import { texts as angelsEn } from '../../src/content/modules/angels.en.ts';
 import { texts as archetypesDe } from '../../src/content/modules/archetypes.de.ts';
 import { texts as archetypesEn } from '../../src/content/modules/archetypes.en.ts';
+import { texts as minorCoinsDe } from '../../src/content/modules/minor-coins.de.ts';
+import { texts as minorCoinsEn } from '../../src/content/modules/minor-coins.en.ts';
+import { findMinor } from '../../src/content/minor.ts';
 import { texts as moonDe } from '../../src/content/modules/moon.de.ts';
 import { texts as moonEn } from '../../src/content/modules/moon.en.ts';
 import { texts as numbersDe } from '../../src/content/modules/numbers.de.ts';
@@ -60,8 +63,8 @@ const measure: Measure = (text, font) => {
 };
 
 const TABLES: Record<Locale, Partial<Record<ModuleId, Readonly<Record<string, string>>>>> = {
-  de: { archetypes: archetypesDe, numbers: numbersDe, angels: angelsDe, symbols: symbolsDe, moon: moonDe },
-  en: { archetypes: archetypesEn, numbers: numbersEn, angels: angelsEn, symbols: symbolsEn, moon: moonEn },
+  de: { archetypes: archetypesDe, numbers: numbersDe, angels: angelsDe, symbols: symbolsDe, moon: moonDe, 'minor-coins': minorCoinsDe },
+  en: { archetypes: archetypesEn, numbers: numbersEn, angels: angelsEn, symbols: symbolsEn, moon: moonEn, 'minor-coins': minorCoinsEn },
 };
 
 /** Markers in every field the person writes or that is private; none may reach a share model. */
@@ -180,6 +183,39 @@ describe('share template table (V07.1, F-06)', () => {
     const before = ctx('de');
     before.state = { ...before.state, dailies: before.state.dailies.filter((d) => d.dateKey !== TODAY) };
     expect(TEMPLATES.day.build(before)).toBeNull();
+  });
+
+  it('KA7: a day with a minor shares its number, suit sign and texts of its suit module, never the stored ones', () => {
+    const minorDay = (locale: Locale, cardId: string): BuildContext => {
+      const c = ctx(locale);
+      const card = findMinor(cardId)!;
+      const dailies = c.state.dailies.map((d) =>
+        d.dateKey === TODAY ? { ...d, cardId, content: { ...d.content, cardId, cardOrder: card.rank } } : d,
+      );
+      return { ...c, state: { ...c.state, dailies } };
+    };
+    expect(TEMPLATES.day.moreModules!(minorDay('de', 'coins-07').state)).toEqual(['minor-coins']);
+    expect(TEMPLATES.day.moreModules!(state('de'))).toEqual([]);
+    for (const locale of ['de', 'en'] as const) {
+      const seven = TEMPLATES.day.build(minorDay(locale, 'coins-07')) as DayCardShareModel;
+      expect(seven).toMatchObject({ cardId: 'coins-07', assetId: 'card-coins-07', numeral: '7', suit: 'coins', name: findMinor('coins-07')!.title[locale] });
+      expect(seven.essence).toBe(TABLES[locale]['minor-coins']!['essence.coins-07']);
+      expect(seven.keywords).toBe(TABLES[locale]['minor-coins']!['keywords.coins-07']);
+      expect(isComplete(seven)).toBe(true);
+      expect(JSON.stringify(seven)).not.toContain(MARK);
+      expect(Object.keys(seven).sort()).toEqual([...SHARE_MODEL_KEYS.day].sort());
+      for (const format of ['story', 'feed'] as const) expect(fitsDay(layoutDayCard(seven, format, measure)), `${locale} ${format}`).toBe(true);
+      // A court card shows the sign alone.
+      const king = TEMPLATES.day.build(minorDay(locale, 'coins-king')) as DayCardShareModel;
+      expect([king.numeral, king.suit]).toEqual(['', 'coins']);
+      const face = layoutDayCard(king, 'story', measure).face;
+      expect(face.sign).toMatchObject({ suit: 'coins', gap: 0 });
+    }
+    // Without its module the model stays incomplete (nothing is drawn), it never borrows the record.
+    const bare = { ...minorDay('de', 'coins-07'), tx: () => '' };
+    const m = TEMPLATES.day.build(bare) as DayCardShareModel;
+    expect([m.essence, m.keywords]).toEqual(['', '']);
+    expect(isComplete(m)).toBe(false);
   });
 
   it('shares only the 22 angel numbers with their own reading, and only lexicon symbols', () => {
