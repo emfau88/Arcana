@@ -6,7 +6,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { allCardIds, cardFace, cardLabel, storedCardLabel } from '../../src/content/cards-any.ts';
-import { CONTENT, drawableIds, findCard, getCard } from '../../src/content/index.ts';
+import { CONTENT, drawableIds, findCard, getArchetype, getCard } from '../../src/content/index.ts';
 import { findMinor, isMinorId, MINOR_CARDS, MINOR_SUITS, minorsOfSuit } from '../../src/content/minor.ts';
 import {
   MINOR_MODULES,
@@ -19,7 +19,8 @@ import {
 } from '../../src/content/modules/minor-keys.ts';
 import { loadModule, type LoadedModules, type TextTable } from '../../src/content/modules/registry.ts';
 import { MODULE_RULES, validateModule } from '../../src/content/modules/validate.ts';
-import { composeDraft, createDraft, createSpreadDraft, finalizeReading, revealAll } from '../../src/domain/oracle.ts';
+import { composeDraft, createDailyRecord, createDraft, createSpreadDraft, drawDailyCardId, finalizeReading, revealAll } from '../../src/domain/oracle.ts';
+import { drawWithoutReplacement } from '../../src/domain/random.ts';
 import { cardLevel, cardEncounters, type Facts } from '../../src/domain/progress.ts';
 import { seededRng } from '../../src/domain/random.ts';
 import { drawSpread, getSpread, roleText, SPREADS } from '../../src/domain/spreads.ts';
@@ -279,5 +280,47 @@ describe('readings with all 78 cards and the real modules (KA4)', () => {
     const texts = { spreads: await loadModule('spreads', 'de'), deep: await loadModule('cards-deep', 'de') };
     const draft = revealAll(createSpreadDraft(pack, 'life-arc-7', 'self', at(3), seededRng(5)));
     expect(isReading(finalizeReading(pack, draft, 'de', at(3), texts))).toBe(true);
+  });
+});
+
+describe('the daily card from the majors or from all 78 (KA7)', () => {
+  it('draws exactly as before from a pack without minors', () => {
+    for (let seed = 1; seed <= 300; seed++) {
+      const prev = seed % 3 === 0 ? null : CONTENT.cards[seed % 22]!.id;
+      const ids = CONTENT.cards.map((c) => c.id);
+      const pool = prev ? ids.filter((id) => id !== prev) : ids;
+      const [expected] = drawWithoutReplacement(pool, 1, seededRng(seed));
+      expect(drawDailyCardId(CONTENT, prev, seededRng(seed)), String(seed)).toBe(expected);
+    }
+  });
+
+  it('draws all 78 with the minors loaded, never yesterday\'s card, and stores a minor with its rank', async () => {
+    const modules: LoadedModules = {};
+    for (const id of MINOR_MODULES) modules[id] = await loadModule(id, 'de');
+    const pack = withMinors(CONTENT, modules);
+    const rng = seededRng(78);
+    const seen = new Set<string>();
+    let prev: string | null = null;
+    for (let i = 0; i < 4000; i++) {
+      const id = drawDailyCardId(pack, prev, rng);
+      expect(id).not.toBe(prev);
+      seen.add(id);
+      prev = id;
+    }
+    expect(seen.size).toBe(78);
+    const now = new Date(2026, 11, 5, 9);
+    const record = createDailyRecord({ pack, clock: { now: () => now }, rng: seededRng(4), themeId: 'love', archetypeId: 'seeker', locale: 'de', previousCardId: null });
+    const card = findCard(pack, record.cardId)!;
+    expect(record.content).toMatchObject({ cardOrder: card.order, cardTitle: card.title.de, essence: card.essence.de });
+    // A minor of the pack: the general lens of the archetype, the core texts of its daily module.
+    const minorId = drawableIds(pack).find(isMinorId)!;
+    const draws = Array.from({ length: 400 }, (_, i) => createDailyRecord({ pack, clock: { now: () => now }, rng: seededRng(i + 1), themeId: 'career', archetypeId: 'seeker', locale: 'de', previousCardId: null, lens: { journeyDay: 3, complementId: 'sage', text: () => undefined } }));
+    const minorDay = draws.find((r) => isMinorId(r.cardId))!;
+    expect(minorDay).toBeDefined();
+    const m = findMinor(minorDay.cardId)!;
+    expect(minorDay.content.cardOrder).toBe(m.rank);
+    expect(minorDay.content.message).toBe(modules[minorDailyModuleId(m.suit)]![`theme.career.${m.id}`]);
+    expect(minorDay.content.lens).toBe(getArchetype(CONTENT, minorDay.variant?.lens === 1 ? 'sage' : 'seeker').lens.de);
+    expect(minorId).toBeTruthy();
   });
 });

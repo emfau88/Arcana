@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { findMinor } from '../../src/content/minor.ts';
-import type { Reading } from '../../src/domain/types.ts';
+import type { DailyRecord, Reading } from '../../src/domain/types.ts';
+import { fmt } from '../../src/i18n/index.ts';
 import { guard, ui } from './helpers.ts';
 
 /**
@@ -11,20 +12,23 @@ import { guard, ui } from './helpers.ts';
  */
 const ONE_PER_LANGUAGE = ['mobile-de-412', 'mobile-en-360'];
 
-async function readings(page: Page): Promise<Reading[]> {
+async function all<T>(page: Page, store: 'readings' | 'daily'): Promise<T[]> {
   return page.evaluate(
-    () =>
-      new Promise<Reading[]>((resolve, reject) => {
+    (name) =>
+      new Promise<T[]>((resolve, reject) => {
         const r = indexedDB.open('personal-oracle');
         r.onsuccess = () => {
-          const g = r.result.transaction('readings').objectStore('readings').getAll();
-          g.onsuccess = () => (r.result.close(), resolve(g.result as Reading[]));
+          const g = r.result.transaction(name).objectStore(name).getAll();
+          g.onsuccess = () => (r.result.close(), resolve(g.result as T[]));
           g.onerror = () => reject(g.error);
         };
         r.onerror = () => reject(r.error);
       }),
+    store,
   );
 }
+const readings = (page: Page) => all<Reading>(page, 'readings');
+const dailies = (page: Page) => all<DailyRecord>(page, 'daily');
 
 /** Random values just below 1, slightly different each time so new ids stay distinct. */
 async function drawFromTheEnd(page: Page) {
@@ -99,4 +103,56 @@ test('a suit whose module cannot be loaded is left out, and the reading still su
   expect(reading!.cardIds.some((id) => id.startsWith('coins-'))).toBe(false);
   // The blocked request is the only complaint: no page error, nothing else in the console.
   expect(problems.filter((p) => !/Failed to load resource|ERR_FAILED|dynamically imported module/i.test(p))).toEqual([]);
+});
+
+test('a day with a minor as daily card, from the reveal to the journal; the setting leaves today as it is (KA7)', async ({ page }, info) => {
+  test.skip(!ONE_PER_LANGUAGE.includes(info.project.name), 'one viewport per language');
+  const t = ui(info);
+  const locale = String(info.project.use.locale).startsWith('de') ? 'de' : 'en';
+  const king = findMinor('coins-king')!;
+  const note = locale === 'de' ? 'Synthetische Notiz zum König.' : 'A synthetic note on the king.';
+  const problems = guard(page);
+  await drawFromTheEnd(page);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./');
+  await page.getByRole('button', { name: t.welcome.skipAll }).click();
+
+  // Ich › Einstellungen: the daily card from all 78 cards (the standard is the major arcana, E26).
+  await page.goto('./#/me/settings');
+  await expect(page.getByRole('radio', { name: t.profile.dailyDeckMajor })).toHaveAttribute('aria-checked', 'true');
+  await page.getByRole('radio', { name: t.profile.dailyDeckAll }).click();
+  await expect(page.getByRole('radio', { name: t.profile.dailyDeckAll })).toHaveAttribute('aria-checked', 'true');
+
+  // The reveal: the last card of the pool of 78 is the king of pentacles, with every part of the day.
+  await page.getByRole('link', { name: t.nav.today }).click();
+  await page.getByRole('button', { name: t.today.draw }).click();
+  await expect(page.locator('#today-card-title')).toHaveText(king.title[locale]);
+  await expect(page.locator('.today__keywords')).toBeVisible();
+  await expect(page.locator('.today__message')).not.toBeEmpty();
+  await expect(page.locator('.today__question')).not.toBeEmpty();
+  await expect(page.getByText(fmt(t.today.collectedCount, { n: 1, total: 78 }), { exact: true })).toBeVisible();
+  const [day] = await dailies(page);
+  expect(day).toMatchObject({ cardId: 'coins-king', content: { cardId: 'coins-king', cardOrder: 14, cardTitle: king.title[locale] } });
+
+  // Own words to the day, and the day in the journal after a restart.
+  await page.getByRole('button', { name: t.today.addNote }).click();
+  await page.getByRole('textbox').fill(note);
+  await page.getByRole('button', { name: t.detail.saveNote }).click();
+  await expect(page.getByText(t.detail.noteSaved)).toBeVisible();
+  await page.reload();
+  await page.goto('./#/grimoire/journal');
+  await page.locator('.journal__item', { hasText: note }).locator('.history__row').click();
+  await expect(page.locator('#note-field')).toHaveValue(note);
+
+  // Back to the major arcana: today's card and its texts stay as they were stored (D-09).
+  await page.goto('./#/me/settings');
+  await page.getByRole('radio', { name: t.profile.dailyDeckMajor }).click();
+  await expect(page.getByRole('radio', { name: t.profile.dailyDeckMajor })).toHaveAttribute('aria-checked', 'true');
+  await page.goto('./#/today');
+  await expect(page.locator('#today-card-title')).toHaveText(king.title[locale]);
+  await expect(page.getByText(fmt(t.today.collectedCount, { n: 0, total: 22 }), { exact: true })).toBeVisible();
+  const [after] = await dailies(page);
+  expect(after!.cardId).toBe(day!.cardId);
+  expect(after!.content).toEqual(day!.content);
+  expect(problems).toEqual([]);
 });

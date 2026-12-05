@@ -1,5 +1,6 @@
-// Evidence for the minor arcana (KA1, KA5): a spread with minors, the cards chapter with its five
-// sections, the page of a minor and the card search, in DE and EN at 360 and 412 px.
+// Evidence for the minor arcana (KA1, KA5, KA7): a spread with minors, the cards chapter with its five
+// sections, the page of a minor, the card search, the daily-card setting, a day with a minor and its
+// share image, in DE and EN at 360 and 412 px.
 // The draw is made predictable by a random source near 1 (as in tests/e2e/minor.spec.ts).
 // Only synthetic input is used. Nothing personal is typed or stored.
 // Usage (built app served by `vite preview --port 5191`): node scripts/ka-evidence.mjs [baseUrl] [outDir]
@@ -78,6 +79,27 @@ for (const locale of ['de', 'en']) {
     await page.locator('.discover-search__hits').scrollIntoViewIfNeeded();
     await page.locator('.discover-search').evaluate((e) => e.scrollIntoView({ block: 'start' }));
     await shot('ka5-search');
+
+    // KA7: the setting, a day with a minor (from all 78) and its share image.
+    await page.goto(`${baseUrl}#/me/settings`);
+    await page.getByRole('radio', { name: de ? 'Alle 78 Karten' : 'All 78 cards' }).click();
+    await page.locator('#set-daily-deck').evaluate((e) => e.scrollIntoView({ block: 'center' }));
+    await shot('ka7-setting');
+    await page.getByRole('link', { name: de ? 'Heute' : 'Today' }).click();
+    await page.getByRole('button', { name: de ? 'Karte enthüllen' : 'Reveal card' }).click();
+    await page.locator('.today__reading .today__keywords').waitFor();
+    await shot('ka7-today');
+    await page.locator('.today__pair').evaluate((e) => e.scrollIntoView({ block: 'start' }));
+    await shot('ka7-today-ritual');
+    await page.locator('.today__collected').evaluate((e) => e.scrollIntoView({ block: 'center' }));
+    await shot('ka7-today-collected');
+    await page.goto(`${baseUrl}#/share/day`);
+    await page.locator('.share-page__preview img').waitFor({ timeout: 15000 });
+    await page.locator('.share-page__preview').evaluate((e) => e.scrollIntoView({ block: 'center' }));
+    await shot('ka7-share-day');
+    await page.goto(`${baseUrl}#/grimoire/cards`);
+    await page.locator('#cards-coins').evaluate((e) => e.scrollIntoView({ block: 'start' }));
+    await shot('ka7-cards-chapter-all');
     await context.close();
   }
 }
