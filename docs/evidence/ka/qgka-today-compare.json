@@ -1,0 +1,16 @@
+{
+  "measuredAt": "2026-12-05",
+  "method": "Playwright, 360x800 @2, de-DE, reduced motion, same card (random source at 0.6: Der Tod). Previous final state 034ad80 against the new state; pixel comparison of each pair in the browser.",
+  "card": "Der Tod (XIII)",
+  "views": {
+    "before the reveal": { "differingPixels": 0, "maxChannelDiff": 0 },
+    "after the reveal": { "differingPixels": 0, "maxChannelDiff": 0 },
+    "after a reload (card face up from the start)": { "differingPixels": 0, "maxChannelDiff": 0 }
+  },
+  "backImagesInPage": {
+    "034ad80": { "afterReveal": 1, "afterReload": 1 },
+    "new": { "afterReveal": 1, "afterReload": 0 }
+  },
+  "pageErrors": 0,
+  "screenshots": ["qgka-today-before-de-360.webp", "qgka-today-after-de-360.webp"]
+}

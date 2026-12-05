@@ -1,0 +1,152 @@
+{
+  "measuredAt": "2026-12-05T02:07:30.242Z",
+  "baseUrl": "http://127.0.0.1:5191/",
+  "conditions": {
+    "viewport": "412x915@2",
+    "cpu": "4x",
+    "net": "40ms/10Mbit",
+    "cache": "disabled",
+    "runs": 5,
+    "cardAt": 0.159,
+    "allCards": false
+  },
+  "scenarios": {
+    "first-launch": {
+      "ready": {
+        "median": 1038,
+        "runs": [
+          1269,
+          984,
+          1038,
+          1037,
+          1144
+        ]
+      },
+      "fcp": {
+        "median": 532,
+        "runs": [
+          668,
+          540,
+          532,
+          528,
+          516
+        ]
+      },
+      "lcp": {
+        "median": 852,
+        "runs": [
+          668,
+          852,
+          876,
+          888,
+          832
+        ]
+      },
+      "kb": {
+        "median": 684,
+        "runs": [
+          684,
+          684,
+          684,
+          684,
+          684
+        ]
+      },
+      "imgKb": {
+        "median": 320,
+        "runs": [
+          320,
+          320,
+          320,
+          320,
+          320
+        ]
+      }
+    },
+    "today": {
+      "ready": {
+        "median": 1141,
+        "runs": [
+          1034,
+          1280,
+          1012,
+          1141,
+          1224
+        ]
+      },
+      "fcp": {
+        "median": 496,
+        "runs": [
+          496,
+          512,
+          472,
+          496,
+          544
+        ]
+      },
+      "lcp": {
+        "median": 1088,
+        "runs": [
+          1372,
+          1172,
+          968,
+          976,
+          1088
+        ]
+      },
+      "kb": {
+        "median": 781,
+        "runs": [
+          750,
+          781,
+          781,
+          781,
+          781
+        ]
+      },
+      "imgKb": {
+        "median": 370,
+        "runs": [
+          347,
+          370,
+          370,
+          370,
+          370
+        ]
+      }
+    },
+    "reveal": {
+      "fps": {
+        "median": 50,
+        "runs": [
+          50
+        ]
+      },
+      "worstFrameMs": {
+        "median": 150,
+        "runs": [
+          150
+        ]
+      },
+      "jank": {
+        "median": 2,
+        "runs": [
+          2
+        ]
+      }
+    },
+    "idle": {
+      "runningAnimations": {
+        "median": 0,
+        "runs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "card": "Die Herrscherin"
+}
