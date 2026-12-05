@@ -1,6 +1,6 @@
 # PREMIUM_PLAN · Kaufseite und Ausbau von ARCANA Premium
 
-**Stand:** 03.12.2026 · **Status:** Schritt 1 ist live (0.9.1). Die Schritte 2, 3 und 7 sind freigegeben und umgesetzt (D-117, S-115, Branch `feature/v093-premium-tiefe`, noch nicht gemergt). Schritt 5 ist am 04.12.2026 beauftragt und gebaut (D-123, S-121, Branch `feature/v093-bewertung-heute`, noch nicht gemergt). Alles Weitere ist **Plan und nicht freigegeben** (D-110, S-110). Preis bleibt 4,99 € einmalig (D-91). Ergänzt `MONETIZATION_CONCEPT.md`; dessen Grundsätze M1–M8 gelten weiter.
+**Stand:** 05.12.2026 · **Status:** Schritt 1 ist live (0.9.1). Die Schritte 2, 3 und 7 sind freigegeben, umgesetzt und gemergt (D-117, S-115, #32). Schritt 5 ist am 04.12.2026 beauftragt, gebaut und gemergt (D-123, S-121, #38, D-125); beides kam mit 0.9.3 zu Google (eingereicht am 04.12.2026, D-126). Alles Weitere ist **Plan und nicht freigegeben** (D-110, S-110). Preis bleibt 4,99 € einmalig (D-91). Ergänzt `MONETIZATION_CONCEPT.md`; dessen Grundsätze M1–M8 gelten weiter.
 
 `[x]` heißt: erledigt, geprüft und gepusht.
 
