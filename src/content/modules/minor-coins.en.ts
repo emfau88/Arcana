@@ -5,7 +5,7 @@
  * animals and traces. No money advice: Pentacles stand for ground, body, work and worth.
  * Written on its own, not translated line by line from the German.
  */
-import { minorTable } from './minor-keys.ts';
+import { minorTable } from './minor-tables.ts';
 import type { TextTable } from './registry.ts';
 
 export const texts: TextTable = minorTable('coins', {

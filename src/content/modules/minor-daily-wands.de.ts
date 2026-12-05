@@ -3,7 +3,7 @@
  * eine Reflexionsfrage und ein kleines Ritual für den Tag. Rituale nennen nur, was alle haben
  * (das Tagesmodul vermeidet auch das Wort für das Element der Stäbe, siehe FORBIDDEN_RITUAL).
  */
-import { minorDailyTable } from './minor-keys.ts';
+import { minorDailyTable } from './minor-tables.ts';
 import type { TextTable } from './registry.ts';
 
 export const texts: TextTable = minorDailyTable('wands', {

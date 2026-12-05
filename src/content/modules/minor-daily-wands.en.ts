@@ -4,7 +4,7 @@
  * daily module also avoids the word for the element of the Wands, see FORBIDDEN_RITUAL).
  * Written on its own.
  */
-import { minorDailyTable } from './minor-keys.ts';
+import { minorDailyTable } from './minor-tables.ts';
 import type { TextTable } from './registry.ts';
 
 export const texts: TextTable = minorDailyTable('wands', {

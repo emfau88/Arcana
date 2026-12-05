@@ -4,7 +4,7 @@
  * beschrieben wird das gemalte Bild dieses Decks: keine Menschen, nur Gegenstände, Orte, Tiere und
  * Spuren. Keine Geld- oder Anlageratschläge: Münzen stehen für Boden, Körper, Arbeit und Wert.
  */
-import { minorTable } from './minor-keys.ts';
+import { minorTable } from './minor-tables.ts';
 import type { TextTable } from './registry.ts';
 
 export const texts: TextTable = minorTable('coins', {

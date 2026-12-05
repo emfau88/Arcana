@@ -9,14 +9,12 @@
  * Texts live in the modules `minor-<suit>` (stage 1), `minor-daily-<suit>` (stage 2) and
  * `minor-shadow` (Premium), one per locale.
  */
+import { MINOR_RANK_SLUGS, MINOR_SUITS, type MinorSuit } from '../domain/types.ts';
 import { MESSAGES, fmt } from '../i18n/index.ts';
 import type { CardTone, Localized } from './schema.ts';
 
-export const MINOR_SUITS = ['cups', 'wands', 'swords', 'coins'] as const;
-export type MinorSuit = (typeof MINOR_SUITS)[number];
-
-/** Rank slugs in the order of the suit: ace (01) to ten, then page, knight, queen, king. */
-export const MINOR_RANK_SLUGS = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', 'page', 'knight', 'queen', 'king'] as const;
+/** Suits and rank slugs live in `domain/types.ts` (shared with the text modules); re-exported here. */
+export { MINOR_RANK_SLUGS, MINOR_SUITS, type MinorSuit };
 /** Ranks 11–14 are the court cards. */
 export const COURT_FROM = 11;
 

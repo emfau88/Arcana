@@ -6,7 +6,7 @@
  * page, knight, queen, king. Meanings after Rider-Waite-Smith, no prediction, nothing about what
  * others think, no money or health advice. Written on its own, not translated line by line.
  */
-import { minorShadowTable } from './minor-keys.ts';
+import { minorShadowTable } from './minor-tables.ts';
 import type { TextTable } from './registry.ts';
 
 export const texts: TextTable = minorShadowTable({

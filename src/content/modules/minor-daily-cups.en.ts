@@ -3,7 +3,7 @@
  * reflection question and a small ritual for the day, as for the major arcana. Rituals name only
  * what everyone has: breath, paper, water, a window, a few steps. Written on its own.
  */
-import { minorDailyTable } from './minor-keys.ts';
+import { minorDailyTable } from './minor-tables.ts';
 import type { TextTable } from './registry.ts';
 
 export const texts: TextTable = minorDailyTable('cups', {

@@ -4,7 +4,7 @@
  * (Rider-Waite-Smith), beschrieben wird das gemalte Bild dieses Decks: keine Menschen, nur
  * Gegenstände, Orte und Spuren. Schwere Karten bleiben ehrlich, aber ohne Drohung.
  */
-import { minorTable } from './minor-keys.ts';
+import { minorTable } from './minor-tables.ts';
 import type { TextTable } from './registry.ts';
 
 export const texts: TextTable = minorTable('swords', {

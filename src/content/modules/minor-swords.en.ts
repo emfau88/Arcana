@@ -4,7 +4,7 @@
  * the picture text describes this deck's painting: no people, only objects, places and traces.
  * Heavy cards stay honest, without threat. Written on its own, not translated line by line.
  */
-import { minorTable } from './minor-keys.ts';
+import { minorTable } from './minor-tables.ts';
 import type { TextTable } from './registry.ts';
 
 export const texts: TextTable = minorTable('swords', {

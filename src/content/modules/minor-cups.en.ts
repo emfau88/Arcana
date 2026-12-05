@@ -4,7 +4,7 @@
  * the picture text describes this deck's painting: no people, only objects, places and traces.
  * Written on its own, not translated line by line from the German.
  */
-import { minorTable } from './minor-keys.ts';
+import { minorTable } from './minor-tables.ts';
 import type { TextTable } from './registry.ts';
 
 export const texts: TextTable = minorTable('cups', {

@@ -3,7 +3,7 @@
  * eine Reflexionsfrage und ein kleines Ritual für den Tag. Schwere Karten bleiben freundlich und
  * ohne Drohung. Rituale nennen nur, was alle haben: Atem, Papier, Wasser, ein Fenster.
  */
-import { minorDailyTable } from './minor-keys.ts';
+import { minorDailyTable } from './minor-tables.ts';
 import type { TextTable } from './registry.ts';
 
 export const texts: TextTable = minorDailyTable('swords', {

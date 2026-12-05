@@ -3,7 +3,7 @@
  * eine Reflexionsfrage und ein kleines Ritual für den Tag. Keine Geld- oder Anlageratschläge:
  * Münzen sprechen von Boden, Körper, Arbeit und Wert. Rituale nennen nur, was alle haben.
  */
-import { minorDailyTable } from './minor-keys.ts';
+import { minorDailyTable } from './minor-tables.ts';
 import type { TextTable } from './registry.ts';
 
 export const texts: TextTable = minorDailyTable('coins', {

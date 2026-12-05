@@ -7,36 +7,16 @@
  *   `reflection.<id>` and `ritual.<id>`.
  * - `minor-shadow` (Premium, stage 2): `shadow.<archetypeId>.<id>`, the same key as in `shadow`.
  *
- * Authors write one object per card, keyed by rank slug; the helpers turn it into the flat key
- * table every module uses. `withMinors` builds the card contents of the suits whose stage 1 and
+ * Authors write one object per card, keyed by rank slug; the helpers in `minor-tables.ts` turn it
+ * into the flat key table every module uses. `withMinors` builds the card contents of the suits whose stage 1 and
  * stage 2 modules are both loaded: only then can a minor take any position of a spread (its theme
  * text and reflection carry the synthesis, S-126) and be the card of the day.
  */
-import { ALL_THEME_IDS, ARCHETYPE_ORDER, ROLES, type ArchetypeId, type RoleId, type ThemeId } from '../../domain/types.ts';
+import { ALL_THEME_IDS, ARCHETYPE_ORDER, ROLES, type RoleId, type ThemeId } from '../../domain/types.ts';
 import { DECK_ID } from '../define.ts';
-import { MINOR_CARDS, MINOR_RANK_SLUGS, MINOR_SUITS, minorsOfSuit, type MinorCard, type MinorSuit } from '../minor.ts';
+import { MINOR_CARDS, MINOR_SUITS, minorsOfSuit, type MinorCard, type MinorSuit } from '../minor.ts';
 import type { CardContent, ContentPack, Localized } from '../schema.ts';
 import type { LoadedModules, ModuleId, TextTable } from './registry.ts';
-
-export type MinorRankSlug = (typeof MINOR_RANK_SLUGS)[number];
-
-export interface MinorCardTexts {
-  /** One line, like the essence of a major. */
-  essence: string;
-  /** Three key words joined by " · ". */
-  keywords: string;
-  /** One text per spread role R1–R8 (situation, challenge, impulse, light, shadow, root, possibility, bridge). */
-  roles: Readonly<Record<RoleId, string>>;
-  /** What this deck's painting shows (no people; only what is to be seen), 2–3 sentences. */
-  image: string;
-}
-
-export interface MinorDailyTexts {
-  themes: Readonly<Record<ThemeId, string>>;
-  /** First person question, like the reflection of a major. */
-  reflection: string;
-  ritual: string;
-}
 
 export const minorModuleId = (suit: MinorSuit): ModuleId => `minor-${suit}`;
 export const minorDailyModuleId = (suit: MinorSuit): ModuleId => `minor-daily-${suit}`;
@@ -44,8 +24,6 @@ export const MINOR_SHADOW_MODULE: ModuleId = 'minor-shadow';
 
 /** The modules a minor needs to be drawn: stage 1 and stage 2 of every suit. */
 export const MINOR_MODULES: readonly ModuleId[] = MINOR_SUITS.flatMap((s) => [minorModuleId(s), minorDailyModuleId(s)]);
-
-const idOf = (suit: MinorSuit, slug: string) => `${suit}-${slug}`;
 
 export function minorKeys(suit: MinorSuit): string[] {
   return minorsOfSuit(suit).flatMap((c) => [`essence.${c.id}`, `keywords.${c.id}`, ...ROLES.map((r) => `role.${r}.${c.id}`), `image.${c.id}`]);
@@ -57,52 +35,6 @@ export function minorDailyKeys(suit: MinorSuit): string[] {
 
 export function minorShadowKeys(): string[] {
   return ARCHETYPE_ORDER.flatMap((a) => MINOR_CARDS.map((c) => `shadow.${a}.${c.id}`));
-}
-
-function checkSlugs(suit: MinorSuit, cards: Readonly<Record<string, unknown>>, what: string) {
-  const got = Object.keys(cards);
-  if (got.length !== MINOR_RANK_SLUGS.length || MINOR_RANK_SLUGS.some((s) => !(s in cards))) {
-    throw new Error(`${what} ${suit}: expected the 14 ranks, got ${got.join(', ')}`);
-  }
-}
-
-/** Authoring objects of one suit (stage 1) → flat key table. Throws when a rank is missing. */
-export function minorTable(suit: MinorSuit, cards: Readonly<Record<MinorRankSlug, MinorCardTexts>>): TextTable {
-  checkSlugs(suit, cards, 'minor');
-  const out: Record<string, string> = {};
-  for (const [slug, c] of Object.entries(cards)) {
-    const id = idOf(suit, slug);
-    out[`essence.${id}`] = c.essence;
-    out[`keywords.${id}`] = c.keywords;
-    for (const r of ROLES) out[`role.${r}.${id}`] = c.roles[r];
-    out[`image.${id}`] = c.image;
-  }
-  return out;
-}
-
-/** Authoring objects of one suit (stage 2) → flat key table. Throws when a rank is missing. */
-export function minorDailyTable(suit: MinorSuit, cards: Readonly<Record<MinorRankSlug, MinorDailyTexts>>): TextTable {
-  checkSlugs(suit, cards, 'minor-daily');
-  const out: Record<string, string> = {};
-  for (const [slug, c] of Object.entries(cards)) {
-    const id = idOf(suit, slug);
-    for (const t of ALL_THEME_IDS) out[`theme.${t}.${id}`] = c.themes[t];
-    out[`reflection.${id}`] = c.reflection;
-    out[`ritual.${id}`] = c.ritual;
-  }
-  return out;
-}
-
-/** One list of 56 texts per archetype (cups, wands, swords, coins; ace … king) → flat table. */
-export function minorShadowTable(byArchetype: Readonly<Record<ArchetypeId, readonly string[]>>): TextTable {
-  const out: Record<string, string> = {};
-  for (const [archetypeId, list] of Object.entries(byArchetype)) {
-    if (list.length !== MINOR_CARDS.length) throw new Error(`minor-shadow.${archetypeId}: ${list.length} texts, expected ${MINOR_CARDS.length}`);
-    list.forEach((t, i) => {
-      out[`shadow.${archetypeId}.${MINOR_CARDS[i]?.id}`] = t;
-    });
-  }
-  return out;
 }
 
 /** The texts a card page of a minor shows (stage 1), or null while its module is not loaded. */

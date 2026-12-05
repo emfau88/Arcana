@@ -44,6 +44,15 @@ export const DEEP_ROLE_IDS = ['light', 'shadow', 'root', 'possibility', 'bridge'
 export type RoleId = PositionId | (typeof DEEP_ROLE_IDS)[number];
 export const ROLES: readonly RoleId[] = [...POSITIONS, ...DEEP_ROLE_IDS];
 
+/**
+ * The four suits of the minor arcana and the rank slugs of a suit (KA2): ace (01) to ten, then page,
+ * knight, queen, king. Here and not in `content/minor.ts` because the minors' text modules need them
+ * too: they then share only this small module with the start, not the interface texts (QG-KA).
+ */
+export const MINOR_SUITS = ['cups', 'wands', 'swords', 'coins'] as const;
+export type MinorSuit = (typeof MINOR_SUITS)[number];
+export const MINOR_RANK_SLUGS = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', 'page', 'knight', 'queen', 'king'] as const;
+
 export type CardId = string;
 export type QuestionId = string;
 export type AnswerId = string;

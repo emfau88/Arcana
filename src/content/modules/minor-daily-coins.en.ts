@@ -3,7 +3,7 @@
  * reflection question and a small ritual for the day. No money advice: Pentacles speak of ground,
  * body, work and worth. Rituals name only what everyone has. Written on its own.
  */
-import { minorDailyTable } from './minor-keys.ts';
+import { minorDailyTable } from './minor-tables.ts';
 import type { TextTable } from './registry.ts';
 
 export const texts: TextTable = minorDailyTable('coins', {

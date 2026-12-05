@@ -6,7 +6,7 @@
  * Ass bis Zehn, Bube, Ritter, Königin, König. Bedeutungen nach Rider-Waite-Smith, keine
  * Vorhersage, keine Aussagen über andere, keine Geld- oder Gesundheitsratschläge.
  */
-import { minorShadowTable } from './minor-keys.ts';
+import { minorShadowTable } from './minor-tables.ts';
 import type { TextTable } from './registry.ts';
 
 export const texts: TextTable = minorShadowTable({

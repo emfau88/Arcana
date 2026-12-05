@@ -3,7 +3,7 @@
  * Rollen der Legungen und „Was das Bild zeigt“. Bedeutungen nach der Überlieferung (Rider-Waite-Smith),
  * beschrieben wird das gemalte Bild dieses Decks: keine Menschen, nur Gegenstände, Orte und Spuren.
  */
-import { minorTable } from './minor-keys.ts';
+import { minorTable } from './minor-tables.ts';
 import type { TextTable } from './registry.ts';
 
 export const texts: TextTable = minorTable('wands', {

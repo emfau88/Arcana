@@ -3,7 +3,7 @@
  * reflection question and a small ritual for the day. Heavy cards stay kind and without threat.
  * Rituals name only what everyone has: breath, paper, water, a window. Written on its own.
  */
-import { minorDailyTable } from './minor-keys.ts';
+import { minorDailyTable } from './minor-tables.ts';
 import type { TextTable } from './registry.ts';
 
 export const texts: TextTable = minorDailyTable('swords', {
