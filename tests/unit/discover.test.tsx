@@ -6,6 +6,8 @@ import type { ReactNode } from 'react';
 import { describe, expect, it } from 'vitest';
 import { backTarget, originOf, parsePath } from '../../src/app/router.ts';
 import { AppProvider, useApp } from '../../src/app/store.tsx';
+import { CONTENT } from '../../src/content/index.ts';
+import { MINOR_CARDS } from '../../src/content/minor.ts';
 import type { LexiconSymbolId } from '../../src/content/symbols.ts';
 import { encounterCounts } from '../../src/domain/angel.ts';
 import { fold, searchDiscover } from '../../src/domain/discover-search.ts';
@@ -91,6 +93,22 @@ describe('Discover search (V06.1)', () => {
     expect(searchDiscover('   ', name)).toEqual([]);
     expect(searchDiscover('zzz', name)).toEqual([]);
     expect(fold(' Ähre ')).toBe('ahre');
+  });
+
+  it('finds all 78 cards by name in either language (KA5)', () => {
+    const cards = [...CONTENT.cards, ...MINOR_CARDS];
+    expect(cards).toHaveLength(78);
+    const ids = (q: string) => searchDiscover(q, name, '', cards).flatMap((h) => (h.kind === 'card' ? [h.id] : []));
+    for (const c of cards) {
+      expect(ids(c.title.de), c.id).toContain(c.id);
+      expect(ids(c.title.en), c.id).toContain(c.id);
+    }
+    expect(ids('zwei der kelche')).toEqual(['cups-02']);
+    expect(ids('Two of Cups')).toEqual(['cups-02']);
+    expect(ids('munzen')).toHaveLength(14);
+    expect(ids('k')).toEqual([]);
+    // Without the card list, the search stays as it was.
+    expect(searchDiscover('kelch', name).some((h) => h.kind === 'card')).toBe(false);
   });
 });
 

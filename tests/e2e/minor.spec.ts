@@ -31,13 +31,13 @@ async function drawFromTheEnd(page: Page) {
   await page.addInitScript(() => {
     let k = 0;
     const own = crypto.getRandomValues.bind(crypto);
-    crypto.getRandomValues = <T extends ArrayBufferView | null>(a: T): T => {
+    crypto.getRandomValues = (<T extends ArrayBufferView>(a: T): T => {
       if (a instanceof Uint32Array && a.length === 1) {
         a[0] = 0xffffff00 - (k++ % 4096) * 97;
         return a;
       }
       return own(a);
-    };
+    }) as typeof crypto.getRandomValues;
   });
 }
 

@@ -1,4 +1,5 @@
-// QA: every card title and numeral fits its frame (no ellipsis, no overflow) in DE and EN.
+// QA: every card title and numeral fits its frame (no ellipsis, no overflow) in DE and EN, all 78 cards
+// (KA1: a minor's medallion holds its number and the sign of its suit, a court card only the sign).
 // Inscription sizes are relative to the card width (cqw), so one card size covers all screens.
 // Usage (dev server running on 5180, or set PORT): node scripts/check-card-titles.mjs [screenshot.png]
 import { chromium } from '@playwright/test';
@@ -13,6 +14,9 @@ const results = await page.evaluate(async () => {
   const { CONTENT } = await import('/src/content/index.ts');
   const { titleFit, cardSrc } = await import('/src/ui/OracleCard.tsx');
   const { toRoman } = await import('/src/i18n/index.ts');
+  const { MINOR_CARDS } = await import('/src/content/minor.ts');
+  // The sign's own shape does not matter for the fit; its box is sized by card.css like in the app.
+  const sign = '<svg class="suit-glyph ocard__suit" viewBox="0 0 24 24"></svg>';
   document.body.innerHTML = '';
   const wrap = document.createElement('div');
   wrap.id = 'sheet';
@@ -20,13 +24,16 @@ const results = await page.evaluate(async () => {
   document.body.append(wrap);
   const out = [];
   for (const locale of ['de', 'en']) {
-    for (const card of CONTENT.cards) {
+    for (const card of [...CONTENT.cards, ...MINOR_CARDS]) {
       const title = card.title[locale];
-      const num = toRoman(card.order);
+      const num = card.suit ? (card.rank <= 10 ? String(card.rank) : '·') : toRoman(card.order);
+      const numHtml = card.suit
+        ? `<span class="ocard__num ocard__num--minor${card.rank > 10 ? ' is-court' : ''}">${card.rank <= 10 ? `<span class="ocard__rank">${card.rank}</span>` : ''}${sign}</span>`
+        : `<span class="ocard__num" data-len="${Math.min(num.length, 5)}">${num}</span>`;
       const el = document.createElement('span');
       el.className = 'ocard ocard--spread is-up';
       el.style.width = '150px';
-      el.innerHTML = `<span class="ocard__inner"><span class="ocard__face ocard__front"><img src="${cardSrc(card.assetId)}" alt=""><span class="ocard__num" data-len="${Math.min(num.length, 5)}">${num}</span><span class="ocard__title"${titleFit(title) ? ` data-fit="${titleFit(title)}"` : ''}>${title}</span></span></span>`;
+      el.innerHTML = `<span class="ocard__inner"><span class="ocard__face ocard__front"><img src="${cardSrc(card.assetId)}" alt="">${numHtml}<span class="ocard__title"${titleFit(title) ? ` data-fit="${titleFit(title)}"` : ''}>${title}</span></span></span>`;
       el.querySelector('.ocard__inner').style.transition = 'none';
       wrap.append(el);
       out.push({ locale, id: card.id, title, num, el });
@@ -55,7 +62,7 @@ let bad = 0;
 for (const r of results) {
   const ok = !r.titleOverflow && !r.numOverflow;
   if (!ok) bad++;
-  console.log(`${ok ? 'ok  ' : 'FAIL'} ${r.locale} ${r.num.padEnd(5)} ${r.title.padEnd(22)} fit=${r.fit}${r.titleOverflow ? ' title-overflow' : ''}${r.numOverflow ? ' numeral-overflow' : ''}`);
+  console.log(`${ok ? 'ok  ' : 'FAIL'} ${r.locale} ${r.num.padEnd(5)} ${r.title.padEnd(26)} fit=${r.fit}${r.titleOverflow ? ' title-overflow' : ''}${r.numOverflow ? ' numeral-overflow' : ''}`);
 }
 if (shot) await page.locator('#sheet').screenshot({ path: shot });
 await browser.close();
