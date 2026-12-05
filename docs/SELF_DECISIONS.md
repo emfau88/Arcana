@@ -113,6 +113,7 @@ Nicht hier, sondern weiter beim Eigentümer: Veröffentlichung, Kosten, Billing,
 | S-105 | 02.12.2026 | Orakel-Muster: Android-Zurück und Premium-Zeilen (D-106) | Zurück vom Tisch zur Auswahl, solange keine Karte aufgedeckt ist; danach wartet die Legung und Zurück verlässt den Tab wie bisher; eine offene Frage schließt zuerst; nach dem Speichern zur Auswahl; „unberührt“ zählt auf der Legung selbst (behebt stilles Verwerfen nach dem Wiederherstellen); Premium-Zeilen mit durchgehendem Rahmen und goldenem Etikett | D-106, S-103, S-104 |
 | S-106 | 02.12.2026 | Gate, Version und Einreichen von 0.9.1 (D-107) | `main` mit 0.9.1 in den Muster-Branch gemergt, Doku beider Seiten behalten; Version 0.9.1 mit versionCode 21; Gate schlank (Kontrast nur geänderte Screens, Leistung drei Durchgänge, Android 16 und 14); Versionshinweise en-US selbst formuliert | D-107, S-101, S-93 |
 | S-107 | 02.12.2026 | Neues App-Icon: das Bild des Eigentümers unverändert (D-108) | ganzes Bild statt Ausschnitt; adaptiver Vordergrund mit dem Bild auf zwei Dritteln der Ebene, alles in der sicheren Zone; Rand setzt die Bildkante weich fort; Startbild unverändert aus derselben Ebene; eigenes Skript `scripts/export-icon.mjs`; Store-Icon mit dem Release getauscht; schlank geprüft | D-108, S-91 |
+| S-108 | 02.12.2026 | Neue Vorstellungsgrafik (D-109) | Bild nur auf 1024 × 500 zugeschnitten (skaliert, oben und unten je 6 px); als KI-erstellt gekennzeichnet wie die alte; mit dem laufenden Release eingereicht, Prüfung neu gestartet | D-109, S-107 |
 | S-110 | 02.12.2026 | Kaufseite von Premium neu formuliert (D-110) | Titel „Mehr über dich und deine Beziehungen“; sieben Punkte nach Nutzen statt sechs nach Stückzahl; zweite Stimme unter Vorbehalt, Geburtsdatum genannt, Legungen mit Zweck; Archetyp-Name in der Einleitung; Kaufsatz vor dem Satz zum kostenlosen Umfang; Leseprobe und alles Sichtbare darüber hinaus nur im Plan | D-110, D-87, D-88, MONETIZATION_CONCEPT §2.3 |
 | S-111 | 02.12.2026 | Papier-Klang für „Karte hinlegen“ (D-111) | Rauschen statt Sinustöne: kurzes Gleiten mit feiner Körnung, dann weiches Aufsetzen; 0,13 s statt 0,30 s; Pegel der ersten Karte wie bisher (0,6), danach 72 %, 58 %, ab der vierten 50 %; kein eigener Klang für große Legungen | D-111, D-96 |
 | S-112 | 02.12.2026 | Mond-Kachel unter „Entdecken“, Tageskarte größer und antippbar (D-114) | Kachel über der Suche statt in der Liste; nächster Neu- oder Vollmond als Datum, kein Countdown; Karte 0,96 statt 0,8 der Bühnengröße, nur ab 720 px Höhe; Tipp auf die aufgedeckte Karte öffnet die Kartenseite, ohne sichtbares Schild | D-114, S-95, S-103 |
@@ -129,6 +130,7 @@ Nicht hier, sondern weiter beim Eigentümer: Veröffentlichung, Kosten, Billing,
 | S-123 | 04.12.2026 | Einreichen von 0.9.3 bei Google Play (D-126) | Laufende Prüfung der deutschen Store-Grafik neu gestartet, damit 0.9.3 sofort mitgeht; Warnung zur fehlenden Offenlegungsdatei hingenommen wie bei den Versionen davor; Release-Name wie vorgeschlagen; Merge von #39 und Tag als Teil der Freigabe gelesen | D-126, S-122, S-113 |
 | S-124 | 04.12.2026 | Stäbe und Schwerter geprüft, KI-Kennzeichnung vermerkt (D-127) | Alle 28 Karten als verwendbar beurteilt, keine zum Neu-Erzeugen empfohlen; zwei Kontaktbögen als Nachweis ins Repo; KI-Kennzeichnung als Wunsch des Eigentümers eingetragen, ohne die Console anzufassen; Aufgabenliste an vier veralteten Stellen berichtigt | D-127, S-120, S-117 |
 | S-125 | 05.12.2026 | Münzen geprüft, Plan der Kleinen Arkana in Bulks, Abweichungen vermerkt (D-128) | Umfang der Bau-Sitzung auf Stufe 1 und 2 gelegt, Stufe 3 später; die Kleinen nicht in die Liste der Großen; Sicherung Format 2; Premium-Schatten für die Kleinen als Pflicht vor der Tageskarte aus 78; E25 bis E27 nach Vorschlag bauen; Standard der Tageskarte bleibt „Große Arkana“ | D-128, S-124, S-120 |
+| S-132 | 05.12.2026 | Merge der Kleinen Arkana (D-130) | Kein Tag gesetzt, weil es keine neue Version gibt; Doku zum Merge auf eigenem Branch `docs/ka-gemergt`; Android nach dem Nachtrag erst am signierten Build prüfen | Tag mit neuer Versionsnummer, Tag ohne Version, Doku direkt auf `main`, Android sofort erneut | Eigentümer kann Version und Tag jederzeit ansagen |
 
 ## Nachprüfen (Prüfliste für den Eigentümer)
 
@@ -1707,12 +1709,23 @@ Die Texte schreibt der Agent im Auftrag des Eigentümers (D-62); wie bei der Rei
 2. **Adaptiver Vordergrund: das Bild auf zwei Dritteln der Ebene,** genau der Teil, den jeder Launcher zeigt (72 von 108 dp). So liegt alles Wichtige in der sicheren Zone (66 dp): die Monde oben bei 21 % der Ebene (Grenze 19,4 %), die äußeren Buchstabenecken 29,8 % von der Mitte (Grenze 30,6 %). Der Rand außerhalb, nur sichtbar, wenn ein Launcher die Ebene bewegt, setzt die Bildkante weich fort. Die Hintergrund-Ebene bleibt, sie wird ganz verdeckt. Alternative: 72 % mit Ausblendrand wie beim ersten Icon (verworfen: die Monde lägen knapp außerhalb der sicheren Zone, die Buchstabenecken im Ausblendrand).
 3. **Startbild nicht eigens gestaltet.** Android 12+ zeigt wie bisher die Vordergrund-Ebene im Kreis auf dem Tintengrund, jetzt also das ganze Bild als runde Scheibe. Alternative: eigenes Startbild ohne Schriftzug (verworfen: wäre Umbau).
 4. **Eigenes Skript `scripts/export-icon.mjs`,** statt `scripts/export-b8.mjs` zu ändern: das alte braucht den Siegelbogen und bleibt der Nachweis für B8. Das Bild liegt wie die B8-Masters nur lokal (`store-out/masters/app-icon-v2.webp` im Worktree `PersonalOracle-Web-v071`), die Prüfsumme in `art/icon-v2/`.
-5. **Store-Icon 512 × 512 aus demselben Bild** (`store-icon-512-v2.png`, lokal), in der Play Console mit dem Release getauscht, damit Store und Startbildschirm gleich aussehen.
+5. **Store-Icon 512 × 512 aus demselben Bild** (`store-icon-512-v2.png`, lokal), im Store-Eintrag der Play Console als Entwurf gesetzt, damit Store und Startbildschirm gleich aussehen. Die Console verlangt dafür eine Erklärung zu KI-Assets für den ganzen Store-Eintrag; nach Rückfrage beim Eigentümer (D-108) sind Vorstellungsgrafik und Screenshots als KI-erstellt gekennzeichnet, das Icon nicht. Weil das Release schon in der Prüfung lag, startete die Console sie neu (Wartezeit etwas länger). Alternative: das Store-Icon erst nach der Freigabe des Release einreichen (verworfen: Store und App hätten tagelang verschiedene Icons gezeigt; die Prüfung lief erst seit etwa einer halben Stunde).
 6. **Schlank geprüft,** wie der Eigentümer es wollte: `npm run check` und ein Blick auf Android 16 (Startbildschirm, App-Liste, Startbild). Der helle Ring um das Icon im Dock ist die Markierung des Pixel-Launchers für vorgeschlagene Apps, nicht Teil des Icons. E2E, Android 14 und Leistung: NOT RUN.
 
 **Geprüft:** `npm run check` PASS; Android 16 im Emulator `Arcana_API36`, Screenshots in `docs/evidence/icon-v2/`.
 
 **Wechsel kostet:** die 17 Bilddateien aus `v0.9.0` zurückholen (`git checkout v0.9.0 -- android/app/src/main/res/mipmap-*dpi public/icons`), dazu das alte Store-Icon in der Play Console.
+
+## S-108 · Neue Vorstellungsgrafik
+
+**Auftrag:** Der Eigentümer schickte eine neue Vorstellungsgrafik und wollte sie so verwenden, auch nach dem Hinweis auf die Karten (D-109). Selbst entschieden:
+
+1. **Nur zugeschnitten.** Das Bild hat 1774 × 887 px (2 : 1), Google verlangt 1024 × 500. Auf 1024 × 512 skaliert und oben und unten je 6 px abgeschnitten; am Motiv nichts geändert. Original und Zuschnitt liegen lokal im `store-out` des Worktrees `PersonalOracle-Web-v071` (`masters/store-feature-v2.webp`, `store-feature-1024x500-v2.png`). Alternative: auf 1024 × 500 verzerren (verworfen).
+2. **Hinweis vor dem Einsetzen:** Die drei Karten auf dem Bild (Sonne mit Gesicht, Frau mit Kapuze und Kugel, weißer Hirsch) stammen nicht aus dem Deck der App; Google verlangt, dass Store-Grafiken die App nicht irreführend darstellen. Der Eigentümer hat entschieden, es zu versuchen. Die Texte auf dem Bild bestehen die Verbotslisten der App (`FORBIDDEN_ALL`, `FORBIDDEN_FUTURE`, `FORBIDDEN_PRESSURE`).
+3. **KI-Kennzeichnung** wie bei der alten Grafik: als mit KI erstellt markiert; der Eigentümer hat auf die Ankündigung nicht widersprochen.
+4. **Mit dem laufenden Release eingereicht:** die Console startete die Prüfung dafür ein zweites Mal neu (gerade erst begonnen). Release, Store-Icon und Vorstellungsgrafik werden zusammen geprüft. Alternative: nach der Freigabe als eigene Store-Änderung (verworfen: der Eigentümer wollte es jetzt versuchen; der Neustart kostet hier wenig).
+
+**Wechsel kostet:** die alte Grafik `store-feature-1024x500.jpg` liegt in der Asset-Bibliothek der Play Console und lokal; Tausch im Store-Eintrag, erneute Prüfung.
 
 ## S-110 · Kaufseite von Premium neu formuliert (D-110)
 
@@ -2023,3 +2036,15 @@ Die Texte schreibt der Agent im Auftrag des Eigentümers (D-62); wie bei der Rei
 5. **Die rund 3 % auf „Heute“ ehrlich als nicht zurückgeholt berichtet.** Der Baustein ist aus dem Start verschwunden, aber der Abstand zu v0.9.3 blieb (Durchgang 4: +4,5 %, roh rund 50 ms wie vorher). Die Zeiten liegen unter den Grenzen und nicht über dem Stand davor. Die Ursache habe ich nicht weiter gesucht, weil der Auftrag schlank bleiben sollte.
 
 **Geprüft und nicht geprüft:** siehe „QG-KA“, Nachtrag, in `docs/GATE_REPORTS.md`. Android nach dem Nachtrag NOT RUN (die Änderung betrifft nur, wann die Rückseite lädt; Pixelvergleich und Unit-Tests im Browser).
+
+
+## S-132 · Merge der Kleinen Arkana (D-130)
+
+**Auftrag:** „Ja, mergen“ zu Pull Request #41 (D-130). Selbst entschieden:
+
+1. **Kein Tag nach dem Merge.** Die Regel setzt nach jedem Merge einen Tag auf den freigegebenen Stand. Die Version ist aber unverändert 0.9.3, und `v0.9.3` liegt auf `de88f58` (dem Stand, der bei Google in Prüfung ist). Rücksprungpunkt ist der Merge-Commit `02a04de`. Alternativen: (a) `v0.9.4` oder `v0.10.0` setzen (verworfen, eine neue Version ist eine eigene Freigabe des Eigentümers); (b) ein Tag ohne Versionsnummer (verworfen, die Tags des Repos sind Versionen); (c) `v0.9.3` verschieben (verworfen, der Tag bezeichnet das eingereichte Bundle). Der Tag folgt, sobald der Eigentümer die Version ansagt.
+2. **Doku zum Merge auf einem eigenen Branch.** `docs/ka-gemergt` vom gemergten `main`, als Pull Request. Alternative: direkt auf `main` (verworfen, verboten).
+3. **Android nach dem Nachtrag nicht sofort erneut geprüft.** Die Änderung nach dem Android-Lauf betrifft nur, wann das Bild der Kartenrückseite lädt; im Browser pixelgleich, vier Unit-Tests. Der Lauf auf dem Emulator gehört zur Prüfung des signierten Builds vor einem Upload und steht dort als Pflichtpunkt. Alternative: jetzt ein eigener Emulator-Lauf (verworfen, der Eigentümer will schlanke Prüfungen; vor einem Upload wird ohnehin am signierten Build geprüft).
+4. **Die Bedingung der Freigabe selbst geprüft.** Gemergt erst, nachdem beide E2E-Läufe und beide Checks auf GitHub grün waren und der Pull Request als konfliktfrei gemeldet war.
+
+**Geprüft:** #41 `MERGED` (`02a04de`), #40 `MERGED`, `npm run check` auf dem gemergten Stand. **Nicht geprüft:** Android nach dem Nachtrag (NOT RUN), echtes Gerät, echter Kauf.

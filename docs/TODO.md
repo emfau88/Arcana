@@ -34,6 +34,7 @@ Ohne diese Punkte lohnt keine Reichweite.
   - [ ] **Erst wenn 0.9.3 live ist** (jede Änderung am Eintrag startet die laufende Prüfung neu): die Stelle in der Console wiederfinden und den genauen Wortlaut der Erklärung lesen. Am 04.12. war sie auf der Bearbeiten-Seite des Eintrags nicht zu finden; vermutlich erscheint sie erst beim Speichern oder Senden von Bildern
   - [ ] Dann entscheiden (E) und auf Zuruf umstellen, speichern, zur Prüfung senden (A). Abzuwägen: Die Karten in den Screenshots sind mit KI erzeugt; eine Angabe, die Google für falsch hält, kann zur Ablehnung des Eintrags führen. Wie stark die Kennzeichnung Installationen kostet, ist nicht gemessen
 - [ ] **Aufräumen** (A): Doku-Pull-Requests #27 und #33 schließen oder mergen; `PROJECT_STATUS.md` oben bereinigen (Kopf nennt 0.9.1, „Orte“ nennt 0.7.2)
+  - Stand 05.12.2026: #27, #33 und der Branch `docs/v091-eingereicht` (hatte nie einen Pull Request; darin D-109, D-113 und der Text der Datenschutzerklärung) per Merge auf `docs/aufraeumen` übernommen, Kopf, „Orte“, Gate-Zeile QG-KA und „Nächstes Arbeitspaket“ in `PROJECT_STATUS.md` bereinigt. Erledigt, sobald dieser Pull Request gemergt ist; GitHub zeigt #27 und #33 dann selbst als gemergt
 
 ## Stufe B · Vor der Reichweite (Ziel: 1.0.0 live vor dem Neumond am 07.01.2027)
 
@@ -67,7 +68,7 @@ Reihenfolge nach Wirkung auf Käufe.
 
 ## Stufe D · Kleine Arkana (Stufe 1 und 2 zum Bauen freigegeben am 05.12.2026, D-128)
 
-Plan mit Bulks KA0 bis KA9: `docs/product/MINOR_ARCANA_PLAN.md`. Prompts und Befund der Bilder: `docs/assets/minor-arcana-prompts.md`. Gebaut wird auf `feature/ka-kleine-arkana`; **nichts wird bei Google hochgeladen, nichts gemergt**.
+Plan mit Bulks KA0 bis KA9: `docs/product/MINOR_ARCANA_PLAN.md`. Prompts und Befund der Bilder: `docs/assets/minor-arcana-prompts.md`. Gebaut auf `feature/ka-kleine-arkana`, **gemergt nach `main` am 05.12.2026 als #41 (`02a04de`, D-130)**; nichts bei Google hochgeladen, keine neue Version.
 
 - [x] **Stilprobe** mit vier Karten erzeugt und mit Rahmen geprüft (04.12.2026, `docs/evidence/b9-stilprobe/`)
 - [ ] Stilprobe und Hofkarten ohne Figuren freigeben (E, E24); Empfehlung: ja. Mit den 43 gelieferten Karten ist das System schon durchgehend so umgesetzt
@@ -80,8 +81,14 @@ Plan mit Bulks KA0 bis KA9: `docs/product/MINOR_ARCANA_PLAN.md`. Prompts und Bef
 - [ ] Durchsicht der gelieferten Karten durch den Eigentümer (die vier Kontaktbögen genügen); wahlweise den Ritter der Schwerter neu erzeugen
 - [x] **Stufe 1** · alle 78 Karten im Orakel und im Grimoire (Bulks KA0 bis KA5), auf `feature/ka-kleine-arkana` (S-126, S-127, S-129); zwei Abweichungen offen: kein Teilen-Bild für Legungen, kein Favorit (beides gibt es auch für die Großen nicht)
 - [x] **Stufe 2** · Tageskarte wahlweise aus 78, Premium-Schatten für die Kleinen (Bulks KA6 bis KA8), auf demselben Branch (S-128, S-129)
-- [x] Gate und Pull Request (KA9): Ergebnis in `docs/PROJECT_STATUS.md`, Pull Request offen, nicht gemergt
-- [ ] Eigentümer: Durchsicht von Medaillon, Kapitel „Karten“, Einstellung und Texten (`docs/evidence/ka/`), dann Merge, Version, Bundle, Upload und Store-Eintrag (Entwurf in `docs/store/STORE_LISTING.md`), jeweils auf Zuruf
+- [x] Gate und Pull Request (KA9): Ergebnis in `docs/PROJECT_STATUS.md`
+- [x] Merge nach `main`: #41 als `02a04de` (Eigentümer 05.12.2026, D-130); kein Tag, weil keine neue Version (S-132)
+- [ ] Eigentümer: Version (mit Tag), signiertes Bundle, Upload und Store-Eintrag „78 Tarotkarten“ (Entwurf in `docs/store/STORE_LISTING.md`), jeweils auf Zuruf. Beim signierten Build auf dem Emulator prüfen; darin auch „Heute“ nach dem Nachtrag zur Kartenrückseite (Android bisher NOT RUN)
+- [ ] Eigentümer, wenn gewünscht: Rückmeldung zu Medaillon, Kapitel „Karten“, Einstellung und Texten (`docs/evidence/ka/`); gemergt wurde ohne eigenes Wort dazu
+- [x] **Kontrolle auf `main` nach dem Merge** (A, 05.12.2026): PASS, kein Fehler, Leistung reicht (`docs/audits/KONTROLLE_KA_2026-12-05.md`). Daraus offen:
+  - [ ] Zwei Sätze im Lektorat ansehen (E oder Lektor): „Andere spüren deinen Schwung“ (Ass der Stäbe) und „Andere folgen dir gern“ (König der Stäbe) sagen, was andere fühlen
+  - [ ] Kapitel „Karten“ bei jeder Messung mitprüfen (A): mit allen 78 entdeckten Karten 883 KB beim Öffnen, Grenze 900
+  - [ ] Zeiten bei der nächsten Version wieder gegen `03abb3c` und v0.9.3 messen (A): Erststart diesmal +4 % gegenüber v0.9.3
 - [ ] **Stufe 3** · Vertiefung und Linsen für die Kleinen (später, eigenes Paket)
 - Für später vermerkt, nicht beschlossen (`MINOR_ARCANA_PLAN.md` §8): **Menschen auf den Karten** (E28; träfe vor allem die 16 Hofkarten und 28 Karten, deren Bedeutung klassisch an einer Figur hängt), **umgekehrte Karten** als Einstellung (E29), **Keltisches Kreuz** (E30), Tageskarte standardmäßig aus 78 nach Stufe 3
 

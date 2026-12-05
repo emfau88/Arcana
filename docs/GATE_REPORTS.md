@@ -466,6 +466,10 @@ Auftrag der Sitzung, die den Bau gestartet hat: „Heute“ mit aufgedeckter Kar
 
 **Urteil nach dem Nachtrag:** Übertragung PASS. Zeiten, FCP, LCP und Leerlauf PASS mit Hinweis: „Heute“ bleibt etwa 3 bis 5 % hinter v0.9.3. Enthüllung PASS mit Hinweis: Der schlechteste Frame liegt je nach Karte nahe an 120 ms oder darüber, wie bei v0.9.3 mit derselben Karte.
 
+### Kontrolle auf `main` nach dem Merge (05.12.2026)
+
+Eigene Nachkontrolle von `02a04de`, nur geprüft, nichts geändert: **PASS**, kein Fehler in der App, alle Grenzen eingehalten. Neu dabei: das Kapitel „Karten“ mit allen 78 entdeckten Karten bei 4× Drosselung (883 KB beim Öffnen, Grenze 900; Scrollen ohne Ruckler und ohne leere Bilder) und auf dem Emulator. „Heute“ lag im A/B-Durchgang diesmal nicht hinter v0.9.3 (−0,7 %), der Erststart 4 % darüber. Bericht mit allen Zahlen: `docs/audits/KONTROLLE_KA_2026-12-05.md`.
+
 ## Nächstes Gate
 
 Kein weiteres Paket-Gate vor 1.0. QG-V07 ist freigegeben und gemergt (D-81, `cd12379`, Tag `v0.7.0`). Der Feinschliff 0.7.1 ist ebenfalls gemergt (D-84, `baf51fd`, Tag `v0.7.1`). Das Lektorat 0.7.2 (D-85) ist ebenfalls gemergt (D-86, `c8fd778`, Tag `v0.7.2`). Danach kommt nur auf Zuruf des Eigentümers der Schritt „Veröffentlichung“ (Name, App-ID, Google-Play-Konto, Store-Eintrag, Edition mit Play Billing; D-73, D-74). Dort wird die Version 1.0.0, mit eigener Prüfung des AAB mit endgültiger ID und Signatur. Jubiläen und der Meilenstein an Tag 50 kommen nach dem Release (D-76), danach 1.1 Mondphasen. Stand 02.12.2026: 0.8.1 ist live, das Paket 0.9.0 Mond (im Plan „1.1 Mond“) hat sein Gate QG-0.9.0 oben und ist gemergt (`2b36628`, Tag `v0.9.0`, D-103); es folgen signiertes App Bundle und Einreichen, nur mit Freigabe des Eigentümers.

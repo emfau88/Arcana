@@ -370,14 +370,14 @@ Mondphase, Mondkalender, Deutung, Neumond-Intention, Vollmond-Reflexion, 12 Ritu
 
 - [x] Kaufseite, Variante nach der Enthüllung, Eintrag unter „Ich“ und Hinweis auf „Heute“ neu formuliert, DE und EN
 - [x] `npm run check` grün, Screenshots und Kontrast der Kaufflächen (`docs/evidence/v091-premium/`)
-- [ ] Pull Request nach `main`, Freigabe des Eigentümers, Merge
+- [x] Pull Request [#25](https://github.com/emfau88/Arcana/pull/25), Freigabe des Eigentümers (D-112), gemergt 02.12.2026 als `c3bd02c`
 - [ ] Ausbau von Premium: Plan in `docs/product/PREMIUM_PLAN.md`, **nicht freigegeben**
 
 ### 0.9.1 · Papier-Klang für „Karte hinlegen“ · Branch `feature/v091-sound-legen` (D-111, S-111)
 
 - [x] Variante A „Papier weich“ ersetzt den bisherigen Klang; je Karte kurz, spätere Karten leiser
 - [x] `npm run check` grün
-- [ ] Pull Request nach `main`, Freigabe des Eigentümers, Merge
+- [x] Pull Request [#26](https://github.com/emfau88/Arcana/pull/26), Freigabe des Eigentümers (D-112), gemergt 02.12.2026 als `d72a926`
 - [ ] Hörprobe in der Android-App (Eigentümer)
 
 ### 0.9.2 · Mond-Kachel und größere Tageskarte · Branch `feature/v092-mond-karte` (D-114, S-112)
@@ -399,7 +399,7 @@ Mondphase, Mondkalender, Deutung, Neumond-Intention, Vollmond-Reflexion, 12 Ritu
 - [x] Pull Request nach `main`, Freigabe des Eigentümers, Merge (#32 für die Vertiefung; #38 für Bewertungsbitte und Premium täglich, D-125)
 - [x] Mit dem nächsten Release bei Google Play einreichen: 0.9.3 (versionCode 23) am 04.12.2026 eingereicht, Produktion, Roll-out 100 % (D-126, S-123)
 
-### Kleine Arkana · Stufe 1 und 2 · Branch `feature/ka-kleine-arkana` (D-128, S-125)
+### Kleine Arkana · Stufe 1 und 2 · gemergt als #41 (`02a04de`, D-130) · Branch `feature/ka-kleine-arkana` (D-128, S-125)
 
 Plan mit „Fertig, wenn“ je Bulk: `docs/product/MINOR_ARCANA_PLAN.md` §5. Freigegeben zum Bauen auf dem Branch; kein Upload, kein Merge, keine Version ohne eigenen Zuruf.
 
@@ -412,7 +412,7 @@ Plan mit „Fertig, wenn“ je Bulk: `docs/product/MINOR_ARCANA_PLAN.md` §5. Fr
 - [x] KA6 · Texte Stufe 2 (448 je Sprache)
 - [x] KA7 · Tageskarte aus 78 (Einstellung)
 - [x] KA8 · Premium: Schatten für die Kleinen (448 je Sprache)
-- [x] KA9 · Gate und Übergabe (Pull Request, nicht gemergt): QG-KA PASS mit Hinweis, die Übertragung „Heute“ ist unsichtbar unter 900 KB gebracht (D-129, S-131)
+- [x] KA9 · Gate und Übergabe (Pull Request #41, am 05.12.2026 gemergt, D-130; kein Tag, keine neue Version): QG-KA PASS mit Hinweis, die Übertragung „Heute“ ist unsichtbar unter 900 KB gebracht (D-129, S-131)
 - Später, eigenes Paket: Stufe 3 (Vertiefung der Kleinen). Für später vermerkt: Menschen auf den Karten (E28), umgekehrte Karten (E29), Keltisches Kreuz (E30), `MINOR_ARCANA_PLAN.md` §8
 
 ### Kompakter Check vom 03.12.2026: was für Qualität und Käufe noch fehlt (D-117, nicht freigegeben)
@@ -465,7 +465,7 @@ Bewusst nicht jetzt: Preisstufen und Abo, neue große Inhalte.
 - [ ] B5 · Store-Grafik, Kartenrücken (nach QG-V06)
 - [ ] B6 · Mondwelt (nach 1.0)
 - [ ] B7 · erstes Premium-Deck (nach Entscheidung)
-- [x] B9 · Kleine Arkana, 56 Karten: alle 56 als Master geliefert und geprüft (05.12.2026, D-127, D-128); exportiert und eingebaut im Paket „Kleine Arkana“ (S-126, D-129), Merge offen
+- [x] B9 · Kleine Arkana, 56 Karten: alle 56 als Master geliefert und geprüft (05.12.2026, D-127, D-128); exportiert und eingebaut im Paket „Kleine Arkana“ (S-126, D-129), gemergt als #41 (D-130)
 
 ## 1 · Reihenfolge und Begründung
 
