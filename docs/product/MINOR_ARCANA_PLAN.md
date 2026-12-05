@@ -152,7 +152,7 @@ Jeder Bulk endet mit `npm run check` grün, eigenen Commits und einem Push auf d
 ### KA9 · Gate und Übergabe
 
 - [x] `npm run check`, E2E, Kontrast (Mindestwert) auf den neuen Screens, 320 px, DE und EN (QG-KA in `docs/GATE_REPORTS.md`)
-- [x] Leistung gegen `main` @ `03abb3c` mit den festen Obergrenzen; Bundle-Report. Gemessen; Übertragung „Heute“ mit aufgedeckter Karte FAIL wie in v0.9.3 (932 gegen 910 KB, Grenze 900), Entscheidung beim Eigentümer
+- [x] Leistung gegen `main` @ `03abb3c` mit den festen Obergrenzen; Bundle-Report. Gemessen; Übertragung „Heute“ mit aufgedeckter Karte zuerst FAIL wie in v0.9.3 (932 gegen 910 KB, Grenze 900), dann unsichtbar behoben: höchstens 798 KB (S-131)
 - [x] Android-Emulator (`Arcana_API36`): Kernablauf 13/13, eine Legung mit Kleinen, ein Tag mit einer Kleinen (6/6); APK Release unsigniert 21,9 MB
 - [x] Entwurf für den Store-Eintrag in `docs/store/STORE_LISTING.md` („78 Tarotkarten“, „Kleine Arkana“, „Neuerungen“ in DE und EN), **nur als Text im Repo**
 - [x] Doku: `PROJECT_STATUS.md`, `DECISIONS.md`, `SELF_DECISIONS.md`, `TODO.md`, Roadmap; Pull Request nach `main`, **nicht gemergt**

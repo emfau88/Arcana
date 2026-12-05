@@ -412,7 +412,7 @@ Plan mit „Fertig, wenn“ je Bulk: `docs/product/MINOR_ARCANA_PLAN.md` §5. Fr
 - [x] KA6 · Texte Stufe 2 (448 je Sprache)
 - [x] KA7 · Tageskarte aus 78 (Einstellung)
 - [x] KA8 · Premium: Schatten für die Kleinen (448 je Sprache)
-- [x] KA9 · Gate und Übergabe (Pull Request, nicht gemergt): QG-KA FAIL in einem Punkt, der schon in v0.9.3 besteht (Übertragung „Heute“), sonst PASS (D-129)
+- [x] KA9 · Gate und Übergabe (Pull Request, nicht gemergt): QG-KA PASS mit Hinweis, die Übertragung „Heute“ ist unsichtbar unter 900 KB gebracht (D-129, S-131)
 - Später, eigenes Paket: Stufe 3 (Vertiefung der Kleinen). Für später vermerkt: Menschen auf den Karten (E28), umgekehrte Karten (E29), Keltisches Kreuz (E30), `MINOR_ARCANA_PLAN.md` §8
 
 ### Kompakter Check vom 03.12.2026: was für Qualität und Käufe noch fehlt (D-117, nicht freigegeben)
