@@ -129,6 +129,7 @@ Nicht hier, sondern weiter beim Eigentümer: Veröffentlichung, Kosten, Billing,
 | S-123 | 04.12.2026 | Einreichen von 0.9.3 bei Google Play (D-126) | Laufende Prüfung der deutschen Store-Grafik neu gestartet, damit 0.9.3 sofort mitgeht; Warnung zur fehlenden Offenlegungsdatei hingenommen wie bei den Versionen davor; Release-Name wie vorgeschlagen; Merge von #39 und Tag als Teil der Freigabe gelesen | D-126, S-122, S-113 |
 | S-124 | 04.12.2026 | Stäbe und Schwerter geprüft, KI-Kennzeichnung vermerkt (D-127) | Alle 28 Karten als verwendbar beurteilt, keine zum Neu-Erzeugen empfohlen; zwei Kontaktbögen als Nachweis ins Repo; KI-Kennzeichnung als Wunsch des Eigentümers eingetragen, ohne die Console anzufassen; Aufgabenliste an vier veralteten Stellen berichtigt | D-127, S-120, S-117 |
 | S-125 | 05.12.2026 | Münzen geprüft, Plan der Kleinen Arkana in Bulks, Abweichungen vermerkt (D-128) | Umfang der Bau-Sitzung auf Stufe 1 und 2 gelegt, Stufe 3 später; die Kleinen nicht in die Liste der Großen; Sicherung Format 2; Premium-Schatten für die Kleinen als Pflicht vor der Tageskarte aus 78; E25 bis E27 nach Vorschlag bauen; Standard der Tageskarte bleibt „Große Arkana“ | D-128, S-124, S-120 |
+| S-132 | 05.12.2026 | Merge der Kleinen Arkana (D-130) | Kein Tag gesetzt, weil es keine neue Version gibt; Doku zum Merge auf eigenem Branch `docs/ka-gemergt`; Android nach dem Nachtrag erst am signierten Build prüfen | Tag mit neuer Versionsnummer, Tag ohne Version, Doku direkt auf `main`, Android sofort erneut | Eigentümer kann Version und Tag jederzeit ansagen |
 
 ## Nachprüfen (Prüfliste für den Eigentümer)
 
@@ -2023,3 +2024,15 @@ Die Texte schreibt der Agent im Auftrag des Eigentümers (D-62); wie bei der Rei
 5. **Die rund 3 % auf „Heute“ ehrlich als nicht zurückgeholt berichtet.** Der Baustein ist aus dem Start verschwunden, aber der Abstand zu v0.9.3 blieb (Durchgang 4: +4,5 %, roh rund 50 ms wie vorher). Die Zeiten liegen unter den Grenzen und nicht über dem Stand davor. Die Ursache habe ich nicht weiter gesucht, weil der Auftrag schlank bleiben sollte.
 
 **Geprüft und nicht geprüft:** siehe „QG-KA“, Nachtrag, in `docs/GATE_REPORTS.md`. Android nach dem Nachtrag NOT RUN (die Änderung betrifft nur, wann die Rückseite lädt; Pixelvergleich und Unit-Tests im Browser).
+
+
+## S-132 · Merge der Kleinen Arkana (D-130)
+
+**Auftrag:** „Ja, mergen“ zu Pull Request #41 (D-130). Selbst entschieden:
+
+1. **Kein Tag nach dem Merge.** Die Regel setzt nach jedem Merge einen Tag auf den freigegebenen Stand. Die Version ist aber unverändert 0.9.3, und `v0.9.3` liegt auf `de88f58` (dem Stand, der bei Google in Prüfung ist). Rücksprungpunkt ist der Merge-Commit `02a04de`. Alternativen: (a) `v0.9.4` oder `v0.10.0` setzen (verworfen, eine neue Version ist eine eigene Freigabe des Eigentümers); (b) ein Tag ohne Versionsnummer (verworfen, die Tags des Repos sind Versionen); (c) `v0.9.3` verschieben (verworfen, der Tag bezeichnet das eingereichte Bundle). Der Tag folgt, sobald der Eigentümer die Version ansagt.
+2. **Doku zum Merge auf einem eigenen Branch.** `docs/ka-gemergt` vom gemergten `main`, als Pull Request. Alternative: direkt auf `main` (verworfen, verboten).
+3. **Android nach dem Nachtrag nicht sofort erneut geprüft.** Die Änderung nach dem Android-Lauf betrifft nur, wann das Bild der Kartenrückseite lädt; im Browser pixelgleich, vier Unit-Tests. Der Lauf auf dem Emulator gehört zur Prüfung des signierten Builds vor einem Upload und steht dort als Pflichtpunkt. Alternative: jetzt ein eigener Emulator-Lauf (verworfen, der Eigentümer will schlanke Prüfungen; vor einem Upload wird ohnehin am signierten Build geprüft).
+4. **Die Bedingung der Freigabe selbst geprüft.** Gemergt erst, nachdem beide E2E-Läufe und beide Checks auf GitHub grün waren und der Pull Request als konfliktfrei gemeldet war.
+
+**Geprüft:** #41 `MERGED` (`02a04de`), #40 `MERGED`, `npm run check` auf dem gemergten Stand. **Nicht geprüft:** Android nach dem Nachtrag (NOT RUN), echtes Gerät, echter Kauf.
