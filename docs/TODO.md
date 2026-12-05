@@ -34,6 +34,7 @@ Ohne diese Punkte lohnt keine Reichweite.
   - [ ] **Erst wenn 0.9.3 live ist** (jede Änderung am Eintrag startet die laufende Prüfung neu): die Stelle in der Console wiederfinden und den genauen Wortlaut der Erklärung lesen. Am 04.12. war sie auf der Bearbeiten-Seite des Eintrags nicht zu finden; vermutlich erscheint sie erst beim Speichern oder Senden von Bildern
   - [ ] Dann entscheiden (E) und auf Zuruf umstellen, speichern, zur Prüfung senden (A). Abzuwägen: Die Karten in den Screenshots sind mit KI erzeugt; eine Angabe, die Google für falsch hält, kann zur Ablehnung des Eintrags führen. Wie stark die Kennzeichnung Installationen kostet, ist nicht gemessen
 - [ ] **Aufräumen** (A): Doku-Pull-Requests #27 und #33 schließen oder mergen; `PROJECT_STATUS.md` oben bereinigen (Kopf nennt 0.9.1, „Orte“ nennt 0.7.2)
+  - Stand 05.12.2026: #27, #33 und der Branch `docs/v091-eingereicht` (hatte nie einen Pull Request; darin D-109, D-113 und der Text der Datenschutzerklärung) per Merge auf `docs/aufraeumen` übernommen, Kopf, „Orte“, Gate-Zeile QG-KA und „Nächstes Arbeitspaket“ in `PROJECT_STATUS.md` bereinigt. Erledigt, sobald dieser Pull Request gemergt ist; GitHub zeigt #27 und #33 dann selbst als gemergt
 
 ## Stufe B · Vor der Reichweite (Ziel: 1.0.0 live vor dem Neumond am 07.01.2027)
 
