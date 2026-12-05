@@ -82,6 +82,23 @@ export const MODULE_LOADERS: Partial<Record<ModuleId, Record<Locale, Loader>>> =
     de: () => import('./shadow.de.ts'),
     en: () => import('./shadow.en.ts'),
   },
+  // KA3: the minor arcana, stage 1, one module per suit. Loaded when a reading or a card page needs them.
+  'minor-cups': {
+    de: () => import('./minor-cups.de.ts'),
+    en: () => import('./minor-cups.en.ts'),
+  },
+  'minor-wands': {
+    de: () => import('./minor-wands.de.ts'),
+    en: () => import('./minor-wands.en.ts'),
+  },
+  'minor-swords': {
+    de: () => import('./minor-swords.de.ts'),
+    en: () => import('./minor-swords.en.ts'),
+  },
+  'minor-coins': {
+    de: () => import('./minor-coins.de.ts'),
+    en: () => import('./minor-coins.en.ts'),
+  },
 };
 
 /** Module versions, stored nowhere but reported by the content gate and the build. */
@@ -98,6 +115,10 @@ export const MODULE_VERSIONS: Partial<Record<ModuleId, string>> = {
   moon: 'moon-2026-12-02.1',
   edition: 'edition-2026-12-03.1',
   shadow: 'shadow-2026-12-04.1',
+  'minor-cups': 'minor-cups-2026-12-05.1',
+  'minor-wands': 'minor-wands-2026-12-05.1',
+  'minor-swords': 'minor-swords-2026-12-05.1',
+  'minor-coins': 'minor-coins-2026-12-05.1',
 };
 
 /** Modules every start needs (onboarding, today). Loaded in parallel with the database. */
