@@ -33,8 +33,8 @@ Ohne diese Punkte lohnt keine Reichweite.
   - Woher: die Erklärung zu den Bildern des Eintrags in der Play Console steht auf „Assets als mit KI erstellt oder bearbeitet kennzeichnen“ (gesehen am 03.12., S-117). Am 30.11. stand sie auf Anweisung des Eigentümers auf „nicht kennzeichnen“ (D-90); mit dem Store-Icon am 02.12. wurde sie umgestellt (D-108)
   - [ ] **Erst wenn 0.9.3 live ist** (jede Änderung am Eintrag startet die laufende Prüfung neu): die Stelle in der Console wiederfinden und den genauen Wortlaut der Erklärung lesen. Am 04.12. war sie auf der Bearbeiten-Seite des Eintrags nicht zu finden; vermutlich erscheint sie erst beim Speichern oder Senden von Bildern
   - [ ] Dann entscheiden (E) und auf Zuruf umstellen, speichern, zur Prüfung senden (A). Abzuwägen: Die Karten in den Screenshots sind mit KI erzeugt; eine Angabe, die Google für falsch hält, kann zur Ablehnung des Eintrags führen. Wie stark die Kennzeichnung Installationen kostet, ist nicht gemessen
-- [ ] **Aufräumen** (A): Doku-Pull-Requests #27 und #33 schließen oder mergen; `PROJECT_STATUS.md` oben bereinigen (Kopf nennt 0.9.1, „Orte“ nennt 0.7.2)
-  - Stand 05.12.2026: #27, #33 und der Branch `docs/v091-eingereicht` (hatte nie einen Pull Request; darin D-109, D-113 und der Text der Datenschutzerklärung) per Merge auf `docs/aufraeumen` übernommen, Kopf, „Orte“, Gate-Zeile QG-KA und „Nächstes Arbeitspaket“ in `PROJECT_STATUS.md` bereinigt. Erledigt, sobald dieser Pull Request gemergt ist; GitHub zeigt #27 und #33 dann selbst als gemergt
+- [x] **Aufräumen** (A): Doku-Pull-Requests #27 und #33 schließen oder mergen; `PROJECT_STATUS.md` oben bereinigen (Kopf nennt 0.9.1, „Orte“ nennt 0.7.2)
+  - Stand 05.12.2026: #27, #33 und der Branch `docs/v091-eingereicht` (hatte nie einen Pull Request; darin D-109, D-113 und der Text der Datenschutzerklärung) per Merge auf `docs/aufraeumen` übernommen, Kopf, „Orte“, Gate-Zeile QG-KA und „Nächstes Arbeitspaket“ in `PROJECT_STATUS.md` bereinigt. Gemergt als #43 (`0e1e9c2`, D-131, S-133); GitHub zeigt #27, #33 und #42 als gemergt
 
 ## Stufe B · Vor der Reichweite (Ziel: 1.0.0 live vor dem Neumond am 07.01.2027)
 
