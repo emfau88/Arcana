@@ -99,6 +99,23 @@ export const MODULE_LOADERS: Partial<Record<ModuleId, Record<Locale, Loader>>> =
     de: () => import('./minor-coins.de.ts'),
     en: () => import('./minor-coins.en.ts'),
   },
+  // KA6: the minor arcana, stage 2 (theme messages, reflection, ritual). A suit is drawn only with both.
+  'minor-daily-cups': {
+    de: () => import('./minor-daily-cups.de.ts'),
+    en: () => import('./minor-daily-cups.en.ts'),
+  },
+  'minor-daily-wands': {
+    de: () => import('./minor-daily-wands.de.ts'),
+    en: () => import('./minor-daily-wands.en.ts'),
+  },
+  'minor-daily-swords': {
+    de: () => import('./minor-daily-swords.de.ts'),
+    en: () => import('./minor-daily-swords.en.ts'),
+  },
+  'minor-daily-coins': {
+    de: () => import('./minor-daily-coins.de.ts'),
+    en: () => import('./minor-daily-coins.en.ts'),
+  },
 };
 
 /** Module versions, stored nowhere but reported by the content gate and the build. */
@@ -119,6 +136,10 @@ export const MODULE_VERSIONS: Partial<Record<ModuleId, string>> = {
   'minor-wands': 'minor-wands-2026-12-05.1',
   'minor-swords': 'minor-swords-2026-12-05.1',
   'minor-coins': 'minor-coins-2026-12-05.1',
+  'minor-daily-cups': 'minor-daily-cups-2026-12-05.1',
+  'minor-daily-wands': 'minor-daily-wands-2026-12-05.1',
+  'minor-daily-swords': 'minor-daily-swords-2026-12-05.1',
+  'minor-daily-coins': 'minor-daily-coins-2026-12-05.1',
 };
 
 /** Modules every start needs (onboarding, today). Loaded in parallel with the database. */
