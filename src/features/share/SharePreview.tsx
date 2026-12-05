@@ -40,7 +40,7 @@ export function SharePreview({ template, id, parsed }: { template: ShareTemplate
   const toast = useToast();
   const askForRating = useRatingAsk();
   const def = TEMPLATES[template];
-  const { status } = useModules(def.modules);
+  const { status } = useModules([...def.modules, ...(def.moreModules?.(state) ?? [])]);
   const [format, setFormat] = useState<ShareFormat>('story');
   const [showDate, setShowDate] = useState(false);
   const [rendered, setRendered] = useState<Rendered | null>(null);

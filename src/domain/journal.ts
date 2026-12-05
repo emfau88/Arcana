@@ -4,6 +4,7 @@
  * records (IA §5.3): the journal is a derived view and copies nothing (S-48). Deleting removes the
  * words, never the fact of the day, so the journey and the card levels never drop (S-49).
  */
+import { MINOR_CARDS } from '../content/minor.ts';
 import type { ContentPack } from '../content/schema.ts';
 import { localDateKey } from './clock.ts';
 import { readingDateKey, type Facts } from './progress.ts';
@@ -105,7 +106,8 @@ export interface JournalIndex {
 
 /** Built once per change of the data or the language; a query then only compares strings. */
 export function indexJournal(items: readonly JournalItem[], pack: ContentPack, locale: Locale): JournalIndex {
-  const titles = new Map(pack.cards.map((c) => [c.id, c.title[locale]]));
+  // All 78 titles (KA2): a minor is found by its name, also before its texts are loaded.
+  const titles = new Map([...pack.cards, ...MINOR_CARDS].map((c) => [c.id, c.title[locale]]));
   const themes = new Map<string, string>(pack.themes.map((t) => [t.id, t.label[locale]]));
   const hay = items.map((i) =>
     foldText([i.text, ...i.cardIds.map((id) => titles.get(id) ?? ''), i.themeId ? (themes.get(i.themeId) ?? '') : '', i.spreadName ?? ''].join(' ')),

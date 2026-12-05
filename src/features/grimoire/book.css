@@ -229,6 +229,9 @@
   gap: 4px;
   font-size: 0.78rem;
   color: var(--text-2);
+  /* KA9: the label can scroll in front of the bright window of the book scene; the halo of the
+     other texts on this page keeps it at the minimum contrast (D-49). */
+  text-shadow: 0 1px 10px rgba(6, 8, 18, 0.95), 0 0 2px rgba(6, 8, 18, 0.9);
 }
 /* Design plan point 7: the cards still to come are one quiet line, not rows of identical backs. */
 .book-chapter__waiting {
@@ -672,4 +675,31 @@
   color: var(--text-1);
   white-space: pre-line;
   overflow-wrap: anywhere;
+}
+
+/* KA5: the cards chapter in five sections (majors, then the four suits), labels as on the other pages. */
+.collection-section + .collection-section {
+  margin-top: var(--s-6);
+}
+.collection-section__title {
+  justify-content: space-between;
+  margin-bottom: var(--s-3);
+}
+.collection-section__count {
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: none;
+  font-variant-numeric: lining-nums;
+  color: var(--text-2);
+}
+.collection-section__empty {
+  margin: 0;
+  color: var(--text-2);
+}
+
+/* KA7: the quiet line about the deck of the daily card, below the waiting line. */
+.collection__deck-note {
+  margin: var(--s-4) 0 0;
+  color: var(--text-2);
+  text-align: center;
 }

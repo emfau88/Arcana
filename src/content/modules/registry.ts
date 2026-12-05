@@ -8,7 +8,23 @@
  */
 import type { Locale } from '../../domain/types.ts';
 
-export type ModuleId = 'identity' | 'archetypes' | 'chapters' | 'journey' | 'cards-deep' | 'spreads' | 'numbers' | 'angels' | 'symbols' | 'moon' | 'edition' | 'shadow';
+export type ModuleId =
+  | 'identity'
+  | 'archetypes'
+  | 'chapters'
+  | 'journey'
+  | 'cards-deep'
+  | 'spreads'
+  | 'numbers'
+  | 'angels'
+  | 'symbols'
+  | 'moon'
+  | 'edition'
+  | 'shadow'
+  // Minor arcana (KA2): stage 1 and stage 2 per suit, the Premium shadow for all 56.
+  | `minor-${'cups' | 'wands' | 'swords' | 'coins'}`
+  | `minor-daily-${'cups' | 'wands' | 'swords' | 'coins'}`
+  | 'minor-shadow';
 export type TextTable = Readonly<Record<string, string>>;
 
 type Loader = () => Promise<{ texts: TextTable }>;
@@ -66,6 +82,45 @@ export const MODULE_LOADERS: Partial<Record<ModuleId, Record<Locale, Loader>>> =
     de: () => import('./shadow.de.ts'),
     en: () => import('./shadow.en.ts'),
   },
+  // KA8: the shadow of a minor as daily card per archetype × card (Premium), loaded by the same panel.
+  'minor-shadow': {
+    de: () => import('./minor-shadow.de.ts'),
+    en: () => import('./minor-shadow.en.ts'),
+  },
+  // KA3: the minor arcana, stage 1, one module per suit. Loaded when a reading or a card page needs them.
+  'minor-cups': {
+    de: () => import('./minor-cups.de.ts'),
+    en: () => import('./minor-cups.en.ts'),
+  },
+  'minor-wands': {
+    de: () => import('./minor-wands.de.ts'),
+    en: () => import('./minor-wands.en.ts'),
+  },
+  'minor-swords': {
+    de: () => import('./minor-swords.de.ts'),
+    en: () => import('./minor-swords.en.ts'),
+  },
+  'minor-coins': {
+    de: () => import('./minor-coins.de.ts'),
+    en: () => import('./minor-coins.en.ts'),
+  },
+  // KA6: the minor arcana, stage 2 (theme messages, reflection, ritual). A suit is drawn only with both.
+  'minor-daily-cups': {
+    de: () => import('./minor-daily-cups.de.ts'),
+    en: () => import('./minor-daily-cups.en.ts'),
+  },
+  'minor-daily-wands': {
+    de: () => import('./minor-daily-wands.de.ts'),
+    en: () => import('./minor-daily-wands.en.ts'),
+  },
+  'minor-daily-swords': {
+    de: () => import('./minor-daily-swords.de.ts'),
+    en: () => import('./minor-daily-swords.en.ts'),
+  },
+  'minor-daily-coins': {
+    de: () => import('./minor-daily-coins.de.ts'),
+    en: () => import('./minor-daily-coins.en.ts'),
+  },
 };
 
 /** Module versions, stored nowhere but reported by the content gate and the build. */
@@ -82,6 +137,15 @@ export const MODULE_VERSIONS: Partial<Record<ModuleId, string>> = {
   moon: 'moon-2026-12-02.1',
   edition: 'edition-2026-12-03.1',
   shadow: 'shadow-2026-12-04.1',
+  'minor-shadow': 'minor-shadow-2026-12-05.1',
+  'minor-cups': 'minor-cups-2026-12-05.1',
+  'minor-wands': 'minor-wands-2026-12-05.1',
+  'minor-swords': 'minor-swords-2026-12-05.1',
+  'minor-coins': 'minor-coins-2026-12-05.1',
+  'minor-daily-cups': 'minor-daily-cups-2026-12-05.1',
+  'minor-daily-wands': 'minor-daily-wands-2026-12-05.1',
+  'minor-daily-swords': 'minor-daily-swords-2026-12-05.1',
+  'minor-daily-coins': 'minor-daily-coins-2026-12-05.1',
 };
 
 /** Modules every start needs (onboarding, today). Loaded in parallel with the database. */

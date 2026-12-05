@@ -1,0 +1,47 @@
+{
+  "measuredAt": "2026-12-05T02:20:43.382Z",
+  "method": "scripts/perf.mjs --runs 1 --card-at 0.6, three reveals per build, interleaved (new first), same card",
+  "card": "Der Tod (XIII)",
+  "builds": {
+    "ka": {
+      "url": "http://127.0.0.1:5191/",
+      "reveals": [
+        {
+          "fps": 49,
+          "worstFrameMs": 117,
+          "jank": 2
+        },
+        {
+          "fps": 52,
+          "worstFrameMs": 117,
+          "jank": 1
+        },
+        {
+          "fps": 54,
+          "worstFrameMs": 117,
+          "jank": 1
+        }
+      ]
+    },
+    "v093": {
+      "url": "http://127.0.0.1:5193/",
+      "reveals": [
+        {
+          "fps": 53,
+          "worstFrameMs": 117,
+          "jank": 2
+        },
+        {
+          "fps": 54,
+          "worstFrameMs": 117,
+          "jank": 1
+        },
+        {
+          "fps": 56,
+          "worstFrameMs": 100,
+          "jank": 1
+        }
+      ]
+    }
+  }
+}

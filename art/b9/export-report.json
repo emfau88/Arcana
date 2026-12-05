@@ -1,0 +1,295 @@
+{
+ "bulk": "B9 minor arcana (KA0)",
+ "script": "scripts/assets/export-cards.py --minor",
+ "limits": {
+  "full": 200000,
+  "thumb": 35000
+ },
+ "count": 56,
+ "maxFull": 153710,
+ "maxThumb": 23192,
+ "totalBytes": 6709540,
+ "majorsUnchanged": true,
+ "files": [
+  {
+   "file": "card-coins-01.webp",
+   "full": 150888,
+   "thumb": 22034
+  },
+  {
+   "file": "card-coins-02.webp",
+   "full": 99142,
+   "thumb": 15336
+  },
+  {
+   "file": "card-coins-03.webp",
+   "full": 121038,
+   "thumb": 18920
+  },
+  {
+   "file": "card-coins-04.webp",
+   "full": 114628,
+   "thumb": 15572
+  },
+  {
+   "file": "card-coins-05.webp",
+   "full": 73716,
+   "thumb": 11602
+  },
+  {
+   "file": "card-coins-06.webp",
+   "full": 122294,
+   "thumb": 19216
+  },
+  {
+   "file": "card-coins-07.webp",
+   "full": 143820,
+   "thumb": 21936
+  },
+  {
+   "file": "card-coins-08.webp",
+   "full": 142446,
+   "thumb": 20352
+  },
+  {
+   "file": "card-coins-09.webp",
+   "full": 152820,
+   "thumb": 23192
+  },
+  {
+   "file": "card-coins-10.webp",
+   "full": 143446,
+   "thumb": 21606
+  },
+  {
+   "file": "card-coins-king.webp",
+   "full": 147370,
+   "thumb": 21274
+  },
+  {
+   "file": "card-coins-knight.webp",
+   "full": 109098,
+   "thumb": 14810
+  },
+  {
+   "file": "card-coins-page.webp",
+   "full": 150404,
+   "thumb": 22178
+  },
+  {
+   "file": "card-coins-queen.webp",
+   "full": 142854,
+   "thumb": 21342
+  },
+  {
+   "file": "card-cups-01.webp",
+   "full": 88872,
+   "thumb": 12762
+  },
+  {
+   "file": "card-cups-02.webp",
+   "full": 111660,
+   "thumb": 16646
+  },
+  {
+   "file": "card-cups-03.webp",
+   "full": 131810,
+   "thumb": 21156
+  },
+  {
+   "file": "card-cups-04.webp",
+   "full": 116622,
+   "thumb": 16532
+  },
+  {
+   "file": "card-cups-05.webp",
+   "full": 79910,
+   "thumb": 10854
+  },
+  {
+   "file": "card-cups-06.webp",
+   "full": 133552,
+   "thumb": 18928
+  },
+  {
+   "file": "card-cups-07.webp",
+   "full": 76508,
+   "thumb": 13658
+  },
+  {
+   "file": "card-cups-08.webp",
+   "full": 75098,
+   "thumb": 11740
+  },
+  {
+   "file": "card-cups-09.webp",
+   "full": 69344,
+   "thumb": 11920
+  },
+  {
+   "file": "card-cups-10.webp",
+   "full": 95530,
+   "thumb": 15780
+  },
+  {
+   "file": "card-cups-king.webp",
+   "full": 125220,
+   "thumb": 15886
+  },
+  {
+   "file": "card-cups-knight.webp",
+   "full": 88608,
+   "thumb": 13284
+  },
+  {
+   "file": "card-cups-page.webp",
+   "full": 118192,
+   "thumb": 16560
+  },
+  {
+   "file": "card-cups-queen.webp",
+   "full": 81082,
+   "thumb": 14080
+  },
+  {
+   "file": "card-swords-01.webp",
+   "full": 54792,
+   "thumb": 10956
+  },
+  {
+   "file": "card-swords-02.webp",
+   "full": 64064,
+   "thumb": 11100
+  },
+  {
+   "file": "card-swords-03.webp",
+   "full": 80596,
+   "thumb": 13406
+  },
+  {
+   "file": "card-swords-04.webp",
+   "full": 64496,
+   "thumb": 9960
+  },
+  {
+   "file": "card-swords-05.webp",
+   "full": 65320,
+   "thumb": 10364
+  },
+  {
+   "file": "card-swords-06.webp",
+   "full": 79300,
+   "thumb": 12552
+  },
+  {
+   "file": "card-swords-07.webp",
+   "full": 90362,
+   "thumb": 12570
+  },
+  {
+   "file": "card-swords-08.webp",
+   "full": 67714,
+   "thumb": 9922
+  },
+  {
+   "file": "card-swords-09.webp",
+   "full": 52196,
+   "thumb": 9000
+  },
+  {
+   "file": "card-swords-10.webp",
+   "full": 60078,
+   "thumb": 10078
+  },
+  {
+   "file": "card-swords-king.webp",
+   "full": 56648,
+   "thumb": 10580
+  },
+  {
+   "file": "card-swords-knight.webp",
+   "full": 84744,
+   "thumb": 13842
+  },
+  {
+   "file": "card-swords-page.webp",
+   "full": 85414,
+   "thumb": 13758
+  },
+  {
+   "file": "card-swords-queen.webp",
+   "full": 87838,
+   "thumb": 14306
+  },
+  {
+   "file": "card-wands-01.webp",
+   "full": 98888,
+   "thumb": 14680
+  },
+  {
+   "file": "card-wands-02.webp",
+   "full": 107320,
+   "thumb": 15764
+  },
+  {
+   "file": "card-wands-03.webp",
+   "full": 124074,
+   "thumb": 17500
+  },
+  {
+   "file": "card-wands-04.webp",
+   "full": 135106,
+   "thumb": 19590
+  },
+  {
+   "file": "card-wands-05.webp",
+   "full": 115946,
+   "thumb": 16856
+  },
+  {
+   "file": "card-wands-06.webp",
+   "full": 101686,
+   "thumb": 16018
+  },
+  {
+   "file": "card-wands-07.webp",
+   "full": 119774,
+   "thumb": 16592
+  },
+  {
+   "file": "card-wands-08.webp",
+   "full": 92004,
+   "thumb": 15780
+  },
+  {
+   "file": "card-wands-09.webp",
+   "full": 122858,
+   "thumb": 16502
+  },
+  {
+   "file": "card-wands-10.webp",
+   "full": 126604,
+   "thumb": 17872
+  },
+  {
+   "file": "card-wands-king.webp",
+   "full": 119814,
+   "thumb": 17042
+  },
+  {
+   "file": "card-wands-knight.webp",
+   "full": 121652,
+   "thumb": 19266
+  },
+  {
+   "file": "card-wands-page.webp",
+   "full": 90484,
+   "thumb": 13592
+  },
+  {
+   "file": "card-wands-queen.webp",
+   "full": 153710,
+   "thumb": 21482
+  }
+ ]
+}

@@ -1,10 +1,15 @@
+import { cardFace, storedCardLabel } from '../../content/cards-any.ts';
+import { StoredCardNumeral } from '../../ui/SuitGlyph.tsx';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { moment as feedback } from '../../platform/feedback.ts';
 import { flushSync } from 'react-dom';
 import { navigate } from '../../app/router.ts';
 import { factsOf, useApp } from '../../app/store.tsx';
-import { findCard, getTheme, resolveTheme } from '../../content/index.ts';
+import { getTheme, resolveTheme } from '../../content/index.ts';
 import { cardKeywords } from '../../content/keywords.ts';
+import { MINOR_CARDS } from '../../content/minor.ts';
+import { minorModuleId, minorPage } from '../../content/modules/minor-keys.ts';
+import { useModules } from '../../app/useModules.ts';
 import { dateFromKey } from '../../domain/clock.ts';
 import { deriveCollection, journeyPosition } from '../../domain/oracle.ts';
 import { lensArchetypeOf } from '../../domain/lens.ts';
@@ -17,7 +22,7 @@ import { reminderOfferDue } from '../../domain/reminder.ts';
 import { reminderSupported } from '../../platform/native.ts';
 import { milestoneMoment } from '../../domain/unlocks.ts';
 import { MilestoneMoment } from '../journey/MilestoneMoment.tsx';
-import { fmt, formatLongDate, toRoman } from '../../i18n/index.ts';
+import { fmt, formatLongDate } from '../../i18n/index.ts';
 import { useToast } from '../../ui/feedback.tsx';
 import { IconCandle, IconCheck, IconEye, IconQuill, IconSparkle } from '../../ui/Icons.tsx';
 import { OracleCard } from '../../ui/OracleCard.tsx';
@@ -138,7 +143,8 @@ export function Today() {
   const dateLabel = formatLongDate(dateFromKey(state.todayKey), locale);
   const themeId = today?.themeId ?? resolveTheme(pack, state.profile?.themeId ?? pack.defaultTheme);
   const themeLabel = today ? today.content.themeLabel : getTheme(pack, themeId).label[locale];
-  const card = today ? findCard(pack, today.cardId) ?? null : null;
+  // Any of the 78 (KA7): picture and title from core, the texts are stored with the record.
+  const card = today ? (cardFace(pack, today.cardId) ?? null) : null;
   // V04.3: on complement days the lens (and its sigil) belongs to the second voice.
   const lensArchetype = today ? lensArchetypeOf(today) : null;
   const faceUp = phase === 'flipping' || phase === 'shown';
@@ -165,7 +171,18 @@ export function Today() {
       openLabel={t.today.openStarMap}
     />
   );
-  const keywords = card ? cardKeywords(card)?.[locale] : undefined;
+  // KA7: a minor's keywords are in the module of its suit (a few kB, fetched only on such a day).
+  const minorModule = card?.suit ? minorModuleId(card.suit) : null;
+  useModules(minorModule ? [minorModule] : []);
+  const keywords = card
+    ? card.suit
+      ? minorPage(minorModule ? state.modules[minorModule] : undefined, card.id)?.keywords || undefined
+      : cardKeywords(card)?.[locale]
+    : undefined;
+  // "Collected" counts the deck the daily card comes from (plan §3.12): the 22, or all 78.
+  const allCards = state.settings.dailyDeck === 'all';
+  const collectedTotal = pack.cards.length + (allCards ? MINOR_CARDS.length : 0);
+  const collected = allCards ? collection.size : pack.cards.filter((c) => collection.has(c.id)).length;
   // A6: the milestone of the day reached today, once, when it opened something in this build.
   const moment = milestoneMoment(factsOf(state), today !== null, state.seen);
   // A6, at most one hint per day: milestone, card level and world first, then the backup hint
@@ -231,7 +248,7 @@ export function Today() {
           faceUp={faceUp}
           size="hero"
           animated={phase === 'flipping'}
-          label={today ? `${toRoman(today.content.cardOrder)} · ${today.content.cardTitle}${phase === 'shown' ? ` · ${t.today.viewCard}` : ''}` : t.today.cardBackLabel}
+          label={today ? `${storedCardLabel(today.cardId, today.content.cardOrder, today.content.cardTitle)}${phase === 'shown' ? ` · ${t.today.viewCard}` : ''}` : t.today.cardBackLabel}
           onActivate={phase === 'hidden' ? reveal : phase === 'flipping' ? skipAnimation : today ? () => navigate(`/grimoire/card/${today.cardId}?from=/today`) : undefined}
           disabled={phase === 'drawing'}
         />
@@ -265,7 +282,7 @@ export function Today() {
             <Flank className="today__oracle-flank">
               {t.today.oracleToday}
               {'\u00a0·\u00a0'}
-              {toRoman(today.content.cardOrder)}
+              <StoredCardNumeral id={today.cardId} order={today.content.cardOrder} />
             </Flank>
             <h2 id="today-card-title" className="display today__name">
               {today.content.cardTitle}
@@ -329,7 +346,7 @@ export function Today() {
                 ) : null}
                 {state.personal?.birthDate ? (
                   <Suspense fallback={null}>
-                    <DayEnergy cardOrder={today.content.cardOrder} otherHint={hints.other || hints.backup !== null || hints.offer || hints.edition !== null || hints.sample} />
+                    <DayEnergy cardOrder={card?.suit && today.content.cardOrder > 10 ? 0 : today.content.cardOrder} otherHint={hints.other || hints.backup !== null || hints.offer || hints.edition !== null || hints.sample} />
                   </Suspense>
                 ) : (
                   <Suspense fallback={null}>
@@ -362,7 +379,7 @@ export function Today() {
                   </span>
                   <div className="today__collected-text">
                     <p className="today__collected-title">{t.today.collected}</p>
-                    <p className="small">{fmt(t.today.collectedCount, { n: collection.size, total: pack.cards.length })}</p>
+                    <p className="small">{fmt(t.today.collectedCount, { n: collected, total: collectedTotal })}</p>
                   </div>
                   <button type="button" className="btn btn--ghost today__open" onClick={() => navigate('/grimoire', { replace: true })}>
                     {t.today.openGrimoire}

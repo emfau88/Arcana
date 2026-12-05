@@ -14,6 +14,7 @@ import {
   layoutSignCard,
   recordView,
   type Box,
+  type CardFaceSign,
   type CardFaceText,
   type CardLayout,
   type DayCardLayout,
@@ -25,6 +26,7 @@ import {
 import liningDigitsUrl from './arcana-lining-digits.woff2?url';
 import { PHASE_LOOK } from '../features/moon/moon-shape.ts';
 import { moonPictureSrc } from './moon-picture.ts';
+import { SUIT_PATHS } from '../ui/suit-paths.ts';
 import { SHARE_SIZE, type ArchetypeShareModel, type DayCardShareModel, type ExLibrisShareModel, type JourneyShareModel, type LifeNumberShareModel, type MoonShareModel, type ShareFormat, type SignShareModel } from './model.ts';
 
 /*
@@ -245,6 +247,35 @@ function drawFaceText(ctx: CanvasRenderingContext2D, f: CardFaceText, smallCaps:
   ctx.restore();
 }
 
+/**
+ * A minor's medallion (KA7, E25): its number and the sign of its suit side by side, centred on the
+ * medallion; a court card shows the sign alone. Colour and glow as the numeral of a major.
+ */
+function drawMinorNumeral(ctx: CanvasRenderingContext2D, n: CardFaceText, sign: CardFaceSign): void {
+  ctx.save();
+  ctx.font = n.font;
+  const c = ctx as Ctx2D;
+  if ('fontVariantNumeric' in c) c.fontVariantNumeric = 'lining-nums';
+  const textWidth = n.text ? ctx.measureText(n.text).width : 0;
+  const left = n.x - (textWidth + sign.gap + sign.size) / 2;
+  ctx.fillStyle = '#efd9a4';
+  ctx.strokeStyle = '#efd9a4';
+  ctx.shadowColor = 'rgba(239, 217, 164, 0.35)';
+  ctx.shadowBlur = 6;
+  if (n.text) {
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(n.text, left, n.y);
+  }
+  ctx.translate(left + textWidth + sign.gap, n.y - sign.size / 2);
+  ctx.scale(sign.size / 24, sign.size / 24);
+  ctx.lineWidth = 1.7;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  for (const d of SUIT_PATHS[sign.suit]) ctx.stroke(new Path2D(d));
+  ctx.restore();
+}
+
 export function drawDayCard(ctx: CanvasRenderingContext2D, l: DayCardLayout, art: CanvasImageSource | null): void {
   drawGround(ctx, l.width, l.height);
   if (art) {
@@ -254,7 +285,8 @@ export function drawDayCard(ctx: CanvasRenderingContext2D, l: DayCardLayout, art
     ctx.drawImage(art, l.art.x, l.art.y, l.art.width, l.art.height);
     ctx.restore();
     // The art carries no text: numeral and title come from the content, as on the screens.
-    drawFaceText(ctx, l.face.numeral, false);
+    if (l.face.sign) drawMinorNumeral(ctx, l.face.numeral, l.face.sign);
+    else drawFaceText(ctx, l.face.numeral, false);
     drawFaceText(ctx, l.face.title, true);
   }
   ctx.strokeStyle = CARD_COLORS.accent;

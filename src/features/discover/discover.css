@@ -133,6 +133,18 @@
 .discover-search__hit:hover {
   border-color: var(--brass-line);
 }
+/* KA5: a card among the hits keeps its upright shape; a card not met yet is a plain row. */
+.discover-search__hit img.discover-search__card {
+  border-radius: 3px;
+}
+.discover-search__hit--static {
+  cursor: default;
+  font-weight: 500;
+  color: var(--text-2);
+}
+.discover-search__hit--static:hover {
+  border-color: var(--surface-line);
+}
 
 .discover-worlds {
   display: grid;

@@ -24,14 +24,23 @@ export const CONTENT: ContentPack = {
   positionLabels: POSITION_LABELS,
 };
 
+/** A card with its texts: one of the 22 majors, or a minor whose module is loaded (KA2). */
 export function getCard(pack: ContentPack, id: string): CardContent {
-  const card = pack.cards.find((c) => c.id === id);
+  const card = findCard(pack, id);
   if (!card) throw new Error(`Unknown card: ${id}`);
   return card;
 }
 
 export function findCard(pack: ContentPack, id: string): CardContent | undefined {
-  return pack.cards.find((c) => c.id === id);
+  return pack.cards.find((c) => c.id === id) ?? pack.minor?.find((c) => c.id === id);
+}
+
+/**
+ * Ids a spread draws from (KA4): the 22 majors and every minor whose texts are loaded. Majors first,
+ * so a draw without minors keeps the order and the results of the deck of 22.
+ */
+export function drawableIds(pack: ContentPack): string[] {
+  return [...pack.cards.map((c) => c.id), ...(pack.minor ?? []).map((c) => c.id)];
 }
 
 export function getTheme(pack: ContentPack, id: ThemeId): ThemeContent {

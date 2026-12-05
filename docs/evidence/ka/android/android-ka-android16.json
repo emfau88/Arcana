@@ -1,0 +1,36 @@
+{
+  "release": "16",
+  "serial": "emulator-5554",
+  "results": [
+    {
+      "check": "Spread: a minor on the table with its medallion",
+      "status": "PASS",
+      "detail": "court medallions 1, first card “King of Pentacles”"
+    },
+    {
+      "check": "Spread with a minor saved",
+      "status": "PASS",
+      "detail": "saved"
+    },
+    {
+      "check": "Reading reopened from the journal after a reload",
+      "status": "PASS",
+      "detail": "court medallions 1, first position names the king: true"
+    },
+    {
+      "check": "Setting: daily card from all 78 cards",
+      "status": "PASS",
+      "detail": "checked: All 78 cards"
+    },
+    {
+      "check": "A day with a minor: card, keywords, message and question",
+      "status": "PASS",
+      "detail": "“King of Pentacles”, keywords “Prosperity,  ✦ Dependability,  ✦ Abundance”"
+    },
+    {
+      "check": "Collected counts all 78 cards",
+      "status": "PASS",
+      "detail": "Added to your grimoire3 of 78 cards discoveredOpen grimoire"
+    }
+  ]
+}

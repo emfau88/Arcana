@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { CONTENT } from '../../src/content/index.ts';
 import { texts as de } from '../../src/content/modules/shadow.de.ts';
 import { texts as en } from '../../src/content/modules/shadow.en.ts';
+import { texts as minorDe } from '../../src/content/modules/minor-shadow.de.ts';
+import { texts as minorEn } from '../../src/content/modules/minor-shadow.en.ts';
+import { MINOR_CARDS } from '../../src/content/minor.ts';
 import { milestoneAt } from '../../src/domain/progress.ts';
 import { isShadowSampleDay, shadowKey, shadowSampleDue } from '../../src/domain/shadow.ts';
 import { EDITION_FIRST_KEY, EDITION_HINT_DAYS } from '../../src/domain/shop.ts';
@@ -15,6 +18,18 @@ describe('shadow of the daily card (0.9.3)', () => {
         expect(en[shadowKey(a, c.id)], `${a} ${c.id} en`).toBeTruthy();
       }
     expect(Object.keys(de)).toHaveLength(ARCHETYPE_ORDER.length * CONTENT.cards.length);
+  });
+
+  it('has one text per archetype and minor in both languages, each its own (KA8)', () => {
+    for (const a of ARCHETYPE_ORDER)
+      for (const c of MINOR_CARDS) {
+        expect(minorDe[shadowKey(a, c.id)], `${a} ${c.id} de`).toBeTruthy();
+        expect(minorEn[shadowKey(a, c.id)], `${a} ${c.id} en`).toBeTruthy();
+      }
+    for (const table of [minorDe, minorEn]) {
+      expect(Object.keys(table)).toHaveLength(ARCHETYPE_ORDER.length * 56);
+      expect(new Set(Object.values(table)).size).toBe(ARCHETYPE_ORDER.length * 56);
+    }
   });
 
   it('offers the reading sample once a week, from day 9, never beside the Premium hint', () => {
