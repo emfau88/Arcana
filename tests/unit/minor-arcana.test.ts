@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { allCardIds, cardFace, cardLabel, storedCardLabel } from '../../src/content/cards-any.ts';
 import { CONTENT, drawableIds, findCard, getCard } from '../../src/content/index.ts';
-import { findMinor, MINOR_CARDS, MINOR_SUITS, minorsOfSuit } from '../../src/content/minor.ts';
+import { findMinor, isMinorId, MINOR_CARDS, MINOR_SUITS, minorsOfSuit } from '../../src/content/minor.ts';
 import {
   MINOR_MODULES,
   minorDailyKeys,
@@ -17,12 +17,14 @@ import {
   minorShadowKeys,
   withMinors,
 } from '../../src/content/modules/minor-keys.ts';
-import type { LoadedModules, TextTable } from '../../src/content/modules/registry.ts';
+import { loadModule, type LoadedModules, type TextTable } from '../../src/content/modules/registry.ts';
 import { MODULE_RULES, validateModule } from '../../src/content/modules/validate.ts';
-import { createDraft } from '../../src/domain/oracle.ts';
-import { cardLevel, cardEncounters } from '../../src/domain/progress.ts';
+import { composeDraft, createDraft, createSpreadDraft, finalizeReading, revealAll } from '../../src/domain/oracle.ts';
+import { cardLevel, cardEncounters, type Facts } from '../../src/domain/progress.ts';
 import { seededRng } from '../../src/domain/random.ts';
-import { drawSpread, getSpread, roleText } from '../../src/domain/spreads.ts';
+import { drawSpread, getSpread, roleText, SPREADS } from '../../src/domain/spreads.ts';
+import type { DailyRecord } from '../../src/domain/types.ts';
+import { isReading } from '../../src/platform/storage/validate.ts';
 import { BACKUP_FORMAT_VERSION, createBackup, parseBackup, restoreCatalog, serializeBackup } from '../../src/platform/storage/backup.ts';
 import type { Snapshot } from '../../src/platform/storage/repository.ts';
 import frozen from '../fixtures/backup-f1-s2.json';
@@ -207,5 +209,75 @@ describe('backups with the minor arcana (format 2)', () => {
     expect(file.formatVersion > 1).toBe(true);
     // And this app refuses a file of a later format in the same way.
     expect(parse(JSON.stringify({ ...file, formatVersion: 3 }))).toEqual({ ok: false, problem: 'newer' });
+  });
+});
+
+describe('readings with all 78 cards and the real modules (KA4)', () => {
+  const at = (d: number) => ({ now: () => new Date(2026, 10, d, 9, 0, 0) });
+  async function loaded(locale: 'de' | 'en'): Promise<LoadedModules> {
+    const out: Record<string, TextTable> = {};
+    for (const id of MINOR_MODULES) out[id] = await loadModule(id, locale);
+    return out as LoadedModules;
+  }
+  /** Daily records on the first n days, the card of day i taken from the given list. */
+  const dailies = (n: number, list: readonly string[]): DailyRecord[] =>
+    Array.from({ length: n }, (_, i) => ({
+      dateKey: `2026-11-${String(i + 1).padStart(2, '0')}`,
+      deckId: CONTENT.deckId,
+      cardId: list[i % list.length]!,
+      themeId: 'self',
+      archetypeId: null,
+      locale: 'de',
+      contentVersion: CONTENT.version,
+      content: {} as DailyRecord['content'],
+      revealedAt: new Date(2026, 10, i + 1, 9).toISOString(),
+      note: '',
+    }));
+
+  it('every spread, also edition and review spreads, composes without a gap and saves; all 56 minors turn up', async () => {
+    const rng = seededRng(78);
+    const themes = CONTENT.themes.map((t) => t.id);
+    // A month of own days that mixes minors and majors, so the reviews meet minors as thread and past.
+    const facts: Facts = { dailies: dailies(29, ['cups-03', 'major-02-high-priestess', 'swords-knight', 'coins-10', 'major-17-star', 'wands-01']), readings: [] };
+    const seen = new Set<string>();
+    const gaps: string[] = [];
+    for (const locale of ['de', 'en'] as const) {
+      const pack = withMinors(CONTENT, await loaded(locale));
+      expect(drawableIds(pack)).toHaveLength(78);
+      const texts = { spreads: await loadModule('spreads', locale), deep: await loadModule('cards-deep', locale) };
+      for (let i = 0; i < 3000; i++) {
+        const spread = SPREADS[i % SPREADS.length]!;
+        const themeId = themes[Math.floor(rng() * themes.length)]!;
+        let draft = createSpreadDraft(pack, spread.id, themeId, at(30), rng, facts);
+        const c = composeDraft(pack, draft, locale, texts);
+        const all = [c.intro, c.synthesis, c.reflection, c.themeLabel, ...c.positions.flatMap((p) => [p.positionLabel, p.text, p.cardTitle, p.essence])];
+        if (c.positions.length !== draft.cardIds.length || !all.every((s) => typeof s === 'string' && s.length > 0)) gaps.push(`${locale} ${spread.id} ${draft.cardIds.join(',')}`);
+        for (const id of draft.cardIds) if (isMinorId(id)) seen.add(id);
+        if (i % 50 === 0) {
+          draft = revealAll(draft);
+          const reading = finalizeReading(pack, draft, locale, at(30), texts);
+          expect(isReading(reading)).toBe(true);
+          // A minor keeps its rank as the stored number (plan §3.4) and its title in the reading's language.
+          reading.content.positions.forEach((p, k) => {
+            const minor = findMinor(draft.cardIds[k]!);
+            if (minor) expect([p.cardOrder, p.cardTitle]).toEqual([minor.rank, minor.title[locale]]);
+          });
+        }
+      }
+    }
+    expect(gaps).toEqual([]);
+    expect(seen.size).toBe(56);
+  });
+
+  it('a missing module leaves its suit out and the reading still succeeds', async () => {
+    const modules = await loaded('de');
+    const partial = { ...modules, 'minor-daily-swords': undefined } as LoadedModules;
+    const pack = withMinors(CONTENT, partial);
+    const ids = drawableIds(pack);
+    expect(ids).toHaveLength(22 + 42);
+    expect(ids.some((id) => id.startsWith('swords-'))).toBe(false);
+    const texts = { spreads: await loadModule('spreads', 'de'), deep: await loadModule('cards-deep', 'de') };
+    const draft = revealAll(createSpreadDraft(pack, 'life-arc-7', 'self', at(3), seededRng(5)));
+    expect(isReading(finalizeReading(pack, draft, 'de', at(3), texts))).toBe(true);
   });
 });
