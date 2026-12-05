@@ -390,6 +390,28 @@ export function Settings({ parsed }: { parsed: ParsedRoute }) {
               </div>
             </div>
           ) : null}
+          {/* KA7 (E26): the daily card from the 22 majors (standard) or from all 78 cards. */}
+          <div className="setting">
+            <span className="setting__label" id="set-daily-deck">
+              {t.profile.dailyDeck}
+            </span>
+            <div className="segmented" role="radiogroup" onKeyDown={onRadioGroupKey} aria-labelledby="set-daily-deck" aria-describedby="set-daily-deck-note">
+              {(['major', 'all'] as const).map((deck) => (
+                <button
+                  key={deck}
+                  type="button"
+                  role="radio"
+                  aria-checked={(state.settings.dailyDeck ?? 'major') === deck}
+                  onClick={() => void guard(() => actions.setDailyDeck(deck))}
+                >
+                  {deck === 'major' ? t.profile.dailyDeckMajor : t.profile.dailyDeckAll}
+                </button>
+              ))}
+            </div>
+            <p id="set-daily-deck-note" className="small">
+              {t.profile.dailyDeckNote}
+            </p>
+          </div>
         </div>
       </section>
 

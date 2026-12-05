@@ -24,9 +24,12 @@ import {
 /**
  * Pick today's card. Avoids repeating the most recent card when the deck allows it,
  * so consecutive days never show the same card twice in a row.
+ * KA7: from every card of the pack it is given. The store hands over the majors alone, or with the
+ * setting "all 78" the majors plus every minor whose texts are loaded; majors come first, so a pack
+ * without minors draws exactly as before.
  */
 export function drawDailyCardId(pack: ContentPack, previousCardId: CardId | null, rng: Rng): CardId {
-  const ids = pack.cards.map((c) => c.id);
+  const ids = drawableIds(pack);
   const pool = ids.length > 1 && previousCardId ? ids.filter((id) => id !== previousCardId) : ids;
   const [picked] = drawWithoutReplacement(pool, 1, rng);
   if (!picked) throw new Error('Deck is empty');

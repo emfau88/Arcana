@@ -42,6 +42,7 @@ import type {
   ReadingDraft,
   ReminderSetting,
   SeenFlag,
+  DailyDeck,
   Settings,
   ThemeId,
 } from '../domain/types.ts';
@@ -238,6 +239,8 @@ export interface AppActions {
   setHaptics(on: boolean): Promise<void>;
   /** Sounds on or off (0.8.1). */
   setSounds(on: boolean): Promise<void>;
+  /** Daily card from the majors or from all 78 cards (KA7); applies from the next daily card. */
+  setDailyDeck(deck: DailyDeck): Promise<void>;
   /** Saves the daily reminder choice (V07.2); the planning follows it (`useReminderSync`). */
   setReminder(reminder: ReminderSetting): Promise<void>;
 }
@@ -561,7 +564,13 @@ export function AppProvider({ children, repo: repoProp, clock = systemClock, rng
           // (cards-deep). Each that cannot load falls back on its own: general lens, core texts.
           const locale = stateRef.current.settings.locale;
           const missing = (['identity', 'cards-deep'] as const).filter((id) => !stateRef.current.modules[id]);
-          const fresh: LoadedModules = Object.assign({}, ...(await Promise.all(missing.map((id) => loadModules([id], locale).catch(() => ({}))))));
+          // KA7: with "all 78" the minors' texts load alongside; a suit that cannot load is left out.
+          const allCards = stateRef.current.settings.dailyDeck === 'all';
+          const [loaded, minorDeck] = await Promise.all([
+            Promise.all(missing.map((id) => loadModules([id], locale).catch(() => ({})))),
+            allCards ? minorPack() : Promise.resolve(pack),
+          ]);
+          const fresh: LoadedModules = Object.assign({}, ...loaded);
           if (Object.keys(fresh).length > 0) dispatch({ type: 'modules', modules: fresh, locale });
           const s = stateRef.current;
           const existing = s.dailies.find((d) => d.dateKey === key);
@@ -572,7 +581,8 @@ export function AppProvider({ children, repo: repoProp, clock = systemClock, rng
           const deep = same ? (s.modules['cards-deep'] ?? fresh['cards-deep']) : undefined;
           const facts = factsOf(s);
           const record = createDailyRecord({
-            pack,
+            // The minors' texts are in the language of the record, or the majors alone are drawn.
+            pack: same && stateRef.current.settings.dailyDeck === 'all' ? minorDeck : pack,
             clock: { now: () => now },
             rng,
             themeId: s.profile?.themeId ?? pack.defaultTheme,
@@ -787,6 +797,7 @@ export function AppProvider({ children, repo: repoProp, clock = systemClock, rng
 
       setBackupReminder: (on) => persistSettings({ ...stateRef.current.settings, backupReminder: on }),
       setHaptics: (on) => persistSettings({ ...stateRef.current.settings, haptics: on }),
+      setDailyDeck: (dailyDeck) => persistSettings({ ...stateRef.current.settings, dailyDeck }),
       setSounds: (on) => persistSettings({ ...stateRef.current.settings, sounds: on }),
 
       async setReminder(reminder) {

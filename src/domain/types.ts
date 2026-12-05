@@ -92,7 +92,16 @@ export interface Settings {
    * up (the offer on "Heute" may still come once); `on: false` = switched off, the time is kept.
    */
   reminder?: ReminderSetting;
+  /**
+   * Where the daily card comes from (KA7, E26): the 22 major arcana or all 78 cards. Missing = the
+   * majors, for existing and new installs alike. A change applies from the next daily card on;
+   * stored days stay as they are (D-09).
+   */
+  dailyDeck?: DailyDeck;
 }
+
+/** The deck of the daily card (KA7). */
+export type DailyDeck = 'major' | 'all';
 
 /** The person's choice for the daily reminder (V07.2). */
 export interface ReminderSetting {

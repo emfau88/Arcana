@@ -11,7 +11,10 @@
 import type { ShareTemplate } from '../app/router.ts';
 import type { AppState } from '../app/store.tsx';
 import { getArchetype } from '../content/index.ts';
+import { cardFace } from '../content/cards-any.ts';
+import { findMinor } from '../content/minor.ts';
 import { CARD_KEYWORDS } from '../content/keywords.ts';
+import { minorModuleId } from '../content/modules/minor-keys.ts';
 import type { ModuleId } from '../content/modules/registry.ts';
 import type { ContentPack } from '../content/schema.ts';
 import { isLexiconSymbolId } from '../content/symbols.ts';
@@ -46,6 +49,8 @@ export interface BuildContext {
 export interface TemplateDef<M extends ShareModel = ShareModel> {
   /** Content modules the model needs. */
   modules: readonly ModuleId[];
+  /** Modules that depend on the state, e.g. the suit of today's card (KA7). */
+  moreModules?: (state: BuildContext['state']) => readonly ModuleId[];
   /** A route id the template cannot show: the page answers "not found" instead. */
   invalidId(id: string): boolean;
   /** The model, or null while nothing can be shared yet (no archetype, no birth date, no card today). */
@@ -127,24 +132,42 @@ export const TEMPLATES: Readonly<Record<ShareTemplate, TemplateDef>> = {
 
   day: def<ModelOf<'day'>>({
     modules: [],
+    // KA7: on a day with a minor, the module of its suit (essence and keywords of the card).
+    moreModules: (state) => {
+      const today = state.dailies.find((d) => d.dateKey === state.todayKey);
+      const suit = today ? findMinor(today.cardId)?.suit : undefined;
+      return suit ? [minorModuleId(suit)] : [];
+    },
     invalidId: (id) => id !== '',
-    build: ({ state, pack, s, showDate }) => {
+    build: ({ state, pack, tx, s, showDate }) => {
       const locale = state.settings.locale;
       // Only the card id and the day leave the record; its note and texts stay behind (F-06).
       const today = state.dailies.find((d) => d.dateKey === state.todayKey);
-      const card = today ? pack.cards.find((c) => c.id === today.cardId) : undefined;
-      if (!today || !card) return null;
+      const major = today ? pack.cards.find((c) => c.id === today.cardId) : undefined;
+      // KA7: a minor shows its number and suit sign; essence and keywords come from its suit module
+      // (`moreModules`), never from the stored record (F-06).
+      const minor = today && !major ? cardFace(pack, today.cardId) : undefined;
+      if (!today || !(major ?? minor)) return null;
+      const face = (major ?? minor)!;
+      const minorText = (part: 'essence' | 'keywords') => {
+        if (!minor?.suit) return '';
+        const key = `${part}.${minor.id}`;
+        const v = tx(minorModuleId(minor.suit), key);
+        return v === key ? '' : v;
+      };
+      const rank = minor?.rank ?? 0;
       return {
         template: 'day',
-        cardId: card.id,
-        assetId: card.assetId,
-        numeral: toRoman(card.order),
+        cardId: face.id,
+        assetId: face.assetId,
+        numeral: major ? toRoman(major.order) : rank <= 10 ? String(rank) : '',
+        suit: minor?.suit ?? null,
         locale,
         label: s.dayLabel,
         date: showDate ? dayWithoutYear(today.dateKey, locale) : '',
-        name: card.title[locale],
-        keywords: CARD_KEYWORDS[card.assetId]?.[locale] ?? '',
-        essence: card.essence[locale],
+        name: face.title[locale],
+        keywords: major ? (CARD_KEYWORDS[major.assetId]?.[locale] ?? '') : minorText('keywords'),
+        essence: major ? major.essence[locale] : minorText('essence'),
       };
     },
     render: (r, m, f) => r.renderDayCard(m, f),

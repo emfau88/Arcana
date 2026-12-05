@@ -205,6 +205,8 @@ export const screensDe = {
     majorArcana: 'Große Arkana',
     sectionCount: '{n} von {total}',
     sectionEmpty: 'Aus diesem Teil ist dir noch keine Karte begegnet.',
+    dailyDeckNote: 'Deine Tageskarte kommt aus den Großen Arkana. Du kannst auch alle 78 Karten wählen.',
+    toSettings: 'Zu den Einstellungen',
     archetypesCount: 'Alle acht zum Nachlesen',
     journalCount: '{n} Einträge',
     journalCountOne: '1 Eintrag',

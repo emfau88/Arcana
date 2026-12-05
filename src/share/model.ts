@@ -6,6 +6,7 @@
  * fields, a type-level check below fails the build if one is added, and a unit test checks the
  * runtime objects against a whitelist.
  */
+import type { MinorSuit } from '../content/minor.ts';
 import type { ContentPack } from '../content/schema.ts';
 import type { LexiconSymbolId } from '../content/symbols.ts';
 import type { MoonPhaseId } from '../domain/moon.ts';
@@ -51,8 +52,13 @@ export interface DayCardShareModel {
   readonly template: 'day';
   readonly cardId: CardId;
   readonly assetId: string;
-  /** The numeral in the medallion of the card frame ('II'), as the app draws it over the art. */
+  /**
+   * The numeral in the medallion of the card frame ('II'), as the app draws it over the art. For a
+   * minor its number 1–10, for a court card '' (KA7).
+   */
   readonly numeral: string;
+  /** A minor: the sign of its suit beside the number, or alone on a court card (E25); null for a major. */
+  readonly suit: MinorSuit | null;
   readonly locale: Locale;
   /** "Meine Tageskarte". */
   readonly label: string;
@@ -177,7 +183,7 @@ export const SHARE_MODEL_IS_PRIVATE_SAFE: EveryModelPrivateSafe<ShareModel> = tr
 export const SHARE_MODEL_KEYS: Readonly<Record<ShareModel['template'], readonly string[]>> = {
   archetype: ['template', 'archetypeId', 'locale', 'name', 'essence', 'strengths'],
   'life-number': ['template', 'number', 'locale', 'label', 'name', 'essence'],
-  day: ['template', 'cardId', 'assetId', 'numeral', 'locale', 'label', 'date', 'name', 'keywords', 'essence'],
+  day: ['template', 'cardId', 'assetId', 'numeral', 'suit', 'locale', 'label', 'date', 'name', 'keywords', 'essence'],
   angel: ['template', 'signId', 'display', 'locale', 'label', 'name', 'meaning', 'question'],
   symbol: ['template', 'signId', 'display', 'locale', 'label', 'name', 'meaning', 'question'],
   journey: ['template', 'locale', 'label', 'day', 'station', 'archetype', 'symbolId', 'symbolName', 'labels'],

@@ -6,6 +6,7 @@
  * Text sits on an opaque panel, so its contrast never depends on the artwork; long texts shrink
  * step by step until everything fits above the brand line.
  */
+import type { MinorSuit } from '../content/minor.ts';
 import { SHARE_SIZE, type ArchetypeShareModel, type DayCardShareModel, type ExLibrisShareModel, type JourneyShareModel, type LifeNumberShareModel, type ShareFormat, type SignShareModel } from './model.ts';
 
 export type Measure = (text: string, font: string) => number;
@@ -286,7 +287,7 @@ export interface DayCardLayout {
    * Numeral and title inside the card frame, placed and sized like the app's card (ui/card.css:
    * medallion at 6.67 %, plaque at 89.33 % of the height; sizes in % of the card width).
    */
-  face: { numeral: CardFaceText; title: CardFaceText };
+  face: { numeral: CardFaceText; title: CardFaceText; sign?: CardFaceSign };
   panel: Box;
   label: TextBlock;
   name: TextBlock;
@@ -312,7 +313,16 @@ const DAY_SPECS: Readonly<Record<ShareFormat, DaySpec>> = {
   feed: { pad: 80, art: { width: 380, top: 70 }, label: 26, name: 72, keywords: 27, essence: 38, brand: 24, gap: 24 },
 };
 
-type DayTexts = Pick<DayCardShareModel, 'numeral' | 'label' | 'date' | 'name' | 'keywords' | 'essence'>;
+type DayTexts = Pick<DayCardShareModel, 'numeral' | 'label' | 'date' | 'name' | 'keywords' | 'essence'> & Partial<Pick<DayCardShareModel, 'suit'>>;
+
+/** The sign of a minor's suit in the medallion (KA7), sized like `.ocard__suit` in ui/card.css. */
+export interface CardFaceSign {
+  suit: MinorSuit;
+  /** Side of the square the 24-unit sign is drawn into. */
+  size: number;
+  /** Space between the number and the sign. */
+  gap: number;
+}
 
 /** A line of text on the card art, centred on (x, y). */
 export interface CardFaceText {
@@ -326,15 +336,17 @@ export interface CardFaceText {
 }
 
 /** The numeral and the plaque title of the card frame, as in `ui/card.css` (`.ocard__num`, `.ocard__title`). */
-export function cardFace(art: Box, numeral: string, title: string): DayCardLayout['face'] {
+export function cardFace(art: Box, numeral: string, title: string, suit?: MinorSuit): DayCardLayout['face'] {
   const w = art.width;
-  const numSize = w * (numeral.length >= 5 ? 0.03 : numeral.length === 4 ? 0.036 : numeral.length === 3 ? 0.043 : 0.056);
+  // A minor (E25): its number at 4.6 % with the sign at 3.6 %, a court card the sign alone at 5.4 %.
+  const numSize = suit ? w * 0.046 : w * (numeral.length >= 5 ? 0.03 : numeral.length === 4 ? 0.036 : numeral.length === 3 ? 0.043 : 0.056);
   const n = title.length;
   const fit = n <= 11 ? { size: 0.074, max: 0.58, spacing: 0.06 } : n <= 14 ? { size: 0.062, max: 0.58, spacing: 0.06 } : n <= 18 ? { size: 0.052, max: 0.62, spacing: 0.04 } : { size: 0.044, max: 0.64, spacing: 0.03 };
   const cx = art.x + w / 2;
   return {
     numeral: { text: numeral, font: `600 ${Math.round(numSize)}px ${CARD_FONTS.display}`, x: cx, y: art.y + art.height * 0.0667, maxWidth: w * 0.11, spacing: numeral.length >= 5 ? 0 : 0.02 },
     title: { text: title.toUpperCase(), font: `600 ${Math.round(w * fit.size)}px ${CARD_FONTS.display}`, x: cx, y: art.y + art.height * 0.8933, maxWidth: w * fit.max, spacing: fit.spacing },
+    ...(suit ? { sign: { suit, size: w * (numeral ? 0.036 : 0.054), gap: numeral ? w * 0.006 : 0 } } : {}),
   };
 }
 
@@ -379,7 +391,7 @@ function layoutDayAt(model: DayTexts, format: ShareFormat, measure: Measure, sca
   const panelTop = bottom(art) + s.gap * 0.5;
   const { label, name, keywords, essence, end } = texts(panelTop + s.gap);
   const panel: Box = { x: s.pad * 0.5, y: panelTop, width: width - s.pad, height: end + s.gap - panelTop };
-  return { format, width, height, art, face: cardFace(art, model.numeral, model.name), panel, label, name, keywords, essence, brand, scale };
+  return { format, width, height, art, face: cardFace(art, model.numeral, model.name, model.suit ?? undefined), panel, label, name, keywords, essence, brand, scale };
 }
 
 export function fitsDay(l: DayCardLayout): boolean {

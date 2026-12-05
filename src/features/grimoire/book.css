@@ -693,3 +693,10 @@
   margin: 0;
   color: var(--text-2);
 }
+
+/* KA7: the quiet line about the deck of the daily card, below the waiting line. */
+.collection__deck-note {
+  margin: var(--s-4) 0 0;
+  color: var(--text-2);
+  text-align: center;
+}

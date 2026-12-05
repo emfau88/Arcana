@@ -345,6 +345,15 @@ function CardsChapter() {
       {foundCount > 0 && waiting > 0 ? (
         <p className="book-chapter__waiting">{waiting === 1 ? s.waitingOne : fmt(s.waiting, { n: waiting })}</p>
       ) : null}
+      {/* KA7 (E26): the one quiet mention of the setting, where all 78 cards are counted. */}
+      {foundCount > 0 && state.settings.dailyDeck !== 'all' ? (
+        <p className="small collection__deck-note">
+          {s.dailyDeckNote}{' '}
+          <button type="button" className="text-link" onClick={() => navigate(`/me/settings?from=${from}`)}>
+            {s.toSettings} <span aria-hidden="true">›</span>
+          </button>
+        </p>
+      ) : null}
     </>
   );
 }

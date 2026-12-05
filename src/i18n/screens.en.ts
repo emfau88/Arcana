@@ -194,6 +194,8 @@ export const screensEn: ScreenMessages = {
     majorArcana: 'Major Arcana',
     sectionCount: '{n} of {total}',
     sectionEmpty: 'No card from this part has crossed your path yet.',
+    dailyDeckNote: 'Your daily card comes from the Major Arcana. You can also choose all 78 cards.',
+    toSettings: 'Open the settings',
     archetypesCount: 'All eight to read',
     journalCount: '{n} entries',
     journalCountOne: '1 entry',
