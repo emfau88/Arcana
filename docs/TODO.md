@@ -84,6 +84,10 @@ Plan mit Bulks KA0 bis KA9: `docs/product/MINOR_ARCANA_PLAN.md`. Prompts und Bef
 - [x] Merge nach `main`: #41 als `02a04de` (Eigentümer 05.12.2026, D-130); kein Tag, weil keine neue Version (S-132)
 - [ ] Eigentümer: Version (mit Tag), signiertes Bundle, Upload und Store-Eintrag „78 Tarotkarten“ (Entwurf in `docs/store/STORE_LISTING.md`), jeweils auf Zuruf. Beim signierten Build auf dem Emulator prüfen; darin auch „Heute“ nach dem Nachtrag zur Kartenrückseite (Android bisher NOT RUN)
 - [ ] Eigentümer, wenn gewünscht: Rückmeldung zu Medaillon, Kapitel „Karten“, Einstellung und Texten (`docs/evidence/ka/`); gemergt wurde ohne eigenes Wort dazu
+- [x] **Kontrolle auf `main` nach dem Merge** (A, 05.12.2026): PASS, kein Fehler, Leistung reicht (`docs/audits/KONTROLLE_KA_2026-12-05.md`). Daraus offen:
+  - [ ] Zwei Sätze im Lektorat ansehen (E oder Lektor): „Andere spüren deinen Schwung“ (Ass der Stäbe) und „Andere folgen dir gern“ (König der Stäbe) sagen, was andere fühlen
+  - [ ] Kapitel „Karten“ bei jeder Messung mitprüfen (A): mit allen 78 entdeckten Karten 883 KB beim Öffnen, Grenze 900
+  - [ ] Zeiten bei der nächsten Version wieder gegen `03abb3c` und v0.9.3 messen (A): Erststart diesmal +4 % gegenüber v0.9.3
 - [ ] **Stufe 3** · Vertiefung und Linsen für die Kleinen (später, eigenes Paket)
 - Für später vermerkt, nicht beschlossen (`MINOR_ARCANA_PLAN.md` §8): **Menschen auf den Karten** (E28; träfe vor allem die 16 Hofkarten und 28 Karten, deren Bedeutung klassisch an einer Figur hängt), **umgekehrte Karten** als Einstellung (E29), **Keltisches Kreuz** (E30), Tageskarte standardmäßig aus 78 nach Stufe 3
 
