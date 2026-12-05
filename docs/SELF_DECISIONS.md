@@ -1944,3 +1944,70 @@ Die Texte schreibt der Agent im Auftrag des Eigentümers (D-62); wie bei der Rei
 9. **Die neue Sitzung baut auf dem Stand dieses Doku-Branchs auf** (`docs/b9-staebe-schwerter`, Pull Request #40, nicht gemergt), weil der Plan dort liegt. Alternative: #40 erst mergen (verworfen, dafür fehlt der Zuruf).
 
 **Geprüft:** alle 56 Master per Skript (Format, Größe, Prüfsumme, keine Dublette); die 14 Münzen einzeln im Rahmen; die vier abgelegten Hofkarten sind bytegleich mit den geprüften Dateien. Am Code nachgelesen: `drawDailyCardId`, `drawSpread`, `restoreCatalog` und die Versionsprüfung der Sicherung, die Stellen mit `pack.cards`, Start-JS 152,1 kB, Grenzen im Export-Skript. **NOT RUN:** alles, was erst mit dem Einbau geht. Wie die erfolgreichen Tarot-Apps es halten, habe ich aus meinem Wissen beantwortet und nicht nachgesehen.
+
+## S-126 · Bilder der Kleinen exportiert (KA0, D-128)
+
+**Auftrag:** die 56 Master in den Projektrahmen setzen und als WebP ablegen, ohne einen Master ins Repo zu legen. Selbst entschieden:
+
+1. **Regel für den Rahmen-Halo statt Augenmaß je Karte.** Eine Karte bekommt den Halo, wenn die mittlere Helligkeit unter den Rahmenlinien bei 100 oder mehr liegt; das trifft 32 der 56. Alternativen: jede Karte einzeln nach Augenmaß (verworfen, nicht wiederholbar); alle mit Halo (verworfen, auf dunklen Karten wirkt er wie ein Schleier); keine (verworfen, auf hellen Karten verschwinden die Linien).
+2. **Ton des Rahmens je Farbe aus der Lichtfamilie des Prompt-Bogens** (`docs/assets/minor-arcana-prompts.md`). Alternativen: alle im Ton „Dämmerung“ der Großen (verworfen, die Farben sollen sich unterscheiden lassen); Ton aus der gemessenen Helligkeit (verworfen, schwankt innerhalb einer Farbe).
+3. **Kontaktbogen der 78 als eigenes, dichteres Raster** (`docs/assets/deck-overview-78.webp`, 433 kB). Alternative: das Raster des Bogens mit 22 Karten weiterverwenden (verworfen, 1,6 MB für ein Bild in der Doku).
+
+**Geprüft:** Grenzen 200 kB und 35 kB je Datei (Karte höchstens 153,7 kB, Vorschaubild höchstens 23,2 kB), die 22 Großen bytegleich, kein Master im Repo, Prüfsummen der Master in `art/b9/SHA256SUMS-masters`.
+
+## S-127 · Medaillon, Fundament und Sicherung der Kleinen (KA1, KA2)
+
+**Auftrag:** Muster des Medaillons (E25) und das Fundament, ohne dass sich für Nutzer schon etwas ändert. Selbst entschieden:
+
+1. **Titel aus den Namen von Rang und Farbe gebildet** („Zwei der Kelche“, „Two of Cups“), nicht 56 gespeicherte Titel je Sprache. Alternative: 112 feste Titel im Kern (verworfen, mehr Start-JS und dieselbe Information zweimal).
+2. **Die Texte einer Kleinen hängen an der aktuellen Sprache** und werden beim Wechsel neu zusammengesetzt. Alternativen: beide Sprachen laden (verworfen, doppelte Menge); ein eigener Datentyp für Kleine (verworfen, jede Anzeigestelle bräuchte zwei Wege).
+3. **Eine Farbe kann erst gezogen werden, wenn ihre beiden Module da sind** (Stufe 1 und Stufe 2). Darum habe ich die Texte aus KA6 vor dem Code aus KA4 geschrieben, eine Umstellung der Reihenfolge. Alternativen: Kleine schon mit Stufe 1 und Ersatztext für die Tageskarte (verworfen, ein Ersatztext wäre sichtbar schwächer); Kleine erst nach KA6 ins Orakel (verworfen, dann wäre KA4 ohne echten Test geblieben).
+4. **Stufe einer Kleinen höchstens 1 („Entdeckt“)**, bis Stufe 3 kommt. Alternative: Stufen wie bei den Großen zählen (verworfen, das zeigte leere Stufen ohne Inhalt).
+5. **Sicherung schreibt immer Format 2**, auch ohne Kleine. Alternative: Format 2 nur, wenn Kleine vorkommen (verworfen, zwei Wege und ein Fehlerrisiko; eine ältere App kann Format 2 ohnehin nur ablehnen).
+6. **In kleinen Kartengrößen steht das Farbzeichen statt des Sternsiegels**, Hofkarten tragen nur das Zeichen. Alternativen: Sternsiegel für alle (verworfen, die Kleine wäre im Tagebuch nicht als Kleine zu erkennen); nichts (verworfen, leerer Platz).
+7. **Bedienungshilfe nennt bei einer Kleinen nur den Titel**, nicht zusätzlich die Zahl. Alternative: „Zwei der Kelche, 2“ (verworfen, die Zahl steckt schon im Namen).
+8. **Laden der Module der Kleinen im Leerlauf beim Öffnen des Orakels** (nach 1,5 s), beim Ziehen wird darauf gewartet. Alternativen: erst beim Ziehen laden (verworfen, spürbare Pause beim ersten Legen); beim Start laden (verworfen, Startzeit).
+
+**Geprüft:** Start-JS unter 160 kB nach jedem Bulk, Wiederherstellen alter und neuer Sicherungen (Unit), Rückfall auf die Großen ohne Module (Unit und E2E mit gesperrtem Modul), Kartentitel aller 78 passen in die Plakette (156 von 156, `scripts/check-card-titles.mjs`).
+
+## S-128 · Texte der Kleinen in DE und EN (KA3, KA6, KA8)
+
+**Auftrag:** 728 Texte Stufe 1, 448 Stufe 2 und 448 Schatten je Sprache, nach Rider-Waite-Smith, ohne Vorhersage, Bildtexte nach unseren Bildern. Selbst entschieden:
+
+1. **Englisch eigenständig geschrieben**, nicht übersetzt; Bedeutung und Länge gleich, Satzbau und Bilder frei. Alternative: Übersetzung Satz für Satz (verworfen, so verlangt im Auftrag und hörbar steifer).
+2. **Bildtexte nennen nur, was auf dem Bild zu sehen ist**; die Hofkarten sind leer (Thron, Sitz, Pferd ohne Reiter, Gegenstand), so steht es auch im Text. Die überlieferte Figur kommt nur in der Essenz als Haltung vor, nie als Person im Bild. Alternative: die Figuren aus dem klassischen Deck beschreiben (verworfen, das wäre auf unseren Bildern falsch).
+3. **Schatten der Kleinen in zwei Sätzen: das Muster, dann „heute“ mit einer Gegenbewegung**, wie die 176 vorhandenen Texte. Die Regel des Gates (2 Sätze, 14 bis 36 Wörter, höchstens 240 Zeichen) gilt für das Modul `minor-shadow` wie für `shadow`.
+4. **Bei zu vielen gleichen Satzanfängen umgeschrieben**, nicht die Regel gelockert (z. B. 17 von 38 englischen Texten mit „You like to“). Alternative: Grenze für die Abwechslung im neuen Modul anheben (verworfen, die Regel schützt die Lesbarkeit).
+5. **Kaufseite und „Über diese Version“ sagen jetzt 78 Karten** („Für jede der 78 Karten und jeden Archetyp eigens geschrieben“, „78 Karten, sechs Lebensthemen, acht Archetypen“). Alternative: die Kaufseite allgemein halten (verworfen, „78“ stimmt jetzt und ist genauer).
+
+**Geprüft:** Content-Gate 0 Fehler und 0 Warnungen, alle Module unter 40 kB gzip (größtes: `minor-shadow.de` 17,4 kB), je Archetyp und Kleine genau ein eigener Schattentext (Unit), beide Sprachen ganz gelesen. **NOT RUN:** ein Lektorat durch einen Menschen.
+
+## S-129 · Orakel, Grimoire, Suche und Tageskarte mit 78 Karten (KA4, KA5, KA7)
+
+**Auftrag:** Legungen aus 78 Karten, Kartenseiten und Suche, Tageskarte wahlweise aus 78. Selbst entschieden:
+
+1. **Kein Teilen-Bild für Legungen gebaut.** Die App hat keins, auch nicht für Legungen mit Großen (Teilen gibt es für Tag, Archetyp, Zahl, Engelszahl, Symbol, Mond, Reisetag, Ex Libris). Ein neues Bild wäre neue Gestaltung außerhalb des Plans. Stattdessen ist das Teilen-Bild der Tageskarte für Kleine fertig (KA7). Abweichung vom Punkt „Teilen-Bild einer Legung“ in KA4; Frage an den Eigentümer.
+2. **Kein Favorit auf der Kartenseite einer Kleinen**, weil auch die Großen keinen haben. Abweichung vom Punkt „Favorit“ in KA5; Frage an den Eigentümer.
+3. **Die Suche zeigt alle 78 Karten; nicht entdeckte stehen dort ohne Verweis.** Alternativen: nur entdeckte zeigen (verworfen, wer nach „Drei der Schwerter“ sucht, soll wissen, dass es die Karte gibt); alle verlinken (verworfen, die Kartenseite gehört zur Entdeckung).
+4. **Das Symbol-Lexikon nennt die Farbe nur bei Kelch, Stab und Schwert.** Ein Münzsymbol gibt es im Lexikon nicht, und ein neues Symbol wäre neuer Inhalt mit eigenem Bild. Alternative: ein Symbol „Münze“ ergänzen (verworfen, außerhalb des Plans).
+5. **„Einmal ruhig erwähnt“ (E26) heißt: eine leise Zeile im Kapitel „Karten“ mit Verweis auf die Einstellungen**, solange die Tageskarte aus den Großen kommt. Alternativen: ein einmaliger Hinweis auf „Heute“ (verworfen, „Heute“ hat schon feste Hinweisplätze, und ein weiterer würde mit ihnen konkurrieren); nur die Zeile in den Einstellungen (verworfen, dort findet sie niemand, der nicht sucht).
+6. **Die Einstellung gilt ab der nächsten Tageskarte; die heutige bleibt** (D-09). „Gesammelt“ auf „Heute“ zählt nach der Einstellung (22 oder 78).
+7. **Hofkarten geben in der Tagesenergie keine Zahlenresonanz**, Kleine mit 1 bis 10 ihre Zahl. Alternative: Bube bis König als 11 bis 14 (verworfen, das ist keine überlieferte Zuordnung).
+8. **„Heute“ lädt an Tagen mit einer Kleinen das Modul ihrer Farbe für die Schlagworte**; die Schlagworte können dadurch einen Augenblick nach der Karte erscheinen. Alternative: Schlagworte im gespeicherten Eintrag ablegen (verworfen, das hätte das Format des Eintrags geändert).
+9. **Teilen-Bild eines Tages mit einer Kleinen: das Farbzeichen wird als Pfad gezeichnet**, kein Bild; die Vorlage lädt das Modul der Farbe selbst und nimmt nie die gespeicherte Essenz (F-06). Alternative: gespeicherte Texte nutzen (verworfen, F-06 verbietet gespeicherte Texte im Teilen-Modell).
+10. **Meilensteine bleiben, wie sie sind**: Sie hängen an Reisetagen, nicht an der Zahl der Karten; Kleine verschieben nichts.
+
+**Geprüft:** E2E Legung mit Kleinen gespeichert und nach Neustart geöffnet, Legung mit gesperrtem Modul, Tag mit einer Kleinen vom Aufdecken bis zum Tagebuch, Wechsel der Einstellung ändert den heutigen Eintrag nicht; Screenshots DE und EN bei 320, 360 und 412 px in `docs/evidence/ka/`.
+
+## S-130 · Gate der Kleinen Arkana (KA9)
+
+**Auftrag:** Check, E2E, Kontrast, 320 px, DE und EN, Leistung gegen `03abb3c`, Android, APK-Größe, Store-Entwurf, Doku, Pull Request ohne Merge. Selbst entschieden:
+
+1. **Kontrastfehler im Kapitel „Karten“ mit dem Text-Halo der Seite behoben** (D-49). Die Zeile „Entdeckt“ einer Großen kam auf der längeren Seite beim Scrollen vor das helle Fenster der Buchszene (3,96 : 1). Der Halo ist derselbe wie bei den übrigen Texten der Seite und kaum zu sehen. Alternativen: hellere Schrift (verworfen, sichtbare Änderung); Hintergrund abdunkeln (verworfen, ändert die Szene).
+2. **Kontrast nur bei 320 px in DE und EN gemessen**, auf allen neuen Screens in einem Lauf (Legung, Kapitel, Kartenseite, Suche, Einstellung, „Heute“, Teilen). 320 px ist die engste Breite; 360 und 412 px sind als Screenshots aus KA1, KA5 und KA7 da. Alternative: alle Breiten mit Kontrast (verworfen, die Farben hängen nicht an der Breite, und lange Messläufe sollen bei kleinen Änderungen unterbleiben).
+3. **Leistung mit drei Durchgängen und drei Builds im Wechsel** (Referenz `03abb3c`, v0.9.3, Endstand), dazu einmal `perf.mjs` auf dem Endstand und auf v0.9.3. Weil die Übertragung von „Heute“ über der Grenze lag, habe ich v0.9.3 im selben Verfahren gemessen, statt nur die alte Zahl zu nehmen: Beide liegen darüber, je nach gezogener Karte. Alternative: so lange messen, bis eine Karte unter 900 KB fällt (verworfen, das wäre Schönrechnen).
+4. **Release-APK ohne Schlüssel gebaut**, nur zum Messen der Größe (unsigniert, Dev-Kennung, kein `-PplayRelease`, kein Upload-Schlüssel). Alternative: nur das Debug-APK berichten (verworfen, die Werte der früheren Gates sind Release-Größen).
+5. **Zwei E2E-Tests korrigiert, nicht die App**: Der Sicherungstest nahm Format 2 als „neuere“ Datei, seit KA2 ist 2 aktuell; er nimmt jetzt 3. Der Tagestest aus KA7 sprang nach „Fragen überspringen“ zu früh in die Einstellungen und fand im vollen Lauf ein verstecktes zweites Schlagwort-Feld; er wartet jetzt auf „Heute“ und liest die sichtbare Lesung.
+6. **Store-Entwurf ohne „gemalt“**: Die Bilder kommen aus einem Bildgenerator (`docs/ASSET_LICENSES.md`); „jede Karte mit eigenem Bild“ ist wahr, „gemalt“ wäre irreführend. Der Name bleibt, weil ein Name mit „78“ nicht in 30 Zeichen passt.
+
+**Geprüft und nicht geprüft:** siehe „QG-KA“ in `docs/GATE_REPORTS.md`.

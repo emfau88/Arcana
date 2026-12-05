@@ -78,9 +78,10 @@ Plan mit Bulks KA0 bis KA9: `docs/product/MINOR_ARCANA_PLAN.md`. Prompts und Bef
   - [x] Münzen (14): geliefert, nachgezählt, mit Rahmen angesehen (`docs/evidence/b9-muenzen/`)
   - Befund je Karte und die kleinen Abweichungen: `docs/assets/minor-arcana-prompts.md`, Abschnitte „Stand der …“
 - [ ] Durchsicht der gelieferten Karten durch den Eigentümer (die vier Kontaktbögen genügen); wahlweise den Ritter der Schwerter neu erzeugen
-- [ ] **Stufe 1** · alle 78 Karten im Orakel und im Grimoire (Bulks KA0 bis KA5)
-- [ ] **Stufe 2** · Tageskarte wahlweise aus 78, Premium-Schatten für die Kleinen (Bulks KA6 bis KA8), direkt nach Stufe 1
-- [ ] Gate und Pull Request (KA9); danach auf Zuruf: Durchsicht von Medaillon und Texten (E), Version, Upload, Store-Eintrag „78 Tarotkarten“
+- [x] **Stufe 1** · alle 78 Karten im Orakel und im Grimoire (Bulks KA0 bis KA5), auf `feature/ka-kleine-arkana` (S-126, S-127, S-129); zwei Abweichungen offen: kein Teilen-Bild für Legungen, kein Favorit (beides gibt es auch für die Großen nicht)
+- [x] **Stufe 2** · Tageskarte wahlweise aus 78, Premium-Schatten für die Kleinen (Bulks KA6 bis KA8), auf demselben Branch (S-128, S-129)
+- [x] Gate und Pull Request (KA9): Ergebnis in `docs/PROJECT_STATUS.md`, Pull Request offen, nicht gemergt
+- [ ] Eigentümer: Durchsicht von Medaillon, Kapitel „Karten“, Einstellung und Texten (`docs/evidence/ka/`), dann Merge, Version, Bundle, Upload und Store-Eintrag (Entwurf in `docs/store/STORE_LISTING.md`), jeweils auf Zuruf
 - [ ] **Stufe 3** · Vertiefung und Linsen für die Kleinen (später, eigenes Paket)
 - Für später vermerkt, nicht beschlossen (`MINOR_ARCANA_PLAN.md` §8): **Menschen auf den Karten** (E28; träfe vor allem die 16 Hofkarten und 28 Karten, deren Bedeutung klassisch an einer Figur hängt), **umgekehrte Karten** als Einstellung (E29), **Keltisches Kreuz** (E30), Tageskarte standardmäßig aus 78 nach Stufe 3
 

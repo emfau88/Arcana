@@ -395,6 +395,47 @@ Drei Durchgänge zu je zehn Läufen im Wechsel mit der Referenz und mit `main` @
 
 Nach dem Gate kam das neue App-Icon in 0.9.1 (nur Bilddateien und `scripts/export-icon.mjs`, kein Code der App). Schlank geprüft auf Wunsch des Eigentümers: `npm run check` PASS (Typecheck, ESLint, Inhalts-Gate, Unit-Tests, Build, Bundle-Budgets); Android 16 (`Arcana_API36`) Startbildschirm, App-Liste und Startbild angesehen, das Icon ist vollständig zu sehen (`docs/evidence/icon-v2/`). E2E, Android 14 und Leistung: NOT RUN (das Favicon wächst von 8,7 auf 10,0 kB und lädt nicht vor dem ersten Bild).
 
+## QG-KA · Kleine Arkana, Stufe 1 und 2 — FAIL in einem Punkt, der schon in v0.9.3 besteht (Übertragung „Heute“), sonst PASS; Pull Request offen, nicht gemergt
+
+Version bleibt 0.9.3 (versionCode 23, keine neue Version ohne Zuruf) · Branch `feature/ka-kleine-arkana` · geprüft am 05.12.2026 · Umsetzung von D-128, Ergebnis D-129, selbst entschieden S-126 bis S-130
+
+Umfang: KA0 bis KA9 aus `docs/product/MINOR_ARCANA_PLAN.md` §5. Offen als Abweichung: Teilen-Bild einer Legung und Favorit auf der Kartenseite (S-129).
+
+| Prüfung | Ergebnis |
+|---|---|
+| `npm run check` | PASS: Typecheck, ESLint, Inhalts-Gate 0 Fehler und 0 Warnungen (darunter die zwölf Module der Kleinen: je Sprache 4 × 154, 4 × 112 und 448 Schlüssel), 530 Unit-Tests in 61 Dateien, Build, Bundle-Budgets. Start-JS 155,5 kB (≤ 160; v0.9.3 152,1 kB, Schritt +3,4 kB, ≤ +8). Größtes Modul `minor-shadow.de` 17,4 kB gzip (≤ 40). Kein Text der Kleinen im Start-JS (geprüft am Build) |
+| E2E | PASS im zweiten vollen Lauf: 88 bestanden, 96 bewusst übersprungen, 0 fehlgeschlagen; darin die neuen Tests „Legung mit Kleinen gespeichert und nach Neustart geöffnet“, „Legung mit fehlendem Modul“ und „Tag mit einer Kleinen vom Aufdecken bis zum Tagebuch“. Im ersten Lauf schlugen zwei Tests in je zwei Größen fehl, beide an den Tests selbst (Sicherung „neuere Datei“ mit Format 2, das seit KA2 aktuell ist; Tagestest zu früh nach dem Überspringen); korrigiert, S-130 |
+| Kontrast als Mindestwert | PASS nach einer Behebung: neue Screens (Legung, Kapitel „Karten“ vor und nach einem Tag mit einer Kleinen, Kartenseite, Suche, Einstellung, „Heute“, Teilen) bei 320 px in DE (207 Texte) und EN (205), je 0 unter dem Mindestwert. Gefunden und behoben: „Entdeckt“ im Kapitel „Karten“ 3,96 : 1 vor dem Fenster der Buchszene, jetzt 5,31 : 1 mit dem Halo der Seite (S-130). `docs/evidence/ka/contrast-ka-*-320.json` |
+| Layout 320 / 360 / 412 px, DE und EN | PASS: kein seitliches Scrollen auf den neuen Screens, längste Kartennamen passen in die Plakette (156 von 156). Screenshots `docs/evidence/ka/` |
+| Leistung gegen `03abb3c` | Zeiten PASS mit Hinweis; Übertragung „Heute“ mit aufgedeckter Karte **FAIL** (932 KB, Grenze 900), v0.9.3 im selben Verfahren ebenso (910 KB); siehe unten |
+| Android 16 (`Arcana_API36`, kalt gestartet) | PASS: Kernablauf 13/13 (`scripts/android-evidence.mjs`), Kaltstart Debug im Median 1,96 s (≤ 3,0); Kleine Arkana 6/6 (`scripts/android-ka.mjs`): Legung mit dem König der Münzen gelegt, gespeichert, nach Neuladen aus dem Tagebuch geöffnet, Einstellung „Alle 78 Karten“, Tag mit einer Kleinen mit Schlagworten, Botschaft und Frage, „gesammelt“ zählt 78. `docs/evidence/ka/android/` |
+| APK-Größe | Debug 23,3 MB, Release unsigniert 21,9 MB (21.883.369 Byte; 0.9.3: 15,0 MB). Keine feste Grenze mehr (D-128) |
+| Daten | PASS: gespeicherte Einträge unverändert (D-09, E2E und Unit), Sicherung Format 2, Format 1 bleibt lesbar (Unit), Meilensteine hängen an Reisetagen und verschieben sich nicht |
+| Android 14, echtes Gerät, TalkBack, echter Kauf | NOT RUN (nicht verlangt; Premium-Schatten an Tagen mit einer Kleinen per Unit-Render-Test geprüft, ohne Kauf) |
+
+### Leistung gegen die Referenz `03abb3c` (§6)
+
+Drei Durchgänge zu je zehn Läufen, Referenz, v0.9.3 und Endstand Lauf für Lauf im Wechsel (`scripts/perf-ab.mjs`), normiert auf die Basiswerte der Referenz. Dazu einmal `scripts/perf.mjs` auf dem Endstand und, wegen der Übertragung, auch auf v0.9.3. Dateien: `docs/visual/perf/ka-qg-ab-1.json` bis `-3.json`, `ka-qg-perf.json`.
+
+| Durchgang | Erststart neu | „Heute“ neu | „Heute“ v0.9.3 | FCP / LCP „Heute“ neu |
+|---|---|---|---|---|
+| 1 | 1.572 ms | **1.288 ms** (über 1.250) | 1.230 ms | 399 / 1.143 ms |
+| 2 | 1.549 ms | 1.223 ms | 1.230 ms | 536 / 1.162 ms |
+| 3 | 1.568 ms | 1.193 ms | 1.167 ms | 370 / 1.063 ms |
+| Grenze | ≤ 1.600 ms | ≤ 1.250 ms | | ≤ 900 / ≤ 1.400 ms |
+
+Über alle 30 Läufe zusammen: Erststart 1.549 ms (v0.9.3 1.523), „Heute“ 1.233 ms (v0.9.3 1.198); Schritt +1,7 % und +2,9 % (≤ +10 %). Die Kleinen bringen eine Startdatei mehr (der Bundler legt die Oberflächentexte in einen gemeinsamen Baustein `minor-keys`) und 3,4 kB Start-JS.
+
+| Kennzahl | Endstand | v0.9.3 im selben Verfahren | Grenze | Urteil |
+|---|---|---|---|---|
+| Übertragung „Heute“, verdeckte Karte | 751 KB, Bilder 347 KB | 746 KB, Bilder 347 KB | ≤ 900 / ≤ 600 KB | PASS |
+| Übertragung „Heute“, aufgedeckte Karte | **932 KB**, Bilder 519 KB | **910 KB**, Bilder 503 KB | ≤ 900 / ≤ 600 KB | **FAIL**, wie v0.9.3 |
+| Übertragung Erststart | 686 KB, Bilder 320 KB | 680 KB, Bilder 320 KB | – | – |
+| Enthüllung (Browser, 4× CPU) | 54 fps, 1 Ruckler, schlechtester Frame 83 ms | 51 fps, 3 Ruckler, 100 ms | ≥ 50 fps, ≤ 2, ≤ 120 ms | PASS |
+| Leerlauf nach der Enthüllung | 0 laufende Animationen | 0 | 0 | PASS |
+
+**Urteil:** Zeiten, FCP, LCP, Enthüllung und Leerlauf PASS mit Hinweis; Übertragung FAIL. Nach §6 heißt eine überschrittene absolute Grenze FAIL, bis sie behoben ist oder der Eigentümer eine Ausnahme erteilt. (1) Ein Durchgang von drei lag für „Heute“ über der Grenze; über alle Läufe hält sie, aber der Endstand ist gegenüber v0.9.3 messbar etwa 3 % langsamer, nicht nur Streuung. (2) Die Übertragung von „Heute“ mit aufgedeckter Karte liegt über 900 KB, ebenso bei der Live-Version v0.9.3; sie hängt an der gezogenen Karte, der Anteil der Kleinen sind rund 5 KB. Das ist eine bestehende Überschreitung, keine neue. Sichtbar wurde nichts geändert; mögliche unsichtbare Schritte (den gemeinsamen Baustein vermeiden, Bilder der aufgedeckten Lesung später laden) stehen als Frage an den Eigentümer in `docs/PROJECT_STATUS.md`.
+
 ## Nächstes Gate
 
 Kein weiteres Paket-Gate vor 1.0. QG-V07 ist freigegeben und gemergt (D-81, `cd12379`, Tag `v0.7.0`). Der Feinschliff 0.7.1 ist ebenfalls gemergt (D-84, `baf51fd`, Tag `v0.7.1`). Das Lektorat 0.7.2 (D-85) ist ebenfalls gemergt (D-86, `c8fd778`, Tag `v0.7.2`). Danach kommt nur auf Zuruf des Eigentümers der Schritt „Veröffentlichung“ (Name, App-ID, Google-Play-Konto, Store-Eintrag, Edition mit Play Billing; D-73, D-74). Dort wird die Version 1.0.0, mit eigener Prüfung des AAB mit endgültiger ID und Signatur. Jubiläen und der Meilenstein an Tag 50 kommen nach dem Release (D-76), danach 1.1 Mondphasen. Stand 02.12.2026: 0.8.1 ist live, das Paket 0.9.0 Mond (im Plan „1.1 Mond“) hat sein Gate QG-0.9.0 oben und ist gemergt (`2b36628`, Tag `v0.9.0`, D-103); es folgen signiertes App Bundle und Einreichen, nur mit Freigabe des Eigentümers.

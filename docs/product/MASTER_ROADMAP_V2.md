@@ -403,16 +403,16 @@ Mondphase, Mondkalender, Deutung, Neumond-Intention, Vollmond-Reflexion, 12 Ritu
 
 Plan mit „Fertig, wenn“ je Bulk: `docs/product/MINOR_ARCANA_PLAN.md` §5. Freigegeben zum Bauen auf dem Branch; kein Upload, kein Merge, keine Version ohne eigenen Zuruf.
 
-- [ ] KA0 · Bilder exportieren (56 Karten, Kontaktbogen aller 78, Lizenzen)
-- [ ] KA1 · Muster: Medaillon und Abschnitte im Grimoire (E25)
-- [ ] KA2 · Fundament: Liste der Kleinen, Nachschlagen, Module, Content-Gate, Sicherung Format 2
-- [ ] KA3 · Texte Stufe 1 (728 je Sprache)
-- [ ] KA4 · Orakel zieht aus 78
-- [ ] KA5 · Grimoire, Kartenseite, Suche
-- [ ] KA6 · Texte Stufe 2 (448 je Sprache)
-- [ ] KA7 · Tageskarte aus 78 (Einstellung)
-- [ ] KA8 · Premium: Schatten für die Kleinen (448 je Sprache)
-- [ ] KA9 · Gate und Übergabe (Pull Request, nicht gemergt)
+- [x] KA0 · Bilder exportieren (56 Karten, Kontaktbogen aller 78, Lizenzen; S-126)
+- [x] KA1 · Muster: Medaillon und Abschnitte im Grimoire (E25; zur Durchsicht in `docs/evidence/ka/`)
+- [x] KA2 · Fundament: Liste der Kleinen, Nachschlagen, Module, Content-Gate, Sicherung Format 2
+- [x] KA3 · Texte Stufe 1 (728 je Sprache)
+- [x] KA4 · Orakel zieht aus 78 (Abweichung: kein Teilen-Bild für Legungen, die App hat keins; S-129)
+- [x] KA5 · Grimoire, Kartenseite, Suche (Abweichung: kein Favorit, auch die Großen haben keinen; S-129)
+- [x] KA6 · Texte Stufe 2 (448 je Sprache)
+- [x] KA7 · Tageskarte aus 78 (Einstellung)
+- [x] KA8 · Premium: Schatten für die Kleinen (448 je Sprache)
+- [x] KA9 · Gate und Übergabe (Pull Request, nicht gemergt): QG-KA FAIL in einem Punkt, der schon in v0.9.3 besteht (Übertragung „Heute“), sonst PASS (D-129)
 - Später, eigenes Paket: Stufe 3 (Vertiefung der Kleinen). Für später vermerkt: Menschen auf den Karten (E28), umgekehrte Karten (E29), Keltisches Kreuz (E30), `MINOR_ARCANA_PLAN.md` §8
 
 ### Kompakter Check vom 03.12.2026: was für Qualität und Käufe noch fehlt (D-117, nicht freigegeben)
@@ -465,7 +465,7 @@ Bewusst nicht jetzt: Preisstufen und Abo, neue große Inhalte.
 - [ ] B5 · Store-Grafik, Kartenrücken (nach QG-V06)
 - [ ] B6 · Mondwelt (nach 1.0)
 - [ ] B7 · erstes Premium-Deck (nach Entscheidung)
-- [ ] B9 · Kleine Arkana, 56 Karten: alle 56 als Master geliefert und geprüft (05.12.2026, D-127, D-128); Export und Einbau im Paket „Kleine Arkana“
+- [x] B9 · Kleine Arkana, 56 Karten: alle 56 als Master geliefert und geprüft (05.12.2026, D-127, D-128); exportiert und eingebaut im Paket „Kleine Arkana“ (S-126, D-129), Merge offen
 
 ## 1 · Reihenfolge und Begründung
 

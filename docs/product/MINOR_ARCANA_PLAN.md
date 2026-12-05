@@ -1,6 +1,6 @@
 # MINOR_ARCANA_PLAN · Die 56 Karten der Kleinen Arkana
 
-**Stand:** 05.12.2026 · **Status:** Stufe 1 und Stufe 2 sind **zum Bauen auf einem Branch freigegeben** (D-128): Branch `feature/ka-kleine-arkana`, Bulks KA0 bis KA9 in §5. **Nichts wird bei Google hochgeladen, nichts gemergt, keine Version vergeben**; das sind eigene Freigaben. Stufe 3 ist ein späteres Paket. Bilder: alle 56 liegen als Master vor und sind geprüft (`docs/assets/minor-arcana-prompts.md`, Bulk B9). Reihenfolge gegenüber den anderen Aufgaben: `docs/TODO.md`.
+**Stand:** 05.12.2026 · **Status:** Stufe 1 und Stufe 2 sind **auf dem Branch gebaut, Pull Request offen, nicht gemergt** (D-129; freigegeben mit D-128): Branch `feature/ka-kleine-arkana`, Bulks KA0 bis KA9 in §5. **Nichts wird bei Google hochgeladen, nichts gemergt, keine Version vergeben**; das sind eigene Freigaben. Stufe 3 ist ein späteres Paket. Bilder: alle 56 liegen als Master vor und sind geprüft (`docs/assets/minor-arcana-prompts.md`, Bulk B9). Reihenfolge gegenüber den anderen Aufgaben: `docs/TODO.md`.
 
 `[x]` heißt: erledigt, geprüft und gepusht.
 
@@ -69,6 +69,8 @@ Bis Stufe 3 gilt für die Kleinen: Auf „Heute“ steht statt der Linse je Kart
 
 Jeder Bulk endet mit `npm run check` grün, eigenen Commits und einem Push auf den Branch. Die Regeln aus `AGENTS.md` gelten (kleine Slices, ehrliche Nachweise, Doku nach jedem Bulk).
 
+**Beim Bau (05.12.2026):** Die Texte aus KA6 sind vor dem Code aus KA4 entstanden, weil eine Farbe erst gezogen wird, wenn ihre Module für Stufe 1 und Stufe 2 da sind (S-127). Zwei Punkte sind als Abweichung offen und unten markiert: das Teilen-Bild einer Legung (KA4) und der Favorit auf der Kartenseite (KA5); beide gibt es auch für die Großen nicht (S-129).
+
 ### Bilder (Eigentümer, Bulk B9) · erledigt
 
 - [x] Stilprobe: vier Karten, mit Rahmen geprüft (`docs/evidence/b9-stilprobe/`)
@@ -77,82 +79,83 @@ Jeder Bulk endet mit `npm run check` grün, eigenen Commits und einem Push auf d
 
 ### KA0 · Bilder exportieren
 
-- [ ] `export-cards.py` um die 56 Kennungen erweitern; helle Karten in `LIGHT_FRAMES`
-- [ ] 56 Karten und 56 Vorschaubilder als WebP in `public/cards/`
-- [ ] Kontaktbogen aller 78 Karten in `docs/assets/`; Eintrag in `docs/ASSET_LICENSES.md` mit Herkunft und Prüfsummen der Master
+- [x] `export-cards.py` um die 56 Kennungen erweitern; helle Karten in `LIGHT_FRAMES` (32 nach einer Helligkeitsregel, S-126)
+- [x] 56 Karten und 56 Vorschaubilder als WebP in `public/cards/` (höchstens 153,7 kB und 23,2 kB)
+- [x] Kontaktbogen aller 78 Karten in `docs/assets/` (`deck-overview-78.webp`); Eintrag in `docs/ASSET_LICENSES.md` mit Herkunft und Prüfsummen der Master
 
 **Fertig, wenn:** jede Datei unter ihrer Grenze liegt (200 kB und 35 kB), der Kontaktbogen alle 78 im selben Rahmen zeigt und kein Master im Repo liegt.
 
 ### KA1 · Muster: Medaillon und Abschnitte im Grimoire (E25)
 
-- [ ] Vier kleine Farbzeichen (Kelch, Stab, Schwert, Münze) im Linienstil der vorhandenen Ornamente, an einer Stelle im Code
-- [ ] Medaillon der Kleinen: Zahl mit Zeichen, Hofkarten nur das Zeichen; Titelplakette mit dem gebildeten Namen
-- [ ] Screenshots bei 360 und 412 px, hell und dunkel gemalte Karten, in `docs/evidence/`
+- [x] Vier kleine Farbzeichen (Kelch, Stab, Schwert, Münze) im Linienstil der vorhandenen Ornamente, an einer Stelle im Code
+- [x] Medaillon der Kleinen: Zahl mit Zeichen, Hofkarten nur das Zeichen; Titelplakette mit dem gebildeten Namen
+- [x] Screenshots bei 360 und 412 px, hell und dunkel gemalte Karten, in `docs/evidence/` (`docs/evidence/ka/ka1-*`; Titel aller 78 passen, `ka1-card-titles-78.webp`)
 
 **Fertig, wenn:** Zahl und Zeichen in Kartengröße und in Legungsgröße lesbar sind, der Kontrast den Mindestwert hält und der längste Name („Königin der Schwerter“, „Knight of Pentacles“) in die Plakette passt. Das Muster ist eine Gestaltungsentscheidung: gebaut nach dem Vorschlag, mit Screenshots zur Durchsicht des Eigentümers vor dem Merge.
 
 ### KA2 · Fundament
 
-- [ ] Liste der 56 Kleinen im Kern, Namen der Farben und Ränge in DE und EN, gebildeter Titel
-- [ ] Nachschlagefunktion für jede Karte; alle Anzeigestellen darauf umgestellt
-- [ ] Modul-Register für die Textmodule, Laden im Leerlauf, Rückfall auf die Großen
-- [ ] Content-Gate (`npm run validate:content`) kennt die Module: Vollständigkeit, Längen, Verbotslisten, Abwechslung
-- [ ] Sicherung: Katalog mit 78 Kennungen, Format 2, Format 1 bleibt lesbar
+- [x] Liste der 56 Kleinen im Kern, Namen der Farben und Ränge in DE und EN, gebildeter Titel
+- [x] Nachschlagefunktion für jede Karte; alle Anzeigestellen darauf umgestellt
+- [x] Modul-Register für die Textmodule, Laden im Leerlauf, Rückfall auf die Großen
+- [x] Content-Gate (`npm run validate:content`) kennt die Module: Vollständigkeit, Längen, Verbotslisten, Abwechslung
+- [x] Sicherung: Katalog mit 78 Kennungen, Format 2, Format 1 bleibt lesbar
 
 **Fertig, wenn:** Start-JS ≤ 160 kB, Tests für Nachschlagen, Rückfall und Wiederherstellen (alte Sicherung, neue Sicherung, neue Sicherung in alter Format-Version) grün sind und sich für Nutzer noch nichts ändert.
 
 ### KA3 · Texte Stufe 1
 
-- [ ] Je Farbe ein Durchgang, DE und EN: Essenz, 3 Schlagworte, Rollen R1–R8, „Was das Bild zeigt“ (728 Texte je Sprache)
-- [ ] „Was das Bild zeigt“ gegen das gelieferte Bild geschrieben (jedes Bild ansehen)
-- [ ] Durchsicht beider Sprachen im Ganzen; Bedeutungen nach der Überlieferung (Rider-Waite-Smith), Stimme und Verbote nach `CONTENT_MASTERPLAN.md`
+- [x] Je Farbe ein Durchgang, DE und EN: Essenz, 3 Schlagworte, Rollen R1–R8, „Was das Bild zeigt“ (728 Texte je Sprache)
+- [x] „Was das Bild zeigt“ gegen das gelieferte Bild geschrieben (jedes Bild ansehen)
+- [x] Durchsicht beider Sprachen im Ganzen; Bedeutungen nach der Überlieferung (Rider-Waite-Smith), Stimme und Verbote nach `CONTENT_MASTERPLAN.md`
 
 **Fertig, wenn:** das Content-Gate grün ist, jedes Modul unter 40 kB liegt, kein Text etwas vorhersagt oder diagnostiziert und kein Bildtext etwas nennt, das auf dem Bild nicht zu sehen ist.
 
 ### KA4 · Orakel zieht aus 78
 
-- [ ] `drawSpread` mit den Kleinen; Rückblick-Legungen; Rollentexte der Kleinen aus den Modulen
-- [ ] Karte auf dem Tisch, Aufdecken, Benennen, Speichern, Wiederöffnen aus dem Tagebuch; Teilen-Bild einer Legung
-- [ ] Premium-Legungen mit den Kleinen
+- [x] `drawSpread` mit den Kleinen; Rückblick-Legungen; Rollentexte der Kleinen aus den Modulen
+- [x] Karte auf dem Tisch, Aufdecken, Benennen, Speichern, Wiederöffnen aus dem Tagebuch
+- [ ] Teilen-Bild einer Legung: **Abweichung**, nicht gebaut. Die App hat kein Teilen-Bild für Legungen, auch nicht mit Großen; ein neues wäre neue Gestaltung außerhalb des Plans (S-129). Das Teilen-Bild der Tageskarte kann Kleine (KA7). Frage an den Eigentümer
+- [x] Premium-Legungen mit den Kleinen (dieselbe Ziehung, Unit-Test mit „Lebensbogen“)
 
 **Fertig, wenn:** eine Legung mit Kleinen gelegt, gespeichert, nach Neustart wieder geöffnet und geteilt werden kann (E2E), und eine Legung auch dann gelingt, wenn ein Textmodul fehlt.
 
 ### KA5 · Grimoire, Kartenseite, Suche
 
-- [ ] Kapitel „Karten“ mit fünf Abschnitten, Kopfzahl „x von 78 entdeckt“
-- [ ] Kartenseite der Kleinen: Bild, Essenz, Schlagworte, „Was das Bild zeigt“, eigene Legungen und Notizen mit dieser Karte, Favorit
-- [ ] Suche unter „Entdecken“ findet die Namen in DE und EN; Symbol-Lexikon verweist auf die Farben
+- [x] Kapitel „Karten“ mit fünf Abschnitten, Kopfzahl „x von 78 entdeckt“
+- [x] Kartenseite der Kleinen: Bild, Essenz, Schlagworte, „Was das Bild zeigt“, eigene Legungen und Notizen mit dieser Karte. **Abweichung:** kein Favorit, weil auch die Großen keinen haben (S-129); Frage an den Eigentümer
+- [x] Suche unter „Entdecken“ findet die Namen in DE und EN; Symbol-Lexikon verweist auf die Farben
 
 **Fertig, wenn:** jede der 56 Karten eine Seite hat, die ohne leere Bereiche auskommt, die Zählungen stimmen (neue Installation, Bestand mit Daten aus 0.9.3) und kein Meilenstein sich für Bestandsnutzer verschiebt. **Damit ist Stufe 1 vollständig.**
 
 ### KA6 · Texte Stufe 2
 
-- [ ] Je Farbe, DE und EN: sechs Themenbotschaften, Reflexion, Mini-Ritual (448 Texte je Sprache)
+- [x] Je Farbe, DE und EN: sechs Themenbotschaften, Reflexion, Mini-Ritual (448 Texte je Sprache)
 
 **Fertig, wenn:** Content-Gate grün, Module unter 40 kB, Durchsicht beider Sprachen.
 
 ### KA7 · Tageskarte aus 78
 
-- [ ] Einstellung „Tageskarte aus: Große Arkana / alle 78 Karten“ unter Ich › Einstellungen; Standard nach E26
-- [ ] „Heute“ mit einer Kleinen: Botschaft, Reflexion, Mini-Ritual, allgemeine Linse des Archetyps; Teilen-Bild; Erinnerung
-- [ ] Reise und Reisetag bleiben richtig, wenn die Tageskarte eine Kleine ist; „gesammelt“ zählt nach der Einstellung
+- [x] Einstellung „Tageskarte aus: Große Arkana / alle 78 Karten“ unter Ich › Einstellungen; Standard nach E26
+- [x] „Heute“ mit einer Kleinen: Botschaft, Reflexion, Mini-Ritual, allgemeine Linse des Archetyps; Teilen-Bild; Erinnerung
+- [x] Reise und Reisetag bleiben richtig, wenn die Tageskarte eine Kleine ist; „gesammelt“ zählt nach der Einstellung
 
 **Fertig, wenn:** ein Tag mit einer Kleinen vom Aufdecken bis zum Tagebuch vollständig ist (E2E), der Wechsel der Einstellung den heutigen Eintrag nicht ändert (D-09) und die Startzeit von „Heute“ die Obergrenze hält.
 
 ### KA8 · Premium: Schatten für die Kleinen
 
-- [ ] „Dein Schatten in dieser Karte“ für die 56 Kleinen je Archetyp, zwei Sätze, DE und EN (448 je Sprache), wie die 176 vorhandenen
-- [ ] Panel und Leseprobe auf „Heute“ an Tagen mit einer Kleinen
+- [x] „Dein Schatten in dieser Karte“ für die 56 Kleinen je Archetyp, zwei Sätze, DE und EN (448 je Sprache), wie die 176 vorhandenen
+- [x] Panel und Leseprobe auf „Heute“ an Tagen mit einer Kleinen; Kaufseite und „Über diese Version“ sagen 78 Karten
 
 **Fertig, wenn:** Käufer an jedem Tag ihren Premium-Teil sehen, gleich welche Karte, und die Kaufseite nichts verspricht, was an Tagen mit einer Kleinen nicht stimmt.
 
 ### KA9 · Gate und Übergabe
 
-- [ ] `npm run check`, E2E, Kontrast (Mindestwert) auf den neuen Screens, 320 px, DE und EN
-- [ ] Leistung gegen `main` @ `03abb3c` mit den festen Obergrenzen; Bundle-Report
-- [ ] Android-Emulator (`Arcana_API36`): Kernablauf, eine Legung mit Kleinen, ein Tag mit einer Kleinen; APK-Größe berichtet
-- [ ] Entwurf für den Store-Eintrag in `docs/store/STORE_LISTING.md` („78 Tarotkarten“, „Kleine Arkana“, „Neuerungen“ in DE und EN), **nur als Text im Repo**
-- [ ] Doku: `PROJECT_STATUS.md`, `DECISIONS.md`, `SELF_DECISIONS.md`, `TODO.md`, Roadmap; Pull Request nach `main`, **nicht gemergt**
+- [x] `npm run check`, E2E, Kontrast (Mindestwert) auf den neuen Screens, 320 px, DE und EN (QG-KA in `docs/GATE_REPORTS.md`)
+- [x] Leistung gegen `main` @ `03abb3c` mit den festen Obergrenzen; Bundle-Report. Gemessen; Übertragung „Heute“ mit aufgedeckter Karte FAIL wie in v0.9.3 (932 gegen 910 KB, Grenze 900), Entscheidung beim Eigentümer
+- [x] Android-Emulator (`Arcana_API36`): Kernablauf 13/13, eine Legung mit Kleinen, ein Tag mit einer Kleinen (6/6); APK Release unsigniert 21,9 MB
+- [x] Entwurf für den Store-Eintrag in `docs/store/STORE_LISTING.md` („78 Tarotkarten“, „Kleine Arkana“, „Neuerungen“ in DE und EN), **nur als Text im Repo**
+- [x] Doku: `PROJECT_STATUS.md`, `DECISIONS.md`, `SELF_DECISIONS.md`, `TODO.md`, Roadmap; Pull Request nach `main`, **nicht gemergt**
 
 **Fertig, wenn:** alle Nachweise mit PASS, FAIL, BLOCKED oder NOT RUN ehrlich im Projektstatus stehen und der Pull Request offen ist. Version, signiertes Bundle, Upload und Store-Eintrag folgen erst auf Zuruf des Eigentümers.
 
