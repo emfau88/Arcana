@@ -1,5 +1,8 @@
-import { cardFace, storedCardLabel } from '../../content/cards-any.ts';
-import { StoredCardNumeral } from '../../ui/SuitGlyph.tsx';
+import { cardFace, cardLabel, storedCardLabel } from '../../content/cards-any.ts';
+import { findMinor } from '../../content/minor.ts';
+import { minorModuleId, minorPage } from '../../content/modules/minor-keys.ts';
+import { useModules } from '../../app/useModules.ts';
+import { CardNumeral, StoredCardNumeral } from '../../ui/SuitGlyph.tsx';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { navigate, type ParsedRoute } from '../../app/router.ts';
 import { factsOf, useApp } from '../../app/store.tsx';
@@ -9,7 +12,7 @@ import { lensArchetypeOf } from '../../domain/lens.ts';
 import { buildHistory, deriveCollection } from '../../domain/oracle.ts';
 import { levelSeenKey } from '../../domain/book.ts';
 import { cardEncounters, cardLevel } from '../../domain/progress.ts';
-import { fmt, formatDate, toRoman } from '../../i18n/index.ts';
+import { fmt, formatDate } from '../../i18n/index.ts';
 import { Divider, useToast } from '../../ui/feedback.tsx';
 import { Flank } from '../../ui/Ornaments.tsx';
 import { IconCandle, IconEye, IconQuill, IconSparkle } from '../../ui/Icons.tsx';
@@ -22,13 +25,21 @@ const toDate = (iso: string) => new Date(iso);
 /* ------------------------------------------------------------- Card detail */
 
 const CardLayers = lazy(() => import('../cards/CardLayers.tsx'));
+/** KA5: the page of a minor (picture text, own words), its own chunk as well. */
+const MinorLayers = lazy(() => import('../cards/MinorLayers.tsx'));
 /** G9 (V06.6): the life card mark, its own chunk, fetched only with a birth date. */
 const LifeCardMark = lazy(() => import('../pillar/Pillar.tsx').then((m) => ({ default: m.LifeCardMark })));
 
 export function CardDetail({ id, parsed }: { id: string; parsed: ParsedRoute }) {
   const { t, pack, state, actions } = useApp();
   const locale = state.settings.locale;
-  const card = findCard(pack, id);
+  // Any of the 78 (KA5): picture and title from core; a minor's texts come with its suit module.
+  const card = cardFace(pack, id);
+  const minor = findMinor(id);
+  const minorModule = minor ? minorModuleId(minor.suit) : null;
+  useModules(minorModule ? [minorModule] : []);
+  const minorTexts = minorModule ? minorPage(state.modules[minorModule], id) : null;
+  const essence = minor ? minorTexts?.essence : findCard(pack, id)?.essence[locale];
   const entry = deriveCollection(state.dailies, state.readings).get(id);
   const level = cardLevel(cardEncounters(factsOf(state)).get(id));
   const seenKey = levelSeenKey(id, level);
@@ -46,19 +57,20 @@ export function CardDetail({ id, parsed }: { id: string; parsed: ParsedRoute }) 
       <DetailHeader parsed={parsed} />
       <div className="card-stage is-revealed">
         <span className="card-stage__aura" aria-hidden="true" />
-        <OracleCard card={card} locale={locale} faceUp size="hero" label={`${toRoman(card.order)} · ${card.title[locale]}`} />
+        <OracleCard card={card} locale={locale} faceUp size="hero" label={cardLabel(card, locale)} />
       </div>
       <div className="today__title">
-        <p className="today__numeral">{toRoman(card.order)}</p>
+        <p className="today__numeral">
+          <CardNumeral card={card} />
+        </p>
         <h1 className="display h1" tabIndex={-1}>
           {card.title[locale]}
         </h1>
-        <p className="italic-serif today__essence">{card.essence[locale]}</p>
+        {essence ? <p className="italic-serif today__essence">{essence}</p> : null}
+        {minorTexts?.keywords ? <Keywords text={minorTexts.keywords} /> : null}
         <p className="small">{fmt(t.grimoire.firstSeen, { date: formatDate(toDate(entry.firstSeenAt), locale) })}</p>
       </div>
-      <Suspense fallback={null}>
-        <CardLayers id={id} />
-      </Suspense>
+      <Suspense fallback={null}>{minor ? <MinorLayers id={id} /> : <CardLayers id={id} />}</Suspense>
       <Divider />
       <section>
         <h2 className="panel__label">{t.detail.appearances}</h2>
@@ -87,6 +99,27 @@ export function CardDetail({ id, parsed }: { id: string; parsed: ParsedRoute }) 
         </ul>
       </section>
     </div>
+  );
+}
+
+/** Three key words of a minor under its name, set like the key words on "Heute" (KA5). */
+function Keywords({ text }: { text: string }) {
+  return (
+    <p className="today__keywords">
+      {text.split(' · ').map((k, i) => (
+        <span key={k}>
+          {i > 0 ? (
+            <>
+              <span className="sr-only">, </span>
+              <span className="today__kw-sep" aria-hidden="true">
+                {' ✦ '}
+              </span>
+            </>
+          ) : null}
+          {k}
+        </span>
+      ))}
+    </p>
   );
 }
 

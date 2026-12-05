@@ -673,3 +673,23 @@
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
+
+/* KA5: the cards chapter in five sections (majors, then the four suits), labels as on the other pages. */
+.collection-section + .collection-section {
+  margin-top: var(--s-6);
+}
+.collection-section__title {
+  justify-content: space-between;
+  margin-bottom: var(--s-3);
+}
+.collection-section__count {
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: none;
+  font-variant-numeric: lining-nums;
+  color: var(--text-2);
+}
+.collection-section__empty {
+  margin: 0;
+  color: var(--text-2);
+}

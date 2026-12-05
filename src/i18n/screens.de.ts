@@ -170,6 +170,8 @@ export const screensDe = {
     otherThemes: 'In den anderen Lebensthemen',
     roles: 'In Legungen',
     symbols: 'Im Bild',
+    /** KA5: the picture text on the page of a minor (MINOR_ARCANA_PLAN §4). */
+    picture: 'Was das Bild zeigt',
     notes: 'Deine Worte zu dieser Karte',
     ritual: 'Ein zweites Ritual',
     question: 'Deine Frage',
@@ -199,6 +201,10 @@ export const screensDe = {
     chapters: { cards: 'Karten', archetypes: 'Archetypen', symbols: 'Symbole', journal: 'Tagebuch', rituals: 'Rituale', numbers: 'Zahlen', moon: 'Mond', journey: 'Reise' },
     chapterNum: 'Kapitel {n}',
     cardsCount: '{n} von {total} entdeckt',
+    /** KA5: the five sections of the cards chapter. The suits are named by i18n `minor.suits`. */
+    majorArcana: 'Große Arkana',
+    sectionCount: '{n} von {total}',
+    sectionEmpty: 'Aus diesem Teil ist dir noch keine Karte begegnet.',
     archetypesCount: 'Alle acht zum Nachlesen',
     journalCount: '{n} Einträge',
     journalCountOne: '1 Eintrag',

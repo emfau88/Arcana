@@ -6,6 +6,9 @@
  * Everything shown is derived from stored facts. Loaded as its own chunk.
  */
 import { cardFace } from '../../content/cards-any.ts';
+import { MINOR_CARDS, MINOR_SUITS, minorsOfSuit } from '../../content/minor.ts';
+import type { CardFace } from '../../content/schema.ts';
+import { CardNumeral } from '../../ui/SuitGlyph.tsx';
 import { memo, useEffect, useMemo, useRef, useState, type JSX } from 'react';
 import { RING_RADII, STARMAP_VIEW, starMapModel } from '../../domain/starmap.ts';
 import { navigate, type BookPage, type ParsedRoute } from '../../app/router.ts';
@@ -73,7 +76,7 @@ export function Book() {
   const count = (id: BookChapterId): string => {
     switch (id) {
       case 'cards':
-        return fmt(s.cardsCount, { n: counts[1], total: pack.cards.length });
+        return fmt(s.cardsCount, { n: counts[1], total: pack.cards.length + MINOR_CARDS.length });
       case 'archetypes':
         return s.archetypesCount;
       case 'journal':
@@ -276,13 +279,19 @@ function CardsChapter() {
   const encounters = cardEncounters(facts);
   const counts = levelCounts(encounters);
   const fresh = newCardLevels(facts, state.seen);
-  const found = pack.cards.filter((c) => cardLevel(encounters.get(c.id)) > 0);
-  const waiting = pack.cards.length - found.length;
+  // KA5: five sections, the majors first, then the four suits; each lists what is discovered.
+  const sections: { id: string; name: string; cards: readonly CardFace[] }[] = [
+    { id: 'major', name: s.majorArcana, cards: pack.cards },
+    ...MINOR_SUITS.map((suit) => ({ id: suit, name: t.minor.suits[suit], cards: minorsOfSuit(suit) })),
+  ];
+  const total = sections.reduce((n, x) => n + x.cards.length, 0);
+  const foundCount = sections.reduce((n, x) => n + x.cards.filter((c) => cardLevel(encounters.get(c.id)) > 0).length, 0);
+  const waiting = total - foundCount;
   const from = '/grimoire/cards';
 
   return (
     <>
-      <ChapterHead id="cards" count={fmt(s.cardsCount, { n: counts[1], total: pack.cards.length })} intro={s.cardsIntro} />
+      <ChapterHead id="cards" count={fmt(s.cardsCount, { n: counts[1], total })} intro={s.cardsIntro} />
       {counts[1] > 0 ? (
         <p className="book-chapter__levels">{fmt(s.levels, { a: counts[1], b: counts[2], c: counts[3], d: counts[4] })}</p>
       ) : (
@@ -294,30 +303,46 @@ function CardsChapter() {
         </div>
       )}
       {/* Design plan point 7 (D-63): what is discovered comes first, the rest is one quiet line. */}
-      <ul className="collection">
-        {found.map((card) => {
-          const level = cardLevel(encounters.get(card.id));
-          const isNew = fresh.has(card.id);
-          const cls = `collection__item${level === 4 ? ' collection__item--gold' : ''}${isNew ? ' collection__item--new' : ''}`;
-          return (
-            <li key={card.id} className={cls}>
-              <button type="button" className="collection__link" onClick={() => navigate(`/grimoire/card/${card.id}?from=${from}`)}>
-                <OracleCard card={card} locale={locale} faceUp size="grid" label="" />
-                <span className="collection__name">
-                  <span className="collection__num">{toRoman(card.order)}</span>
-                  {card.title[locale]}
-                </span>
-                <span className="collection__level">
-                  <MoonPhase phase={LEVEL_PHASE[level]} size={16} />
-                  {levels[level]}
-                </span>
-                {isNew ? <span className="chip chip--new">{t.common.new}</span> : null}
-              </button>
-            </li>
-          );
-        })}
-      </ul>
-      {found.length > 0 && waiting > 0 ? (
+      {foundCount > 0
+        ? sections.map((section) => {
+            const found = section.cards.filter((c) => cardLevel(encounters.get(c.id)) > 0);
+            return (
+              <section key={section.id} className="collection-section" aria-labelledby={`cards-${section.id}`}>
+                <h2 id={`cards-${section.id}`} className="panel__label collection-section__title">
+                  <span>{section.name}</span>
+                  <span className="collection-section__count">{fmt(s.sectionCount, { n: found.length, total: section.cards.length })}</span>
+                </h2>
+                {found.length === 0 ? <p className="small collection-section__empty">{s.sectionEmpty}</p> : null}
+                <ul className="collection">
+                  {found.map((card) => {
+                    const level = cardLevel(encounters.get(card.id));
+                    const isNew = fresh.has(card.id);
+                    const cls = `collection__item${level === 4 ? ' collection__item--gold' : ''}${isNew ? ' collection__item--new' : ''}`;
+                    return (
+                      <li key={card.id} className={cls}>
+                        <button type="button" className="collection__link" onClick={() => navigate(`/grimoire/card/${card.id}?from=${from}`)}>
+                          <OracleCard card={card} locale={locale} faceUp size="grid" label="" />
+                          <span className="collection__name">
+                            <span className="collection__num">
+                              <CardNumeral card={card} />
+                            </span>
+                            {card.title[locale]}
+                          </span>
+                          <span className="collection__level">
+                            <MoonPhase phase={LEVEL_PHASE[level]} size={16} />
+                            {levels[level]}
+                          </span>
+                          {isNew ? <span className="chip chip--new">{t.common.new}</span> : null}
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            );
+          })
+        : null}
+      {foundCount > 0 && waiting > 0 ? (
         <p className="book-chapter__waiting">{waiting === 1 ? s.waitingOne : fmt(s.waiting, { n: waiting })}</p>
       ) : null}
     </>
