@@ -193,7 +193,7 @@ export const en: Messages = {
     deleted: 'All local data has been deleted.',
     about: 'About this version',
     version: 'Version {v} · content {c}',
-    aboutBody: '22 cards, six life themes, eight archetypes. Everything runs locally on this device.',
+    aboutBody: '78 cards, six life themes, eight archetypes. Everything runs locally on this device.',
     aboutNote:
       'Arcana offers symbolic perspectives for self-reflection, not a prediction. The cards do not speak for other people and do not replace reliable information or professional help.',
     offerTitle: 'Three new questions',

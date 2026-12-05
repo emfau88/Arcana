@@ -82,6 +82,11 @@ export const MODULE_LOADERS: Partial<Record<ModuleId, Record<Locale, Loader>>> =
     de: () => import('./shadow.de.ts'),
     en: () => import('./shadow.en.ts'),
   },
+  // KA8: the shadow of a minor as daily card per archetype × card (Premium), loaded by the same panel.
+  'minor-shadow': {
+    de: () => import('./minor-shadow.de.ts'),
+    en: () => import('./minor-shadow.en.ts'),
+  },
   // KA3: the minor arcana, stage 1, one module per suit. Loaded when a reading or a card page needs them.
   'minor-cups': {
     de: () => import('./minor-cups.de.ts'),
@@ -132,6 +137,7 @@ export const MODULE_VERSIONS: Partial<Record<ModuleId, string>> = {
   moon: 'moon-2026-12-02.1',
   edition: 'edition-2026-12-03.1',
   shadow: 'shadow-2026-12-04.1',
+  'minor-shadow': 'minor-shadow-2026-12-05.1',
   'minor-cups': 'minor-cups-2026-12-05.1',
   'minor-wands': 'minor-wands-2026-12-05.1',
   'minor-swords': 'minor-swords-2026-12-05.1',

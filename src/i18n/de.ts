@@ -197,7 +197,7 @@ export const de = {
     deleted: 'Alle lokalen Daten wurden gelöscht.',
     about: 'Über diese Version',
     version: 'Version {v} · Inhalte {c}',
-    aboutBody: '22 Karten, sechs Lebensthemen, acht Archetypen. Alles läuft lokal auf diesem Gerät.',
+    aboutBody: '78 Karten, sechs Lebensthemen, acht Archetypen. Alles läuft lokal auf diesem Gerät.',
     /** The one place of this note in the app (owner, 30.11.2026, D-92). */
     aboutNote:
       'Arcana bietet symbolische Perspektiven zur Selbstreflexion, keine Vorhersage. Die Karten sprechen nicht für andere Menschen und ersetzen keine verlässlichen Informationen oder professionelle Hilfe.',

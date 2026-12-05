@@ -16,7 +16,7 @@ export const screensDe = {
     items: [
       { title: 'Dein Beziehungsmuster', body: 'Wie du Nähe lebst, was du gibst und wo es schwierig wird. Die Muster der anderen sieben Archetypen liest du ebenfalls.' },
       { title: 'Zusammenspiel mit einem anderen Menschen', body: 'Wähle den Archetyp eines Menschen, der dir wichtig ist. Du liest ausführlich, was eure Muster einander schenken, wo sie sich reiben und was euch hilft, und bekommst eine Frage an dich. Die andere Person braucht die App nicht.' },
-      { title: 'Dein Schatten in der Tageskarte', body: 'Jeden Tag zwei Sätze unter deiner Tageskarte: wo sie dich in deinem Muster erwischt und was dir dann hilft. Für jede der 22 Karten und jeden Archetyp eigens geschrieben.' },
+      { title: 'Dein Schatten in der Tageskarte', body: 'Jeden Tag zwei Sätze unter deiner Tageskarte: wo sie dich in deinem Muster erwischt und was dir dann hilft. Für jede der 78 Karten und jeden Archetyp eigens geschrieben.' },
       { title: 'Deine inneren Spannungen', body: 'Zwei Stellen, an denen es in dir in verschiedene Richtungen zieht. Dazu eine Ritualreihe in drei Schritten und, wenn dein Profil eine zweite Stimme hat, ihre Vertiefung.' },
       { title: 'Vier Legungen für große Fragen', body: 'Zwei Wege für eine Entscheidung. Verbindung für eine Beziehung, aus deiner Sicht. Innerer Konflikt, wenn zwei Seiten in dir ziehen. Lebensbogen mit sieben Karten für den großen Überblick.' },
       { title: 'Dein Jahr in Zahlen', body: 'Dein persönliches Jahr als Ganzes und Monat für Monat, dazu die Herausforderungen der Lebenszahlen ausführlich. Für dein Jahr braucht es dein Geburtsdatum. Es bleibt auf deinem Gerät.' },
