@@ -229,6 +229,9 @@
   gap: 4px;
   font-size: 0.78rem;
   color: var(--text-2);
+  /* KA9: the label can scroll in front of the bright window of the book scene; the halo of the
+     other texts on this page keeps it at the minimum contrast (D-49). */
+  text-shadow: 0 1px 10px rgba(6, 8, 18, 0.95), 0 0 2px rgba(6, 8, 18, 0.9);
 }
 /* Design plan point 7: the cards still to come are one quiet line, not rows of identical backs. */
 .book-chapter__waiting {
