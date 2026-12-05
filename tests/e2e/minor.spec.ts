@@ -116,6 +116,8 @@ test('a day with a minor as daily card, from the reveal to the journal; the sett
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./');
   await page.getByRole('button', { name: t.welcome.skipAll }).click();
+  // The skip leads to "Heute" first; a jump before that would be overtaken by it.
+  await expect(page).toHaveURL(/#\/today/);
 
   // Ich › Einstellungen: the daily card from all 78 cards (the standard is the major arcana, E26).
   await page.goto('./#/me/settings');
@@ -127,9 +129,9 @@ test('a day with a minor as daily card, from the reveal to the journal; the sett
   await page.getByRole('link', { name: t.nav.today }).click();
   await page.getByRole('button', { name: t.today.draw }).click();
   await expect(page.locator('#today-card-title')).toHaveText(king.title[locale]);
-  await expect(page.locator('.today__keywords')).toBeVisible();
-  await expect(page.locator('.today__message')).not.toBeEmpty();
-  await expect(page.locator('.today__question')).not.toBeEmpty();
+  await expect(page.locator('.today__reading .today__keywords')).toBeVisible();
+  await expect(page.locator('.today__reading .today__message')).not.toBeEmpty();
+  await expect(page.locator('.today__reading .today__question')).not.toBeEmpty();
   await expect(page.getByText(fmt(t.today.collectedCount, { n: 1, total: 78 }), { exact: true })).toBeVisible();
   const [day] = await dailies(page);
   expect(day).toMatchObject({ cardId: 'coins-king', content: { cardId: 'coins-king', cardOrder: 14, cardTitle: king.title[locale] } });
