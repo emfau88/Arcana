@@ -131,6 +131,8 @@ Nicht hier, sondern weiter beim Eigentümer: Veröffentlichung, Kosten, Billing,
 | S-124 | 04.12.2026 | Stäbe und Schwerter geprüft, KI-Kennzeichnung vermerkt (D-127) | Alle 28 Karten als verwendbar beurteilt, keine zum Neu-Erzeugen empfohlen; zwei Kontaktbögen als Nachweis ins Repo; KI-Kennzeichnung als Wunsch des Eigentümers eingetragen, ohne die Console anzufassen; Aufgabenliste an vier veralteten Stellen berichtigt | D-127, S-120, S-117 |
 | S-125 | 05.12.2026 | Münzen geprüft, Plan der Kleinen Arkana in Bulks, Abweichungen vermerkt (D-128) | Umfang der Bau-Sitzung auf Stufe 1 und 2 gelegt, Stufe 3 später; die Kleinen nicht in die Liste der Großen; Sicherung Format 2; Premium-Schatten für die Kleinen als Pflicht vor der Tageskarte aus 78; E25 bis E27 nach Vorschlag bauen; Standard der Tageskarte bleibt „Große Arkana“ | D-128, S-124, S-120 |
 | S-132 | 05.12.2026 | Merge der Kleinen Arkana (D-130) | Kein Tag gesetzt, weil es keine neue Version gibt; Doku zum Merge auf eigenem Branch `docs/ka-gemergt`; Android nach dem Nachtrag erst am signierten Build prüfen | Tag mit neuer Versionsnummer, Tag ohne Version, Doku direkt auf `main`, Android sofort erneut | Eigentümer kann Version und Tag jederzeit ansagen |
+| S-133 | 05.12.2026 | Aufräumen der Doku-Pull-Requests (D-131) | Inhalte per Merge übernommen statt abgeschrieben; #27 und #33 kommentiert statt geschlossen; Aufräum-Branch auf `docs/ka-gemergt` gestapelt; neuer Kopf in `PROJECT_STATUS.md`, der alte am Dateiende | abschreiben und schließen; neuer Branch von `main` neben #42; alten Kopf löschen | gering: reine Doku, jeder Schritt einzeln rückgängig zu machen |
+| S-134 | 05.12.2026 | Alte Doku-Branches und Worktrees (D-132) | nur gemergte `docs/*`-Branches gelöscht; nur saubere Worktrees ohne Sitzung entfernt, Junction zuerst | auch gemergte Feature-Branches löschen; alle Worktrees entfernen | gering: alle Commits stecken in `main`, Kennungen notiert |
 
 ## Nachprüfen (Prüfliste für den Eigentümer)
 
@@ -2048,3 +2050,30 @@ Die Texte schreibt der Agent im Auftrag des Eigentümers (D-62); wie bei der Rei
 4. **Die Bedingung der Freigabe selbst geprüft.** Gemergt erst, nachdem beide E2E-Läufe und beide Checks auf GitHub grün waren und der Pull Request als konfliktfrei gemeldet war.
 
 **Geprüft:** #41 `MERGED` (`02a04de`), #40 `MERGED`, `npm run check` auf dem gemergten Stand. **Nicht geprüft:** Android nach dem Nachtrag (NOT RUN), echtes Gerät, echter Kauf.
+
+## S-133 · Aufräumen der Doku-Pull-Requests (D-131)
+
+**Auftrag:** „Ja, aufräumen“ zum Plan mit vier Schritten (Bericht auf #42, Branch `docs/aufraeumen`, Prüfung und Pull Request, #27 und #33 schließen), dann „Ja, mergen“ zu #43 (D-131). Selbst entschieden:
+
+1. **Per Merge übernommen statt abgeschrieben.** `docs/v091-eingereicht`, #27 und #33 sind als Merge-Commits auf `docs/aufraeumen` gekommen, die Konflikte von Hand gelöst (neuere Zeilen behalten, D-109 bis D-113 in der Reihenfolge der Nummern, Kopf des Premium-Plans auf den Stand nach #32, #38 und 0.9.3). So bleiben die ursprünglichen Commits erhalten. Alternative: die fehlenden Zeilen abschreiben (verworfen, verliert die Historie und lässt #27 und #33 als nicht gemergt stehen).
+2. **#27 und #33 kommentiert statt geschlossen.** Im Plan stand „schließen“. Weil ihre Commits mit #43 nach `main` kamen, führt GitHub sie nach dem Merge selbst als gemergt; geschlossen stünden sie dauerhaft als nicht gemergt da. Das ist so eingetreten. Alternative: schließen wie geplant (verworfen, falsches Bild in der Liste).
+3. **Aufräum-Branch auf `docs/ka-gemergt` gestapelt.** Ein Branch von `main` hätte mit #42 in denselben Dateien Konflikte gehabt. #43 trug #42 mit; ein Merge statt zwei. Alternative: erst #42 mergen lassen, dann vom neuen `main` (verworfen, eine Freigabe mehr ohne Gewinn).
+4. **Neuer Kopf, alter Kopf bleibt.** Der Kopf von `PROJECT_STATUS.md` nennt jetzt nur den aktuellen Stand und verweist auf `docs/TODO.md`; der alte Kopf und der alte Text unter „Nächstes Arbeitspaket“ stehen als „früher“ markiert in der Datei. Alternative: löschen (verworfen, nichts verlieren).
+5. **Branch ohne Pull Request mitgenommen.** `docs/v091-eingereicht` stand nicht im Auftrag, enthielt aber Entscheidungen und den Text der Datenschutzerklärung, die auf `main` fehlten. Der Text nennt die Support-Adresse aus dem öffentlichen Store-Eintrag; sie stand schon auf dem öffentlichen Branch.
+
+**Geprüft:** `npm run check` PASS vor dem Push; beide Prüfungen auf GitHub grün; #27, #33, #42 und #43 `MERGED`; keine Konfliktmarken. **Nicht getan:** alte Branches und Worktrees gelöscht (Schritt 5 des Plans, nur auf Zuruf), Live-Statusseite auf claude.ai.
+
+## S-134 · Alte Doku-Branches und Worktrees (D-132)
+
+**Auftrag:** „wenn es sicher und korrekt ist“ die alten Doku-Branches und Worktrees aufräumen (D-132). Selbst entschieden:
+
+1. **Nur `docs/*` gelöscht.** Zwölf Branches, lokal und auf GitHub, jeder vorher geprüft: Spitze ist in `origin/main` enthalten, kein offener Pull Request darauf. Kennungen zum Wiederherstellen (`git branch <name> <kennung>`): `docs/aufraeumen` `02c4dee`, `docs/b9-staebe-schwerter` `ea6b875`, `docs/ka-gemergt` `7891589`, `docs/stand-0.4.1` `4a2dd7c`, `docs/store-bilder-en` `3e14055`, `docs/store-de` `f243648` (lokal `374df17`), `docs/store-grafik-de` `5d9347b`, `docs/todo-reichweite` `d59847a`, `docs/v08-merged` `0218801`, `docs/v091-eingereicht` `3d174ed`, `docs/v091-merged` `951f1d2`, `docs/v093-merged` `d59d03b`. Der Branch dieses Pull Requests, `docs/aufraeumen-gemergt`, folgt nach dem Merge. Alternative: auch die gemergten Feature-, Release- und Fix-Branches löschen (verworfen, nicht Teil des Auftrags; die Tags bleiben ohnehin Rücksprungpunkte). `muster/design-plan` und `muster/mond` sind nicht gemergt und bleiben.
+2. **Zwei Worktrees entfernt:** `PersonalOracle-Web-orakel` (`docs/v091-eingereicht`) und `PersonalOracle-Web-v09` (`feature/v09-mond`). Beide ohne Änderungen, ohne Sitzung; ignoriert waren nur Build-Ordner, `dist`, `test-results` und in `-v09` eine Kopie des Test-Schlüssels, die gleich der im Haupt-Checkout ist (nur per Prüfsumme verglichen). Zuerst die `node_modules`-Junction gelöscht, dann `git worktree remove`; das Ziel der Junction (`PersonalOracle-Web-v071/node_modules`) ist danach unverändert. Eine erzeugte `tsconfig.tsbuildinfo` vorher gelöscht.
+3. **Vier Worktrees bleiben**, weil Löschen dort nicht sicher wäre:
+   - `.claude/worktrees/ka-kleine-arkana-d5c6e9`: gehört zur noch laufenden Sitzung der Kleinen Arkana, darin eine nicht gesicherte Änderung an `scripts/assets/export-cards.py`.
+   - `.claude/worktrees/v072-lektorat-929a3d`: Ordner der Sitzung „ARCANA Lektorat DE/EN“ (nicht archiviert); die App räumt ihn beim Archivieren selbst ab.
+   - `PersonalOracle-Web-v06`: ihr `node_modules` ist das Ziel der Junction im Lektorat-Worktree.
+   - `PersonalOracle-Web-v071`: darin ungesicherte Dateien (`art/b5/backs/`, `art/sound-samples/`).
+   Alternative: alle entfernen (verworfen, würde ungesicherte Arbeit löschen oder eine Sitzung zerbrechen).
+
+**Geprüft:** `git worktree list`, `git branch -a --list '*docs/*'` zeigt nur noch den Branch dieses Pull Requests. **Nicht getan:** Version, Tag, Upload.
