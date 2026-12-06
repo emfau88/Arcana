@@ -1,6 +1,8 @@
 # Store-Eintrag bei Google Play (Entwurf)
 
-## Entwurf: 78 Karten mit den Kleinen Arkana (KA9, 05.12.2026)
+## 78 Karten mit den Kleinen Arkana (Entwurf KA9, 05.12.2026; mit 1.0.0 eingereicht am 06.12.2026)
+
+> **Stand 06.12.2026 (D-133, S-135):** Die vollständige Beschreibung unten steht auf Deutsch und Englisch in der Play Console und ist mit 1.0.0 (versionCode 24) zur Prüfung gesendet. Name und Kurzbeschreibung sind unverändert: Der Eigentümer hat „Nur Beschreibung“ gewählt, die Kurzbeschreibung behält das Suchwort. Eingetragen wurden die „Neuerungen“ mit Versionsnummer (Abschnitt „Neuerungen 1.0.0“ weiter unten). `listing.json` zeigt die neue Fassung. Der folgende Vermerk ist der Stand vom 05.12.
 
 > **Nur Text im Repo.** Nichts davon ist in der Play Console, nichts ist eingereicht. Eingetragen wird erst auf Zuruf des Eigentümers und erst mit der Version, die die Kleinen Arkana enthält (Version, Bundle und Upload sind eigene Freigaben). Grundlage ist die Fassung aus `listing.json` (03.12.2026), die heute in der Console steht. Geändert: ein neuer Abschnitt „78 Tarotkarten“, die Tageskarte aus allen 78 Karten, das Grimoire-Kapitel mit allen Karten und der Premium-Schatten für alle 78 Karten. Der Satz „Jede Tarotkarte mit Bedeutungen …“ ist aus dem Orakel-Abschnitt in den neuen Abschnitt gewandert. Die Reise bleibt bei den 22 Großen Arkana; das steht weiter so da, weil es stimmt.
 
@@ -11,7 +13,7 @@
 - EN (76): 78 tarot cards, daily card, numerology & angel numbers. Private, no account.
 - DE (77): 78 Tarotkarten, Tageskarte, Numerologie und Engelszahlen. Privat, ohne Konto.
 
-Die heutige Fassung („Daily tarot card reading, numerology & angel numbers …“ / „Tarot-Tageskarte, Numerologie und Engelszahlen …“) nennt das Suchwort „tarot card reading“ bzw. „Tarot-Tageskarte“. Ob „78“ das aufwiegt, entscheidet der Eigentümer (Frage in `docs/PROJECT_STATUS.md`).
+Die heutige Fassung („Daily tarot card reading, numerology & angel numbers …“ / „Tarot-Tageskarte, Numerologie und Engelszahlen …“) nennt das Suchwort „tarot card reading“ bzw. „Tarot-Tageskarte“. Entschieden am 06.12.2026: Die Kurzbeschreibung bleibt, wie sie ist (D-133).
 
 **Vollständige Beschreibung Englisch** (3.546 von 4.000 Zeichen):
 
@@ -135,7 +137,7 @@ Arcana bietet symbolische Perspektiven zur Selbstreflexion. Die App sagt keine Z
 Verfügbar auf Deutsch und Englisch.
 ```
 
-**Neuerungen** (Grenze 500 Zeichen je Sprache; Deutsch 455, Englisch 418). Die Versionsnummer in der ersten Zeile fehlt mit Absicht, weil noch keine vergeben ist.
+**Neuerungen** (Grenze 500 Zeichen je Sprache; Deutsch 455, Englisch 418). Die Versionsnummer in der ersten Zeile fehlte hier, weil noch keine vergeben war; eingetragen wurde die Fassung mit „1.0.0“ (Abschnitt „Neuerungen 1.0.0“).
 
 Deutsch (de-DE):
 
@@ -292,6 +294,38 @@ Die kostenlose App ist vollständig. Premium bringt mehr Tiefe: dein vollständi
 Arcana bietet symbolische Perspektiven zur Selbstreflexion. Die App sagt keine Zukunft voraus und ersetzt keine medizinische, psychologische, rechtliche oder finanzielle Beratung.
 
 Verfügbar auf Deutsch und Englisch.
+```
+
+## Neuerungen 1.0.0 (am 06.12.2026 mit dem Release 24 in der Play Console eingetragen)
+
+Wie der Entwurf oben, mit der Versionsnummer in der ersten Zeile (Deutsch 464, Englisch 427 Zeichen, Grenze 500).
+
+Deutsch (de-DE):
+
+```
+Neu in 1.0.0: alle 78 Tarotkarten
+
+• Die 56 Kleinen Arkana sind da: Kelche, Stäbe, Schwerter und Münzen, jede mit eigenem Bild, Bedeutung, Schlüsselwörtern und Bildbeschreibung.
+• Legungen ziehen jetzt aus allen 78 Karten.
+• Im Grimoire hat jede Karte ihre eigene Seite.
+• Wenn du magst, kommt deine Tageskarte aus allen 78 Karten (Ich › Einstellungen).
+• Premium: dein Schatten auch an Tagen mit einer Karte der Kleinen Arkana.
+
+Alles Kostenlose bleibt kostenlos.
+```
+
+Englisch (en-US):
+
+```
+New in 1.0.0: all 78 tarot cards
+
+• The 56 Minor Arcana are here: Cups, Wands, Swords and Pentacles, each with its own artwork, meaning, keywords and a description of its picture.
+• Spreads now draw from all 78 cards.
+• Every card has its own page in the grimoire.
+• If you like, your daily card comes from all 78 cards (Me › Settings).
+• Premium: your shadow also on days with a Minor Arcana card.
+
+Everything free stays free.
 ```
 
 ## Neuerungen 0.9.3 (am 04.12.2026 mit dem Release 23 in der Play Console eingetragen)
