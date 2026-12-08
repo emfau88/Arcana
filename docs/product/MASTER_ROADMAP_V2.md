@@ -448,7 +448,7 @@ Bewusst nicht jetzt: Preisstufen und Abo, neue große Inhalte.
 - [ ] Store-Eintrag (G4, E18): Name, Icon, Store-Texte DE/EN, Screenshots, Store-Grafik A18, Datenschutzerklärung, Inhaltsbewertung, Data-Safety-Angaben
 - [ ] Echter Kauftest der Edition im internen Test (V08.6, D-87); die Edition selbst entsteht vorher im Paket V08
 - [ ] KI-Kennzeichnung im Store-Eintrag („ⓘ AI“ an den Screenshots): der Eigentümer möchte sie entfernen (04.12.2026, D-127). Erst wenn 0.9.3 live ist: Wortlaut der Erklärung in der Play Console lesen, dann entscheiden und auf Zuruf umstellen; Einzelheiten in `docs/TODO.md`, Stufe A
-- [ ] Öffentlicher Release, Version und Tag `v1.0.0`: Version 1.0.0 (versionCode 24) mit den Kleinen Arkana am 06.12.2026 bei Google eingereicht (D-133, S-135); offen sind die Freigabe durch Google, der Merge von `release/v100` und der Tag
+- [x] Öffentlicher Release, Version und Tag `v1.0.0`: Version 1.0.0 (versionCode 24) mit den Kleinen Arkana am 06.12.2026 bei Google eingereicht und am selben Tag freigegeben (D-133, S-135); gemergt als #46 (`faa267e`), Tag `v1.0.0` am 08.12.2026 (D-134, S-136)
 
 ### Nach dem Release
 

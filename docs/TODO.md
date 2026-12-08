@@ -1,6 +1,6 @@
 # TODO · Aufgabenliste nach Dringlichkeit
 
-**Stand:** 06.12.2026 · **Live:** 0.9.3 bei Google Play (seit 06.12.2026) · **Bei Google in Prüfung:** 1.0.0 mit den Kleinen Arkana (Produktion, Roll-out 100 %, eingereicht am 06.12.2026, D-133; Branch `release/v100`, noch nicht gemergt).
+**Stand:** 08.12.2026 · **Live:** 1.0.0 bei Google Play mit den Kleinen Arkana (seit 06.12.2026, D-133; gemergt als #46, Tag `v1.0.0`, D-134) · **Bei Google in Prüfung:** nichts.
 
 Diese Liste ist die **eine geordnete Arbeitsliste** aus dem Audit vom 04.12.2026 (D-122, S-120). Sie sagt, was als Nächstes dran ist und warum. Einzelheiten stehen in den verlinkten Plänen; die Checklisten je Paket bleiben in `docs/product/MASTER_ROADMAP_V2.md` §0.1.
 
@@ -16,9 +16,9 @@ Ohne diese Punkte lohnt keine Reichweite.
 
 - [x] **Echter Kauf getestet** (E, 04.12.2026: „ein Testkauf hat geklappt“)
 - [ ] **Rest des Kauftests** (E): Wiederherstellen nach Neuinstallation, Erstattung, Start ohne Netz nach dem Kauf. Je ein Satz zum Ergebnis genügt
-- [ ] **Händlerstatus in der Play Console** prüfen und erklären (E, Frist 1. Februar 2027). Im Store-Eintrag stehen Name und Anschrift schon; in der Console nachsehen, ob die Erklärung damit erledigt ist
+- [ ] **Händlerstatus in der Play Console** prüfen und erklären (E, Frist 1. Februar 2027). Im Store-Eintrag stehen Name und Anschrift schon; in der Console nachsehen, ob die Erklärung damit erledigt ist. Stand 08.12.2026: Die Console zeigt oben weiter das Band „Händlerstatus erklären“, dazu seit 02.12. die Mitteilung „Maßnahmen für dein Zahlungskonto erforderlich“ (beides nicht geöffnet)
 - [x] **0.9.3 eingereicht** (04.12.2026, D-126, S-123): Produktion, Roll-out 100 % auf Wunsch des Eigentümers statt gestaffelt; signiertes Bundle vorher im Emulator durchgeklickt (S-122). **Live seit 06.12.2026**
-- [x] **1.0.0 eingereicht** (06.12.2026, D-133, S-135): mit den Kleinen Arkana, versionCode 24, Produktion, Roll-out 100 % auf Wunsch des Eigentümers; das signierte Bundle vorher als Update über 0.9.3 im Emulator geprüft; die Beschreibung nennt auf Deutsch und Englisch „78 Tarotkarten“. Offen: Ergebnis der Prüfung durch Google, danach Merge von `release/v100` und Tag `v1.0.0` auf Zuruf
+- [x] **1.0.0 eingereicht** (06.12.2026, D-133, S-135): mit den Kleinen Arkana, versionCode 24, Produktion, Roll-out 100 % auf Wunsch des Eigentümers; das signierte Bundle vorher als Update über 0.9.3 im Emulator geprüft; die Beschreibung nennt auf Deutsch und Englisch „78 Tarotkarten“. **Live seit 06.12.2026** (Einreichung 38 um 12:43 Uhr freigegeben); gemergt als #46 (`faa267e`) und getaggt `v1.0.0` am 08.12.2026 (D-134)
 - [x] **„Neuerungen“ auf Deutsch** im deutschen Store-Eintrag (A, 04.12.2026): mit 0.9.3 auf Deutsch und Englisch eingetragen (`docs/store/STORE_LISTING.md`, Abschnitt „Neuerungen 0.9.3“)
 - [x] **Bewertungsbitte** gebaut (A, 04.12.2026, D-123, S-121): der Bewertungsdialog von Google Play direkt in der App
   - [ ] Den Dialog im internen Test bei Google Play ansehen (E): er erscheint nur, wenn die App aus Google Play installiert ist
@@ -28,16 +28,16 @@ Ohne diese Punkte lohnt keine Reichweite.
   - Neue Abhängigkeit: die Review-Bibliothek von Google Play (kein Laufzeitdienst, keine Kosten); im Web und ohne Play Store unsichtbar
   - Dazu ein ruhiger Eintrag „Arcana bewerten“ unter Ich › Einstellungen › „Über diese Version“
 - [ ] **Store-Tags** in der Play Console prüfen und setzen (E oder A mit Freigabe), siehe „Einordnung als Tarot-App“ unten
-- [ ] **Ergebnis der Store-Prüfungen** vom 03. und 04.12. nachsehen (deutsche und englische Bilder, deutsche Grafik, Texte)
+- [x] **Ergebnis der Store-Prüfungen** vom 03. und 04.12. nachsehen (deutsche und englische Bilder, deutsche Grafik, Texte). Nachgesehen am 08.12.2026 unter Veröffentlichung › „Aktivität bei der Einreichung“ (S-136): 33, 34 und 35 (Store-Eintrag) „Veröffentlicht“, 36 (Store-Eintrag, 04.12. nachmittags) „Abgebrochen“, 37 (0.9.3 mit Store-Eintrag, 04.12. abends) „Veröffentlicht“. Was in 36 stand, nicht im Einzelnen angesehen
 - [ ] **KI-Kennzeichnung im Store-Eintrag** (E entscheidet, A setzt um; vermerkt am 04.12.2026, D-127). Der Eigentümer möchte sie wieder los sein
   - Wo sie steht: ein kleines „ⓘ AI“ unten rechts an den Screenshots im Store-Eintrag, auch in der großen Ansicht eines Screenshots; nicht am Namen, am Icon oder in der Beschreibung. Angesehen am 04.12. im englischen Eintrag im Browser; deutscher Eintrag, Suchergebnisse und Play-Store-App auf dem Handy nicht angesehen
   - Woher: die Erklärung zu den Bildern des Eintrags in der Play Console steht auf „Assets als mit KI erstellt oder bearbeitet kennzeichnen“ (gesehen am 03.12., S-117). Am 30.11. stand sie auf Anweisung des Eigentümers auf „nicht kennzeichnen“ (D-90); mit dem Store-Icon am 02.12. wurde sie umgestellt (D-108)
   - [x] **Stelle gefunden** (06.12.2026, S-135): Die Erklärung steht nicht auf der Bearbeiten-Seite, sondern im zweiten Schritt „Bewerten“, der nach „Weiter“ kommt; ohne diesen Schritt geht eine Änderung am Eintrag gar nicht in die Prüfung. Inhalt: In bestimmten Fällen müssen Inhalte mit KI-generierten Assets nach den geltenden Vorschriften gekennzeichnet werden. Zur Wahl stehen „Assets nicht kennzeichnen“ und „Assets als mit KI erstellt oder bearbeitet kennzeichnen“; bei der Kennzeichnung werden danach einzeln App-Symbol, Vorstellungsgrafik und Screenshots angehakt. Gewählt ist die Kennzeichnung; mit der Beschreibung von 1.0.0 blieb sie unverändert
-  - [ ] Dann entscheiden (E) und auf Zuruf umstellen, speichern, zur Prüfung senden (A). Nicht, solange 1.0.0 in Prüfung ist: jede Änderung am Eintrag startet die laufende Prüfung neu. Abzuwägen: Die Karten in den Screenshots sind mit KI erzeugt; eine Angabe, die Google für falsch hält, kann zur Ablehnung des Eintrags führen. Wie stark die Kennzeichnung Installationen kostet, ist nicht gemessen
+  - [ ] Dann entscheiden (E) und auf Zuruf umstellen, speichern, zur Prüfung senden (A). Seit dem 06.12.2026 ist 1.0.0 live und nichts in Prüfung; eine Umstellung geht jetzt, braucht aber das Wort des Eigentümers. Nie während einer laufenden Prüfung: jede Änderung am Eintrag startet sie neu. Abzuwägen: Die Karten in den Screenshots sind mit KI erzeugt; eine Angabe, die Google für falsch hält, kann zur Ablehnung des Eintrags führen. Wie stark die Kennzeichnung Installationen kostet, ist nicht gemessen
 - [x] **Aufräumen** (A): Doku-Pull-Requests #27 und #33 schließen oder mergen; `PROJECT_STATUS.md` oben bereinigen (Kopf nennt 0.9.1, „Orte“ nennt 0.7.2)
   - Stand 05.12.2026: #27, #33 und der Branch `docs/v091-eingereicht` (hatte nie einen Pull Request; darin D-109, D-113 und der Text der Datenschutzerklärung) per Merge auf `docs/aufraeumen` übernommen, Kopf, „Orte“, Gate-Zeile QG-KA und „Nächstes Arbeitspaket“ in `PROJECT_STATUS.md` bereinigt. Gemergt als #43 (`0e1e9c2`, D-131, S-133); GitHub zeigt #27, #33 und #42 als gemergt
 
-## Stufe B · Vor der Reichweite (Ziel: 1.0.0 live vor dem Neumond am 07.01.2027)
+## Stufe B · Vor der Reichweite (Ziel: 1.0.0 live vor dem Neumond am 07.01.2027; erreicht am 06.12.2026)
 
 Reihenfolge nach Wirkung auf Käufe.
 
@@ -56,7 +56,7 @@ Reihenfolge nach Wirkung auf Käufe.
   - [ ] Deckwahl in den Einstellungen nach dem Muster der Kartenrücken, der Rücken des Decks als wählbarer Kartenrücken, Kaufseite des Decks als Muster; ehrlich: reine Ästhetik, 22 Karten, mit den Kleinen Arkana liegt es später gemischt neben dem Standarddeck
   - [ ] Kauftest mit Lizenztester (E), vor dem Ausliefern: Premium kaufen, Premium wiederherstellen, Deck kaufen. Der Kauf-Code wird angefasst, ein Agent kann keinen Kauf testen
   - Gibt es das Produkt bei Google nicht, zeigt die App kein Angebot; der Code kann also vor dem Produkt in der App sein
-- [x] **Version 1.0.0** (A baut, E gibt frei): „0.9“ wirkt wie eine Beta. Am 06.12.2026 mit den Kleinen Arkana eingereicht, Roll-out 100 % statt gestaffelt auf Wunsch des Eigentümers (D-133, S-135)
+- [x] **Version 1.0.0** (A baut, E gibt frei): „0.9“ wirkt wie eine Beta. Am 06.12.2026 mit den Kleinen Arkana eingereicht, Roll-out 100 % statt gestaffelt auf Wunsch des Eigentümers (D-133, S-135); live seit 06.12.2026, Tag `v1.0.0` (D-134)
 - [ ] **Icon als Store-Experiment** (E entscheidet): das jetzige gegen eine Variante im gemalten Stil der Karten, in der Play Console gemessen statt geschätzt
 - [ ] **Kurzes Store-Video** (optional, 15–30 s): Karte aufdecken, Orakel, Mond
 
@@ -69,7 +69,7 @@ Reihenfolge nach Wirkung auf Käufe.
 
 ## Stufe D · Kleine Arkana (Stufe 1 und 2 zum Bauen freigegeben am 05.12.2026, D-128)
 
-Plan mit Bulks KA0 bis KA9: `docs/product/MINOR_ARCANA_PLAN.md`. Prompts und Befund der Bilder: `docs/assets/minor-arcana-prompts.md`. Gebaut auf `feature/ka-kleine-arkana`, **gemergt nach `main` am 05.12.2026 als #41 (`02a04de`, D-130)**; mit 1.0.0 am 06.12.2026 bei Google eingereicht (D-133).
+Plan mit Bulks KA0 bis KA9: `docs/product/MINOR_ARCANA_PLAN.md`. Prompts und Befund der Bilder: `docs/assets/minor-arcana-prompts.md`. Gebaut auf `feature/ka-kleine-arkana`, **gemergt nach `main` am 05.12.2026 als #41 (`02a04de`, D-130)**; mit 1.0.0 am 06.12.2026 bei Google eingereicht und am selben Tag live (D-133); Tag `v1.0.0` (D-134).
 
 - [x] **Stilprobe** mit vier Karten erzeugt und mit Rahmen geprüft (04.12.2026, `docs/evidence/b9-stilprobe/`)
 - [ ] Stilprobe und Hofkarten ohne Figuren freigeben (E, E24); Empfehlung: ja. Mit den 43 gelieferten Karten ist das System schon durchgehend so umgesetzt
@@ -84,7 +84,7 @@ Plan mit Bulks KA0 bis KA9: `docs/product/MINOR_ARCANA_PLAN.md`. Prompts und Bef
 - [x] **Stufe 2** · Tageskarte wahlweise aus 78, Premium-Schatten für die Kleinen (Bulks KA6 bis KA8), auf demselben Branch (S-128, S-129)
 - [x] Gate und Pull Request (KA9): Ergebnis in `docs/PROJECT_STATUS.md`
 - [x] Merge nach `main`: #41 als `02a04de` (Eigentümer 05.12.2026, D-130); kein Tag, weil keine neue Version (S-132)
-- [x] Eigentümer: Version, signiertes Bundle, Upload und Store-Eintrag „78 Tarotkarten“, jeweils auf Zuruf: am 06.12.2026 als 1.0.0 (versionCode 24) eingereicht, Roll-out 100 %, Beschreibung auf Deutsch und Englisch umgestellt, Kurzbeschreibung unverändert (D-133, S-135). Der signierte Build lief vorher auf dem Emulator, „Heute“ vor und nach dem Aufdecken PASS. Offen: Tag `v1.0.0` nach dem Merge
+- [x] Eigentümer: Version, signiertes Bundle, Upload und Store-Eintrag „78 Tarotkarten“, jeweils auf Zuruf: am 06.12.2026 als 1.0.0 (versionCode 24) eingereicht, Roll-out 100 %, Beschreibung auf Deutsch und Englisch umgestellt, Kurzbeschreibung unverändert (D-133, S-135). Der signierte Build lief vorher auf dem Emulator, „Heute“ vor und nach dem Aufdecken PASS. Live seit 06.12.2026, gemergt als #46, Tag `v1.0.0` am 08.12.2026 (D-134)
 - [ ] Eigentümer, wenn gewünscht: Rückmeldung zu Medaillon, Kapitel „Karten“, Einstellung und Texten (`docs/evidence/ka/`); gemergt wurde ohne eigenes Wort dazu
 - [x] **Kontrolle auf `main` nach dem Merge** (A, 05.12.2026): PASS, kein Fehler, Leistung reicht (`docs/audits/KONTROLLE_KA_2026-12-05.md`). Daraus offen:
   - [ ] Zwei Sätze im Lektorat ansehen (E oder Lektor): „Andere spüren deinen Schwung“ (Ass der Stäbe) und „Andere folgen dir gern“ (König der Stäbe) sagen, was andere fühlen
@@ -112,7 +112,7 @@ Plan mit Bulks KA0 bis KA9: `docs/product/MINOR_ARCANA_PLAN.md`. Prompts und Bef
 
 Google Play hat keine Kategorie „Tarot“. „Lifestyle“ ist richtig; dort stehen die meisten Tarot-Apps. Unter „Ähnliche Apps“ stehen heute Tagebuch- und Persönlichkeits-Apps, weil der Eintrag bis zum 01.12. „Heartvia“ in der Kategorie „Dating“ war und erst rund 30 Menschen die neue App installiert haben. Google ordnet nach drei Signalen ein:
 
-1. **Text des Eintrags.** Name, Kurzbeschreibung und Beschreibung nennen seit dem 03.12. Tarot, Tageskarte, Legung, Numerologie, Engelszahlen, Mond. Das ist erledigt; seit 1.0.0 nennt die Beschreibung „78 Tarotkarten“ (eingereicht am 06.12.2026), die Kurzbeschreibung behält das Suchwort (D-133). Nicht mit Suchwörtern überladen, das verstößt gegen die Richtlinien.
+1. **Text des Eintrags.** Name, Kurzbeschreibung und Beschreibung nennen seit dem 03.12. Tarot, Tageskarte, Legung, Numerologie, Engelszahlen, Mond. Das ist erledigt; seit 1.0.0 nennt die Beschreibung „78 Tarotkarten“ (live seit 06.12.2026), die Kurzbeschreibung behält das Suchwort (D-133). Nicht mit Suchwörtern überladen, das verstößt gegen die Richtlinien.
 2. **Tags** (Play Console › Präsenz im Play Store › Store-Einstellungen, bis zu fünf). Welche Tags es gibt, habe ich nicht nachgesehen; passend wären solche zu Tarot, Astrologie, Horoskop, Spiritualität oder Tagebuch. Noch offen (Stufe A).
 3. **Verhalten der Nutzer.** Wer nach „Tarot“ sucht, die App installiert und behält, und welche anderen Apps diese Menschen nutzen. Das ist das stärkste Signal und kommt nur mit Installationen aus Tarot-Suchen und über Wochen. Bewertungen, in denen „Tarot“ vorkommt, helfen mit.
 
