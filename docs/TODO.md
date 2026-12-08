@@ -59,6 +59,10 @@ Reihenfolge nach Wirkung auf Käufe.
 - [x] **Version 1.0.0** (A baut, E gibt frei): „0.9“ wirkt wie eine Beta. Am 06.12.2026 mit den Kleinen Arkana eingereicht, Roll-out 100 % statt gestaffelt auf Wunsch des Eigentümers (D-133, S-135)
 - [ ] **Icon als Store-Experiment** (E entscheidet): das jetzige gegen eine Variante im gemalten Stil der Karten, in der Play Console gemessen statt geschätzt
 - [ ] **Kurzes Store-Video** (optional, 15–30 s): Karte aufdecken, Orakel, Mond
+- [ ] **Option: Karte der Station im Reisetag-Bild** (optional; E entscheidet, A baut; vermerkt am 05.12.2026). Das Teilen-Bild „Reisetag“ (Sternkarte › „Reisetag teilen“) zeigt im Ring bis Reisetag 9 nur das Emblem der App und wirkt dadurch leer. So ist es vorgegeben (`docs/product/PRODUCT_SYSTEMS.md` J5, S-77), also kein Fehler. Die Option: statt des Emblems die Karte der heutigen Station, mit Rahmen wie bei der Tageskarte; ab Reisetag 10 das Symbol nur noch als Textzeile; das Ex Libris bleibt, wie es ist. Sichtbare Änderung
+  - Betroffen: `src/share/templates.ts` (Kennung des Kartenbilds der Station), `src/share/render.ts` und `src/share/layout.ts` (Karte statt Ring, im Format 4:5 kleiner), der Datenschutz-Satz unter der Vorschau auf Deutsch und Englisch, die Vorgabe J5
+  - Prüfen: Vergleichsbilder der Teilen-Tests auf Deutsch und Englisch, Test gegen private Daten im Bild, Zeit bis zum fertigen Bild auf dem Emulator (≤ 1,5 s)
+  - Kommt frühestens mit der nächsten Version. Dabei auch die offene Frage „Passen Aufbau und Ton der fünf Bilder?“ aus V07 beantworten (`docs/SELF_DECISIONS.md`, „Nachprüfen“)
 
 ## Stufe C · Reichweite (ab 1.0.0, kostenlos)
 
