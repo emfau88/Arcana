@@ -1,8 +1,8 @@
 # Store-Eintrag bei Google Play (Entwurf)
 
-## 78 Karten mit den Kleinen Arkana (Entwurf KA9, 05.12.2026; mit 1.0.0 eingereicht am 06.12.2026)
+## 78 Karten mit den Kleinen Arkana (Entwurf KA9, 05.12.2026; mit 1.0.0 eingereicht und live seit 06.12.2026)
 
-> **Stand 06.12.2026 (D-133, S-135):** Die vollständige Beschreibung unten steht auf Deutsch und Englisch in der Play Console und ist mit 1.0.0 (versionCode 24) zur Prüfung gesendet. Name und Kurzbeschreibung sind unverändert: Der Eigentümer hat „Nur Beschreibung“ gewählt, die Kurzbeschreibung behält das Suchwort. Eingetragen wurden die „Neuerungen“ mit Versionsnummer (Abschnitt „Neuerungen 1.0.0“ weiter unten). `listing.json` zeigt die neue Fassung. Der folgende Vermerk ist der Stand vom 05.12.
+> **Stand 06.12.2026 (D-133, S-135):** Die vollständige Beschreibung unten steht auf Deutsch und Englisch in der Play Console und ist mit 1.0.0 (versionCode 24) zur Prüfung gesendet; am selben Tag um 12:43 Uhr freigegeben und live (Einreichung 38, nachgesehen am 08.12.2026, D-134). Name und Kurzbeschreibung sind unverändert: Der Eigentümer hat „Nur Beschreibung“ gewählt, die Kurzbeschreibung behält das Suchwort. Eingetragen wurden die „Neuerungen“ mit Versionsnummer (Abschnitt „Neuerungen 1.0.0“ weiter unten). `listing.json` zeigt die neue Fassung. Der folgende Vermerk ist der Stand vom 05.12.
 
 > **Nur Text im Repo.** Nichts davon ist in der Play Console, nichts ist eingereicht. Eingetragen wird erst auf Zuruf des Eigentümers und erst mit der Version, die die Kleinen Arkana enthält (Version, Bundle und Upload sind eigene Freigaben). Grundlage ist die Fassung aus `listing.json` (03.12.2026), die heute in der Console steht. Geändert: ein neuer Abschnitt „78 Tarotkarten“, die Tageskarte aus allen 78 Karten, das Grimoire-Kapitel mit allen Karten und der Premium-Schatten für alle 78 Karten. Der Satz „Jede Tarotkarte mit Bedeutungen …“ ist aus dem Orakel-Abschnitt in den neuen Abschnitt gewandert. Die Reise bleibt bei den 22 Großen Arkana; das steht weiter so da, weil es stimmt.
 
