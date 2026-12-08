@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-06",
+  "build": {
+    "version": "1.0.0",
+    "versionCode": 24,
+    "source": "main 40ae7c7 plus version bump on release/v100",
+    "package": "com.energycrafted.mirror",
+    "bundle": "android/app/build/outputs/bundle/release/app-release.aab (not in the repo)",
+    "bundleBytes": 21727238,
+    "bundleSha256": "8e20e4755558e780b621377c0f7889dbe54344fd6b2ce203e802e55a7ba3777f",
+    "apkBytes": 21890859,
+    "signerCertSha256": "01121c3b27d470c653954933a84bf176de35cce8bfea8ee1ba61abfadd739a36",
+    "targetSdk": 36,
+    "permissions": ["VIBRATE", "RECEIVE_BOOT_COMPLETED", "WAKE_LOCK", "POST_NOTIFICATIONS", "com.android.vending.BILLING", "ACCESS_NETWORK_STATE"],
+    "internetPermission": false
+  },
+  "check": { "command": "npm run check", "status": "PASS", "tests": "534 passed (62 files)", "bundleBudgets": "PASS" },
+  "emulator": {
+    "avd": "Arcana_API36 (Android 16, 2 GB RAM, 1080x2400, cold boot)",
+    "path": "update over 0.9.3 (versionCode 23, data from 2026-12-04) with adb install -r, the way every current user gets it"
+  },
+  "clickThrough": {
+    "status": "PASS",
+    "steps": [
+      "update installed, data kept: theme and journey day 2 as before",
+      "card of the day revealed (The High Priestess), message button present",
+      "settings: 'Version 1.0.0 · content p0-2026-11-27.1', 'Daily card from: Major Arcana / All 78 cards', '78 cards, six life themes, eight archetypes'",
+      "grimoire chapter 'Cards': '2 of 78 discovered'",
+      "cold start keeps today's revealed card",
+      "no FATAL EXCEPTION or ANR in logcat"
+    ]
+  },
+  "coldStartMs": {
+    "method": "am force-stop, then am start -W (TotalTime), five runs after the first start",
+    "runs": [750, 1348, 636, 616, 638],
+    "firstStartAfterUpdate": 2293,
+    "limit": 3000,
+    "status": "PASS"
+  },
+  "playConsole": {
+    "release": "24 (1.0.0), production, roll-out 100 % in all target countries, release notes 2 of 2 languages",
+    "consoleWarnings": [
+      "artifact makes the downloaded APK notably larger (new installs 21.3 MB, +6.85 MB; the 56 minor arcana images)",
+      "no deobfuscation file (as with every earlier bundle)"
+    ],
+    "storeListing": "full description replaced in en-US and de-DE (3,546 and 3,685 characters); name and short description unchanged; AI asset declaration left as it was",
+    "status": "sent for review 2026-12-06 together with both descriptions; managed publishing off"
+  },
+  "notRun": [
+    "rating dialog and purchase in the version from Google Play",
+    "local E2E (runs in CI on the pull request)",
+    "contrast, 320 px, Android 14",
+    "WebView timings against 03abb3c (release build has no WebView inspection)"
+  ]
+}
